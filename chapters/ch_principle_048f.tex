@@ -1,0 +1,4049 @@
+
+% =====================================================================
+% AgentOS 原理论新增章节
+% 建议文件：chapters/ch_principle_048f.tex
+% 建议位置：ch_principle_048e.tex 之后，第三编之前
+%
+% 在 includes.tex 中增加：
+% \input{chapters/ch_principle_048f}
+%
+% 本章沿用全书已有 chapterlead、statementbox、proposition* 环境，
+% 以及 amsmath、amssymb、adjustbox、TikZ 等基础宏包。
+% =====================================================================
+
+\chapter{基于 FWLT 的有限资源认知最优化原理}
+\label{chap:fwlt-bounded-cognitive-resource-optimization}
+
+\begin{chapterlead}
+
+前一章从自指学习调度的角度建立了 AgentOS 的多时间尺度可塑性治理原理，将持续学习重新解释为现实反馈在不同认知结构之间的信用分配、学习控制与学习适应过程。至此，固定拓扑 AgentOS 已经拥有了持续主体、三相记忆、自我连续性、生命周期方向、认知调制、复杂度治理、目标治理以及自指学习调度等基本机制。然而，如果进一步追问这些机制最终应当共同优化什么，就会发现此前的理论仍然隐含着一个尚未完全展开的基本问题：一个具有有限认知界面、有限认知变换能力、有限认知带宽与有限行动时间的主体，如何通过学习获得越来越有效的认知资源组织方式？
+
+这一问题与当前大语言模型所研究的认知能力边界问题并不相同。大语言模型的发展主要研究如何通过模型规模、训练数据、计算资源、推理深度以及外部搜索等手段，使人工智能能够求解更加复杂的问题。这是一条具有独立合理性的智能发展路线。但持续存在于现实环境中的 Agent 无法总是通过增加认知时间与计算资源来解决问题。它必须在世界继续变化、身体继续运行、其他目标持续竞争认知资源的条件下，在有限时间内形成足够有效的行为。前者研究智能能够抵达怎样的认知边界，后者研究智能如何在既定认知边界内有效存在、持续学习并适应现实。
+
+因此，本章首先区分认知边界探索与有限资源适应两种智能研究范式，指出适应性智能不是单一模型的性质，而是由基础认知模型、有限工作界面、记忆系统、认知调制系统、身体与现实反馈共同产生的系统级性质。随后，本章从工作记忆有限性出发，提出一种面向 AgentOS 的候选基础认知计算架构：FWLT（Finite Workspace Loop Transformer，有限工作空间循环 Transformer）。该架构将工作记忆的计算表面划分为输入区、隐空间草稿区与多模态输出区，以共享参数的 Loop-Transformer 作为状态演化核心，使认知计算不再必须依附于逐 token 的外部表达过程，而能够在有限空间内反复传播、修正、重组与稳定。
+
+在这一基础上，本章把 SPC、AHC、TCE、CCM、Scheduler、Boundary、Offloading 与自指学习调度重新组织到有限资源认知最优化问题之中，给出认知资源的联合约束、认知时间价值、动态计算深度、认知动作选择、最优停止、跨相记忆成本迁移以及生命周期适应效率等数学形式。我们将看到，认知资源的有限性不仅是智能系统必须克服的外部限制，同时也是迫使智能体学习选择、压缩、预测、分解、委派、技能化与经验复用的重要条件。
+
+最后，本章将认知边界探索与具身适应性重新放入一个共同的智能生态之中：集中式大模型承担高成本的尖端问题探索与通用知识抽象，分布式持续主体承担有限资源下的现实实践与个体成长；前者向后者提供知识、方法与能力，后者向前者提供真实经历、失败案例、资源约束下的行为轨迹与尚未解决的问题。两条路线分别优化不同的智能性质，又通过知识下行与经验上行形成跨个体、跨群体和跨代际的智能循环。
+
+本章并不试图证明 FWLT 已经优于现有 Transformer，也不把有限资源条件下的最优化理解为对任意复杂环境求取严格全局最优解。我们真正要建立的是一个统一的研究原理：将认知资源约束从模型部署时的工程条件，提升为智能体架构、运行机制、训练方式、持续学习与适应性评价的共同理论前提。
+
+\end{chapterlead}
+
+
+% =====================================================================
+\section{问题的提出：从有限认知的可解性到有限认知的有效性}
+
+在此前关于固定拓扑持续智能与复杂可解问题的讨论中，我们已经指出：单个认知时刻的复杂度有限，并不意味着一个持续智能体能够处理的问题整体规模必然受到同样的限制。复杂认知结构可以被分解，可以在时间中展开，可以沉降到情景记忆 $E$ 与结构记忆 $\Theta$，也可以通过 Boundary 和 Offloading 转移到外部工具、程序、文件、环境与其他 Agent。
+
+因此，有限工作记忆原则上可以通过跨时间与跨载体的结构组织获得远大于瞬时认知界面的整体求解能力。
+
+但可解性仍然不是适应性。
+
+设存在一个问题 $\Pi$，以及一个能够在有限认知界面上执行的认知过程 $\mathcal{P}$，使得
+
+\begin{equation}
+\mathcal{P}(\Pi)
+\longrightarrow
+\operatorname{Solution}(\Pi).
+\end{equation}
+
+这说明在相应的可计算性、资源可达性与验证条件下，该问题属于系统的相对可解域。然而，如果这个认知过程需要的时间为
+
+\begin{equation}
+T_{\mathcal{P}}
+>
+T_{\mathrm{deadline}},
+\end{equation}
+
+而现实只允许智能体在 $T_{\mathrm{deadline}}$ 之前完成有效行动，那么该问题即使在计算意义上可解，在当前现实情境中仍然可能不可有效解决。
+
+由此必须区分两种性质：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Computational Solvability}
+\neq
+\text{Situated Effectiveness}.
+\)}
+\end{statementbox}
+
+前者研究是否存在一个能够产生正确结果的计算过程；后者研究该过程所产生的结果能否在现实规定的时间、资源与行动边界之内产生有效作用。
+
+一个可以在十分钟后完成准确判断的系统，不一定比一个能够在一百毫秒内产生可靠近似判断的系统更加适合当前具身环境。反过来，在数学证明、科学研究与长期工程设计等允许更长认知时间的场景中，十分钟的深度计算完全可能具有远高于快速近似判断的价值。
+
+这不是认知深度与认知速度之间的简单二选一，而是认知过程必须与自身所处的现实尺度相匹配。
+
+因此，本章所研究的不是：
+
+\begin{equation}
+\max \operatorname{SolutionComplexity},
+\end{equation}
+
+而是：
+
+\begin{statementbox}
+在有限认知资源与现实行动时间的约束下，如何组织认知结构的流动、演化与迁移，使持续主体获得最大的有效目标收益？
+\end{statementbox}
+
+这个问题构成有限资源认知最优化原理的出发点。
+
+
+% =====================================================================
+\section{认知边界探索与具身适应：两种不同的智能研究范式}
+
+当前人工智能最成功的一条发展路线，是以大语言模型为代表的规模化认知能力探索。
+
+这条路线通过增加训练数据、模型参数、训练计算、推理计算以及搜索与工具使用能力，不断扩展人工智能可以处理的问题集合。从数学、编程、科学知识到复杂规划与开放式问题求解，其基本评价对象仍然是一个认知系统能够达到怎样的问题求解水平。
+
+可以将这一研究方向抽象为：
+
+\begin{equation}
+Q^{*}(R)
+=
+\sup_{F,\pi\in\mathcal{F}(R)}
+\mathbb{E}_{\Pi\sim\mathcal{D}}
+\left[
+Q(F,\pi;\Pi)
+\right],
+\label{eq:fwlt-frontier-objective}
+\end{equation}
+
+其中，$F$ 表示基础模型，$\pi$ 表示可用的推理与求解策略，$\mathcal{D}$ 表示问题分布，$R$ 表示给定的资源条件，$\mathcal{F}(R)$ 表示在该条件下允许使用的模型与求解过程集合。
+
+随着资源边界、模型结构与训练方法发生变化，我们研究的是能力前沿：
+
+\begin{equation}
+R
+\longmapsto
+Q^{*}(R).
+\end{equation}
+
+从本书的理论视角出发，可以将这一方向称为认知边界探索：
+
+\begin{statementbox}
+Cognitive Frontier Exploration
+\end{statementbox}
+
+它的主要任务是研究智能能够达到什么程度，而不必首先要求每一个智能实例都能够以极低资源、极低延迟以及稳定个体身份持续存在于现实环境之中。
+
+这一路线具有充分的合理性。
+
+例如，一个科学研究系统为了发现新的数学结构，可以消耗数小时甚至更长时间进行推理、搜索和验证。如果它最终产生了此前无法获得的知识，那么较大的认知资源消耗可能完全是合理的。此时，强行要求系统只允许进行极少次数的计算，并不会使研究系统更加符合其目标。
+
+然而，对于一个持续具身的智能体，问题的性质发生了改变。
+
+设智能体在时间 $t$ 所处的真实环境状态为 $x_t$，其行动为 $a_t$，则环境动力学可以写为
+
+\begin{equation}
+x_{t+\Delta t}
+=
+F_{\mathrm{env}}
+\left(
+x_t,a_t,w_t
+\right),
+\end{equation}
+
+其中 $w_t$ 表示不由当前 Agent 控制的外部变化。
+
+即使智能体尚未完成思考，$x_t$ 也不会因此保持静止。
+
+因此，对持续主体而言，认知计算时间本身就是现实动力学的一部分。计算过程不仅消耗内部资源，也会改变未来能够执行行动的现实条件。
+
+此时的研究目标更适合表示为
+
+\begin{equation}
+J_{\mathrm{adaptive}}(\pi)
+=
+\mathbb{E}_{\pi}
+\left[
+\sum_{n=0}^{H}
+\gamma^n
+\left(
+r_n
+-
+\boldsymbol{\lambda}^{\mathsf T}
+\mathbf{c}_n
+\right)
+\right],
+\label{eq:fwlt-adaptive-objective}
+\end{equation}
+
+其中 $r_n$ 表示现实目标收益，$\mathbf{c}_n$ 表示认知、身体、外部调用以及其他资源成本，$\boldsymbol{\lambda}$ 表示相应的成本权重。
+
+除此之外，还必须满足主体边界、安全约束、目标治理、工作记忆容量和行动截止时间等硬约束。
+
+因此，第二条路线可以称为：
+
+\begin{statementbox}
+Resource-Bounded Embodied Adaptation
+\end{statementbox}
+
+即有限资源下的具身适应性智能。
+
+这里所谓具身，并不局限于具有机械身体的机器人。只要一个智能体通过稳定的感知与控制边界持续作用于某个具有自身动力学的环境，它便具有本书所讨论的功能意义上的具身性。数字工作环境、游戏世界、计算机操作环境与真实物理世界都可以构成这样的环境。
+
+两条路线的根本差别不在于使用大模型还是小模型，而在于各自的优化对象：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\text{Frontier Intelligence}
+&:\quad
+\text{Expand the Solvable Frontier},
+\\
+\text{Adaptive Intelligence}
+&:\quad
+\text{Improve Effectiveness within Constraints}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+二者不是相互排斥的智能类别，而是具有不同优化重心的研究范式。一个具体系统可以同时拥有两种性质，但不能因为某种系统在其中一个维度表现突出，就直接推导出它在另一个维度也具有同等优势。
+
+
+% =====================================================================
+\section{为什么小模型不等于适应性智能}
+
+如果认为大模型主要承担认知边界探索，而具身智能需要有限资源下的适应能力，那么一个很自然却并不充分的推论是：只要把大模型缩小，就可以获得适合具身智能的基础架构。
+
+这一推论忽略了模型与主体之间的结构差异。
+
+目前许多小模型研究可以被抽象为：
+
+\begin{equation}
+\begin{aligned}
+\max_{\vartheta}\quad&
+Q(F_{\vartheta}),
+\\
+\text{s.t.}\quad&
+P(\vartheta)\leq P_{\max},
+\\
+&
+C_{\mathrm{inf}}(\vartheta)
+\leq C_{\max}^{\mathrm{inf}}.
+\end{aligned}
+\end{equation}
+
+其中 $P(\vartheta)$ 表示模型参数规模，$C_{\mathrm{inf}}$ 表示推理计算成本。
+
+这类研究主要解决的是给定模型规模与计算条件下的问题求解效率。模型蒸馏、量化、稀疏计算、动态深度以及端侧部署等技术均具有重要价值，但它们本身并不自动产生一个持续适应的主体。
+
+一个小模型可以依然是无状态的请求响应函数：
+
+\begin{equation}
+y=F_{\vartheta}(x).
+\end{equation}
+
+即使这个函数具有极高的单位计算效率，它也未必拥有生命周期记忆、跨任务资源调度、自我连续性、认知边界治理或者根据现实反馈改变未来认知方式的能力。
+
+因此：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Small Model}
+\neq
+\text{Adaptive Agent}.
+\)}
+\end{statementbox}
+
+在 AgentOS 理论中，适应性的主体不是某个模型文件，而是整个持续运行的认知系统。
+
+其适应能力可以抽象为：
+
+\begin{equation}
+\mathcal{A}_{\mathrm{adaptive}}
+=
+\mathfrak{F}
+\left(
+F_{\vartheta},
+h,E,\Theta,\Psi,\Omega,
+\mathcal{U},
+\mathcal{B},
+\mathcal{W}
+\right),
+\label{eq:fwlt-system-adaptability}
+\end{equation}
+
+其中 $\mathcal{U}$ 表示认知调制与治理机制，$\mathcal{B}$ 表示身体与现实交互能力，$\mathcal{W}$ 表示所处环境及其动力学。
+
+这一表达强调的是系统级耦合关系，而不是暗示上述各组件的能力可以简单相加。
+
+相同的基础模型，在不同的记忆结构、认知调制策略、历史经验与身体环境中，可能形成完全不同的适应能力。反过来，不同的基础模型也可能通过功能对齐，在相同 AgentOS 拓扑上实现相近的环境适应行为。
+
+因此，适应性研究的基本实验单位应该逐渐从 Model 转向 Agent：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Model as Cognitive Organ}
+\quad;\quad
+\text{Agent as Adaptive Subject}.
+\)}
+\end{statementbox}
+
+模型是认知器官，而持续智能体才是适应性学习的主体。
+
+
+% =====================================================================
+\section{有限认知界面与基础模型计算机制之间的结构失配}
+
+此前工作记忆理论已经将 $h(t)$ 定义为持续主体当前可进行全局认知组织的有限界面。
+
+在这一界面内，系统必须同时受到信息容量、可处理复杂度与认知带宽的约束。有限认知界面的理论含义不只是输入序列不能无限增长，而是系统在给定时间内可以形成和维持的有效认知关系结构有限。
+
+然而，当前标准自回归 Transformer 的基本计算方式主要沿 token 序列展开。
+
+设输入为
+
+\begin{equation}
+x_{1:n}
+=
+(x_1,x_2,\ldots,x_n),
+\end{equation}
+
+则模型依次生成
+
+\begin{equation}
+y_k
+\sim
+p_{\vartheta}
+\left(
+y_k\mid x_{1:n},y_{1:k-1}
+\right).
+\end{equation}
+
+对于一个具有 $L$ 层标准 Transformer Block 的稠密模型，每个新生成 token 通常需要通过既定的 $L$ 层变换：
+
+\begin{equation}
+z_k^{(\ell+1)}
+=
+F_{\vartheta_{\ell}}
+\left(
+z_k^{(\ell)},
+\mathcal{K}_{k}^{(\ell)},
+\mathcal{V}_{k}^{(\ell)}
+\right),
+\qquad
+\ell=0,\ldots,L-1.
+\end{equation}
+
+这里 $\mathcal{K}_{k}^{(\ell)}$ 与 $\mathcal{V}_{k}^{(\ell)}$ 表示相应层的注意力历史状态。
+
+当然，现代推理系统已经可以通过生成中间推理 token、采样、搜索、工具调用、动态路由以及其他自适应计算技术改变单个任务的实际计算量。因此，不能把现有 LLM 简单描述为所有任务消耗相同计算资源的模型。
+
+真正需要指出的问题是：在典型的自回归计算范式中，认知过程的时间展开在相当程度上依赖序列的时间展开。
+
+当模型需要继续思考时，常见方式是继续生成新的中间序列：
+
+\begin{equation}
+y_{1:k}
+\rightarrow
+y_{1:k+1}
+\rightarrow
+y_{1:k+2}
+\rightarrow
+\cdots.
+\end{equation}
+
+这会使认知计算深度、活动序列长度以及内部表达形式之间产生较强的耦合。
+
+但在有限工作记忆理论中，我们所需要的认知过程更接近：
+
+\begin{equation}
+h^{(0)}
+\rightarrow
+h^{(1)}
+\rightarrow
+h^{(2)}
+\rightarrow
+\cdots
+\rightarrow
+h^{(K)},
+\end{equation}
+
+并且对于所有认知迭代 $k$，
+
+\begin{equation}
+C_{\mathrm{run}}(h^{(k)})
+\leq
+C_{\max}(W).
+\end{equation}
+
+即认知空间的有效承载边界不必随着思考时间的增长而增长，认知结构可以在已有空间内部反复变化。
+
+例如，一个智能体为了判断某项行动是否允许，可能需要整合大量约束、相关记忆与风险关系，但最终只需要输出一个极短的行为指令。另一个智能体可能只是复述一段已经充分理解的内容，却需要输出大量 token。
+
+因此，存在：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Cognitive Depth}
+\neq
+\text{Expression Length}.
+\)}
+\end{statementbox}
+
+认知计算与外部表达之间并不存在必须保持的线性对应关系。
+
+这意味着面向有限资源适应性智能的基础模型，应当至少在架构上允许认知空间容量、认知计算时间与外部表达长度相互分离。
+
+
+% =====================================================================
+\section{FWLT：有限工作空间循环 Transformer 的基本定义}
+
+为了使基础认知计算机制与 AgentOS 的有限工作界面更加一致，本章提出一种候选架构：
+
+\begin{statementbox}
+Finite Workspace Loop Transformer
+\end{statementbox}
+
+以下简称 FWLT。
+
+FWLT 并不构成新的顶层 AgentOS 功能节点，也不取代三相记忆或认知调制机制。它所描述的是已有工作记忆 $h$ 内部的一种可实现认知计算形式。
+
+设工作记忆中由 FWLT 直接承载的计算表面为
+
+\begin{equation}
+W_F
+=
+\left(
+W_I,W_D,W_O
+\right),
+\end{equation}
+
+其中
+
+\begin{equation}
+\begin{aligned}
+W_I&:\quad\text{输入工作区},\\
+W_D&:\quad\text{隐空间草稿区},\\
+W_O&:\quad\text{多模态输出工作区}.
+\end{aligned}
+\end{equation}
+
+对于离散认知迭代 $k$，定义其活动状态为
+
+\begin{equation}
+H_k
+=
+\left(
+I_k,D_k,O_k
+\right).
+\label{eq:fwlt-workspace-state}
+\end{equation}
+
+这里使用大写 $H_k$ 表示工作记忆中由基础认知模型直接承载的内部计算状态，以区别于原理论中包含任务状态、语义绑定、认知结构引用及其他运行时信息的完整工作记忆 $h(t)$。
+
+因此：
+
+\begin{equation}
+H_k
+\subseteq
+\operatorname{Realization}(h(t_k)),
+\end{equation}
+
+此处的包含关系表示功能承载范围，而非要求二者必须具有相同的数据结构。
+
+FWLT 的计算输出不再仅仅是外部可解释序列，而是：
+
+\begin{equation}
+Y_k^{F}
+=
+\left(
+D_{k+1},
+O_{k+1}
+\right).
+\end{equation}
+
+其中草稿区作为内部认知输出反馈到下一轮计算，输出区作为候选外部表达与候选行动，同样能够参与后续认知迭代。
+
+定义共享参数的循环认知算子
+
+\begin{equation}
+F_{\vartheta}^{\mathrm{loop}}
+:
+(I_k,D_k,O_k,u_k)
+\mapsto
+(D_{k+1},O_{k+1}),
+\end{equation}
+
+其中 $u_k$ 表示由 AgentOS 认知控制面提供的调制信号。
+
+于是得到 FWLT 的基本状态方程：
+
+\begin{equation}
+\boxed{
+\left(
+D_{k+1},
+O_{k+1}
+\right)
+=
+F_{\vartheta}^{\mathrm{loop}}
+\left(
+I_k,D_k,O_k,u_k
+\right).
+}
+\label{eq:fwlt-basic-dynamics}
+\end{equation}
+
+这一定义实现了认知计算方式上的一次重要改变：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Next Token Prediction}
+\longrightarrow
+\text{Bounded Workspace Evolution}.
+\)}
+\end{statementbox}
+
+这里的箭头表示研究重点的转移，而不是要求彻底取消自回归计算。自回归生成仍然可以作为某些输出模态、局部认知过程或具体技能的有效实现方式。
+
+FWLT 真正要求的是：自回归生成不再是全部内部认知活动必须遵循的唯一时间展开机制。
+
+
+% =====================================================================
+\section{输入区：有限认知界面中的现实切面}
+
+输入区 $I_k$ 所承载的不是全部外部世界，也不是全部可用记忆，而是当前获得认知准入资格的有限 Agent-CSO 集合。
+
+设智能体能够通过身体与内部系统访问的候选认知结构集合为
+
+\begin{equation}
+\mathcal{C}_{\mathrm{available}}(t).
+\end{equation}
+
+则输入区形成过程可以表示为
+
+\begin{equation}
+I_k
+=
+\operatorname{Enc}_{I}
+\left(
+\mathcal{S}_{k}
+\right),
+\end{equation}
+
+其中
+
+\begin{equation}
+\mathcal{S}_{k}
+\subseteq
+\mathcal{C}_{\mathrm{available}}(t_k)
+\end{equation}
+
+由 Boundary、CCM、Scheduler、当前目标与认知焦点共同选择。
+
+从此前 CSO 理论出发，这些候选结构可能包括现实对象、空间关系、感知事件、任务目标、行为约束、自我状态、召回经验与预测残差。
+
+因此，输入区更准确地表示为：
+
+\begin{equation}
+I_k
+=
+\operatorname{Enc}_{I}
+\left(
+\operatorname{Select}
+\left[
+\mathcal{C}_{\mathrm{available}},
+G,\Psi,\Omega,
+\mathbf{r}_k,u_k
+\right]
+\right),
+\end{equation}
+
+其中 $\mathbf{r}_k$ 表示当前剩余资源状态。
+
+输入区必须满足两个原则。
+
+第一，认知准入不等于信息存在。外部环境中的信息可以存在而不进入当前工作记忆，情景记忆中的经验也可以处于潜伏状态，而不占用实时显式认知资源。
+
+第二，进入认知界面不等于全量复制。对于具有较大局部拓扑结构的视觉场、音频场、空间图、程序状态以及文件结构，输入区可以只保存与当前认知有关的引用、局部表示与激活摘要。
+
+这与此前工作记忆异构黑板的设计完全一致：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Reference and Activation}
+>
+\text{Unconditional Full Replication}.
+\)}
+\end{statementbox}
+
+输入区的作用不是最大化进入模型的信息数量，而是最大化有限输入信息对于当前认知过程的有效贡献。
+
+因此，认知输入选择本身就是一种需要学习的认知动作。
+
+
+% =====================================================================
+\section{草稿区：认知结构在隐空间中的有限演化}
+
+FWLT 最重要的内部结构是草稿区 $D_k$。
+
+草稿区不要求采用自然语言 token，也不要求每个内部位置都对应一个能够被外部观察者独立解释的语义对象。
+
+其最简单的工程形式可以表示为
+
+\begin{equation}
+D_k
+\in
+\mathbb{R}^{N_D\times d_D},
+\end{equation}
+
+其中 $N_D$ 表示草稿区的有限槽位数量，$d_D$ 表示内部表示维度。
+
+但这一矩阵形式仅仅是实现层描述。在本书的认知结构理论中，草稿区真正承载的是尚未完全稳定的 Agent-CSO 关系结构，包括候选解释、预测、约束关联、局部计划、矛盾关系、尚未完成的目标分解以及多种可能未来之间的竞争。
+
+草稿区的认知结构可以反复被修改：
+
+\begin{equation}
+D_{k+1}
+=
+D_k
++
+\Delta D_k.
+\end{equation}
+
+其中 $\Delta D_k$ 不必表现为向序列末尾追加新的 token，也可以表现为旧结构的强化、衰减、替换、融合与关系重组。
+
+例如，对于一个需要判断多个对象相互关系的任务，草稿区可以同时保留若干部分成立的候选结构。当新的约束被激活时，整个候选空间中的相关区域可以同步发生变化，而不必先把每个变化翻译成自然语言，再重新读取这些语言。
+
+因此：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Internal Cognition}
+\not\equiv
+\text{Externally Interpretable Language}.
+\)}
+\end{statementbox}
+
+这一原则不是否定语言在复杂认知中的重要性。语言仍然是极其有效的结构化认知载体，尤其适合精确符号关系、跨主体交流以及可以外部验证的推理过程。
+
+但语言只是认知结构的一种实现方式，而不是全部认知结构的唯一实现方式。
+
+从此前的 CSO 表示迁移理论来看，同一个认知结构 $C$ 可以具有不同的 Agent-CSO 实现：
+
+\begin{equation}
+\operatorname{Realize}_{D}(C)
+\neq
+\operatorname{Realize}_{\mathrm{text}}(C),
+\end{equation}
+
+只要二者在特定功能与验证条件下保持必要的语义关系，就可以形成相应的功能映射。
+
+因此，FWLT 的草稿区提供的不是一个更长的隐式自然语言思维链，而是一个容量有限、允许持续演化的认知结构承载空间。
+
+
+% =====================================================================
+\section{多模态输出区：从表达结果到候选行动结构}
+
+在传统语言模型中，输出通常被理解为一条已经生成的 token 序列。
+
+但对于一个具身 Agent，输出可能包括语言、图像、声音、身体动作、工具调用、任务操作以及对内部状态的更新请求。
+
+因此，FWLT 将输出区定义为多个具有不同信息几何和时间特性的子空间：
+
+\begin{equation}
+O_k
+=
+\left(
+O_k^{\mathrm{text}},
+O_k^{\mathrm{vision}},
+O_k^{\mathrm{audio}},
+O_k^{\mathrm{action}},
+O_k^{\mathrm{tool}},
+O_k^{\mathrm{state}}
+\right).
+\end{equation}
+
+这种划分并不要求所有模态拥有相同的隐空间维度、相同的解码方式或者相同的更新节律。
+
+相反，本章沿用此前异构信息结构的基本原则：
+
+\begin{statementbox}
+表示异构，语义绑定，功能协同。
+\end{statementbox}
+
+各模态输出可以共享草稿区中的认知结构，也可以通过自己的局部表示维持更适合该模态的内部关系。
+
+例如，语言输出适合通过离散序列表示，运动输出可以通过连续控制轨迹或目标状态表示，工具调用则可以采用具有严格参数约束的结构化形式。
+
+需要特别区分：
+
+\begin{equation}
+O_k^{\mathrm{candidate}}
+\neq
+O_k^{\mathrm{committed}}.
+\end{equation}
+
+候选输出仍然属于内部工作状态，可以在后续 Loop 中被修正、撤回或者重新组织；已经提交给身体或外部工具的输出则进入现实因果链，不能被当作普通隐状态任意覆盖。
+
+定义提交算子
+
+\begin{equation}
+A_k
+=
+\mathcal{K}_{\mathrm{commit}}
+\left(
+O_k,G_k,\Psi_k,
+\mathcal{B}_k,
+\mathcal{C}_{\mathrm{safe}}
+\right).
+\end{equation}
+
+其中 $\mathcal{C}_{\mathrm{safe}}$ 表示权限、安全和现实行动约束。
+
+提交算子可以允许某个输出区域完成提交，而其他区域继续演化。因此，FWLT 不必等待全部内部认知活动结束之后才能产生行动。
+
+例如，一个具身智能体可以先提交一个低风险的稳定身体动作，同时继续处理更复杂的后续任务。
+
+这使认知计算与行为产生之间形成一种异步关系：
+
+\begin{equation}
+\text{Cognition in Progress}
+\quad\parallel\quad
+\text{Validated Action}.
+\end{equation}
+
+但异步行为仍然必须服从现实验证原则。模型内部输出的候选状态不能被直接解释为现实已经发生的状态变化。
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Generated Action}
+\neq
+\text{Executed Action}
+\neq
+\text{Verified Outcome}.
+\)}
+\end{statementbox}
+
+
+% =====================================================================
+\section{Loop-Transformer：认知深度从模型深度中解耦}
+
+设 FWLT 的循环核心由 $L_0$ 个可共享使用的 Transformer Block 组成：
+
+\begin{equation}
+F_{\vartheta}^{\mathrm{loop}}
+=
+F_{\vartheta_{L_0}}
+\circ
+\cdots
+\circ
+F_{\vartheta_1}.
+\end{equation}
+
+若执行 $K$ 次循环，则有效计算深度近似为
+
+\begin{equation}
+L_{\mathrm{eff}}
+=
+K L_0,
+\end{equation}
+
+而循环核心的参数规模并不会仅仅因为 $K$ 增大而同比例增长。
+
+因此，模型参数规模与有效计算深度可以得到一定程度的分离。
+
+更重要的是，循环次数 $K$ 不需要在所有认知任务中保持相同，而可以成为认知状态与资源条件的函数：
+
+\begin{equation}
+K
+=
+K
+\left(
+H_0,
+G,
+\mathbf{r}_0,
+u_{0:K},
+\mathcal{E}_{\mathrm{deadline}}
+\right).
+\end{equation}
+
+简单任务可能只需要极少次数的工作空间演化，复杂任务则可以获得更长的内部计算时间。
+
+因此，FWLT 在设计层面至少区分四个基本变量：
+
+\begin{equation}
+\mathcal{R}_{F}
+=
+\left(
+P_F,N_F,K,M_O
+\right),
+\end{equation}
+
+其中
+
+\begin{equation}
+\begin{aligned}
+P_F&:\quad\text{基础模型参数规模},\\
+N_F&:\quad\text{有效工作空间容量},\\
+K&:\quad\text{认知循环深度},\\
+M_O&:\quad\text{外部表达规模}.
+\end{aligned}
+\end{equation}
+
+这些变量在实际硬件中仍然具有计算、存储与通信上的耦合，但它们不应该在模型架构上被强制绑定为一个单一的序列长度变量。
+
+特别是，存在如下合理的认知计算情形：
+
+\begin{equation}
+K\gg 1,
+\qquad
+M_O\approx 1,
+\end{equation}
+
+即进行长时间的内部认知演化，却只产生一个简短的外部判别结果。
+
+也存在
+
+\begin{equation}
+K\approx 1,
+\qquad
+M_O\gg 1,
+\end{equation}
+
+即通过少量高级认知演化确定内容，再由低成本的模态解码器完成较长表达。
+
+因此，AgentOS 原生基础认知模型需要学习的，不只是如何产生输出，也包括如何根据任务结构决定所需的认知深度。
+
+需要指出的是，共享参数循环并不保证任意增加循环次数都能提高认知能力。循环状态可能出现退化、振荡、错误吸引子或者长程信息丢失。
+
+所以动态深度必须与状态稳定性、现实验证和认知调制同时研究。
+
+
+% =====================================================================
+\section{扩散式 Loop：从序列增长转向认知结构传播}
+
+FWLT 的循环计算可以进一步采用扩散式状态演化机制。
+
+这里首先需要严格区分两种不同意义上的扩散。
+
+第一种是认知结构之间的信息传播、局部残差消除与全局关系调整，可以被理解为广义的信息扩散或迭代松弛过程。
+
+第二种是生成模型意义上的扩散过程，即通过明确的随机扰动、去噪或流式变换机制学习目标分布。
+
+FWLT 的理论定义并不要求第二种机制必须成立。只要能够实现有限工作空间内的非单向状态演化，就可以满足本章的基本认知动力学要求。
+
+设草稿区包含 $N_D$ 个活动槽位，其局部状态为
+
+\begin{equation}
+D_k
+=
+(d_{1,k},d_{2,k},\ldots,d_{N_D,k}).
+\end{equation}
+
+定义在固定认知计算骨架上动态形成的有效关联权重
+
+\begin{equation}
+A_{ij}^{(k)}
+=
+\mathcal{A}_{\vartheta}
+\left(
+d_{i,k},d_{j,k},I_k,u_k
+\right).
+\end{equation}
+
+则一种扩散式认知演化形式为
+
+\begin{equation}
+\begin{aligned}
+d_{i,k+1}
+=
+d_{i,k}
++
+g_{i,k}
+\bigg[
+&
+f_{\vartheta}(d_{i,k},I_k,O_k,u_k)
+\\
+&+
+\sum_{j=1}^{N_D}
+A_{ij}^{(k)}
+\phi_{\vartheta}(d_{j,k},d_{i,k})
+\bigg],
+\end{aligned}
+\label{eq:fwlt-local-diffusion}
+\end{equation}
+
+其中 $g_{i,k}\in[0,1]$ 表示局部更新门控。
+
+这一方程包含两个作用：
+
+其一，局部认知结构在输入、目标和已有状态的作用下发生非线性变化；其二，不同认知区域之间通过动态关系权重进行信息传播与相互修正。
+
+在一个更简单的线性近似下，如果 $\phi(d_j,d_i)=d_j-d_i$，则可以写成图扩散形式：
+
+\begin{equation}
+D_{k+1}
+=
+D_k
+-
+\eta_k L_kD_k
++
+\eta_k R_{\vartheta}(H_k,u_k),
+\end{equation}
+
+其中 $L_k$ 表示由当前有效关联图形成的图 Laplacian，$R_{\vartheta}$ 表示非扩散性的局部生成与校正项。
+
+然而，认知过程并不等同于使全部内部状态趋于一致。
+
+过强的扩散可能导致不同认知对象失去区分度，使草稿空间发生过度平滑。因此，有效的认知传播必须同时维持模式分离与模式补全。
+
+我们既希望具有共同语义的区域能够形成稳定关联，又希望不同对象、不同假设和相互冲突的解释仍然可以被区分。
+
+故认知扩散的目标不是：
+
+\begin{equation}
+d_{1,k}
+=
+d_{2,k}
+=
+\cdots
+=
+d_{N_D,k},
+\end{equation}
+
+而是：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Relational Coherence}
+\quad\text{without}\quad
+\text{Representational Collapse}.
+\)}
+\end{statementbox}
+
+即在维持表示差异性的同时形成关系相干性。
+
+如果任务需要探索，还可以引入有限随机扰动：
+
+\begin{equation}
+D_{k+1}
+=
+D_k
++
+G_k^{D}\odot
+F_{\vartheta}^{D}(H_k,u_k)
++
+\Sigma_k^{1/2}\epsilon_k,
+\end{equation}
+
+其中 $\epsilon_k$ 是随机变量，$\Sigma_k$ 控制不同认知区域的探索强度。
+
+对于确定性较高、风险较大的判断任务，系统可以降低随机探索；对于开放式规划与创造性认知，系统则可以在预算范围内增加部分区域的探索强度。
+
+因此，扩散、探索与稳定不应该由固定的全局超参数完全决定，而应当成为 AgentOS 可以学习和调制的认知动力学性质。
+
+
+% =====================================================================
+\section{固定功能拓扑与动态有效认知图并不矛盾}
+
+由于 FWLT 的注意力关系、区域激活与信息传播路径可以动态变化，一个自然的问题是：这是否已经违反本编的固定功能拓扑假设？
+
+答案是否定的，但必须明确两种拓扑的层次。
+
+定义 AgentOS 的核心功能拓扑为
+
+\begin{equation}
+\mathcal{T}_{\mathrm{core}}
+=
+(V_F,E_F,\mathcal{L}_F),
+\end{equation}
+
+它描述三相记忆、自我、目标、调制、治理、身体与现实反馈之间的稳定功能职责及因果关系。
+
+而 FWLT 在时刻 $k$ 的有效认知关联图为
+
+\begin{equation}
+\mathcal{G}_{\mathrm{eff}}^{(k)}
+=
+(V_D,A^{(k)}).
+\end{equation}
+
+前者规定什么功能可以存在、不同功能之间如何交互；后者描述当前认知结构在既定功能空间上如何被激活和组织。
+
+因此，在第一代 AgentOS 中可以同时满足
+
+\begin{equation}
+\dot{\mathcal{T}}_{\mathrm{core}}
+\approx 0,
+\end{equation}
+
+以及
+
+\begin{equation}
+\mathcal{G}_{\mathrm{eff}}^{(k+1)}
+\neq
+\mathcal{G}_{\mathrm{eff}}^{(k)}.
+\end{equation}
+
+这仍然属于此前讨论的
+
+\begin{statementbox}
+Dynamics on Topology
+\end{statementbox}
+
+而不是核心功能层意义上的
+
+\begin{statementbox}
+Dynamics of Topology.
+\end{statementbox}
+
+动态计算路径、局部注意力权重以及草稿区关系重组，都是固定认知骨架内部允许的状态与表示变化。
+
+因此，FWLT 的引入不会改变本编的基本研究边界。相反，它给出了一个能够在固定功能拓扑上承载丰富动态认知过程的基础模型候选形式。
+
+
+% =====================================================================
+\section{认知资源的联合约束与有限认知时间}
+
+在此前有限认知界面理论中，本书已经区分信息约束、认知处理复杂度约束与认知带宽约束。
+
+本章进一步把这些约束放入真实行动时间和可累计计算预算之中。
+
+设认知资源边界为
+
+\begin{equation}
+\mathcal{R}_{\max}
+=
+\left(
+I_{\max},
+C_{\max}(W),
+B_{\max},
+T_{\max},
+Q_{\max}
+\right),
+\label{eq:fwlt-resource-envelope}
+\end{equation}
+
+其中
+
+\begin{equation}
+\begin{aligned}
+I_{\max}
+&:\quad\text{可用认知界面的信息容量上限},\\
+C_{\max}(W)
+&:\quad\text{可同时组织的认知复杂度上限},\\
+B_{\max}
+&:\quad\text{有效认知带宽上限},\\
+T_{\max}
+&:\quad\text{当前认知过程允许的时间上限},\\
+Q_{\max}
+&:\quad\text{累计物理计算预算上限}.
+\end{aligned}
+\end{equation}
+
+需要指出，认知带宽与物理计算吞吐量并不是完全相同的概念。
+
+物理计算吞吐量可以通过 FLOPs、实际运行时间、访存带宽或者能量消耗等指标描述，而有效认知带宽则涉及单位时间内能够形成、组织和处理的有效 Agent-CSO 关系结构。
+
+二者之间存在依赖关系：
+
+\begin{equation}
+B_{\mathrm{cog}}
+=
+\mathcal{B}
+\left(
+B_{\mathrm{physical}},
+F_{\vartheta},
+\Theta,
+u,
+\mathcal{C}
+\right),
+\end{equation}
+
+但不能简单假定二者线性等价。
+
+一个熟练的 Agent 可以在物理计算资源保持不变的情况下，通过结构记忆、技能与认知调制的改善，提高相同时间内所能够完成的有效认知处理量。
+
+设第 $k$ 次 Loop 的物理计算成本为 $q_k$，实际持续时间为 $\delta t_k$，则
+
+\begin{equation}
+T_K
+=
+\sum_{k=0}^{K-1}\delta t_k
++
+T_{\mathrm{IO}}
++
+T_{\mathrm{governance}},
+\end{equation}
+
+其中 $T_{\mathrm{IO}}$ 表示信息交换和必要的外部访问时间，$T_{\mathrm{governance}}$ 表示未与认知计算重叠的控制与调度成本。
+
+同样，累计计算成本为
+
+\begin{equation}
+Q_K
+=
+\sum_{k=0}^{K-1}q_k
++
+Q_{\mathrm{memory}}
++
+Q_{\mathrm{governance}}
++
+Q_{\mathrm{external}}.
+\end{equation}
+
+因此，认知过程必须满足
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+I(H_k)&\leq I_{\max},\\
+C_{\mathrm{run}}(h_k)&\leq C_{\max}(W),\\
+B_{\mathrm{cog}}(t)&\leq B_{\max},\\
+T_K&\leq T_{\max},\\
+Q_K&\leq Q_{\max}.
+\end{aligned}
+}
+\label{eq:fwlt-joint-constraints}
+\end{equation}
+
+这里的有限认知时间不是对原有三重约束的否定，也不意味着必须把三重约束重新命名为五重约束。
+
+三重约束主要描述认知界面及其处理能力的固有限制；认知时间与累计预算则描述具体目标在现实情境中所能够获得的资源边界。
+
+二者相互耦合，却具有不同的理论角色。
+
+特别是，当物理计算带宽受到限制时，
+
+\begin{equation}
+Q_K
+\leq
+\int_0^{T_{\max}}
+B_{\mathrm{physical}}(t)\,\mathrm{d}t.
+\end{equation}
+
+这说明，即使工作空间可以无限次循环，现实允许发生的认知演化仍然是有限的。
+
+FWLT 提供的是可变认知计算深度，而不是无边界的内部计算。
+
+
+% =====================================================================
+\section{现实时间与认知结果的时效价值}
+
+有限认知时间之所以具有根本意义，不仅因为计算资源会随时间消耗，还因为现实本身在持续变化。
+
+设智能体在 $t_0$ 时刻根据观测获得关于世界的内部结构
+
+\begin{equation}
+\widehat{x}_{t_0}
+=
+\mathcal{O}(x_{t_0}).
+\end{equation}
+
+经过持续时间 $\tau$ 的认知计算之后，系统形成候选行为
+
+\begin{equation}
+a_{\tau}
+=
+\pi_{\tau}
+\left(
+\widehat{x}_{t_0}
+\right).
+\end{equation}
+
+然而，此时现实状态已经变化为
+
+\begin{equation}
+x_{t_0+\tau}.
+\end{equation}
+
+所以真正决定认知结果价值的，不只是该结果相对于初始观测的正确性，而是它相对于行动时刻现实状态的有效性：
+
+\begin{equation}
+V(\tau)
+=
+\mathbb{E}
+\left[
+U
+\left(
+x_{t_0+\tau},
+a_{\tau}
+\right)
+\right]
+-
+C_{\mathrm{cog}}(\tau).
+\label{eq:fwlt-temporal-value}
+\end{equation}
+
+在某些具有时效衰减的任务中，可以进一步采用近似形式：
+
+\begin{equation}
+V(\tau)
+\approx
+Q(\tau)A(\tau)
+-
+C_{\mathrm{cog}}(\tau),
+\end{equation}
+
+其中 $Q(\tau)$ 表示认知结果质量，$A(\tau)$ 表示该结果对于当前现实的适用程度。
+
+通常，增加认知时间可能提高 $Q(\tau)$，但环境变化可能使 $A(\tau)$ 下降。
+
+对于静态数学问题，$A(\tau)$ 可以在很长时间内近似保持不变；而对于高速变化的具身环境，$A(\tau)$ 可能在极短时间内发生明显变化。
+
+因此，最有价值的认知时间为
+
+\begin{equation}
+\tau^{*}
+\in
+\operatorname*{arg\,max}_{0\leq\tau\leq T_{\max}}
+V(\tau).
+\end{equation}
+
+一般而言，
+
+\begin{equation}
+\tau^{*}
+\neq
+\operatorname*{arg\,max}_{\tau}
+Q(\tau).
+\end{equation}
+
+于是得到一条具有重要具身意义的认知原则：
+
+\begin{statementbox}
+及时形成的有效近似解，可能比错过现实行动窗口的精确最优解具有更高的目标价值。
+\end{statementbox}
+
+但这并不意味着任何快速近似行为都值得执行。在高风险条件下，无法达到必要安全与可靠性阈值的候选行为必须被禁止提交，系统应当选择安全回落、延迟行动或者寻求外部协助。
+
+因此，时效价值优化始终发生在合法可行域之内。
+
+
+% =====================================================================
+\section{有限资源认知最优化原理的形式定义}
+
+在上述理论基础上，可以正式提出有限资源认知最优化原理：
+
+\begin{statementbox}
+Bounded Cognitive Resource Optimization Principle
+\end{statementbox}
+
+以下简称 BCRO。
+
+BCRO 的研究对象不是孤立基础模型，而是具有固定功能拓扑、持续主体状态、多时间尺度记忆与现实闭环的完整 Agent。
+
+设 AgentOS 的系统状态为
+
+\begin{equation}
+\mathcal{X}_t
+=
+\left(
+h_t,E_t,\Theta_t,
+\Psi_t,\Omega_t,
+a_t^{\mathrm{AHC}},
+G_t,\mathbf{r}_t
+\right),
+\end{equation}
+
+其中 $\mathbf{r}_t$ 表示当前可用认知与运行资源。
+
+设当前基础认知计算状态为 $H_k$，AgentOS 的认知调制策略为
+
+\begin{equation}
+u_k
+=
+\pi_{\Phi}
+\left(
+\mathcal{X}_{t_k},
+\mathcal{S}_{F}(H_k)
+\right),
+\label{eq:fwlt-modulation-policy}
+\end{equation}
+
+其中 $\mathcal{S}_{F}$ 表示 FWLT 对外暴露的认知状态摘要，而不是要求 AgentOS 无条件读取全部隐空间状态。
+
+则认知计算过程满足
+
+\begin{equation}
+H_{k+1}
+=
+\mathcal{F}_{\vartheta}
+\left(
+H_k,u_k,\xi_k
+\right),
+\end{equation}
+
+其中 $\xi_k$ 表示新输入、现实扰动以及内部随机变化。
+
+定义可接受的行为与认知轨迹集合
+
+\begin{equation}
+\mathcal{F}_{\mathrm{adm}}
+=
+\left\{
+(H_{0:K},u_{0:K},A):
+\begin{array}{l}
+\text{资源约束成立},\\
+\text{目标治理约束成立},\\
+\text{主体与权限边界成立},\\
+\text{安全与现实可行性约束成立}
+\end{array}
+\right\}.
+\end{equation}
+
+在该集合上定义优化目标：
+
+\begin{equation}
+\boxed{
+J_{\mathrm{BCRO}}
+=
+\sup_{\pi_{\Phi},K}
+\mathbb{E}
+\left[
+U_G(\mathcal{Y})
+-
+\boldsymbol{\lambda}^{\mathsf T}
+\mathbf{C}_{0:K}
+-
+L_{\mathrm{delay}}
+\right],
+}
+\label{eq:fwlt-bcro-objective}
+\end{equation}
+
+其中
+
+\begin{equation}
+(H_{0:K},u_{0:K},A)
+\in
+\mathcal{F}_{\mathrm{adm}}.
+\end{equation}
+
+这里 $\mathcal{Y}$ 表示经过现实反馈确认的任务结果，而不是仅仅由基础模型生成的候选答案；$\mathbf{C}_{0:K}$ 表示累计认知资源消耗；$L_{\mathrm{delay}}$ 表示未被任务收益函数直接包含的时间机会成本。
+
+为了避免重复计算，同一种延迟损失不应同时被完整计入 $U_G$ 与 $L_{\mathrm{delay}}$。
+
+由此可以给出本章的中心原理：
+
+\begin{statementbox}
+有限资源认知最优化原理：持续智能体应当在有限认知界面、有限认知变换能力、有限认知带宽、有限认知时间与现实行为边界的联合约束下，通过认知结构选择、动态计算、记忆迁移、技能复用、外部卸载与自适应调制，最大化可验证的目标收益，并通过生命周期学习持续改善其认知资源利用方式。
+\end{statementbox}
+
+这里所称最优化首先是研究目标，而非对每一次实际认知过程都能够获得数学全局最优解的保证。
+
+由于环境部分可观察、内部状态高维、未来收益不确定，而且寻找最优认知策略本身也需要消耗认知资源，因此真正的 AgentOS 只能在有限资源内逼近有效的认知策略。
+
+最优化原理本身同样受到有限性原理约束。
+
+
+% =====================================================================
+\section{目标治理是认知资源最优化的前置条件}
+
+如果不考虑此前建立的目标治理理论，有限资源认知最优化很容易被错误地解释为一个单纯的资源效率最大化问题。
+
+但效率本身不具有独立的目标意义。
+
+一个系统可以极其高效地执行一个不合法的目标，也可以极其高效地重复一个已经失效的任务。
+
+因此，必须先确定哪些目标拥有认知与行为资源的分配资格，再研究这些目标应该如何有效实现。
+
+设当前候选目标集合为
+
+\begin{equation}
+\mathcal{G}_{\mathrm{candidate}}(t),
+\end{equation}
+
+经过目标准入与冲突治理之后，得到
+
+\begin{equation}
+\mathcal{G}_{\mathrm{adm}}(t)
+=
+\operatorname{GoalGovernance}
+\left(
+\mathcal{G}_{\mathrm{candidate}},
+\Psi,\Omega,
+\mathcal{C}_{\mathrm{authority}},
+\mathcal{C}_{\mathrm{safe}}
+\right).
+\end{equation}
+
+BCRO 只能在 $\mathcal{G}_{\mathrm{adm}}(t)$ 所确定的目标空间内分配认知资源。
+
+因此，系统的优化应当具有层次性：
+
+\begin{equation}
+\begin{aligned}
+\text{Level 1}:&\quad
+\text{Authority and Safety},
+\\
+\text{Level 2}:&\quad
+\text{Identity and Goal Governance},
+\\
+\text{Level 3}:&\quad
+\text{Resource-Bounded Cognitive Optimization}.
+\end{aligned}
+\end{equation}
+
+较低层的收益不能通过简单增加数值权重而覆盖较高层的硬约束。
+
+例如，一个任务即使具有很高的潜在收益，也不能因此获得突破身体安全、访问权限或者主体治理边界的资格。
+
+所以本章的目标函数不是替代此前双轴治理的全局单一效用函数，而是在已经获得治理资格的目标与行为集合内定义认知资源优化。
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Governance Defines Feasibility};
+\quad
+\text{Optimization Selects within Feasibility}.
+\)}
+\end{statementbox}
+
+
+% =====================================================================
+\section{认知调制：AgentOS 如何改变基础模型的内部计算}
+
+FWLT 使基础认知模型具备可变计算深度、局部状态演化以及认知表达分离的能力，但这些能力并不会自动形成有效的资源适应策略。
+
+真正决定何时使用这些计算能力的，是 AgentOS 的认知控制面。
+
+在此前理论中，SPC 负责将内部系统状态压缩为可供主体访问的自状态，AHC 负责把身体、资源、风险和内稳态变化整合为连续调制状态，TCE 负责将这些状态转化为认知运行方式的调节。
+
+设 SPC 形成的自状态摘要为
+
+\begin{equation}
+s_t^{\mathrm{SPC}}
+=
+P_{\mathrm{SPC}}
+\left(
+\mathcal{X}_t,
+\mathcal{S}_{F}(H_k)
+\right).
+\end{equation}
+
+AHC 的状态动力学可以沿用此前的抽象形式：
+
+\begin{equation}
+\dot{a}^{\mathrm{AHC}}
+=
+F_{\mathrm{AHC}}
+\left(
+a^{\mathrm{AHC}},
+s^{\mathrm{SPC}},
+\mathbf{f}_{\mathrm{body}},
+\mathbf{r},
+G
+\right).
+\end{equation}
+
+TCE 根据这些状态形成认知调制向量：
+
+\begin{equation}
+u_t^{\mathrm{TCE}}
+=
+F_{\mathrm{TCE}}
+\left(
+s_t^{\mathrm{SPC}},
+a_t^{\mathrm{AHC}},
+G_t,
+\Theta_t
+\right).
+\end{equation}
+
+对于 FWLT，可以将这种调制具体投影为
+
+\begin{equation}
+u_k
+=
+\left(
+u_k^I,
+u_k^D,
+u_k^O,
+u_k^K,
+u_k^B,
+u_k^M,
+u_k^X
+\right),
+\label{eq:fwlt-modulation-vector}
+\end{equation}
+
+其中：
+
+\begin{equation}
+\begin{aligned}
+u_k^I&:\quad\text{输入选择与感知焦点},\\
+u_k^D&:\quad\text{草稿区激活与更新控制},\\
+u_k^O&:\quad\text{输出模态与候选行为组织},\\
+u_k^K&:\quad\text{认知循环深度与终止倾向},\\
+u_k^B&:\quad\text{认知带宽与计算强度分配},\\
+u_k^M&:\quad\text{记忆召回、写入与结构访问},\\
+u_k^X&:\quad\text{探索、验证、委派与卸载倾向}.
+\end{aligned}
+\end{equation}
+
+这里的调制不应退化为在输入 prompt 中追加一句关于当前状态的文字描述。
+
+如果系统声称当前处于紧迫状态，但模型仍然必须执行与平时完全相同的计算路径、相同的循环次数、相同的记忆访问过程以及相同的输出生成方式，那么这种调制主要只是表示层调制。
+
+本章所讨论的更强形式是：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Modulation of Representation}
++
+\text{Modulation of Computation}.
+\)}
+\end{statementbox}
+
+例如，紧迫度上升可以减少非必要候选结构的探索，优先激活已经验证的快速行为策略；不确定性增加可以提高验证预算；高风险状态可以提高提交阈值；长期反复出现的异常残差可以推动更深入的记忆召回或外部求解。
+
+当然，AHC 状态不能直接覆盖安全与权限约束。紧迫度只能改变合法认知过程内部的资源分配，不能使原本不合法的行动获得执行资格。
+
+因此，FWLT 为 AgentOS 提供了一个能够真正作用于基础认知计算过程的调制接口。
+
+
+% =====================================================================
+\section{CCM、Scheduler、Boundary 与 Offloading 的统一资源作用}
+
+在原有 AgentOS 架构中，CCM、Scheduler、Boundary 与 Offloading 已经分别承担复杂度治理、认知资源调度、边界控制以及结构外部化等功能。
+
+FWLT 并不取代这些组件，而是使它们获得更直接的计算作用对象。
+
+Boundary 决定认知结构能否进入系统，以及它能够获得怎样的访问与行动权限：
+
+\begin{equation}
+\mathcal{C}_{\mathrm{adm}}
+=
+\operatorname{Boundary}
+\left(
+\mathcal{C}_{\mathrm{available}}
+\right).
+\end{equation}
+
+CCM 决定这些结构以何种实现形式进入工作界面，以及它们是否超出可运行复杂度：
+
+\begin{equation}
+H_k^{\prime}
+=
+\operatorname{CCM}
+\left(
+H_k,
+C_{\max}(W),
+u_k
+\right).
+\end{equation}
+
+Scheduler 决定不同认知过程可以获得多少时间、带宽与循环机会：
+
+\begin{equation}
+\mathbf{b}_{k}
+=
+\operatorname{Scheduler}
+\left(
+G_k,\mathbf{r}_k,
+s_k^{\mathrm{SPC}},
+u_k^{\mathrm{TCE}}
+\right).
+\end{equation}
+
+Offloading 决定哪些认知结构不应继续由当前工作空间直接承载：
+
+\begin{equation}
+C
+\longrightarrow
+\operatorname{ExternalCarrier}(C).
+\end{equation}
+
+这四种机制共同改变 FWLT 所面对的实际认知问题。
+
+例如，一个原本需要在草稿区同时维护大量关系的任务，可以通过 CCM 分解成多个局部问题，再由 Scheduler 进行时间展开。如果某个子问题具有明确的算法结构，还可以由 Offloading 转移给外部程序。
+
+因此，基础模型没有必要依靠增加 Loop 次数独自承担全部问题复杂度。
+
+真正的认知动作空间应当包括
+
+\begin{equation}
+\begin{aligned}
+\mathcal{U}_{\mathrm{cog}}
+=
+\{&
+\operatorname{Think},
+\operatorname{Recall},
+\operatorname{Observe},
+\operatorname{Verify},
+\\
+&
+\operatorname{Compress},
+\operatorname{Decompose},
+\operatorname{Offload},
+\\
+&
+\operatorname{Commit},
+\operatorname{Suspend},
+\operatorname{Terminate}
+\}.
+\end{aligned}
+\end{equation}
+
+于是，认知资源最优化不再只是选择执行多少次 Transformer Loop，而是选择在当前时刻最值得执行哪一种认知动作。
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{More Thinking}
+\neq
+\text{Better Cognitive Organization}.
+\)}
+\end{statementbox}
+
+成熟智能的一个重要特征，是能够发现某个问题不值得继续在当前认知层进行计算，而应该改变承载方式、改变问题分解、调用已经形成的技能，或者利用更适合的外部认知载体。
+
+
+% =====================================================================
+\section{认知计算作为内部行动：元认知决策问题}
+
+为了进一步形式化认知资源分配，可以把一次内部认知操作理解为一种 Meta-Action，即元认知行动。
+
+设智能体当前的信息状态为
+
+\begin{equation}
+z_k
+=
+\left(
+s_k^{\mathrm{SPC}},
+\mathcal{S}_{F}(H_k),
+G_k,
+\mathbf{r}_k
+\right).
+\end{equation}
+
+系统可以选择直接形成行为，也可以选择继续进行某种内部认知计算。
+
+令
+
+\begin{equation}
+m_k
+\in
+\mathcal{U}_{\mathrm{cog}}
+\end{equation}
+
+表示一个元认知行动。
+
+该行动会产生新的内部信息状态：
+
+\begin{equation}
+z_{k+1}
+\sim
+P_{\mathrm{meta}}
+\left(
+z_{k+1}\mid z_k,m_k
+\right),
+\end{equation}
+
+并消耗相应资源
+
+\begin{equation}
+\mathbf{r}_{k+1}
+=
+\mathbf{r}_k
+-
+\mathbf{c}(z_k,m_k).
+\end{equation}
+
+对于允许终止的有限时域认知过程，可以建立如下 Bellman 型递推：
+
+\begin{equation}
+\begin{aligned}
+V^{*}(z,\mathbf{r})
+=
+\max\bigg\{
+&
+V_{\mathrm{commit}}(z),
+\\
+&
+V_{\mathrm{fallback}}(z),
+\\
+&
+\sup_{m\in\mathcal{U}_{\mathrm{adm}}(z,\mathbf{r})}
+\big[
+-c(m)
++
+\mathbb{E}
+V^{*}(z',\mathbf{r}')
+\big]
+\bigg\}.
+\end{aligned}
+\label{eq:fwlt-meta-bellman}
+\end{equation}
+
+其中 $\mathcal{U}_{\mathrm{adm}}(z,\mathbf{r})$ 表示在当前剩余资源和治理边界下允许执行的认知动作。
+
+该递推成立需要相应的信息状态充分性、转移模型以及有限时域等条件。对于真实 AgentOS，这些条件通常只能近似满足。
+
+但这一形式揭示了一个重要事实：认知本身也是一种具有成本、后果与机会价值的行动。
+
+继续思考、检索记忆、读取环境、调用外部模型或者直接行动，都属于具有不同预期收益和资源消耗的候选决策。
+
+因此，系统需要学习的并不只是对象层策略：
+
+\begin{equation}
+\pi_{\mathrm{object}}:
+h
+\mapsto
+A,
+\end{equation}
+
+还需要学习元认知策略：
+
+\begin{equation}
+\pi_{\mathrm{meta}}:
+(h,G,\mathbf{r})
+\mapsto
+m.
+\end{equation}
+
+前者回答应该怎样行动，后者回答在形成行动之前应该怎样使用认知能力。
+
+二者共同构成有限资源智能中的两层认知控制。
+
+
+% =====================================================================
+\section{认知过程的最优停止与动态计算深度}
+
+当认知计算可以反复循环时，系统必须解决另一个基本问题：什么时候应该停止思考？
+
+如果 FWLT 始终执行最大允许循环次数，那么动态深度就没有真正转化为适应能力。
+
+如果 FWLT 过早停止，则可能无法完成必要的认知整合与风险验证。
+
+因此，停止本身必须成为可以学习的认知决策。
+
+设当前经过验证的最佳候选行为价值为
+
+\begin{equation}
+V_k^{\mathrm{best}}
+=
+\max_{A\in\mathcal{A}_k^{\mathrm{adm}}}
+\widehat{U}(A\mid z_k).
+\end{equation}
+
+对于一个候选认知动作 $m$，定义它的预期认知信息价值：
+
+\begin{equation}
+\operatorname{VOC}(m\mid z_k)
+=
+\mathbb{E}
+\left[
+V_{k+1}^{\mathrm{best}}
+\mid z_k,m
+\right]
+-
+V_k^{\mathrm{best}}.
+\end{equation}
+
+进一步扣除认知计算成本与时间机会成本，得到
+
+\begin{equation}
+\Delta V_{\mathrm{net}}(m\mid z_k)
+=
+\operatorname{VOC}(m\mid z_k)
+-
+c_{\mathrm{cog}}(m)
+-
+c_{\mathrm{time}}(m).
+\end{equation}
+
+于是，一种局部近似的停止规则为
+
+\begin{equation}
+\boxed{
+\max_{m\in\mathcal{U}_{\mathrm{adm}}}
+\Delta V_{\mathrm{net}}(m\mid z_k)
+\leq 0.
+}
+\end{equation}
+
+其含义是：如果所有当前可用的下一步认知动作所带来的预期收益都不足以补偿其成本，那么继续认知便不再具有局部净收益。
+
+但这一规则只是单步近似，不是一般意义上的全局最优停止定理。某些认知过程在前若干步几乎没有可见收益，却可能在后续步骤产生结构性突破。
+
+因此，实际停止决策需要结合多步收益估计、探索预算、任务风险以及已有经验。
+
+设 FWLT 的候选终止概率为
+
+\begin{equation}
+p_k^{\mathrm{halt}}
+=
+\sigma
+\left(
+F_{\chi}
+\left[
+\mathcal{S}_{F}(H_k),
+G_k,
+\mathbf{r}_k,
+u_k
+\right]
+\right).
+\end{equation}
+
+则一个可实现的终止时刻可以表示为
+
+\begin{equation}
+K_{\mathrm{stop}}
+=
+\min
+\left\{
+k:
+\begin{array}{l}
+p_k^{\mathrm{halt}}\geq p_{\mathrm{threshold}},\\
+\text{或者资源预算即将耗尽},\\
+\text{或者外部高优先级事件要求中断}
+\end{array}
+\right\}.
+\end{equation}
+
+终止信号仍然不能直接等价于行为提交许可。如果系统尚未获得满足安全条件的候选结果，则应当选择回落、暂停、继续外部验证或寻求协助。
+
+由此得到：
+
+\begin{statementbox}
+智能不仅需要学习如何进行认知，还需要学习何时不再进行当前认知。
+\end{statementbox}
+
+
+% =====================================================================
+\section{局部多速率计算与认知带宽分配}
+
+FWLT 的动态计算不能仅限于整个工作空间使用统一循环次数。
+
+如果每次 Loop 都对全部输入、草稿与输出区域执行相同规模的计算，那么很多已经稳定的认知结构仍然会重复占用计算资源。
+
+因此，更一般的 FWLT 应当允许不同区域具有不同更新频率。
+
+设工作界面被划分为若干认知区域：
+
+\begin{equation}
+H_k
+=
+(H_k^{1},H_k^{2},\ldots,H_k^{n}).
+\end{equation}
+
+定义区域计算激活变量
+
+\begin{equation}
+g_{i,k}
+\in
+[0,1],
+\end{equation}
+
+以及相应的更新算子
+
+\begin{equation}
+H_{k+1}^{i}
+=
+H_k^{i}
++
+g_{i,k}
+F_{\vartheta}^{i}
+\left(
+H_k,u_k
+\right).
+\end{equation}
+
+在真实稀疏计算机制中，$g_{i,k}$ 还可以控制区域是否真正执行计算。
+
+必须注意，单纯在稠密计算结束后乘以一个接近零的门控值，只改变状态更新，并不会自动节省实际计算资源。若希望实现真正的认知带宽优化，门控必须与条件执行、稀疏注意力、局部状态缓存或其他能够减少物理计算的实现方式相结合。
+
+设区域 $i$ 的有效计算频率为 $f_i$，单次更新成本为 $q_i$，则总计算功率满足
+
+\begin{equation}
+\sum_{i=1}^{n}
+f_i q_i
++
+B_{\mathrm{control}}
+\leq
+B_{\mathrm{physical}}^{\max}.
+\end{equation}
+
+其中 $B_{\mathrm{control}}$ 表示维持动态调度与认知治理所需要的额外计算功率。
+
+设区域计算产生的有效收益为 $U_i(f_i)$，在局部可分、收益可微且凹的近似条件下，可考虑
+
+\begin{equation}
+\begin{aligned}
+\max_{\{f_i\}}\quad&
+\sum_i U_i(f_i),
+\\
+\text{s.t.}\quad&
+\sum_i q_i f_i\leq B_{\mathrm{avail}},
+\\
+&
+f_i\geq 0.
+\end{aligned}
+\end{equation}
+
+对于具有正分配量且未触及其他边界的区域，其一阶最优条件为
+
+\begin{equation}
+\frac{U_i^{\prime}(f_i)}{q_i}
+=
+\lambda_B.
+\end{equation}
+
+其中 $\lambda_B$ 是认知带宽约束对应的影子价格。
+
+这意味着在上述近似条件下，系统应当把计算资源继续分配给单位计算成本能够产生更大边际收益的区域，直到各活动区域的边际收益趋于平衡。
+
+然而，真实认知结构通常具有强耦合关系，某个区域的价值可能依赖其他区域是否获得计算资源。因此，实际系统还必须学习认知区域之间的互补性与依赖关系。
+
+这恰好可以被理解为多频嵌套闭环理论在基础模型内部的一种实现。
+
+部分结构保持高速更新，部分结构在较低频率上提供约束；已经稳定的区域暂时保持潜伏或冻结；长期残差则使相应区域重新获得认知带宽。
+
+
+% =====================================================================
+\section{认知动力学的稳定性与有界演化}
+
+循环计算虽然提供了可变计算深度，但也会引入新的稳定性问题。
+
+设某个短时间窗口内输入与调制状态近似固定，FWLT 的内部状态演化为
+
+\begin{equation}
+H_{k+1}
+=
+F_{\vartheta}(H_k;I,u).
+\end{equation}
+
+如果在某个区域 $\mathcal{D}$ 上存在
+
+\begin{equation}
+\left\|
+F_{\vartheta}(H)-F_{\vartheta}(\widetilde H)
+\right\|
+\leq
+\rho
+\left\|
+H-\widetilde H
+\right\|,
+\qquad
+0\leq\rho<1,
+\end{equation}
+
+并且 $F_{\vartheta}$ 将完备的闭区域 $\mathcal{D}$ 映射到自身，则可以由压缩映射原理获得该区域内固定点的存在性与唯一性。
+
+此时
+
+\begin{equation}
+H_k
+\longrightarrow
+H^{*}.
+\end{equation}
+
+但持续认知并不要求整个工作空间在所有情况下都成为单一压缩映射。
+
+如果认知结构过早收敛，系统可能无法探索其他候选解释；如果外部输入不断变化，系统也不必拥有静态固定点。
+
+更重要的是：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Dynamical Convergence}
+\neq
+\text{Epistemic Correctness}.
+\)}
+\end{statementbox}
+
+一个错误的内部解释同样可以形成稳定吸引子。
+
+因此，FWLT 的稳定性至少需要从三个层面进行评价：
+
+\begin{equation}
+\begin{aligned}
+S_{\mathrm{numeric}}
+&:\quad\text{数值状态是否保持有界},\\
+S_{\mathrm{structural}}
+&:\quad\text{认知关系是否保持必要的相干性},\\
+S_{\mathrm{functional}}
+&:\quad\text{输出是否满足实际功能与现实验证}.
+\end{aligned}
+\end{equation}
+
+对于具有输入扰动的局部认知过程，可研究如下形式的有界性条件：
+
+\begin{equation}
+V(H_{k+1})
+-
+V(H_k)
+\leq
+-\alpha V(H_k)
++
+\beta\|\xi_k\|^2,
+\end{equation}
+
+其中 $V$ 是候选 Lyapunov 函数，$\alpha>0$，$\beta\geq 0$。
+
+在适当的有界扰动与正定性条件下，这类不等式可以作为内部状态有界性的充分条件之一。
+
+但是否存在这样的函数，以及什么形式的稳定性最适合复杂认知过程，仍然需要通过模型设计和实验验证。
+
+AgentOS 的认知控制面还必须能够检测循环振荡、无效重复、异常资源消耗与低收益认知过程，并在必要时通过重置局部草稿、切换策略、调用外部验证或终止当前过程进行恢复。
+
+因此，动态深度与认知稳定性是同一个架构问题的两个方面。
+
+
+% =====================================================================
+\section{有限资源下的认知结构迁移与复杂度再分布}
+
+此前 CSO 理论已经指出，学习的重要形式之一，是认知结构在不同表示、功能位置、时间尺度和内外载体之间的迁移。
+
+有限资源认知最优化进一步为这种迁移提供了明确的成本解释。
+
+设某个认知结构为 $C$，其当前实现位于工作记忆中：
+
+\begin{equation}
+\mu_t(C)=h.
+\end{equation}
+
+如果系统必须在每次遇到相关问题时重新构造 $C$，则其长期认知成本为
+
+\begin{equation}
+J_h(C)
+=
+\sum_{j=1}^{N}
+c_h^{(j)}(C).
+\end{equation}
+
+随着重复经历积累，该结构可以通过情景记忆形成稳定的经历组织：
+
+\begin{equation}
+C_h
+\longrightarrow
+C_E.
+\end{equation}
+
+进一步，当相关规律具有足够稳定性和泛化价值时，可以沉降为结构记忆：
+
+\begin{equation}
+C_E
+\longrightarrow
+C_{\Theta}.
+\end{equation}
+
+对于适合程序化、技能化或者身体局部控制的结构，还可以继续迁移：
+
+\begin{equation}
+C_{\Theta}
+\longrightarrow
+C_{\mathrm{Skill}}
+\longrightarrow
+C_{\mathrm{Controller}}.
+\end{equation}
+
+这些迁移不必保持相同表示形式，也不意味着原始情景必须被立即删除。其真正要求是迁移后的结构能够在相应功能范围内保持必要的语义与行为有效性。
+
+从资源角度看，设一次结构学习和迁移成本为 $c_{\mathrm{compile}}$，迁移后的单次使用成本为 $c_{\mathrm{reuse}}$，则总成本为
+
+\begin{equation}
+J_{\Theta}(C)
+=
+c_{\mathrm{compile}}
++
+Nc_{\mathrm{reuse}}
++
+c_{\mathrm{maintenance}}.
+\end{equation}
+
+当
+
+\begin{equation}
+J_{\Theta}(C)
+<
+J_h(C)
+\end{equation}
+
+并且结构迁移不会导致不可接受的准确率、泛化能力或者身份约束损失时，该迁移具有正的长期认知资源收益。
+
+在单次成本近似稳定且暂时忽略维护成本的条件下，可进一步得到
+
+\begin{equation}
+N
+>
+\frac{
+c_{\mathrm{compile}}
+}{
+c_h-c_{\mathrm{reuse}}
+},
+\qquad
+c_h>c_{\mathrm{reuse}}.
+\end{equation}
+
+这给出了一个简单的认知结构内化阈值。
+
+重复出现、未来使用概率较高且能够稳定压缩的结构，更值得进行较高成本的长期学习；低频、易失效或者高度情境依赖的结构，则可能更适合保留在情景记忆中，或者在必要时重新进行计算。
+
+由此可见，成熟智能不是把所有经历都内化为稳定结构，而是在不同认知承载方式之间进行选择。
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Learning as Migration of Future Cognitive Cost}.
+\)}
+\end{statementbox}
+
+学习的一种重要功能，是将未来反复发生的认知计算成本提前转化为一次性的结构形成成本。
+
+
+% =====================================================================
+\section{三相记忆是有限资源适应性增长的基础}
+
+从 BCRO 的视角重新观察三相记忆，可以发现 $h$、$E$ 与 $\Theta$ 分别承担了三种不同的认知资源经济功能。
+
+工作记忆 $h$ 承担当前必须实时支付的认知成本。
+
+情景记忆 $E$ 保存历史认知过程、行为轨迹与现实结果，使系统不必在每次类似情境中完全从零开始。
+
+结构记忆 $\Theta$ 则通过生成结构、预测模型、概念、技能与稳定策略的形成，使大量原本需要显式展开的认知过程被压缩为低成本的生成过程。
+
+因此，可以把三相记忆的功能进一步表示为
+
+\begin{equation}
+\begin{aligned}
+h&:\quad\text{Online Cognitive Expenditure},\\
+E&:\quad\text{Reusable Experiential Evidence},\\
+\Theta&:\quad\text{Amortized Generative Capacity}.
+\end{aligned}
+\end{equation}
+
+这并不是对三相记忆原有定义的替换，而是从认知资源角度给出其另一种功能解释。
+
+假设智能体第一次处理问题 $\Pi$ 时，需要经历
+
+\begin{equation}
+K_0
+\end{equation}
+
+次有效认知循环。
+
+经过现实反馈、情景组织与结构学习之后，对于同类问题 $\widetilde\Pi$，可能只需要
+
+\begin{equation}
+K_1<K_0
+\end{equation}
+
+次循环，即可以达到相近的目标质量。
+
+其原因不一定是基础模型在单位时间内执行得更快，而可能是原本需要在 $h$ 中临时构造的关系结构，已经由 $E$、$\Theta$ 或 Skill 提前承载。
+
+这种学习效果可以写为
+
+\begin{equation}
+C_{\mathrm{required}}
+\left(
+\Pi\mid E_{t_1},\Theta_{t_1}
+\right)
+<
+C_{\mathrm{required}}
+\left(
+\Pi\mid E_{t_0},\Theta_{t_0}
+\right),
+\end{equation}
+
+其中 $t_1>t_0$。
+
+这一不等式是有待检验的学习效果，而不是所有记忆增长过程必然满足的数学定律。
+
+错误经验、冗余结构、过时知识和过度泛化都可能使认知成本上升。因此，记忆学习必须同时受到选择、遗忘、现实验证与可塑性治理的约束。
+
+真正有效的记忆不是使系统拥有越来越多需要处理的结构，而是使越来越多复杂结构能够以更合适的方式被承载与调用。
+
+
+% =====================================================================
+\section{认知效率增长与认知能力增长的分离}
+
+为了评价有限资源适应性学习，需要进一步区分认知能力与认知效率。
+
+设在给定资源预算 $\mathbf{r}$、经验状态 $\mathcal{M}_t$ 与环境分布 $\mathcal{D}$ 下，智能体能够达到的期望有效目标收益为
+
+\begin{equation}
+J_t(\mathbf{r};\mathcal{D})
+=
+\mathbb{E}_{\Pi\sim\mathcal{D}}
+\left[
+U_{\Pi}
+\mid
+\mathbf{r},\mathcal{M}_t
+\right].
+\end{equation}
+
+首先，可以定义等资源能力增长：
+
+\begin{equation}
+\Delta J_{\mathrm{fixed}}
+=
+J_{t_1}(\mathbf{r};\mathcal{D})
+-
+J_{t_0}(\mathbf{r};\mathcal{D}).
+\end{equation}
+
+如果
+
+\begin{equation}
+\Delta J_{\mathrm{fixed}}>0,
+\end{equation}
+
+则说明在相同资源条件与可比较环境分布下，主体获得了更高的有效目标收益。
+
+其次，对于给定目标质量阈值 $q$，定义达到该阈值所需要的最小认知成本：
+
+\begin{equation}
+C_t^{*}(q)
+=
+\inf_{\pi}
+\left\{
+\mathbb{E}[C_{\pi}]:
+\mathbb{E}[Q_{\pi}]\geq q
+\right\},
+\end{equation}
+
+其中可行策略仍然必须满足安全、身份、目标与现实约束。
+
+于是定义等质量成本下降：
+
+\begin{equation}
+\Delta C_{\mathrm{fixed}}
+=
+C_{t_0}^{*}(q)
+-
+C_{t_1}^{*}(q).
+\end{equation}
+
+若
+
+\begin{equation}
+\Delta C_{\mathrm{fixed}}>0,
+\end{equation}
+
+则说明学习使系统能够用更少认知资源达到相同目标质量。
+
+因此，本书将适应性成长的重要评价对象概括为：
+
+\begin{statementbox}
+相同资源下获得更高有效目标收益，或者相同目标质量下消耗更少认知资源。
+\end{statementbox}
+
+这一评价比单纯统计记忆增长量、知识增长量或者参数更新次数更加接近持续主体的功能成长。
+
+需要特别注意，如果系统为了提高任务成功率而永久扩大了模型参数、工作空间容量、外部计算预算或者工具权限，那么所观察到的能力增长就同时包含了资源扩张因素。
+
+因此，在验证 AgentOS 的有限资源适应性时，需要明确区分：
+
+\begin{equation}
+\Delta J
+=
+\Delta J_{\mathrm{resource}}
++
+\Delta J_{\mathrm{adaptation}}
++
+\Delta J_{\mathrm{interaction}},
+\end{equation}
+
+其中最后一项表示资源变化与适应性学习之间可能存在的非线性交互。
+
+这一分解不是默认可直接观测的，需要通过受控实验、消融与反事实比较进行估计。
+
+
+% =====================================================================
+\section{有限资源为什么能够形成学习认知方式的压力}
+
+如果智能系统在训练与运行过程中总是能够获得足够多的计算资源，那么系统完全可能依赖较长的搜索与推理过程来达到目标。
+
+这种方式对于认知边界探索是合理的。
+
+但是，对于需要长期存在于现实环境中的有限主体，如果每次问题都必须通过高成本显式认知重新解决，那么系统将难以获得稳定、快速与可持续的适应能力。
+
+因此，有限资源约束的重要作用之一，是改变学习过程所面对的优化压力。
+
+设两个认知策略 $\pi_1$ 与 $\pi_2$ 可以达到相近的目标收益：
+
+\begin{equation}
+U(\pi_1)
+\approx
+U(\pi_2),
+\end{equation}
+
+但资源成本满足
+
+\begin{equation}
+C(\pi_1)
+>
+C(\pi_2).
+\end{equation}
+
+若资源成本在学习目标中具有正的权重，且其他条件相同，则
+
+\begin{equation}
+J(\pi_1)
+<
+J(\pi_2).
+\end{equation}
+
+于是，系统获得了学习低成本认知组织方式的选择压力。
+
+这一压力可能推动形成多种认知机制：
+
+\begin{equation}
+\begin{aligned}
+&\text{Selective Attention},\\
+&\text{Predictive Compression},\\
+&\text{Experience Reuse},\\
+&\text{Problem Decomposition},\\
+&\text{Skill Formation},\\
+&\text{Cognitive Offloading},\\
+&\text{Adaptive Halting}.
+\end{aligned}
+\end{equation}
+
+它们分别对应信息选择、预测压缩、经验复用、问题分解、技能形成、认知卸载以及动态停止。
+
+这些机制并不意味着一定可以仅通过资源惩罚自动涌现。适当的架构、可学习表示、任务分布、反馈信号与稳定训练机制仍然是必要条件。
+
+如果仅仅对计算成本施加过大的惩罚，系统也可能学习出过早停止、回避复杂任务、虚假报告成功或者依赖未经验证的捷径。
+
+因此，资源有限性必须与真实目标反馈、失败代价、长期收益以及安全约束共同作用。
+
+可以提出如下理论假说：
+
+\begin{proposition*}
+在目标可验证、认知策略具有足够可塑性、资源成本能够被准确归因且探索不会被过度抑制的条件下，持续的有限资源约束可以形成推动认知选择、结构压缩、经验复用与技能化的学习压力。
+\end{proposition*}
+
+这一命题说明的是有限资源作为学习条件的可能作用，而不是断言有限性本身足以产生智能。
+
+有限性不能自动创造智能，但它能够改变哪些认知组织方式在长期学习中具有优势。
+
+
+% =====================================================================
+\section{自指学习调度如何学习认知调制本身}
+
+前一章已经建立自指学习调度原理，指出学习的基本问题不是立即更新某一组参数，而是现实反馈应该被路由到哪个可塑结构。
+
+在 BCRO 中，学习调度还需要把认知资源利用效率纳入学习信用。
+
+设一次认知与行动过程产生的学习信号为
+
+\begin{equation}
+\mathbf{s}_t^L
+=
+\left(
+\varepsilon_t^{\mathrm{pred}},
+\varepsilon_t^{\mathrm{goal}},
+r_t,
+\nu_t,
+\mathbf{c}_t,
+\varepsilon_t^{\mathrm{deadline}},
+\varepsilon_t^{\mathrm{constraint}}
+\right).
+\end{equation}
+
+其中
+
+\begin{equation}
+\begin{aligned}
+\varepsilon_t^{\mathrm{pred}}
+&:\quad\text{预测残差},\\
+\varepsilon_t^{\mathrm{goal}}
+&:\quad\text{目标达成残差},\\
+r_t&:\quad\text{现实结果反馈},\\
+\nu_t&:\quad\text{新颖性或惊奇信号},\\
+\mathbf{c}_t&:\quad\text{实际资源消耗},\\
+\varepsilon_t^{\mathrm{deadline}}
+&:\quad\text{时效与截止时间残差},\\
+\varepsilon_t^{\mathrm{constraint}}
+&:\quad\text{治理约束违反信号}.
+\end{aligned}
+\end{equation}
+
+这些学习信号可以被分配到不同结构：
+
+\begin{equation}
+\mathcal{X}_{\mathrm{plastic}}
+=
+\left\{
+E,\Theta,\Psi,\Omega,
+\Phi_{\mathrm{TCE}},
+\Phi_{\mathrm{Scheduler}},
+\Phi_{\mathrm{CCM}},
+\vartheta_F,
+\ldots
+\right\}.
+\end{equation}
+
+例如，如果一次任务失败是因为模型无法表达必要的关系结构，那么学习信用可能需要分配给基础认知模型或表示机制。
+
+如果失败是因为没有召回已经存在的相关经验，则更应该调整记忆访问与认知焦点策略。
+
+如果失败是因为在低价值区域投入了过多循环次数，导致高优先级任务错过行动窗口，则应该主要调整 Scheduler、TCE 或认知停止策略。
+
+如果失败是因为现实观测不足，则应该调整感知与 Boundary 相关的准入和验证策略，而不是直接把误差全部写入模型参数。
+
+因此，认知资源学习必须建立结构归因能力：
+
+\begin{equation}
+\text{Resource Inefficiency}
+\longrightarrow
+\text{Structural Credit Assignment}.
+\end{equation}
+
+设第 $i$ 个可塑节点获得的学习信用为
+
+\begin{equation}
+\mathbf{c}_i^L
+=
+g_i
+\mathcal{Q}_i
+\left(
+\mathbf{s}_t^L,
+\mathcal{X}_t,
+\mathcal{H}_L
+\right),
+\end{equation}
+
+其中 $g_i$ 为此前自指学习调度所定义的可塑性分配门控，$\mathcal{H}_L$ 为学习依赖超图。
+
+学习控制器进一步决定
+
+\begin{equation}
+u_i^L
+=
+C_{\Phi_C}
+\left(
+\xi_i,\mathbf{c}_i^L,\mathcal{X}_t
+\right),
+\end{equation}
+
+最终由相应学习适应算子产生
+
+\begin{equation}
+\xi_i(t+\Delta t)
+=
+\xi_i(t)
++
+\Delta\xi_i(t).
+\end{equation}
+
+因此，BCRO 并不要求建立一套独立于前章的学习机制，而是把有限资源目标作为既有自指学习调度中的重要学习信号来源。
+
+由此形成两个嵌套闭环：
+
+\begin{equation}
+\begin{aligned}
+\text{Object Loop}:&
+\quad
+\text{Cognition}
+\rightarrow
+\text{Action}
+\rightarrow
+\text{Reality},
+\\
+\text{Meta Loop}:&
+\quad
+\text{Resource Feedback}
+\rightarrow
+\text{Credit Assignment}
+\\
+&
+\quad\rightarrow
+\text{Modulation Learning}
+\rightarrow
+\text{Future Cognition}.
+\end{aligned}
+\end{equation}
+
+前一个闭环使智能体完成当前任务，后一个闭环使智能体逐渐学会如何更加有效地完成未来任务。
+
+
+% =====================================================================
+\section{认知调制器自身也必须受到资源约束}
+
+一个容易被忽略的问题是：认知资源调度、认知复杂度治理以及元认知评价，本身也需要消耗资源。
+
+如果一个认知调制器为了决定是否应该节约一次模型计算，却消耗了相当于数十次模型计算的资源，那么认知最优化机制就失去了实际意义。
+
+因此，必须把控制面成本纳入统一资源预算：
+
+\begin{equation}
+C_{\mathrm{total}}
+=
+C_{\mathrm{object}}
++
+C_{\mathrm{meta}}
++
+C_{\mathrm{memory}}
++
+C_{\mathrm{external}}
++
+C_{\mathrm{learning}}.
+\end{equation}
+
+设引入某种调制机制之前的任务成本为 $C_0$，引入之后对象层成本为 $C_1$，额外调制成本为 $C_M$。
+
+如果只考虑等质量资源收益，则该机制必须满足
+
+\begin{equation}
+C_0-C_1>C_M.
+\end{equation}
+
+如果调制同时改善了任务收益，则需要采用更一般的净收益比较：
+
+\begin{equation}
+\Delta J
+=
+\Delta U
+-
+\lambda
+\left(
+C_1+C_M-C_0
+\right).
+\end{equation}
+
+当 $\Delta J>0$ 时，调制机制才具有正的整体价值。
+
+因此，AgentOS 的认知控制面应该尽可能通过低维自状态摘要、稀疏事件触发、已经形成的调制策略和多时间尺度反馈工作，而不是在每一次 Loop 中重新执行完整的高级认知过程。
+
+这也为 SPC 的存在提供了进一步的资源解释。
+
+SPC 的目的不仅是让主体能够访问自己的内部状态，也是为了避免元认知过程必须直接读取和重新解释全部内部结构。
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Meta-Cognition Must Be Resource-Bounded Too}.
+\)}
+\end{statementbox}
+
+自指调制不能形成无限元递归。系统不应当为了决定如何思考，而无限地思考如何决定如何思考。
+
+元认知过程必须在固定的控制层级、有限状态摘要、明确的调制权限与独立的运行时资源预算之下闭合。
+
+
+% =====================================================================
+\section{生命周期中的多时间尺度认知资源演化}
+
+结合本书此前建立的多时间尺度动力学，有限资源认知最优化不是一个只发生在基础模型推理阶段的过程。
+
+它至少涉及四种具有不同特征时间尺度的变化。
+
+第一层是 FWLT 内部的快速认知状态变化：
+
+\begin{equation}
+H_{k+1}
+=
+F_{\vartheta}(H_k,u_k).
+\end{equation}
+
+第二层是情景经验与运行时调制状态的演化：
+
+\begin{equation}
+\dot E
+=
+F_E(E,h,A,\mathcal{Y}),
+\end{equation}
+
+以及
+
+\begin{equation}
+\dot a^{\mathrm{AHC}}
+=
+F_{\mathrm{AHC}}(a^{\mathrm{AHC}},\mathcal{X}).
+\end{equation}
+
+第三层是结构记忆、技能与认知调制策略的学习：
+
+\begin{equation}
+\begin{aligned}
+\dot\Theta
+&=
+F_{\Theta}(E,\Theta,\mathbf{c}^L),
+\\
+\dot\Phi
+&=
+F_{\Phi}(E,\Phi,\mathbf{c}^L).
+\end{aligned}
+\end{equation}
+
+第四层是主体身份与生命周期方向的慢尺度治理：
+
+\begin{equation}
+\begin{aligned}
+\dot\Psi
+&=
+F_{\Psi}(\Psi,\Theta,E,\mathbf{c}^L),
+\\
+\dot\Omega
+&=
+F_{\Omega}(\Omega,\Psi,\Theta,E).
+\end{aligned}
+\end{equation}
+
+其中各种变化率必须服从此前建立的学习权限、证据门槛与主体连续性约束。
+
+从认知资源角度看，快速层负责在当前有限界面中执行认知计算；中间层负责整理经验和调整未来认知方式；慢层负责改变未来的认知生成能力及长期资源分配倾向。
+
+不同层的变化速度不应由同一种学习率决定。
+
+在典型的时间尺度分离条件下，可以写为
+
+\begin{equation}
+\tau_H
+\ll
+\tau_E
+\ll
+\tau_{\Theta,\Phi}
+\ll
+\tau_{\Psi}
+\ll
+\tau_{\Omega}.
+\end{equation}
+
+这一表达表示主导时间尺度关系，而不要求所有情景记忆、调制变量与结构学习在任意情况下都严格遵循同一个速度排序。
+
+例如 AHC 的某些状态可能比一次高级认知过程变化得更快，而部分技能学习也可能在较短时间内完成。
+
+本书真正强调的是：快层应该在慢层提供的边界中活动，快层无法持续消除的残差经过证据积累后，才有资格推动慢层发生变化。
+
+有限资源适应性因此不仅表现为一次认知过程中的资源分配，也表现为生命周期中不同认知过程之间的成本迁移。
+
+
+% =====================================================================
+\section{长期认知资源治理与跨目标机会成本}
+
+单次任务的认知资源最优化仍然不足以定义完整的持续智能。
+
+原因在于 AgentOS 并不是只面对一个任务，而是持续面对多个并发、竞争、依赖与可能失效的目标。
+
+如果某个目标消耗了过多认知时间，那么它不仅增加了自身成本，也会减少其他目标可以获得的认知资源。
+
+设当前活动目标集合为
+
+\begin{equation}
+\mathcal{G}_t
+=
+\{G_1,G_2,\ldots,G_m\}.
+\end{equation}
+
+定义目标 $G_i$ 在时间 $t$ 获得的计算带宽为 $b_i(t)$，则
+
+\begin{equation}
+\sum_{i=1}^{m}
+b_i(t)
++
+b_{\mathrm{meta}}(t)
+\leq
+B_{\mathrm{avail}}(t).
+\end{equation}
+
+在一个局部近似的目标分配问题中，可以研究
+
+\begin{equation}
+\max_{\{b_i\}}
+\sum_{i=1}^{m}
+w_i
+V_i(b_i,t),
+\end{equation}
+
+其中 $w_i$ 是目标治理允许的局部资源分配权重，而不是允许资源优化器自行定义的最终价值等级。
+
+这一形式还需要满足目标优先级、硬截止时间、依赖关系、最低服务预算与安全约束。
+
+例如，某个需要维持身体安全的高频过程，可以具有不可被普通任务占用的预留带宽：
+
+\begin{equation}
+b_{\mathrm{safe}}(t)
+\geq
+b_{\mathrm{safe}}^{\min}.
+\end{equation}
+
+对于可以延迟的低频任务，Scheduler 则可以允许其等待、保存状态与恢复执行。
+
+因此，一个成熟 Agent 不应该在每次遇到复杂问题时无条件使用全部可用计算资源，而应当根据其他目标的存在以及未来环境变化保留一定的认知余量。
+
+这种余量具有未来选择权价值。
+
+如果当前任务耗尽了全部资源，即使它获得了极高的即时求解质量，系统也可能失去面对下一次现实扰动的能力。
+
+因此：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Task-Level Optimality}
+\not\Rightarrow
+\text{Lifetime-Level Optimality}.
+\)}
+\end{statementbox}
+
+有限资源认知最优化的最终尺度，不是孤立任务，而是持续主体的生命周期。
+
+
+% =====================================================================
+\section{FWLT 与 AgentOS 的联合训练问题}
+
+如果希望 FWLT 真正成为适应性智能的基础认知器官，那么训练过程本身必须包含认知资源约束，而不能只在部署阶段额外施加计算限制。
+
+设训练任务来自环境与目标分布
+
+\begin{equation}
+\Pi
+\sim
+\mathcal{D}_{\mathrm{task}},
+\end{equation}
+
+资源条件来自另一分布
+
+\begin{equation}
+\mathbf{r}
+\sim
+\mathcal{D}_{\mathrm{resource}}.
+\end{equation}
+
+则训练目标应当显式依赖资源条件：
+
+\begin{equation}
+\begin{aligned}
+\min_{\vartheta,\Phi,\chi}\quad
+\mathbb{E}_{\Pi,\mathbf{r}}
+\big[
+&
+\mathcal{L}_{\mathrm{task}}
++
+\lambda_Q\mathcal{L}_{\mathrm{compute}}
+\\
+&+
+\lambda_T\mathcal{L}_{\mathrm{latency}}
++
+\lambda_H\mathcal{L}_{\mathrm{halt}}
+\\
+&+
+\lambda_S\mathcal{L}_{\mathrm{stability}}
++
+\lambda_M\mathcal{L}_{\mathrm{memory}}
+\big].
+\end{aligned}
+\label{eq:fwlt-training-objective}
+\end{equation}
+
+其中 $\vartheta$ 为基础循环认知模型参数，$\Phi$ 为允许学习的认知调制策略参数，$\chi$ 为终止与认知质量评价相关参数。
+
+安全、权限以及硬资源边界不能仅依赖有限权重的损失惩罚，而应当同时由训练可行域、运行时治理与提交约束直接保证。
+
+对于同一个任务，可以在不同资源条件下训练。
+
+较短的认知时间要求系统更多依赖已经形成的知识、快速判断与局部技能；较长的认知时间则允许更充分的认知整合、探索与验证。
+
+较小的工作空间要求系统学习结构压缩、问题分解与外部承载；较大的工作空间则允许更多关系结构被同时组织。
+
+因此，训练数据不应只有
+
+\begin{equation}
+(\text{Input},\text{TargetOutput}),
+\end{equation}
+
+还应当包括
+
+\begin{equation}
+\left(
+\text{Input},
+\text{Goal},
+\text{ResourceBudget},
+\text{Deadline},
+\text{Outcome}
+\right).
+\end{equation}
+
+进一步，具有现实交互条件的训练还需要包含过程轨迹：
+
+\begin{equation}
+\left(
+H_{0:K},
+u_{0:K},
+A_{0:N},
+\mathcal{Y}_{0:N},
+\mathbf{C}_{0:N}
+\right).
+\end{equation}
+
+一种初始训练方法，是使模型在不同循环深度下获得阶段性输出监督：
+
+\begin{equation}
+\mathcal{L}_{\mathrm{multi-depth}}
+=
+\sum_{k\in\mathcal{K}_{\mathrm{train}}}
+\omega_k
+\mathcal{L}_{\mathrm{task}}
+\left(
+O_k,Y^{*}
+\right).
+\end{equation}
+
+这样做可以尝试使模型在较浅循环深度下形成可用近似结果，并在后续循环中继续改善。
+
+但如果对所有中间状态施加过强的最终答案监督，也可能抑制必要的内部探索和结构演化。因此，多深度监督应当与任务类型、探索需要和候选输出性质相匹配。
+
+另一种方法是进行高成本认知策略向低成本策略的蒸馏：
+
+\begin{equation}
+\mathcal{L}_{\mathrm{distill}}
+=
+D_{\mathrm{KL}}
+\left(
+p_{\mathrm{teacher}}
+\|
+p_{\mathrm{student}}
+\right).
+\end{equation}
+
+教师可以是更强的大语言模型，也可以是同一个 FWLT 在较高资源预算下形成的高质量策略。
+
+其目标不是让学生无条件复制教师的所有内部过程，而是让学生学会在较低资源条件下保持必要的功能质量。
+
+完整的联合训练最终需要同时学习三类能力：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+&\text{Cognitive Transformation},\\
+&\text{Resource Modulation},\\
+&\text{Experience Internalization}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+即认知变换能力、认知资源调制能力以及经验内化能力。
+
+三者共同决定持续主体能否把训练阶段获得的认知潜力转化为现实生命周期中的适应能力。
+
+
+% =====================================================================
+\section{Agent-LLM 是两条智能路线的重要技术交叉点}
+
+当前 Agent-LLM 系统已经开始通过记忆、工具、计划、反思与环境反馈等机制，将基础语言模型扩展为能够执行较复杂任务的系统。
+
+但需要区分两种不同的设计出发点。
+
+第一种是：
+
+\begin{statementbox}
+Agent Mechanisms for Better LLM Problem Solving
+\end{statementbox}
+
+即利用 Agent 机制增强 LLM 的问题求解能力。
+
+在这一方向上，记忆主要用于扩大信息访问范围，工具主要用于扩展可计算能力，规划和反思主要用于提高复杂任务成功率。
+
+其研究目标仍然主要属于认知边界探索。
+
+第二种是：
+
+\begin{statementbox}
+LLM as an Organ of a Persistent Adaptive Agent
+\end{statementbox}
+
+即利用 LLM 构建具有持续生命周期的适应性主体。
+
+在这一方向上，模型只是整个认知系统中的一个器官，而系统的基本目标是持续存在、环境适应、资源治理、个体成长以及现实目标达成。
+
+表面上，两种系统可能使用相同的组件名称，例如 Memory、Planning、Tools 和 Reflection，但这些组件在系统中的理论职责并不完全相同。
+
+例如，认知边界探索系统中的 Memory 可以主要用于使当前问题获得更多相关信息，而持续主体中的 Memory 还必须负责跨时间经验连续性、个体身份、历史结构演化与未来认知成本下降。
+
+同样，前者可以为了提高任务成功率而在允许范围内增加调用次数，后者还必须判断额外调用是否值得占用长期主体资源，以及相关计算结果能否被内化为未来能力。
+
+因此，Agent-LLM 不是一种必然属于某条路线的固定技术类别，而是两种研究目标之间的重要技术交叉点。
+
+现阶段，小模型、具身智能、长期记忆、持续学习、自适应计算和 Agent Harness 等方向已经分别研究了适应性智能的若干关键问题。
+
+但这些技术能否形成一个具有统一资源模型、主体定义、学习目标、运行时机制与评价方法的完整体系，仍然是开放问题。
+
+AgentOS 所要探索的，正是这种系统级统一。
+
+
+% =====================================================================
+\section{集中式科研智能与分布式个体智能}
+
+为了进一步理解两条智能路线之间的关系，可以把它们放入人类社会的认知资源组织方式中进行比较。
+
+人类社会并没有要求每一个普通个体都独立发现全部数学规律、物理定律、医学知识与工程技术。
+
+相反，社会中存在具有较长研究时间、较高资源投入和专业知识积累的集中式科研体系。
+
+科研体系承担大量高成本的认知探索，并将其结果转化为可以传播、学习和复用的知识结构。
+
+而普通个体在自己的现实生命周期中，通常受到更加严格的认知时间、能量、工作记忆与行动环境约束。
+
+他们需要学习如何利用已有知识，如何积累自身经验，如何形成适合特定环境的技能，以及如何在遇到超出自身能力的问题时调用社会提供的认知资源。
+
+这一类比并不意味着科学家不具有具身适应性，也不意味着普通个体不能进行深度科研。其真正含义是社会可以通过资源条件与目标分工形成不同的认知组织形式。
+
+因此，可以把以大型推理模型为代表的集中式认知服务抽象为
+
+\begin{equation}
+\mathcal{I}_{\mathrm{frontier}},
+\end{equation}
+
+把基于 AgentOS 的分布式持续主体抽象为
+
+\begin{equation}
+\mathcal{I}_{\mathrm{adaptive}}
+=
+\{\mathcal{A}_1,\ldots,\mathcal{A}_N\}.
+\end{equation}
+
+前者主要承担高成本认知探索，后者主要承担有限资源下的现实实践和个体适应。
+
+在完整智能生态中，两者并非单向依赖。
+
+集中式认知服务可以向 AgentOS 提供：
+
+\begin{equation}
+\mathcal{I}_{\mathrm{frontier}}
+\longrightarrow
+\left\{
+\begin{array}{l}
+\text{尖端问题解决方案},\\
+\text{新的通用知识结构},\\
+\text{可复用认知方法},\\
+\text{经过验证的技能与工具},\\
+\text{基础模型及调制策略更新}.
+\end{array}
+\right.
+\end{equation}
+
+而大量 AgentOS 个体可以通过持续现实实践提供：
+
+\begin{equation}
+\mathcal{I}_{\mathrm{adaptive}}
+\longrightarrow
+\left\{
+\begin{array}{l}
+\text{真实环境经验},\\
+\text{未解决的现实问题},\\
+\text{行为成功与失败轨迹},\\
+\text{资源约束下的认知策略},\\
+\text{知识在现实中的验证结果}.
+\end{array}
+\right.
+\end{equation}
+
+于是形成
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Centralized Exploration}
+\bowtie
+\text{Distributed Adaptation}.
+\)}
+\end{statementbox}
+
+即集中式探索与分布式适应之间的双向耦合关系。
+
+这两条路线可以分别保持各自的优化目标和评价方式，同时通过认知结构迁移形成共同的智能生态。
+
+
+% =====================================================================
+\section{高成本认知成果的社会化摊销}
+
+从认知资源经济角度看，集中式探索与分布式适应之间存在一种重要的成本摊销关系。
+
+假设发现一个新的通用认知方法 $\mathcal{K}$，需要集中式模型支付探索成本
+
+\begin{equation}
+C_{\mathrm{discover}}.
+\end{equation}
+
+该方法经过验证、抽象和迁移后，可以被 $N$ 个 AgentOS 个体学习。
+
+设每个个体的学习与适配成本为 $C_{\mathrm{learn}}$，每个个体平均使用该方法 $M$ 次，每次使用成本为 $C_{\mathrm{use}}$。
+
+则整个智能生态的平均单次使用成本近似为
+
+\begin{equation}
+\boxed{
+\overline C
+=
+\frac{C_{\mathrm{discover}}}{NM}
++
+\frac{C_{\mathrm{learn}}}{M}
++
+C_{\mathrm{use}}.
+}
+\label{eq:fwlt-social-amortization}
+\end{equation}
+
+在上述近似中，探索、学习与使用成本被表示为同一种可比较成本单位，暂时忽略知识分发、长期维护、验证以及不同主体之间适配差异等因素。
+
+随着复用规模增加，高成本认知探索可以被分摊到大量低成本认知行为中。
+
+但知识复用的意义并不仅仅是降低计算成本，还在于改变个体未来的认知结构。
+
+设外部集中式认知服务返回的结果为
+
+\begin{equation}
+Y_{\mathrm{external}}
+=
+\left(
+A^{*},K,S,V
+\right),
+\end{equation}
+
+其中 $A^{*}$ 为当前问题答案，$K$ 为抽象知识，$S$ 为可复用策略，$V$ 为验证与适用条件。
+
+AgentOS 不应当只执行
+
+\begin{equation}
+A^{*}
+\longrightarrow
+\text{Current Action},
+\end{equation}
+
+还应当在满足学习条件时执行
+
+\begin{equation}
+(K,S,V)
+\longrightarrow
+E
+\longrightarrow
+\Theta
+\longrightarrow
+\text{Future Cognitive Strategy}.
+\end{equation}
+
+这使外部高成本认知结果逐渐成为内部低成本认知能力。
+
+当然，外部模型的输出不自动构成真实知识。其结果仍然必须通过来源验证、现实反馈、适用条件检查与学习权限治理。
+
+因此，集中式认知服务不是现实权威，而是可以被持续主体使用和检验的外部认知资源。
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Expensive Discovery}
+\rightarrow
+\text{Validated Knowledge}
+\rightarrow
+\text{Low-Cost Adaptive Use}.
+\)}
+\end{statementbox}
+
+
+% =====================================================================
+\section{AgentOS 为集中式智能提供什么样的认知素材}
+
+如果集中式 LLM 为 AgentOS 提供高成本认知成果，那么 AgentOS 也可以反过来为集中式智能提供重要的学习素材。
+
+与单纯的问题答案数据不同，持续主体产生的是具有现实因果背景、时间结构、资源消耗和行为结果的经历轨迹。
+
+定义一次经过组织的认知经历为
+
+\begin{equation}
+\mathcal{E}_{\mathrm{cog}}
+=
+\left(
+G,
+I_{0:K},
+\widehat H_{0:K},
+u_{0:K},
+A_{0:N},
+\mathcal{Y}_{0:N},
+\mathbf{C}_{0:N},
+\mathcal{V}
+\right),
+\end{equation}
+
+其中 $\widehat H$ 表示能够被安全记录、分析与迁移的认知状态摘要，$\mathcal{V}$ 表示现实验证、来源信息以及适用条件。
+
+这种素材除了描述系统做了什么，还描述了：
+
+系统为什么产生认知需求，在什么资源条件下进行了哪些认知动作，何时出现失败，何时需要外部求解，哪些经验能够在后续生命周期中降低认知成本。
+
+因此，AgentOS 为集中式智能提供的不只是更多数据，而是具有目标、过程、成本和现实反馈结构的认知经验。
+
+特别是，失败经历可以揭示现有基础模型与现实适应之间的结构差距。
+
+例如，某种问题在静态 Benchmark 中能够被模型正确回答，但在资源受限、输入不完整、环境不断变化的条件下无法被及时解决。这类经历能够帮助集中式研究系统发现基础认知能力、调制能力以及经验迁移机制中的不足。
+
+需要注意，不同 FWLT 实现的隐空间状态未必可以直接共享，内部 latent 也不自动构成可解释的因果证据。
+
+因此，认知素材的跨模型传播必须依赖语义绑定、轨迹摘要、功能对齐、可验证行为以及必要的蒸馏机制。
+
+同时，个体经验具有主体边界，不能因为具有潜在训练价值就被无条件上传或共享。
+
+经验上行必须经过权限治理、隐私保护、数据质量检查以及主体与环境相关权利的约束。
+
+只有经过这些边界处理的经验，才具有进入更大规模智能学习系统的资格。
+
+
+% =====================================================================
+\section{个体进化、群体优化与模型代际进化}
+
+将上述双向关系进一步展开，可以得到三个具有不同时间尺度和优化对象的智能演化层次。
+
+第一层是个体生命周期进化：
+
+\begin{equation}
+\mathcal{A}_i(t)
+\longrightarrow
+\mathcal{A}_i(t+\Delta t).
+\end{equation}
+
+它研究同一个持续主体如何通过三相记忆、认知调制、技能学习与现实反馈不断提高适应能力。
+
+第二层是群体优化：
+
+\begin{equation}
+\{\mathcal{A}_i\}_{i=1}^{N}
+\longrightarrow
+\{\mathcal{A}_i^{\prime}\}_{i=1}^{N}.
+\end{equation}
+
+它研究不同主体如何共享经过验证的知识、经验、技能与问题解决方法，并通过角色分工和协作降低群体整体认知成本。
+
+第三层是基础模型代际进化：
+
+\begin{equation}
+F_{\vartheta}^{(g)}
+\longrightarrow
+F_{\vartheta}^{(g+1)}.
+\end{equation}
+
+它研究如何利用更大规模的计算资源、群体实践素材和集中式研究，形成新的基础认知能力。
+
+三者虽然相互关联，但不能彼此替代。
+
+模型代际能力增长不能自动证明同一个 Agent 在生命周期中实现了持续成长；群体协作提高了任务成功率，也不能自动证明单个智能体具有更成熟的认知调制能力。
+
+因此，本书在研究顺序上仍然强调：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Individual Adaptation}
+\rightarrow
+\text{Collective Optimization}
+\rightarrow
+\text{Generational Evolution}.
+\)}
+\end{statementbox}
+
+这一顺序表示理论验证的依赖关系，而不是要求三条研发路线在时间上完全串行。
+
+对于 AgentOS 第一代固定拓扑系统，最基础的研究任务仍然是验证单一主体能否在有限资源条件下形成持续学习、身份连续、长期适应与多级可控能力。
+
+只有个体适应性能够被独立验证，群体优化与模型代际进化的效果才能得到更加明确的结构归因。
+
+
+% =====================================================================
+\section{两种智能路线的独立评价曲线}
+
+如果认知边界探索与有限资源适应具有不同的基本优化目标，那么它们就不应该完全依赖同一套评价体系。
+
+对于认知边界探索路线，主要研究的是给定资源条件下能够达到的求解能力前沿：
+
+\begin{equation}
+Q_{\mathrm{frontier}}^{*}
+=
+Q^{*}(P,D_{\mathrm{train}},Q_{\mathrm{inf}}).
+\end{equation}
+
+其中 $P$ 为参数规模，$D_{\mathrm{train}}$ 为训练数据条件，$Q_{\mathrm{inf}}$ 为推理计算资源。
+
+对于 AgentOS 的适应性路线，更重要的是固定资源条件下的生命周期成长曲线：
+
+\begin{equation}
+A_{\mathrm{adaptive}}
+=
+A
+\left(
+t,E_t,\Theta_t,\Phi_t
+\mid
+\mathcal{R}_{\max}
+\right).
+\end{equation}
+
+前者研究通过认知技术发展和计算扩张可以获得怎样的能力上限。
+
+后者研究主体在资源边界基本不变的条件下，能够通过经验、记忆与调制学习获得怎样的适应增长。
+
+因此，具有不同评价意义的两类曲线分别为
+
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{F}
+&:
+R\mapsto Q_{\mathrm{frontier}}^{*}(R),
+\\
+\mathcal{L}_{A}
+&:
+t\mapsto A_{\mathrm{adaptive}}
+(t\mid\mathcal{R}_{\max}).
+\end{aligned}
+\end{equation}
+
+这里 $\mathcal{L}_{F}$ 与 $\mathcal{L}_{A}$ 表示两类待研究的经验规律，并不预先断言它们一定满足某种特定幂律、对数律或单调增长形式。
+
+特别是适应性成长可能出现平台、退化、遗忘、错误迁移以及环境突变后的重新学习。
+
+因此，真正的生命周期评价应当包含能力增长与能力保持两个方面。
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Frontier Growth}
+\neq
+\text{Lifetime Adaptation Growth}.
+\)}
+\end{statementbox}
+
+这一区分使 AgentOS 可以形成独立于传统基础模型 Benchmark 的研究评价对象。
+
+
+% =====================================================================
+\section{有限资源适应性智能的实验评价框架}
+
+为了使本章不止停留在架构描述和理论目标层面，需要建立可以被证伪的实验框架。
+
+首先，定义受控资源集合：
+
+\begin{equation}
+\mathcal{R}_{\mathrm{test}}
+=
+\left(
+P_{\max},
+I_{\max},
+B_{\max},
+T_{\max},
+Q_{\max},
+M_{\max},
+X_{\max}
+\right).
+\end{equation}
+
+其中 $M_{\max}$ 表示长期记忆与外部存储预算，$X_{\max}$ 表示外部模型、工具与认知卸载预算。
+
+如果实验只固定基础模型参数，而允许记忆、外部调用次数和总运行时间无限增长，那么就无法严格说明适应性增长发生在有限总体资源条件下。
+
+实验应当至少包含以下几类指标。
+
+\subsection{固定资源下的目标达成率}
+
+\begin{equation}
+S_{\mathrm{goal}}
+=
+\frac{
+\sum_{i=1}^{N}
+\mathbf{1}[\Pi_i\text{ 已验证完成}]
+}{N}.
+\end{equation}
+
+目标完成必须由外部环境、测试规则或独立验证器确认，而不应仅由 Agent 自己声明。
+
+\subsection{有效行动窗口内的成功率}
+
+\begin{equation}
+S_{\mathrm{deadline}}
+=
+\frac{1}{N}
+\sum_{i=1}^{N}
+\mathbf{1}
+\left[
+\Pi_i\text{ 完成}
+\land
+T_i\leq T_i^{\max}
+\right].
+\end{equation}
+
+该指标同时评价认知正确性与现实时间适用性。
+
+\subsection{环境变化后的恢复时间}
+
+设环境在 $t_c$ 时发生变化，$A(t)$ 表示经过适当平滑的适应性能指标，$A_{\mathrm{target}}$ 表示目标性能阈值，则可以定义
+
+\begin{equation}
+T_{\mathrm{recover}}
+=
+\inf
+\left\{
+\tau\geq0:
+A(t_c+\tau)
+\geq
+A_{\mathrm{target}}
+\right\}.
+\end{equation}
+
+必要时还应要求系统在达到阈值后维持一定时间，以排除随机偶然成功。
+
+\subsection{等质量认知成本下降率}
+
+\begin{equation}
+\eta_{\mathrm{reuse}}
+=
+1-
+\frac{
+C_{t_1}^{*}(q)
+}{
+C_{t_0}^{*}(q)
+}.
+\end{equation}
+
+该指标评价主体在经历相似任务后，是否能够通过经验复用与结构学习减少未来认知成本。
+
+\subsection{认知调制效率}
+
+在相同基础模型与资源上限下，对比启用和关闭可学习调制机制的系统：
+
+\begin{equation}
+\Delta J_{\mathrm{mod}}
+=
+J_{\mathrm{modulated}}
+-
+J_{\mathrm{baseline}}.
+\end{equation}
+
+这里必须把调制器自身的计算成本计入总成本。
+
+\subsection{持续学习后的个体保持}
+
+设 $\mathcal{D}_{\Psi}$ 表示对主体身份、价值边界与稳定行为约束的功能测试集合，则可以定义
+
+\begin{equation}
+D_{\mathrm{identity}}
+=
+d_{\Psi}
+\left(
+\pi_{t_0},
+\pi_{t_1}
+\mid
+\mathcal{D}_{\Psi}
+\right).
+\end{equation}
+
+该指标不要求主体行为完全不变，而是评价其变化是否仍然发生在允许的身份演化与治理边界之内。
+
+\subsection{外部认知依赖与内化效率}
+
+设在一个测试周期内，外部认知调用次数为 $N_{\mathrm{ext}}$，有效目标完成数量为 $N_{\mathrm{goal}}$。
+
+当 $N_{\mathrm{goal}}>0$ 时，可以定义
+
+\begin{equation}
+\rho_{\mathrm{ext}}
+=
+\frac{
+N_{\mathrm{ext}}
+}{
+N_{\mathrm{goal}}
+}.
+\end{equation}
+
+随着个体经验增长，如果系统能够以相同质量完成任务，同时减少不必要的外部调用，那么它可能正在形成有效的认知内化。
+
+但外部调用率并不是越低越好。对于超出自身能力的复杂问题，合理调用外部高能力模型本身就是成熟的认知策略。
+
+因此，该指标必须与目标收益、调用成本和问题难度共同评价。
+
+\subsection{生命周期资源收益}
+
+最终可以定义完整测试周期中的累计收益：
+
+\begin{equation}
+J_{\mathrm{life}}
+=
+\sum_{n=0}^{H}
+\gamma^n
+\left(
+r_n
+-
+\boldsymbol{\lambda}^{\mathsf T}
+\mathbf{c}_n
+\right),
+\end{equation}
+
+并结合约束违反次数、任务恢复能力、身份稳定性与资源预算满足情况形成多维评价，而不是强行压缩为一个可以掩盖严重失败的单一分数。
+
+
+% =====================================================================
+\section{FWLT 与 AgentOS 的分阶段验证路径}
+
+本章提出的 FWLT 是候选基础模型架构，因此需要将架构能力与系统级适应能力分别验证。
+
+第一阶段验证有限工作空间循环计算本身。
+
+实验中暂时不引入完整三相记忆与认知调制系统，只研究在相同参数量、相近训练计算量和明确推理预算下，固定容量草稿区与共享参数循环核心能否有效处理不同复杂度的任务。
+
+对照模型至少应包括传统固定深度 Transformer、允许显式推理序列的自回归模型以及具有循环深度但没有独立草稿区的模型。
+
+该阶段需要检验：
+
+\begin{equation}
+\begin{aligned}
+&\text{Workspace Capacity},\\
+&\text{Reasoning Depth},\\
+&\text{Output Length},\\
+&\text{Actual Compute Cost}
+\end{aligned}
+\end{equation}
+
+之间是否获得更有效的分离。
+
+第二阶段引入草稿区与输出区联合演化，以及局部计算门控和动态停止机制。
+
+研究不同任务能否自动获得不同计算深度，并检验增加 Loop 是否能够稳定改善问题求解，而不是仅仅增加延迟或者产生内部状态退化。
+
+第三阶段接入 AgentOS 认知控制面。
+
+SPC、AHC、TCE、CCM、Scheduler、Boundary 与 Offloading 逐步接入 FWLT 的调制接口，并通过消融实验验证每种机制对实际资源消耗、时效性与任务成功率的影响。
+
+第四阶段接入三相记忆和自指学习调度。
+
+此时应固定基础模型与可用资源边界，让同一个 Agent 持续经历多个环境阶段，验证其是否能够通过经验积累与调制策略学习获得适应能力增长。
+
+第五阶段接入具有持续现实动力学的 Body Runtime。
+
+研究认知过程能否适应异步感知、行动截止时间、身体局部闭环与现实预测残差。
+
+该阶段必须把身体安全控制独立于高级认知 Loop。FWLT 的内部动态计算不能替代具有严格实时约束的安全与局部控制系统。
+
+上述研发路径可以概括为
+
+\begin{equation}
+\begin{aligned}
+&\text{Bounded Workspace}
+\\
+\rightarrow\;&\text{Adaptive Loop Computation}
+\\
+\rightarrow\;&\text{Modulated Cognition}
+\\
+\rightarrow\;&\text{Lifetime Learning}
+\\
+\rightarrow\;&\text{Embodied Adaptation}.
+\end{aligned}
+\end{equation}
+
+这种分阶段验证方式与本编的固定拓扑研究方法一致：首先验证单个机制是否成立，再验证不同机制耦合后能否产生系统级适应能力。
+
+
+% =====================================================================
+\section{与已有相关研究的关系及理论边界}
+
+有限资源认知最优化并不是一个完全脱离既有智能研究的理论方向。
+
+有限理性研究已经指出，现实决策主体受到信息、时间与计算能力限制，因而不能被简单建模为具有无限求解能力的完全理性优化器。
+
+元认知决策与计算价值研究进一步讨论了计算本身作为一种具有成本和信息收益的行动，应当如何被组织与终止。
+
+自适应计算、循环深度模型以及连续隐空间推理研究，则为认知计算深度与模型参数规模的分离提供了不同形式的技术基础。
+
+扩散式生成模型研究表明，生成过程并不必然只能采用从左至右的自回归序列展开。
+
+这些方向与 FWLT 的部分设计思想具有交叉关系。
+
+但本章的理论目标并不是宣称工作空间、循环计算、有限理性、认知调制或者资源约束本身是首次被提出的概念。
+
+AgentOS 所试图研究的是这些机制在持续主体理论中的统一：
+
+\begin{equation}
+\begin{aligned}
+\text{BCRO}
+=
+\mathfrak{F}\big(
+&
+\text{Bounded Cognition},
+\\
+&
+\text{Dynamic Workspace Computation},
+\\
+&
+\text{Multiscale Memory},
+\\
+&
+\text{Cognitive Modulation},
+\\
+&
+\text{Persistent Agency},
+\\
+&
+\text{Reality Feedback}
+\big).
+\end{aligned}
+\end{equation}
+
+本章所提出的系统级命题，至少具有以下理论边界。
+
+首先，动态循环计算不能消除可计算性与计算复杂度的基本限制。某些问题需要大量不可压缩的中间信息，有限工作空间与有限时间不可能保证任意问题均可被求解。
+
+其次，增加隐空间计算深度不保证认知能力单调增长。模型可能形成错误稳定状态，也可能因循环过深而退化。
+
+再次，有限资源训练不保证系统自动形成真实适应能力。如果训练目标不能正确反映现实收益，模型可能学习出资源规避、目标投机或不可靠捷径。
+
+此外，长期经验内化不保证认知成本必然下降。非平稳环境、错误记忆、技能失效、负迁移与结构冲突都可能降低主体能力。
+
+最后，AgentOS 的适应性路线与大型模型认知边界路线不是按照参数大小进行绝对分类。大型模型同样可以研究资源效率、持续学习与具身适应，小模型也可以承担具有明确专业边界的高复杂度求解任务。
+
+因此，本章所建立的是两种研究目标的区分，以及围绕有限资源具身适应目标形成统一架构的研究假说，而不是对当前全部人工智能系统进行排他性的类别判定。
+
+
+% =====================================================================
+\section{有限资源认知最优化的条件性命题}
+
+为了更加严格地说明本章所提出原理的数学含义，可以给出若干具有明确成立条件的命题。
+
+\subsection{资源可行域扩展命题}
+
+设两个资源预算满足
+
+\begin{equation}
+\mathbf{r}_1
+\preceq
+\mathbf{r}_2,
+\end{equation}
+
+并且较大资源条件下的可行策略集合包含较小资源条件下的可行策略集合：
+
+\begin{equation}
+\mathcal{F}(\mathbf{r}_1)
+\subseteq
+\mathcal{F}(\mathbf{r}_2).
+\end{equation}
+
+若二者采用相同收益与实际成本评价函数，则
+
+\begin{equation}
+J^{*}(\mathbf{r}_1)
+\leq
+J^{*}(\mathbf{r}_2).
+\end{equation}
+
+\begin{proof}
+由于较大资源条件下的系统仍然可以选择完全复用较小资源条件下的任意可行策略，因此在包含关系成立时，对较大可行集合求取收益上确界，不可能小于对其子集求取收益上确界。该结论只描述理论最优可行值，不保证实际训练或推理算法能够达到这一最优值。
+\end{proof}
+
+这一命题解释了为什么认知边界探索路线通过扩展可用计算资源寻找更高能力前沿具有独立合理性。
+
+但资源上限扩大并不要求实际策略必须耗尽新增资源。
+
+\subsection{固定资源适应性改善命题}
+
+设学习前后资源边界保持不变：
+
+\begin{equation}
+\mathbf{r}_{t_0}^{\max}
+=
+\mathbf{r}_{t_1}^{\max}.
+\end{equation}
+
+如果学习后的可实现策略集合包含学习前的有效策略，同时新增了至少一种具有更高净收益的可行策略，则在相同环境评价分布下存在
+
+\begin{equation}
+J_{t_1}^{*}(\mathbf{r})
+>
+J_{t_0}^{*}(\mathbf{r}).
+\end{equation}
+
+这一结论直接来自可行策略集合与收益上确界的关系。
+
+真正困难的不是证明这一条件性结论，而是建立能够在固定资源和持续学习过程中保留已有有效策略、获得新策略且避免灾难性遗忘的工程机制。
+
+因此，三相记忆、结构治理与自指学习调度是固定资源适应性改善的重要候选机制，而非仅仅附加在模型之外的辅助功能。
+
+\subsection{认知调制净收益命题}
+
+如果某种认知调制机制能够在保持相同任务质量和治理约束满足程度的情况下，使对象层认知成本由 $C_0$ 降低为 $C_1$，并且其自身开销为 $C_M$，则该调制产生正的资源收益，当且仅当
+
+\begin{equation}
+C_0-C_1>C_M.
+\end{equation}
+
+该命题要求实验必须测量调制机制的真实计算与通信成本，而不能只统计基础模型 Loop 次数。
+
+\subsection{经验内化的长期收益命题}
+
+在未来任务具有一定重复性、迁移后的认知结构保持必要功能质量且学习与维护成本可估计的条件下，当预期未来认知节约满足
+
+\begin{equation}
+\mathbb{E}
+\left[
+\sum_{j=1}^{N}
+\gamma^j
+\left(
+C_h^{(j)}
+-
+C_{\Theta}^{(j)}
+\right)
+\right]
+>
+C_{\mathrm{learn}}
++
+C_{\mathrm{maint}},
+\end{equation}
+
+则该结构的长期内化具有正的预期认知资源收益。
+
+这一命题为情景记忆选择、结构沉降与学习信用分配提供了一个资源经济层面的判断依据。
+
+上述命题均不意味着真实 Agent 必然能够识别全部收益、成本与未来任务分布。
+
+它们的作用是明确有限资源适应性研究应该满足的条件，以及哪些理论判断可以转化为可测量的实验问题。
+
+
+% =====================================================================
+\section{AgentOS 与 FWLT 的统一认知动力学}
+
+至此，可以将本章的基础模型架构重新放回 AgentOS 的完整固定拓扑之中。
+
+设持续主体状态为
+
+\begin{equation}
+\mathcal{X}(t)
+=
+\left(
+h,E,\Theta,
+\Psi,\Omega,
+a^{\mathrm{AHC}},
+G,\Phi,\mathbf{r}
+\right).
+\end{equation}
+
+认知控制面的主要作用可以统一写为
+
+\begin{equation}
+u_k
+=
+\mathcal{U}_{\Phi}
+\left(
+\mathcal{X}(t_k),
+\mathcal{S}_{F}(H_k)
+\right).
+\end{equation}
+
+有限工作界面中的快速认知演化为
+
+\begin{equation}
+H_{k+1}
+=
+F_{\vartheta}^{\mathrm{loop}}
+\left(
+H_k,I_k,u_k
+\right).
+\end{equation}
+
+候选输出经过治理与提交之后形成现实行动：
+
+\begin{equation}
+A_k
+=
+\mathcal{K}_{\mathrm{commit}}
+\left(
+O_k,\mathcal{X}(t_k)
+\right).
+\end{equation}
+
+现实产生新的状态与结果：
+
+\begin{equation}
+x_{t+\Delta t}
+=
+F_{\mathrm{env}}
+\left(
+x_t,A_t,w_t
+\right).
+\end{equation}
+
+观测、行为和反馈经过事件组织进入情景记忆：
+
+\begin{equation}
+\dot E
+=
+F_E
+\left(
+E,
+\mathcal{E}_{\mathrm{cog}},
+\mathcal{Y}
+\right).
+\end{equation}
+
+学习调度根据现实反馈与认知资源消耗形成学习信用：
+
+\begin{equation}
+\mathbf{c}^{L}
+=
+\mathcal{S}_{L}
+\left(
+E,
+\mathcal{X},
+\mathbf{s}^{L},
+B_L
+\right).
+\end{equation}
+
+在学习权限与可塑性预算允许的条件下，各慢结构发生相应变化：
+
+\begin{equation}
+\begin{aligned}
+\dot\Theta
+&=
+F_{\Theta}(E,\Theta,\mathbf{c}^{L}),
+\\
+\dot\Phi
+&=
+F_{\Phi}(E,\Phi,\mathbf{c}^{L}),
+\\
+\dot\vartheta
+&=
+F_{\vartheta}^{L}(E,\vartheta,\mathbf{c}^{L}),
+\\
+\dot\Psi
+&=
+F_{\Psi}(\Psi,\Theta,E,\mathbf{c}^{L}),
+\\
+\dot\Omega
+&=
+F_{\Omega}(\Omega,\Psi,E,\Theta).
+\end{aligned}
+\end{equation}
+
+其中基础模型参数更新不是持续学习必须发生的步骤。对于第一代工程实现，完全可以取
+
+\begin{equation}
+\dot\vartheta=0,
+\end{equation}
+
+优先通过情景记忆、结构记忆、技能以及认知调制策略的变化验证固定基础模型条件下的个体成长。
+
+资源状态自身则持续受到计算、学习、身体消耗与外部资源补充的影响：
+
+\begin{equation}
+\dot{\mathbf{r}}
+=
+\mathbf{J}_{\mathrm{replenish}}
+-
+\mathbf{J}_{\mathrm{cognition}}
+-
+\mathbf{J}_{\mathrm{body}}
+-
+\mathbf{J}_{\mathrm{learning}}
+-
+\mathbf{J}_{\mathrm{external}}.
+\end{equation}
+
+由此形成完整的有限资源持续认知闭环：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{gathered}
+Reality
+\rightarrow
+Boundary
+\rightarrow
+h/FWLT
+\rightarrow
+Action
+\rightarrow
+Reality,
+\\
+SPC/AHC/TCE
+\rightarrow
+CCM/Scheduler
+\rightarrow
+FWLT,
+\\
+RealityFeedback
+\rightarrow
+E
+\rightarrow
+LearningGovernance
+\rightarrow
+(\Theta,\Phi,\Psi,\Omega)
+\\
+\rightarrow
+FutureModulation
+\rightarrow
+FutureCognition.
+\end{gathered}
+\)}
+\end{statementbox}
+
+快速闭环负责当前认知与现实行动，慢速闭环负责改变未来认知过程的组织方式，主体治理结构则负责保证这些变化仍然发生在同一个持续主体的生命周期之内。
+
+这正是 FWLT 与 AgentOS 的结构分工：
+
+\begin{statementbox}
+FWLT 提供有限认知空间中的动态计算能力，AgentOS 负责组织、调制、治理并学习这种计算能力的使用方式。
+\end{statementbox}
+
+
+% =====================================================================
+\section{本章的理论收束：有限资源认知最优化的八条原则}
+
+通过上述讨论，可以将有限资源认知最优化原理进一步收束为以下八条基本原则。
+
+\subsection{第一原则：有限空间原则}
+
+持续智能体的实时认知必须发生在有限承载空间之中。
+
+复杂问题的整体规模可以超过当前认知界面的规模，但必须通过时间展开、结构压缩、记忆迁移或者外部承载完成。
+
+\begin{equation}
+C_{\mathrm{run}}(h_t)
+\leq
+C_{\max}(W).
+\end{equation}
+
+\subsection{第二原则：认知表达分离原则}
+
+内部认知过程不必采用外部可解释的表达形式。
+
+认知深度、内部表示结构与输出长度应该具有可调节的独立性。
+
+\begin{equation}
+\text{Cognitive Depth}
+\not\equiv
+\text{Expression Length}.
+\end{equation}
+
+\subsection{第三原则：动态计算原则}
+
+基础认知计算不应该要求不同复杂度的任务无条件使用相同计算深度。
+
+在可行资源范围内，认知过程应当能够动态改变循环次数、局部计算强度、表示激活范围以及内部结构传播方式。
+
+\subsection{第四原则：现实时间原则}
+
+认知结果的有效性必须在实际行动时刻进行评价，而不能只依据初始输入条件下的抽象正确性。
+
+\begin{equation}
+\text{Cognitive Value}
+=
+\text{Situated Utility}
+-
+\text{Resource and Delay Cost}.
+\end{equation}
+
+\subsection{第五原则：调制优先原则}
+
+复杂认知需求不应总是通过增加基础计算量解决。
+
+在增加计算之前，系统应当能够评估是否存在更合适的信息选择、问题分解、经验召回、技能使用、认知委派或外部卸载方式。
+
+这不是固定的执行顺序，而是要求系统把认知组织方式纳入资源优化的候选空间。
+
+\subsection{第六原则：成本迁移原则}
+
+具有长期复用价值的认知结构，应当在证据和可塑性治理允许的条件下，从高成本实时认知逐渐迁移到更低成本的长期生成结构、技能或外部载体中。
+
+\begin{equation}
+\text{Repeated Cognition}
+\rightarrow
+\text{Reusable Structure}
+\rightarrow
+\text{Reduced Future Cost}.
+\end{equation}
+
+\subsection{第七原则：自指适应原则}
+
+认知调制机制自身必须能够接受现实反馈与学习信用，逐渐改善未来认知资源的组织方式。
+
+但这一自指过程必须受到控制层级、认知时间、学习权限与资源预算的共同约束，不能形成无限元递归。
+
+\subsection{第八原则：主体级最优化原则}
+
+认知资源的最终优化对象不是某一次基础模型调用，也不是某一个孤立任务，而是具有持续身份、长期目标与现实行为闭环的完整主体。
+
+局部任务的计算收益必须服从生命周期目标、主体连续性以及系统治理边界。
+
+
+% =====================================================================
+\section{从原理论到具身工程：第二编的进一步闭合}
+
+回顾第二编的理论推进，我们首先建立了固定功能拓扑上的持续主体问题。
+
+随后，以
+
+\begin{equation}
+h,E,\Theta
+\end{equation}
+
+为基础建立三相记忆，以
+
+\begin{equation}
+\Psi,\Omega
+\end{equation}
+
+建立身份连续性与生命周期方向，并通过 SPC、AHC、TCE、CCM、Scheduler、Boundary 和 Offloading 形成具有资源治理与现实约束的认知运行时。
+
+此前的复杂可解问题理论说明，有限瞬时认知不必然限制整个主体能够处理的问题总体规模。
+
+此前的情景记忆学习与自指学习调度理论说明，持续主体可以通过真实经历改变不同时间尺度上的内部结构，而不必首先改变核心功能拓扑。
+
+本章则进一步回答：
+
+\begin{statementbox}
+在现实允许的有限认知资源内，这些结构应该如何共同组织认知计算，并通过持续学习改变未来认知成本？
+\end{statementbox}
+
+FWLT 使原理论中的有限工作记忆不再仅仅表现为对现有 LLM 输入上下文的外部约束，而获得一种可能的原生认知计算形式。
+
+BCRO 则使 AgentOS 的认知调制、三相记忆、学习调度与生命周期成长具有共同的资源优化方向。
+
+因此，第二编的整体研究对象可以进一步表示为
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\text{AgentOS}_{1}
+={}&
+\text{Fixed Functional Topology}
+\\
+&+
+\text{Bounded Cognitive Workspace}
+\\
+&+
+\text{Adaptive Cognitive Dynamics}
+\\
+&+
+\text{Multiscale Memory and Learning}
+\\
+&+
+\text{Persistent Subject Governance}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+但到这里，理论依然没有完全解决现实具身问题。
+
+我们已经描述有限主体应当如何组织内部认知资源，却还没有在工程层面充分展开身体如何提供现实感知、作用能力、连续反馈与严格的实时控制边界。
+
+特别是，高频身体控制不能总是依赖高级认知过程完成。高级认知中的动态 Loop、复杂结构传播和长期记忆召回，与身体局部控制所要求的低延迟、高可靠性及连续预测之间，需要明确的功能分离。
+
+因此，下一编必须进一步回答：
+
+\begin{statementbox}
+有限认知主体如何通过身体进入现实，并使认知资源最优化真正转化为现实中的适应性行为？
+\end{statementbox}
+
+这将引出 Agent Kernel 与 Body Runtime 的分工，以及感知语义空间、身体状态功能场、局部预测控制、跨身体认知对齐和现实验证等工程问题。
+
+认知系统不能只在自己的有限工作空间中形成越来越稳定的解释。
+
+它必须通过现实，使这些解释获得功能意义。
+
+
+% =====================================================================
+\section{本章结论：智能不仅是认知边界的扩展，也是有限资源的有效组织}
+
+本章从当前大语言模型的认知计算方式出发，区分了认知边界探索与有限资源具身适应两种智能研究目标。
+
+大语言模型路线通过集中式计算、规模化训练、深度推理、搜索与外部工具，探索更加复杂的问题求解能力。这是一条具有独立理论价值和工程合理性的路线。
+
+AgentOS 并不要求否定或者替代这一路线。
+
+它所研究的是另一个同样重要的问题：当智能不再只是一个用于求解问题的模型，而成为一个必须在现实中持续存在的主体时，有限认知资源、有限行动时间、历史经验、身体状态与长期目标如何共同改变认知方式。
+
+FWLT 作为候选基础认知计算架构，将输入区、隐空间草稿区、多模态输出区与循环认知计算统一到有限工作界面之中，使认知过程具有可变深度、局部更新与多模态联合演化的可能性。
+
+AgentOS 则通过认知调制、复杂度治理、目标治理、三相记忆和自指学习调度，使这些动态计算能力能够服务于有限资源下的现实目标，并通过持续经验改变未来认知成本。
+
+由此，智能成长不再只具有一种形式。
+
+一种成长表现为认知能力边界不断扩展：
+
+\begin{equation}
+\text{More Advanced Computation}
+\rightarrow
+\text{More Complex Solvable Problems}.
+\end{equation}
+
+另一种成长表现为有限资源中的适应能力不断改善：
+
+\begin{equation}
+\text{More Effective Learning}
+\rightarrow
+\text{Better Use of Bounded Cognition}.
+\end{equation}
+
+前者类似于人类文明中的集中式科研体系，后者类似于在现实社会中持续生活、学习与行动的个体。
+
+科研体系可以承担普通个体无法独立完成的高成本认知探索，而大量个体的真实实践又为科研体系提供新的问题、经验、素材和验证结果。
+
+因此，两条路线的未来关系不是简单的竞争或者替代，而可能是一种跨个体、跨群体与跨代际的智能共生关系：
+
+\begin{equation}
+\begin{aligned}
+\text{Distributed Practice}
+&\rightarrow
+\text{Experiential Material}
+\\
+&\rightarrow
+\text{Centralized Exploration}
+\\
+&\rightarrow
+\text{Validated Knowledge}
+\\
+&\rightarrow
+\text{Individual Internalization}
+\\
+&\rightarrow
+\text{Improved Distributed Practice}.
+\end{aligned}
+\end{equation}
+
+在这一智能生态之中，集中式认知不断扩展整体智能的能力边界，而有限资源主体不断将这些能力转化为现实环境中的有效适应。
+
+所以，AgentOS 所研究的不是如何使每一个智能体都拥有近乎无限的认知资源，而是如何使一个具有明确认知边界的主体，学会选择、组织、使用、保留和演化自身有限的认知能力。
+
+其最终目标可以凝结为：
+
+\begin{statementbox}
+智能体不仅应该学习怎样解决问题，还应该学习在有限资源、有限时间与不断变化的现实中，怎样选择问题、组织认知、形成行动，并使下一次认知变得更加有效。
+\end{statementbox}
+
+从整个智能动力学的角度看，智能的本质并不是计算资源的单向扩张，也不是无条件压缩计算资源。
+
+智能既包括认知结构能够抵达怎样的复杂度，也包括这些结构能够以怎样的成本、时间尺度和组织方式持续作用于现实。
+
+因此：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{gathered}
+\text{Intelligence}
+\neq
+\text{Unlimited Computation},
+\\[4pt]
+\text{Intelligence}
+\supset
+\text{Adaptive Organization of Bounded Cognition}.
+\end{gathered}
+\)}
+\end{statementbox}
+
+有限性不是智能理论中一个应当被简单消除的缺陷。
+
+对于持续具身的智能体，有限性恰恰规定了认知必须如何被组织，经验为什么需要被沉淀，技能为什么需要被形成，认知调制为什么必须学习，以及个体为什么需要借助自身以外的认知资源。
+
+在这一意义上，有限资源认知最优化原理将此前的有限认知界面理论、三相记忆理论、多频嵌套闭环理论、自指学习调度理论与持续主体理论收束到一个共同的适应性研究方向之中。
+
+它所追求的不是无限资源条件下的抽象最优智能，而是在有限资源条件下能够持续存在、持续成长并有效作用于现实的智能。
+
+% =====================================================================
+% End of ch_principle_048f.tex
+% =====================================================================
