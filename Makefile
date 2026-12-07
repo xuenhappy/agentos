@@ -7,19 +7,22 @@ PDF := $(BUILD_DIR)/$(MAIN).pdf
 RELEASE_PDF := 智能动力学与AgentOS.pdf
 TEX_SOURCES := $(MAIN).tex includes.tex preface.tex appendices.tex references.tex $(wildcard chapters/*.tex)
 IMAGE_SOURCES := $(shell find images -type f 2>/dev/null)
+COMPILE = $(ENGINE) -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD_DIR) $(MAIN).tex
 
 .PHONY: all pdf quick release check clean distclean
+.DELETE_ON_ERROR:
 
 all: pdf release
 
 pdf: $(PDF)
 
 $(PDF): $(TEX_SOURCES) $(IMAGE_SOURCES) | $(BUILD_DIR)
-	$(ENGINE) -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD_DIR) $(MAIN).tex
-	$(ENGINE) -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD_DIR) $(MAIN).tex
+	$(COMPILE)
+	$(COMPILE)
+	@if grep -Eq 'Rerun to get (cross-references|outlines) right' $(BUILD_DIR)/$(MAIN).log; then $(COMPILE); fi
 
 quick: | $(BUILD_DIR)
-	$(ENGINE) -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD_DIR) $(MAIN).tex
+	$(COMPILE)
 
 release: $(PDF)
 	cp $(PDF) $(RELEASE_PDF)

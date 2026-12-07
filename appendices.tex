@@ -631,7 +631,7 @@ SafetyAuthority\neq SubjectAuthority.
 三相记忆并不是三块彼此独立的数据存储，而是 State、Trajectory 和 Generator 三种结构状态之间的持续相互转换。因此真正的工程难点不是“在哪里存”，而是“什么在何种条件下发生相变”。本附录将此前讨论的 $h\leftrightarrow E\leftrightarrow\Theta$ 六向关系统一为事件选择、轨迹形成、结构抽象、结构重解释、激活和快速修正六类算法，并明确 $\Psi$ 与 $\Omega$ 对转换门槛的慢调制作用。
 \end{chapterlead}
 
-\section{$h\rightarrow E$ 与 $E\rightarrow h$：当前状态和经历轨迹之间的转换}
+\section{\texorpdfstring{$h\rightarrow E$}{h → E} 与 \texorpdfstring{$E\rightarrow h$}{E → h}：当前状态和经历轨迹之间的转换}
 
 $h\rightarrow E$ 不是把每一次上下文完整写日志。如果所有瞬时状态均进入 E，则 E 会迅速变成不可使用的历史数据仓库。一个经历片段 $e_k$ 的写入概率应取决于新颖性、目标关联、结果、价值影响、预测残差、自我相关性和置信度：
 \[
@@ -672,7 +672,7 @@ Score(E_i|h_t)
 \]
 被召回的也不应是完整经历，而是能够进入有限 h 的结构化摘要，并保留必要指针以允许逐步展开。
 
-\section{$E\rightarrow\Theta$ 与 $\Theta\rightarrow E$：经验结构化与历史重解释}
+\section{\texorpdfstring{$E\rightarrow\Theta$}{E → Θ} 与 \texorpdfstring{$\Theta\rightarrow E$}{Θ → E}：经验结构化与历史重解释}
 
 $E\rightarrow\Theta$ 是真正长期学习发生的重要位置。重复出现的轨迹模式、跨情境稳定关系、可预测因果结构以及高价值技能片段应逐渐从经历中抽象出来。可以定义候选结构 $C$ 的支持度：
 \[
@@ -699,7 +699,7 @@ E_i=(RawEvidence_i,Interpretation_i).
 \]
 $\Theta$ 可以更新 Interpretation，但不能篡改 RawEvidence。这个区分是防止长期自我叙事改写历史事实的重要安全结构。
 
-\section{$\Theta\rightarrow h$ 与 $h\rightarrow\Theta$：结构激活与快速结构修正}
+\section{\texorpdfstring{$\Theta\rightarrow h$}{Θ → h} 与 \texorpdfstring{$h\rightarrow\Theta$}{h → Θ}：结构激活与快速结构修正}
 
 $\Theta\rightarrow h$ 是长期结构重新进入当前认知的过程。大量 $\Theta$ 不可能整体展开，因此实际激活应理解为
 \[
@@ -732,7 +732,7 @@ h\rightarrow E\rightarrow\Theta
 \]
 为主，因为这可以降低偶然噪声直接污染长期结构的风险。直接 $h\rightarrow\Theta$ 应当是例外通路而不是默认通路。
 
-\section{$\Psi$ 与 $\Omega$ 对记忆转换的慢调制}
+\section{\texorpdfstring{$\Psi$}{Ψ} 与 \texorpdfstring{$\Omega$}{Ω} 对记忆转换的慢调制}
 
 $\Psi$ 和 $\Omega$ 不应取代记忆转换算法，而应改变其门控函数。对于同一个事件，不同 Agent 之所以形成不同长期记忆，是因为 SelfRelevance、ValueAlignment 和 DevelopmentalRelevance 不同。
 

@@ -77,7 +77,7 @@ nc.
 \end{statementbox}
 一个越来越成熟的 Agent，应当以更少的当前显式认知承担越来越大的有效能力空间。
 
-\section{$h\rightarrow E$：把当前认知转化为可恢复经历}
+\section{\texorpdfstring{$h\rightarrow E$}{h → E}：把当前认知转化为可恢复经历}
 
 最基本的卸载并不发生在智能体内外边界之间，而发生在“当前显式认知”与“已经发生的经历”之间。一个任务结束后，如果所有过程细节仍然保留在 $h(t)$ 中，工作记忆很快就会被过去占满。因此，$h\rightarrow E$ 是持续智能中最早、最基本的认知卸载路径之一。
 
@@ -162,7 +162,7 @@ E_k
 
 所以 $h\rightarrow E$ 的实质不是“把过去保存起来”，而是让当前认知能够\textbf{有秩序地退出当前工作区，又保持未来重新进入的可能性}。这正是 Offloading 和遗忘之间的第一条分界线。
 
-\section{$h\rightarrow Skill$：从显式思考到稳定能力}
+\section{\texorpdfstring{$h\rightarrow Skill$}{h → Skill}：从显式思考到稳定能力}
 
 与 $h\rightarrow E$ 不同，Skill 卸载处理的不是一次经历，而是\textbf{重复出现的结构关系和行动过程}。如果一个 Agent 第一次执行任务时需要在 $h(t)$ 中显式维持目标、步骤、约束、异常条件和动作顺序，那么这种高负载是合理的；但如果相同结构已经成功重复数百次，而系统每一次仍然从头显式推理，那么它并没有形成真正意义上的技能。
 
@@ -246,7 +246,7 @@ UnexpectedResidualEscalates.
 
 认知卸载因此不仅减少当前负载，还改变了“谁负责闭环”的结构。显式认知逐渐从执行者转变为编排者、监督者和异常处理者。这也是为什么真正成熟的智能往往“看起来思考更少”：不是它知道得更少，而是越来越多历史认知已经变成无需持续显式维持的稳定能力。
 
-\section{$h\rightarrow File$：把结构从认知时间转化为空间持久化}
+\section{\texorpdfstring{$h\rightarrow File$}{h → File}：把结构从认知时间转化为空间持久化}
 
 文件是最经典、也是最容易被低估的一类外部认知承载体。对于长期 Agent 而言，File 并不仅是数据附件，而是把需要长期保持但不值得持续占据工作记忆的 Agent-CSO，转化为具有稳定地址、可检查内容和可重复读取能力的外部结构。
 
@@ -337,7 +337,7 @@ P(\mathrm{Recover}(C)\mid \tilde C)
 
 因此 File Offloading 的核心并不是“把内容写出去”，而是建立一种\textbf{低认知驻留成本、高恢复确定性的结构契约}。如果文件大量增加却失去索引，Agent 会形成一种新的外部认知失序：知识没有丢失，但主体不知道自己拥有什么。这个问题说明，Offloading 从来不是单向写出过程，而必须同时设计未来重新进入工作记忆的入口。
 
-\section{$h\rightarrow Database$：从孤立记录到可查询外部认知空间}
+\section{\texorpdfstring{$h\rightarrow Database$}{h → Database}：从孤立记录到可查询外部认知空间}
 
 当外部结构规模进一步增长，单个文件的静态存储方式开始暴露局限。文件擅长保存一个相对自洽的长结构，而 Database 的价值在于让大量结构形成\textbf{可查询、可聚合、可更新和可关系化的外部认知空间}。因此，$h\rightarrow DB$ 并不只是换一种存储格式，而是认知承载方式发生了重要改变：当前认知不再需要知道所有具体内容，只需要知道如何提出一个足够好的查询。
 
@@ -414,7 +414,7 @@ Value
 
 由此可见，数据库卸载使 Agent 的记忆从“内部内容拥有”进一步发展成了\textbf{对外部结构空间的可控访问能力}。这种能力是未来大规模 Agent 认知扩展的必要条件，因为真正长期运行的主体所能接触的世界规模必然远远超过其任何一次显式认知窗口。
 
-\section{$h\rightarrow Program$：把推理过程固化为可重复执行的结构}
+\section{\texorpdfstring{$h\rightarrow Program$}{h → Program}：把推理过程固化为可重复执行的结构}
 
 程序化卸载比文件和数据库更进一步，因为被卸载的不再只是“内容”，而是\textbf{过程本身}。当 Agent 发现某类问题需要反复执行相同或高度相似的变换时，如果每次都依赖 $h(t)$ 重新生成中间步骤，就会不断支付重复认知成本。Program Offloading 的意义，是把过去需要在线推理完成的过程转化为一个稳定、可执行、可测试和可复用的外部计算结构。
 
@@ -497,7 +497,7 @@ EnvironmentShift
 
 因此程序化卸载并不是把“思维交给代码”以后主体就退出，而是把主体从\textbf{过程细节执行者}转变为\textbf{结构选择者、契约监督者和结果验证者}。这种责任重新分配对于 AgentOS 至关重要：长期智能的扩展不可能靠一个中心推理器承担所有历史技能，必须不断把稳定变换转化成更低成本、更确定的执行结构。
 
-\section{$h\rightarrow Tool$：把能力扩展到智能体边界之外}
+\section{\texorpdfstring{$h\rightarrow Tool$}{h → Tool}：把能力扩展到智能体边界之外}
 
 Tool Offloading 与 Program Offloading 有关联，但理论上应当区分。程序强调的是把确定性的计算过程外化，而工具更广泛地表示一种\textbf{具有独立能力边界、输入输出契约和现实作用能力的可调用结构}。计算器是工具，搜索系统是工具，代码执行环境是工具，浏览器是工具，机器人末端执行器也可以在一定层级上成为工具接口。
 
@@ -586,7 +586,7 @@ AccessibleExternalCapability.
 \end{statementbox}
 但“可访问”必须伴随控制、验证和边界治理，否则工具越多，系统反而可能因为接口选择、错误传播和依赖关系而增加新的认知负担。
 
-\section{$h\rightarrow Environment$：环境作为可写的外部记忆与控制结构}
+\section{\texorpdfstring{$h\rightarrow Environment$}{h → Environment}：环境作为可写的外部记忆与控制结构}
 
 Environment Offloading 是认知卸载理论中最容易突破传统“记忆”概念的一种形式。我们通常认为记忆存在于大脑、模型、数据库或文件中，但对于一个具身智能体，\textbf{现实环境本身也可以承担认知结构}。当 Agent 改变物体位置、设置标记、调整空间结构、建立固定路线、修改数字桌面布局或者改变软件环境配置时，它实际上正在改变未来感知和行动所面对的问题结构。
 
@@ -657,7 +657,7 @@ P_{\mathrm{persist}}(C_U,\Delta t).
 \end{equation}
 当环境具有高变化率时，该概率下降，Agent 就必须提高重新观测频率。因此成熟的环境卸载本质上是一种\textbf{可写现实与可验证认知之间的动态协议}，而不是把世界当作无限可靠的外部硬盘。
 
-\section{$h\rightarrow OtherAgent$：社会性认知卸载}
+\section{\texorpdfstring{$h\rightarrow OtherAgent$}{h → OtherAgent}：社会性认知卸载}
 
 当智能体进入社会环境以后，最复杂的外部承载体不是文件、数据库或程序，而是\textbf{其他具有自身目标、记忆、能力和边界的智能体}。把任务的一部分交给另一个 Agent，可以显著降低当前工作记忆负载，并扩展能力空间；但这种卸载不能被理解为普通函数调用，因为被调用对象本身拥有独立状态和自主动力学。
 

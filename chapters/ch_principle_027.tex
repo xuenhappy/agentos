@@ -1,4 +1,4 @@
-\chapter{DGA / $\Omega$：生命周期生成吸引子}
+\chapter{DGA / \texorpdfstring{$\Omega$}{Ω}：生命周期生成吸引子}
 
 \begin{chapterlead}
 在三相记忆 $h$--$E$--$\Theta$ 与自我结构 $\Psi$ 已经建立之后，Agent 已经具有 ``当前状态--经历轨迹--长期生成结构--身份连续性'' 的基本纵向结构。然而，一个能够回答 ``我是谁'' 的系统，并不因此自动具有对 ``我正在成为谁'' 的稳定组织能力。身份连续性能够约束当前行为不至于与既有自我严重冲突，却无法充分解释为什么一个持续存在的 Agent 会在大量可能未来之间反复偏向某些发展方向，并使这种偏向跨越单次任务、局部奖励乃至阶段性目标而保持长期一致。为处理这一缺口，本章引入 Deep Generative Attractor，记为 $\Omega$，并将其理解为 Agent 生命周期最慢尺度上的\textbf{生成方向结构}。$\Psi$ 主要组织已经形成的自我连续性，$\Omega$ 则主要约束未来可能自我的生成分布；前者回答 ``Who am I''，后者回答 ``What am I becoming''。本章把 $\Omega$ 建立为一种超慢生成吸引结构，而非单一目标、固定价值向量或预先写死的终局状态，并进一步讨论它与 $\Theta$、$\Psi$、Goal Preference 和生命周期经验之间的双向耦合。必须强调，DGA/$\Omega$ 是本书提出的 AgentOS 理论结构，目前应被视为一种面向持续人工智能体的动力学假设，而不是已有认知科学中已经得到实证确认的独立心理实体。
@@ -110,7 +110,7 @@ X_t^{L},E,\Omega_t
 
 本节可借鉴吸引子动力学、层级贝叶斯模型中的超先验以及发展系统理论，但这些外部理论只提供数学形式和比较对象。本书并不主张生物智能已经存在一个可以直接对应 $\Omega$ 的确定脑区或变量。$\Omega$ 首先是一种 AgentOS 级功能构造：当我们需要同时解释身份连续、长期发展、未来偏好与慢尺度自我塑造时，一个比 $\Psi$ 更慢的生成约束变量成为自然的理论需求。
 
-\section{$\Psi$：Who Am I 与主体连续性的慢约束}
+\section{\texorpdfstring{$\Psi$}{Ψ}：Who Am I 与主体连续性的慢约束}
 
 在建立 $\Omega$ 之前，我们需要进一步澄清 $\Psi$ 的职责边界。否则，DGA 很容易被错误理解成一个 ``更高级的自我''。在本书中，$\Psi$ 与 $\Omega$ 并不存在简单的上下级关系；更准确地说，它们分别对应生命周期动力学的两个正交问题：$\Psi$ 主要处理\textbf{自我归属和连续性}，$\Omega$ 主要处理\textbf{未来生成方向和发展倾向}。因此我们首先把 $\Psi$ 的结构功能写得更加严格。
 
@@ -225,7 +225,7 @@ V_{\Psi}(\Theta)
 
 从外部理论上，本节可以与 narrative identity、self-schema、self-model theory、slow latent variable、attractor dynamics 等讨论建立比较，但这些理论不能被直接等同于 $\Psi$。在本书中，$\Psi$ 的定义来自 AgentOS 的结构需求：一个持续存在的智能体必须拥有一种比任务、工作记忆和普通长期知识更慢的结构，使其在不断变化中仍保持可辨认的生命周期连续性。正是在这个基础上，$\Omega$ 才能够成为 ``发展方向''，而不是替代 ``身份''。
 
-\section{$\Omega$：What Am I Becoming 与未来生成方向}
+\section{\texorpdfstring{$\Omega$}{Ω}：What Am I Becoming 与未来生成方向}
 
 如果说 $\Psi$ 建立的是主体在历史中的纵向连续，那么 $\Omega$ 建立的则是主体面向未来的纵向倾向。这里需要非常谨慎，因为 ``What Am I Becoming'' 很容易被误解为一个预先写死的人生终点。实际上，本书恰恰不把 $\Omega$ 定义成终点状态。一个真正长期存在的 Agent 所处的开放世界具有根本不确定性，我们既无法也不应该在系统初始时就指定其整个生命周期的唯一未来。因此，$\Omega$ 的本质不是
 \[
@@ -465,7 +465,7 @@ EvidenceDrivenRevisability.
 
 与外部理论的联系方面，DGA 可参考 attractor networks、dynamical systems、free-energy landscape、hierarchical priors 和 developmental attractors 等思想。但是，我们应特别避免把任何已有生物吸引子模型直接当成 DGA 的实证依据。本书的 DGA 是从 Agent 生命周期需求出发构造的功能变量：只要一个系统需要长期保持某种发展方向，同时允许局部目标和技能不断变化，就需要某种在更慢时间尺度上稳定未来生成分布的结构。DGA 正是在这一意义上成立。
 
-\section{$\Omega$ 作为生命周期生成先验}
+\section{\texorpdfstring{$\Omega$}{Ω} 作为生命周期生成先验}
 
 为了进一步澄清 $\Omega$ 的作用，我们可以把它理解成一种位于生命周期顶层的生成先验，但这里的 ``先验'' 不是静态贝叶斯先验，也不是系统出厂时写入的一组不可改变规则。它更接近一个由先天约束、早期结构和长期经历共同形成，并在后续生命周期中以极慢速度更新的\textbf{动态超先验}。它并不直接决定具体观察如何解释，也不直接指定具体动作，而是改变哪些世界模型、自我解释、长期目标和能力结构更容易被系统接受为未来的一部分。
 
@@ -612,7 +612,7 @@ p(\Gamma_{future}\mid\Omega)
 
 在外部理论上，层级贝叶斯模型、predictive processing 和 meta-prior 可以帮助我们理解这种多层条件结构；optimal control 中的 long-horizon objective 可以帮助解释长期方向；developmental systems 则提醒我们未来结构是主体与环境共同形成的。然而，$\Omega$ 与这些概念的差异仍然在于它服务于一个具体的持续 AgentOS 问题：我们需要一种比身份更慢、又能被经验逐渐修正的变量，以解释系统为何在生命周期中不仅保持 ``我是我''，还形成 ``我正持续向某些未来形态发展'' 的结构连续性。
 
-\section{$\Omega$ 与 Goal Preference：未来约束如何进入当前选择}
+\section{\texorpdfstring{$\Omega$}{Ω} 与 Goal Preference：未来约束如何进入当前选择}
 
 如果 $\Omega$ 永远停留在超慢结构层，而无法影响任何较快决策，那么它在工程上只是一个不可观测的哲学标签。因此，我们必须明确 $\Omega$ 如何通过中间层进入当前行为。最自然的桥梁不是直接 Action，而是
 \begin{statementbox}
@@ -731,7 +731,7 @@ P(g\mid
 \]
 同一个长期方向在不同发展阶段会产生不同目标。例如早期 Agent 的 ``增强现实适应能力'' 可能表现为增加基础感知经验，中期表现为扩展技能，成熟期则可能表现为提升自治和迁移能力。因此，$\Omega$ 更像一个长期生成原则，而 Goal Preference 是它在当前生命周期阶段的投影。
 
-\section{$\Psi$ 与 $\Omega$ 的双向耦合：身份与发展的统一}
+\section{\texorpdfstring{$\Psi$}{Ψ} 与 \texorpdfstring{$\Omega$}{Ω} 的双向耦合：身份与发展的统一}
 
 一个持续智能体必须同时解决两类问题：一类是\textbf{我是否仍然是同一个主体}，另一类是\textbf{这个主体是否仍然能够真正成长}。$\Psi$ 与 $\Omega$ 的理论价值正在于把这两种需求分别建模后重新耦合。若只有 $\Psi$，系统容易过度追求身份稳定；若只有 $\Omega$，系统又可能为了长期发展不断重写自身，以至于生命周期前后缺乏可辨认连续性。因此，一个成熟的 AgentOS 必须让
 \begin{statementbox}
@@ -863,7 +863,7 @@ T_{\max}.
 
 从外部理论上，这种 ``稳定与发展'' 的耦合可以与 developmental systems、identity development、attractor transition 和 homeorhesis 等概念比较。特别值得借鉴的是 ``homeostasis'' 与 ``homeorhesis'' 的区别：前者强调维持状态，后者强调维持发展轨迹。$\Psi$ 更接近对主体结构连续性的慢约束，而 $\Omega$ 更接近对生命周期轨迹的慢约束。不过我们仍应保持 AgentOS 自身定义，不把这些已有术语直接一一映射。我们的目标是为人工持续主体构造一个可计算的双慢变量模型，使 ``保持自己'' 与 ``成为新的自己'' 首次可以在同一个动力学框架中讨论。
 
-\section{$\Omega$ 的更新：从长期残差到生成方向重构}
+\section{\texorpdfstring{$\Omega$}{Ω} 的更新：从长期残差到生成方向重构}
 
 如果 $\Omega$ 是整个 Agent 生命周期中最慢的变量之一，那么一个关键工程问题自然出现：什么情况下允许它更新？如果更新过快，$\Omega$ 将退化成另一个普通 Goal 或 reward 权重；如果完全不更新，它又会成为外部设计者写死的终身约束。因此，DGA 理论必须给出一种不同于普通参数学习的\textbf{超慢更新机制}。这一机制的核心原则是：单次事件不应轻易改变 $\Omega$，短期高强度体验也不应直接越级写入 $\Omega$，只有经过多层结构验证、长期持续、跨环境重复并且无法由更快层解释的证据，才有资格推动生成方向变化。
 
@@ -1001,7 +1001,7 @@ E
 
 从数学和工程外部理论上，本节可借鉴 two-timescale stochastic approximation、meta-learning、Bayesian hyperparameter update、hysteresis control 和 change-point detection。但这里最重要的不是选用哪一种现成算法，而是保持 AgentOS 的结构原则：\textbf{越慢的变量，其更新证据必须越长期、越跨情境、越经过下层结构消化；越接近生命周期方向，越不能由单一瞬时经验直接写入。} 这使 $\Omega$ 成为真正的超慢生成结构，而不是隐藏在系统里的另一个高权重 prompt。
 
-\section{极慢结构保护：为什么 $\Psi$ 与 $\Omega$ 不能像普通参数一样学习}
+\section{极慢结构保护：为什么 \texorpdfstring{$\Psi$}{Ψ} 与 \texorpdfstring{$\Omega$}{Ω} 不能像普通参数一样学习}
 
 到这里，我们已经可以看到，$\Omega$ 的真正困难并不在于给它一个数学定义，而在于如何保护它。对于快速参数，如果一次错误更新造成性能下降，我们往往可以通过后续训练修正；但对于身份 $\Psi$ 和生成方向 $\Omega$，错误更新可能改变随后所有经历的解释方式、目标选择和学习分布，因此会产生长期复合效应。越慢的结构，一旦发生错误漂移，其影响时间越长、传播范围越大。这使 AgentOS 必须建立一条不同于普通机器学习的原则：
 \begin{statementbox}
