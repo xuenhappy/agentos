@@ -24,6 +24,15 @@
 
 本章最终提出有限资源认知最优化原理（Bounded Cognitive Resource Optimization Principle，BCRO）：智能体应当在有限认知界面、有限认知变换能力、有限认知带宽与有限现实行动时间的约束下，通过持续认知演化、动态调制、记忆结构迁移与自指学习，不断改善认知资源向现实目标收益转化的效率。
 
+此外，认知时间与输出序列的解耦还将进一步改变任务本身的理论定义。
+在持续认知动力系统中，任务不再是一次计算过程固有的起止单位，
+而是对主体认知与行为轨迹在给定时间窗口、输入过程、初始状态、
+资源边界和目标条件下进行的局部功能评价。
+因此，本章进一步建立任务的时域截取与相对认知复杂度原理，
+通过资源可行域描述不同任务对于特定主体的认知需求，
+并说明持续学习如何在物理认知资源边界不变的条件下，
+改变任务的相对认知难度及其现实有效可解性。
+
 最后，本章进一步讨论集中式认知边界探索与分布式具身适应之间的双向关系。大型模型路线类似于拥有较多时间和资源的集中式科研体系，负责探索高复杂度问题、形成通用知识与突破认知边界；AgentOS 路线类似于持续存在于现实社会中的有限认知个体，负责实践、适应、经验积累与知识内化。前者为后者提供尖端问题的解决方案，后者为前者提供真实经历、失败案例、尚未解决的问题以及资源约束下的认知与行为素材。二者可以保持独立的研究目标，同时通过知识下行与经验上行形成更加完整的智能演化生态。
 
 本章并不宣称 FWLT 已经获得相对于现有语言模型的实验优势，也不把有限资源最优化理解为在任意环境中获得严格全局最优策略。我们真正试图建立的是一个面向持续主体的研究框架，使基础模型、认知调制、记忆学习、现实时间和资源约束能够在同一个智能动力学理论中得到统一。
@@ -1972,6 +1981,3197 @@ H(t+\Delta t).
 
 
 % =====================================================================
+
+\section{任务的时域截取与相对认知复杂度原理}
+\label{sec:fwlt-temporal-task-relative-complexity}
+
+前一节已经指出，对于具有持续认知动力学的主体，有限认知时间并不是整个认知计算器官的停止时间，而是具体目标、行为与认知需求能够获得有效资源的时间窗口。一个目标的闭合只意味着相应的未来约束已经满足、失效、取消或者被重新组织，并不意味着整个 FWLT 的内部认知状态必须终止演化。
+
+但是，这一结论还会进一步改变智能理论中一个长期被视为基本概念的对象：任务（Task）。
+
+在传统请求响应式认知模型中，任务通常构成一次计算过程的基本组织单位。系统接收任务输入，初始化相应计算状态，经过有限次计算产生输出，再根据输出结果完成任务评价。
+
+然而，对于 FWLT 所描述的持续认知动力系统，内部认知状态并不依赖于任务边界而存在。新的输入可以在认知过程中到来，输出可以在必要时异步发生，多个目标可以共享同一认知结构，而某个目标的完成也不会使其他认知活动自然结束。
+
+因此，如果仍然把任务定义为从输入到输出的一次独立计算过程，就会把一个人为划定的功能评价边界错误地解释为认知动力学自身的存在边界。
+
+本节由此提出任务的时域截取与相对认知复杂度原理（Temporal Task Evaluation and Relative Cognitive Complexity Principle）。
+
+其核心思想是：
+
+\begin{statementbox}
+对于具有持续认知动力学的主体，任务不是认知计算过程固有的起止结构，而是在给定时间窗口、初始主体状态、输入条件、认知资源边界及目标约束下，对持续认知与行为轨迹进行截取、投影和功能评价所形成的局部评价结构。
+\end{statementbox}
+
+在这一定义下，任务复杂度也不再只是输入问题的固有属性，而是问题结构、主体认知能力、历史经验、输入过程、评价时间尺度与资源条件共同决定的相对性质。
+
+由此，有限认知时间、有限认知界面与有限认知带宽不仅构成任务求解的外部限制，也构成任务实例及其相对认知复杂度的定义条件。
+
+
+% ---------------------------------------------------------------------
+\subsection{从任务作为计算单位到任务作为评价单位}
+
+传统任务型认知模型可以抽象为
+
+\begin{equation}
+\mathcal{T}_{\mathrm{static}}
+=
+(X,Y^{*},\mathcal{Q}),
+\end{equation}
+
+其中 $X$ 表示给定输入，$Y^{*}$ 表示目标输出，$\mathcal{Q}$ 表示评价函数。
+
+基础模型围绕该任务执行计算：
+
+\begin{equation}
+X
+\xrightarrow{\ F_{\vartheta}\ }
+Y,
+\qquad
+q=\mathcal{Q}(Y,Y^{*}).
+\end{equation}
+
+在这种计算组织方式下，任务通常规定计算过程的起点、终点以及结果边界。
+
+对于以问题求解能力为主要研究对象的系统，这是一种合理而有效的抽象。它可以将问题从更广泛的现实环境中分离出来，使研究者能够独立控制问题输入、计算资源与结果评价。
+
+但对于持续运行的具身主体，基本计算对象不再是一个独立任务，而是主体内部状态的持续演化。
+
+沿用本章此前的定义，FWLT 的有限工作空间状态为
+
+\begin{equation}
+H(t)
+=
+\left(
+I(t),D_F(t),O(t)
+\right).
+\end{equation}
+
+其受控认知动力学为
+
+\begin{equation}
+\dot H(t)
+=
+F_{\vartheta}
+\left(
+H(t),I(t),u(t),\xi(t)
+\right),
+\end{equation}
+
+其中 $u(t)$ 为 AgentOS 的认知调制信号，$\xi(t)$ 表示外部扰动及内部随机变化。
+
+设主体生命周期的现实时间范围为
+
+\begin{equation}
+t\in[0,T_{\mathrm{life}}].
+\end{equation}
+
+则其认知轨迹为
+
+\begin{equation}
+\Gamma_H
+=
+\left\{
+H(t):
+t\in[0,T_{\mathrm{life}}]
+\right\}.
+\end{equation}
+
+对于任意合法时间窗口
+
+\begin{equation}
+\mathcal W_i=[a_i,b_i),
+\qquad
+0\leq a_i<b_i\leq T_{\mathrm{life}},
+\end{equation}
+
+都可以根据一定的功能条件对该轨迹进行局部截取：
+
+\begin{equation}
+\Gamma_H^{(i)}
+=
+\Gamma_H\big|_{\mathcal W_i}.
+\end{equation}
+
+这里采用左闭右开的时间窗口，是为了使相邻评价窗口中的边界事件具有明确的归属规则。对于具有终点事件要求的任务，也可以单独规定终点事件的纳入方式。
+
+但这一截取首先是一种数学限制操作，而不是对实际认知状态进行物理切断。
+
+一般而言，
+
+\begin{equation}
+H(a_i)\neq H_{\mathrm{init}},
+\end{equation}
+
+并且
+
+\begin{equation}
+H(b_i^+)\neq 0.
+\end{equation}
+
+任务开始时的状态可以由此前长期认知活动、经验召回、身体状态以及尚未闭合的其他目标共同形成。
+
+任务结束之后，这些结构也可以继续存在，并参与后续认知。
+
+因此，FWLT 中的任务边界与认知状态边界是两种不同性质的边界。
+
+\begin{statementbox}
+Task Boundary
+\(\neq\)
+Cognitive State Boundary.
+\end{statementbox}
+
+图 \ref{fig:fwlt-temporal-task-slicing} 给出了两种任务范式之间的基本区别。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    task/.style={
+        draw=blue!65!black,
+        fill=blue!6,
+        rounded corners=3pt,
+        minimum width=3.05cm,
+        minimum height=1.35cm,
+        align=center
+    }
+]
+
+% ---------------------------------------------------------
+% 传统任务模型
+% ---------------------------------------------------------
+
+\node[anchor=west,font=\bfseries]
+    at (0,8.25)
+    {（a）传统任务型计算：任务规定计算的起止边界};
+
+\foreach \x/\i in {2/1,5.8/2,9.6/3}{
+    \node[task] at (\x,7.0)
+        {任务 $\mathcal T_{\i}$\\[3pt]
+        输入 $\rightarrow$ 计算 $\rightarrow$ 输出};
+
+    \fill[blue!70!black]
+        ({\x-1.43},6.05) circle (2pt);
+
+    \fill[blue!70!black]
+        ({\x+1.43},6.05) circle (2pt);
+
+    \draw[->,blue!70!black,thick]
+        ({\x-1.43},6.05)--({\x+1.43},6.05);
+}
+
+\node[gray!75,align=center]
+    at (5.8,5.55)
+    {任务之间可以重新初始化计算状态};
+
+\draw[gray!40] (0,5.05)--(11.7,5.05);
+
+% ---------------------------------------------------------
+% FWLT 持续认知轨迹
+% ---------------------------------------------------------
+
+\node[anchor=west,font=\bfseries]
+    at (0,4.65)
+    {（b）FWLT：任务是持续认知轨迹的局部评价切片};
+
+\node[anchor=east] at (1.0,3.9) {输入};
+
+\foreach \x in {1.45,2.3,3.1,4.85,6.1,7.4,8.9,10.5}{
+    \draw[->,blue!70!black,thick]
+        (\x,4.15)--(\x,3.62);
+}
+
+\draw[draw=purple!65!black,
+    fill=purple!5,
+    rounded corners=3pt]
+    (1.25,2.65) rectangle (11.55,3.6);
+
+\draw[purple!75!black,very thick,smooth,
+    samples=180,domain=1.3:11.5]
+    plot (\x,{3.1+.20*sin(125*\x)+.09*sin(330*\x)});
+
+\node[anchor=east,align=right]
+    at (1.0,3.1)
+    {持续\\认知};
+
+\node[anchor=east] at (1.0,2.15) {输出};
+
+\foreach \x in {1.8,2.1,3.5,4.1,5.5,5.8,6.1,8.0,9.8,10.2,11.2}{
+    \draw[->,teal!75!black,thick]
+        (\x,2.65)--(\x,2.22);
+    \fill[teal!75!black] (\x,2.15) circle (1.8pt);
+}
+
+% 评价窗口 A
+
+\draw[blue!70!black,dashed]
+    (1.65,3.6)--(1.65,1.55);
+
+\draw[blue!70!black,dashed]
+    (4.35,3.6)--(4.35,1.55);
+
+\draw[draw=blue!70!black,fill=blue!10,
+    rounded corners=2pt]
+    (1.65,1.05) rectangle (4.35,1.55);
+
+\node[blue!70!black]
+    at (3.0,1.30)
+    {$\mathcal W_1$：局部响应};
+
+% 评价窗口 B
+
+\draw[teal!70!black,dashed]
+    (3.3,3.6)--(3.3,.85);
+
+\draw[teal!70!black,dashed]
+    (8.5,3.6)--(8.5,.85);
+
+\draw[draw=teal!70!black,fill=teal!10,
+    rounded corners=2pt]
+    (3.3,.35) rectangle (8.5,.85);
+
+\node[teal!70!black]
+    at (5.9,.60)
+    {$\mathcal W_2$：连续目标过程};
+
+% 评价窗口 C
+
+\draw[orange!80!black,dashed]
+    (1.45,3.6)--(1.45,.15);
+
+\draw[orange!80!black,dashed]
+    (11.25,3.6)--(11.25,.15);
+
+\draw[draw=orange!80!black,fill=orange!10,
+    rounded corners=2pt]
+    (1.45,-.35) rectangle (11.25,.15);
+
+\node[orange!80!black]
+    at (6.35,-.10)
+    {$\mathcal W_3$：长期适应性与资源效率};
+
+\draw[->,thick]
+    (1.25,-.85)--(11.8,-.85)
+    node[right] {$t$};
+
+\end{tikzpicture}
+}
+\caption{传统任务型计算与 FWLT 时域截取评价的区别。
+在传统计算抽象中，任务通常规定计算过程的起止边界；
+在 FWLT 中，任务可以是对同一持续认知轨迹的不同时间截取。
+不同任务窗口允许重叠、嵌套或相互分离，而不会因此要求底层认知状态重新初始化。}
+\label{fig:fwlt-temporal-task-slicing}
+\end{figure}
+
+这一变化具有基础理论意义。
+
+主体才是持续存在的基本单位，认知轨迹才是计算过程的基本对象，而任务是为了描述目标、组织资源和评价功能而在持续轨迹上建立的局部结构。
+
+因此：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\text{Traditional Task}
+&:\quad
+\text{Unit of Computation},
+\\
+\text{FWLT Task}
+&:\quad
+\text{Unit of Temporal Evaluation}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+任务由计算单位转变为时域评价单位。
+
+
+% ---------------------------------------------------------------------
+\subsection{任务规范、任务实例、认知轨迹与评价结果的分离}
+
+如果任务被理解为持续认知轨迹上的评价结构，那么首先必须区分四个不同的对象：
+
+\begin{enumerate}
+    \item 任务规范（Task Specification）；
+    \item 任务实例（Task Instance）；
+    \item 任务轨迹（Task Trajectory）；
+    \item 任务评价（Task Evaluation）。
+\end{enumerate}
+
+这四个对象不能简单地统一为同一个 Task 变量。
+
+任务规范描述希望评价怎样的功能，以及在什么条件下这种功能被认为有效。
+
+任务实例则把抽象规范具体化为某个主体、某个初始状态、某段现实时间和某组资源条件下的实际问题。
+
+任务轨迹是系统在该任务实例的条件下实际产生的认知、行为与现实状态变化过程。
+
+任务评价则是对这一轨迹进行测量所得到的结果。
+
+形式上，可以写为
+
+\begin{equation}
+\mathcal T^{\mathrm{spec}}
+\xrightarrow{\ \operatorname{Instantiate}\ }
+\mathcal T_i^{\mathrm{inst}}
+\xrightarrow{\ \pi\ }
+\Gamma_i
+\xrightarrow{\ \mathcal Q_i\ }
+J_i.
+\label{eq:fwlt-task-four-levels}
+\end{equation}
+
+这里 $\pi$ 表示实际采用的认知与行为策略。
+
+因此，即使任务规范完全相同，也可以通过改变初始状态、输入时序、可用时间和资源条件形成不同的任务实例。
+
+同一个任务实例也可以由不同策略产生不同认知轨迹。
+
+而同一条认知轨迹又可以接受多个评价函数的测量。
+
+例如，对一段持续十分钟的人机交互过程，可以同时评价：
+
+\begin{itemize}
+    \item 是否正确响应用户的局部请求；
+    \item 是否维持长期交互目标；
+    \item 是否遵守人格与身份约束；
+    \item 是否避免不必要的认知资源消耗；
+    \item 是否形成可以影响未来行为的有效经验。
+\end{itemize}
+
+这些评价并不需要对应五次独立认知计算。
+
+它们可以全部建立在同一条持续认知与行为轨迹之上。
+
+因此，任务是对认知过程施加的功能评价结构，而不是要求为每一个评价对象建立独立的基础认知计算过程。
+
+
+% ---------------------------------------------------------------------
+\subsection{持续主体的统一轨迹空间}
+
+为了给出严格的任务定义，需要将 FWLT 内部状态轨迹扩展为完整的主体--环境联合轨迹。
+
+沿用此前固定拓扑 AgentOS 的状态表示，定义
+
+\begin{equation}
+\mathcal X(t)
+=
+\left(
+h(t),E(t),\Theta(t),
+\Psi(t),\Omega(t),
+a(t),G(t),\Phi(t),\mathbf r(t)
+\right).
+\end{equation}
+
+其中 $a(t)$ 表示 AHC 调制状态，$G(t)$ 表示当前目标结构，$\mathbf r(t)$ 表示可用资源状态。
+
+设 $x(t)$ 为外部环境状态，$x_{\mathrm{obs}}(t)$ 为主体能够获得的环境观测，$u(t)$ 为认知调制信号，$\mathbf c(t)$ 为连续资源消耗率。
+
+则连续部分的联合轨迹可以表示为
+
+\begin{equation}
+\Xi(t)
+=
+\left(
+\mathcal X(t),
+H(t),
+x(t),
+x_{\mathrm{obs}}(t),
+u(t),
+\mathbf c(t)
+\right).
+\end{equation}
+
+同时定义输出事件流
+
+\begin{equation}
+\mathcal Y
+=
+\left\{
+(t_j,m_j,Y_j)
+\right\}_{j\geq1},
+\end{equation}
+
+现实反馈事件流
+
+\begin{equation}
+\mathcal F
+=
+\left\{
+(\tau_\ell,f_\ell)
+\right\}_{\ell\geq1},
+\end{equation}
+
+以及学习修改事件流
+
+\begin{equation}
+\mathcal L
+=
+\left\{
+(t_p^L,\xi_p,\Delta\xi_p)
+\right\}_{p\geq1}.
+\end{equation}
+
+其中 $\xi_p$ 表示获得修改权限的可塑结构。
+
+由此，可以定义完整的连续--离散主体运行轨迹：
+
+\begin{equation}
+\boxed{
+\Gamma
+=
+\left(
+\Xi(\cdot),
+\mathcal Y,
+\mathcal F,
+\mathcal L
+\right).
+}
+\label{eq:fwlt-complete-subject-trajectory}
+\end{equation}
+
+这里的联合轨迹是理论上的完整评价对象。
+
+它并不意味着 AgentOS 必须在工程上无损保存全部隐空间状态、全部环境变量或全部计算轨迹。
+
+真实系统仍然受到三相记忆有限性约束。
+
+因此，工程中通常只能形成经过选择的可记录轨迹：
+
+\begin{equation}
+\widehat\Gamma
+=
+\mathcal O_{\mathrm{audit}}(\Gamma),
+\end{equation}
+
+其中 $\mathcal O_{\mathrm{audit}}$ 为审计与事件记录算子。
+
+实际评价可以基于 $\widehat\Gamma$ 及独立环境验证进行，但评价的理论对象仍然是主体与现实之间发生的完整因果过程。
+
+同时，应当区分主体可访问的信息与外部评价器可访问的信息。
+
+外部评价器可以在实验结束后获得真实环境状态 $x(t)$，但主体在运行时通常只能通过观测 $x_{\mathrm{obs}}(t)$ 对现实进行有限估计。
+
+评价器所拥有的信息不能因此被无条件提供给主体。
+
+否则，任务评价就会把外部事后知识错误地当作主体当时已经拥有的认知条件。
+
+
+% ---------------------------------------------------------------------
+\subsection{任务实例的形式定义}
+
+定义一个面向持续认知系统的任务实例为
+
+\begin{equation}
+\boxed{
+\mathcal T_i
+=
+\left(
+\mathcal W_i,
+\mu_i^0,
+\mathcal I_i,
+\mathcal R_i,
+G_i,
+\mathcal C_i,
+\mathcal P_i,
+\mathcal Q_i
+\right).
+}
+\label{eq:fwlt-task-instance}
+\end{equation}
+
+其中各组成部分的理论意义如下。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.15\linewidth}
+    p{.24\linewidth}
+    X
+}
+\hline
+\textbf{符号}
+&
+\textbf{任务组成}
+&
+\textbf{理论含义}
+\\
+\hline
+
+$\mathcal W_i$
+&
+评价时间窗口
+&
+指定需要截取和评价的主体运行时间范围。
+\\[4pt]
+
+$\mu_i^0$
+&
+初始联合状态条件
+&
+描述任务开始时主体认知、记忆、身体与环境状态，
+可以是具体状态或相应概率分布。
+\\[4pt]
+
+$\mathcal I_i$
+&
+输入过程规范
+&
+指定输入内容、信息到达时序、可观察性及环境反馈机制。
+\\[4pt]
+
+$\mathcal R_i$
+&
+资源可行域
+&
+指定工作空间、计算能力、认知带宽、累计预算、
+外部资源及资源到达时间等约束。
+\\[4pt]
+
+$G_i$
+&
+目标结构
+&
+描述希望实现的现实状态、行为效果或其他未来约束。
+\\[4pt]
+
+$\mathcal C_i$
+&
+任务附加约束
+&
+描述安全、权限、时效、身份一致性及任务特有的合法条件。
+\\[4pt]
+
+$\mathcal P_i$
+&
+轨迹投影算子
+&
+从完整主体轨迹中提取与当前任务评价有关的结构。
+\\[4pt]
+
+$\mathcal Q_i$
+&
+功能评价算子
+&
+评价任务结果、过程质量、资源消耗及其现实有效性。
+\\
+
+\hline
+\end{tabularx}
+\caption{FWLT 中任务实例的形式组成。
+任务由时间、初始状态、输入、资源、目标和评价条件共同定义，
+而不再仅由静态输入与目标输出构成。}
+\label{tab:fwlt-task-instance-components}
+\end{table}
+
+如果给定任务实例 $\mathcal T_i$ 与合法认知策略 $\pi$，则实际主体运行轨迹可以表示为
+
+\begin{equation}
+\Gamma^{\pi}
+\sim
+\mathbb P^{\pi}_{\mathcal T_i},
+\end{equation}
+
+其中 $\mathbb P^{\pi}_{\mathcal T_i}$ 表示在任务条件与相应策略共同作用下形成的轨迹概率分布。
+
+在确定性系统中，该概率分布可以退化为一条确定轨迹。
+
+定义时域截取算子
+
+\begin{equation}
+\mathcal S_{\mathcal W_i}(\Gamma)
+=
+\left(
+\Xi\big|_{\mathcal W_i},
+\mathcal Y\big|_{\mathcal W_i},
+\mathcal F\big|_{\mathcal W_i},
+\mathcal L\big|_{\mathcal W_i}
+\right).
+\end{equation}
+
+进一步定义任务相关轨迹
+
+\begin{equation}
+\Gamma_i^{\pi}
+=
+\mathcal P_i
+\left(
+\mathcal S_{\mathcal W_i}
+(\Gamma^{\pi})
+\right).
+\end{equation}
+
+于是任务的评价结果为
+
+\begin{equation}
+\boxed{
+J_i^{\pi}
+=
+\mathcal Q_i
+\left(
+\Gamma_i^{\pi};
+G_i,\mathcal C_i,\mathcal R_i
+\right).
+}
+\label{eq:fwlt-task-evaluation}
+\end{equation}
+
+如果任务评价包含随机性，则可以进一步研究
+
+\begin{equation}
+\overline J_i^{\pi}
+=
+\mathbb E_{\Gamma^{\pi}
+\sim\mathbb P^{\pi}_{\mathcal T_i}}
+[J_i^{\pi}],
+\end{equation}
+
+或者研究整个评价结果的概率分布，而不是只比较期望值。
+
+对于高风险任务，还需要评价失败概率、尾部风险与约束违反事件。
+
+这一形式建立了从持续主体运行过程到任务评价的完整映射：
+
+\begin{equation}
+\boxed{
+\Gamma
+\xrightarrow{\ \mathcal S_{\mathcal W_i}\ }
+\Gamma\big|_{\mathcal W_i}
+\xrightarrow{\ \mathcal P_i\ }
+\Gamma_i
+\xrightarrow{\ \mathcal Q_i\ }
+J_i.
+}
+\end{equation}
+
+截取决定评价范围，投影决定评价对象，评价函数决定如何测量相应功能。
+
+三者共同构成持续认知系统中的任务评价机制。
+
+
+% ---------------------------------------------------------------------
+\subsection{输入不再是静态对象，而是具有因果结构的时间过程}
+
+在传统静态任务中，输入通常可以表示为一个给定对象 $X$。
+
+但在持续具身任务中，输入本身具有时间结构。
+
+相同的信息内容以不同顺序、不同速率、不同精度以及不同可观察条件进入认知界面，可能形成完全不同的认知需求。
+
+设任务窗口内的外生输入过程为
+
+\begin{equation}
+Z_i(t),
+\qquad
+t\in\mathcal W_i.
+\end{equation}
+
+$Z_i(t)$ 表示不由当前主体行为直接决定的外部事件与环境扰动。
+
+另一方面，主体行为会改变环境状态：
+
+\begin{equation}
+\dot x(t)
+=
+F_{\mathrm{env}}
+\left(
+x(t),A(t),Z_i(t)
+\right).
+\end{equation}
+
+相应的环境观测为
+
+\begin{equation}
+x_{\mathrm{obs}}(t)
+=
+\mathcal O_{\mathrm{env}}
+\left(
+x(t),\zeta(t)
+\right),
+\end{equation}
+
+其中 $\zeta(t)$ 表示观测扰动。
+
+FWLT 的实际输入由认知准入机制形成：
+
+\begin{equation}
+I(t)
+=
+\mathcal B_I
+\left(
+x_{\mathrm{obs}}(t),
+E(t),\Theta(t),
+G(t),u(t)
+\right).
+\end{equation}
+
+这里必须区分两类输入。
+
+第一类是外生输入，它由实验条件、环境扰动或者其他主体的行为给定。
+
+第二类是内生反馈，它由当前 Agent 的行为、感知选择、工具调用和环境变化共同产生。
+
+因此，对于交互式任务，不能简单地预先固定全部未来输入序列，再假定不同策略始终面对相同输入。
+
+不同策略可能产生不同现实轨迹，从而获得不同的后续观测。
+
+公平的比较应当控制外生环境生成机制、初始状态和相关随机条件，而允许由不同策略产生的内生输入自然变化。
+
+这一点可以表示为
+
+\begin{equation}
+\mathcal I_i
+=
+\left(
+\mathbb P_{Z_i},
+F_{\mathrm{env}},
+\mathcal O_{\mathrm{env}},
+\mathcal B_I
+\right).
+\end{equation}
+
+其中 $\mathbb P_{Z_i}$ 描述外生输入过程的生成规律。
+
+于是，任务复杂度不仅与信息数量有关，还与信息到达的时间结构及行为--观测之间的因果依赖有关。
+
+例如，一项任务需要处理十个相互依赖的信息对象。
+
+如果全部信息在任务开始时已经可用，那么主体可以立即组织相应关系。
+
+如果关键条件直到行动截止时间前才出现，那么即使总信息量完全相同，任务也可能具有显著更高的现实认知难度。
+
+因此：
+
+\begin{statementbox}
+相同的信息内容不必然构成相同的任务实例；
+信息的到达时序、可观察性与因果依赖也是任务条件的一部分。
+\end{statementbox}
+
+从有限认知界面理论来看，这意味着信息容量约束不仅涉及系统能够同时承载多少信息，还涉及哪些信息能够在有效认知时间窗口内获得。
+
+
+% ---------------------------------------------------------------------
+\subsection{任务时间具有四种不同的理论角色}
+
+此前已经区分现实物理时间 $t$ 与 FWLT 的认知演化时间 $s$。
+
+对于任务理论，还需要进一步区分评价范围与实际资源服务时间。
+
+因此，持续认知任务至少涉及以下四种时间量。
+
+\paragraph{第一，现实物理时间。}
+
+\begin{equation}
+t\in[0,T_{\mathrm{life}}].
+\end{equation}
+
+现实物理时间描述环境和主体共同存在的时间坐标。
+
+环境不会因为某个认知过程被暂停而停止演化。
+
+\paragraph{第二，认知演化时间。}
+
+\begin{equation}
+s(t)
+=
+s(0)+
+\int_0^t
+\nu(\tau)\,\mathrm d\tau.
+\end{equation}
+
+其中 $\nu(t)$ 表示认知时钟速率。
+
+对于离散 FWLT，该演化时间可以由 Loop 序号及相应步长描述；对于连续认知模型，则可以采用连续动力学参数化。
+
+\paragraph{第三，任务评价时间范围。}
+
+设
+
+\begin{equation}
+\mathcal W_i=[a_i,b_i),
+\end{equation}
+
+则评价范围长度为
+
+\begin{equation}
+T_i^{\mathrm{scope}}
+=
+b_i-a_i.
+\end{equation}
+
+该量表示任务评价需要覆盖多长的主体与环境演化过程。
+
+评价时间范围可以很长，但不要求主体在整个范围内持续为该任务执行高级认知计算。
+
+\paragraph{第四，任务资源服务时间。}
+
+设 $\chi_i(t)\in\{0,1\}$ 表示时刻 $t$ 是否有认知资源实际服务于任务 $i$，则可以定义
+
+\begin{equation}
+T_i^{\mathrm{service}}
+=
+\int_{\mathcal W_i}
+\chi_i(t)\,\mathrm dt.
+\end{equation}
+
+如果资源服务具有不同强度，则更加适合直接定义实际计算量
+
+\begin{equation}
+Q_i
+=
+\int_{\mathcal W_i}
+b_i(t)\,\mathrm dt.
+\end{equation}
+
+其中 $b_i(t)$ 表示任务在相应时刻实际获得的物理计算资源率。
+
+对于具有多核并行、异步计算及共享认知过程的系统，服务时间与累计计算量并不等价。
+
+因此，一般不能认为
+
+\begin{equation}
+T_i^{\mathrm{scope}}
+=
+T_i^{\mathrm{service}}
+=
+s(b_i)-s(a_i).
+\end{equation}
+
+一个主体可以经历十分钟的交互过程，但其中只有一部分时间需要进行与当前目标直接有关的高级认知。
+
+相反，一个只有数秒现实时间的任务，也可能同时调用多个认知计算区域，使累计计算量远大于单个计算单元在相同时间内能够完成的计算量。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.24\linewidth}
+    p{.24\linewidth}
+    X
+}
+\hline
+\textbf{时间概念}
+&
+\textbf{表示}
+&
+\textbf{理论角色}
+\\
+\hline
+
+现实物理时间
+&
+$t$
+&
+描述主体与环境共同演化的客观时间。
+\\[4pt]
+
+认知演化时间
+&
+$s(t)$
+&
+描述基础认知状态的内部演化坐标。
+\\[4pt]
+
+评价时间范围
+&
+$T_i^{\mathrm{scope}}$
+&
+描述任务需要截取和评价的现实过程长度。
+\\[4pt]
+
+资源服务时间
+&
+$T_i^{\mathrm{service}}$
+&
+描述计算资源实际服务于相关任务的累计时间。
+\\[4pt]
+
+行动截止条件
+&
+$d_i$
+&
+规定某项行为必须产生现实效果的最迟允许时刻。
+\\
+
+\hline
+\end{tabularx}
+\caption{持续认知任务中不同时间概念的理论区分。
+行动截止条件属于现实约束，而不构成整个认知动力系统的终止条件。}
+\label{tab:fwlt-task-time-dimensions}
+\end{table}
+
+这一时间区分揭示了时间在任务复杂度中的双重作用。
+
+一方面，时间是认知资源的展开维度。
+
+在计算带宽固定时，增加可用计算时间可以提高允许发生的认知演化量。
+
+另一方面，时间也是需要被评价的现实结构范围。
+
+更长的评价窗口可能包含更多输入事件、更多环境变化、更多目标依赖以及更加复杂的跨时间因果关系。
+
+因此，增加时间既可能降低某个固定问题的资源压力，也可能由于任务评价范围扩大而增加任务复杂度。
+
+两种作用不能混为一谈。
+
+
+% ---------------------------------------------------------------------
+\subsection{增加时间为什么不必然降低任务复杂度}
+
+为了说明上述区别，可以考虑两个不同的任务变换。
+
+第一种变换保持问题内容、目标条件与评价要求不变，只增加允许的计算时间。
+
+设两个任务实例满足
+
+\begin{equation}
+\mathcal T_1
+\sim_{\mathrm{spec}}
+\mathcal T_2,
+\end{equation}
+
+其中 $\sim_{\mathrm{spec}}$ 表示具有相同功能规范。
+
+如果
+
+\begin{equation}
+\mathcal R_1
+\subseteq
+\mathcal R_2,
+\end{equation}
+
+并且较大的时间预算允许系统完全复用原有策略，同时不引入新的现实评价要求，那么更长的计算时间不会降低理论最优可行收益。
+
+但是，第二种变换是扩大任务所覆盖的现实时间范围：
+
+\begin{equation}
+\mathcal W_1
+\subset
+\mathcal W_2.
+\end{equation}
+
+此时，新的评价窗口可能包含新的事件、新的约束与新的目标变化。
+
+相应地，
+
+\begin{equation}
+\mathcal Q_1
+\neq
+\mathcal Q_2,
+\end{equation}
+
+或者
+
+\begin{equation}
+\mathcal I_1
+\neq
+\mathcal I_2.
+\end{equation}
+
+这已经不是简单的资源扩张问题，而是任务实例本身发生了变化。
+
+例如，将一次局部感知反应的评价窗口从一百毫秒增加到十秒，可以有两种完全不同的含义。
+
+一种是允许系统用十秒完成原本需要在一百毫秒内完成的判断。
+
+另一种是要求系统在十秒内持续维持有效感知与行动，适应不断出现的新环境变化。
+
+前一种可能降低原判断的时间压力，后一种则增加了需要处理的现实过程。
+
+因此：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Longer Computation Budget}
+\neq
+\text{Longer Evaluation Horizon}.
+\)}
+\end{statementbox}
+
+增加可用计算时间，与增加被评价的现实时间范围，是两种不同的任务变换。
+
+这一点对于后续 AgentOS 的多尺度 Benchmark 尤其重要。
+
+否则，系统可能把长时间任务简单地理解为需要更多 Loop 的任务，而忽略真正的长期任务包含目标连续性、环境非平稳性、记忆保持以及认知资源跨时间分配等新的复杂度来源。
+
+
+% ---------------------------------------------------------------------
+\subsection{任务复杂度的三个层次}
+
+基于上述定义，本书需要重新审视任务复杂度的含义。
+
+传统计算复杂度理论研究计算问题在给定计算模型下所需的时间、空间及其他计算资源。
+
+这种复杂度具有明确的数学定义，不能被主体的主观困难程度所取代。
+
+但对于 AgentOS 的适应性研究，仅使用传统问题复杂度还不足以描述某个持续主体在现实条件下面临的认知困难。
+
+因此，本节将复杂度相关概念区分为三个层次。
+
+\paragraph{第一层：问题的固有计算复杂度。}
+
+记为
+
+\begin{equation}
+\mathfrak C_{\mathrm{problem}}(\Pi).
+\end{equation}
+
+它描述在给定计算模型、问题表示与求解要求下，问题族所具有的计算复杂度性质。
+
+例如，问题的最坏情况时间复杂度、空间复杂度或者其他可计算性限制。
+
+主体拥有某种经验并不意味着该问题族的理论复杂度类别发生了改变。
+
+\paragraph{第二层：主体相对认知资源需求。}
+
+记为
+
+\begin{equation}
+\mathfrak C_{\mathrm{required}}
+\left(
+\mathcal T
+\mid
+\mathcal X_0,F_{\vartheta}
+\right).
+\end{equation}
+
+它描述具有特定初始认知状态、历史经验、基础模型与技能结构的主体，为达到规定目标质量所需要的资源条件。
+
+这种需求可以随着主体经验发生变化。
+
+\paragraph{第三层：情境认知难度。}
+
+记为
+
+\begin{equation}
+\mathfrak D_{\mathrm{situated}}
+\left(
+\mathcal T
+\mid
+\mathcal X_0,F_{\vartheta},\mathcal R
+\right).
+\end{equation}
+
+它描述认知资源需求与实际可用资源之间的关系，以及主体在当前现实时间和环境条件下达到目标的困难程度。
+
+因此可以形成如下区分：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathfrak C_{\mathrm{problem}}
+&:\quad
+\text{Intrinsic Computational Complexity},
+\\
+\mathfrak C_{\mathrm{required}}
+&:\quad
+\text{Subject-Relative Resource Requirement},
+\\
+\mathfrak D_{\mathrm{situated}}
+&:\quad
+\text{Situated Cognitive Difficulty}.
+\end{aligned}
+}
+\label{eq:fwlt-complexity-three-levels}
+\end{equation}
+
+这里第一层仍然属于传统计算理论所研究的对象。
+
+第二层与第三层则是持续主体理论需要增加的概念。
+
+例如，一个具有稳定运动技能的主体，在熟悉环境中完成某个动作可能只需要调用低成本局部控制器。
+
+而另一个不具有该技能的主体，则可能需要进行复杂环境预测、候选动作搜索与反复反馈校正。
+
+两者面对的是相近的外部任务，但其显式认知资源需求不同。
+
+因此，AgentOS 的学习可以改变任务对于具体主体而言的相对认知难度，却不应因此被解释为改变了问题族的固有计算复杂度。
+
+
+% ---------------------------------------------------------------------
+\subsection{相对认知复杂度应当首先表示为资源可行域}
+
+认知资源具有多维性质。
+
+工作空间容量、计算带宽、时间、能耗、长期记忆规模以及外部认知服务并不一定能够以固定比例相互替换。
+
+因此，如果将任务复杂度直接压缩为一个单一标量，容易丢失重要结构。
+
+例如，某个任务虽然具有充足的累计计算预算，但如果其必要中间结构无法被当前工作空间承载，仍然可能无法有效完成。
+
+另一个任务可能拥有足够大的工作空间，但相关计算无法在行动截止时间之前完成。
+
+因此，本节首先以资源可行域描述主体相对认知复杂度。
+
+设 $\sigma$ 表示任务的功能规范与输入生成条件，$\mu^0$ 表示初始联合状态分布，$q$ 表示最低目标质量要求，$\epsilon$ 表示允许的任务失败概率。
+
+令
+
+\begin{equation}
+\mathcal F(\mathbf r)
+\end{equation}
+
+表示资源条件 $\mathbf r$ 下允许采用的全部因果认知策略。
+
+其中每一个策略都必须满足主体权限、安全与目标治理约束。
+
+定义任务的资源可行域为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathcal K_{\sigma}
+(q,\epsilon\mid\mu^0)
+=
+\big\{
+\mathbf r:\;&
+\exists\pi\in\mathcal F(\mathbf r),
+\\
+&
+\mathbb P_{\mu^0}^{\pi}
+\left(
+Q_{\sigma}(\Gamma^{\pi})\geq q
+\right)
+\geq1-\epsilon
+\big\}.
+\end{aligned}
+}
+\label{eq:fwlt-resource-feasible-domain}
+\end{equation}
+
+该定义表示：如果在某组资源条件下存在一个合法因果策略，使任务达到规定质量的概率不低于要求，那么该组资源条件属于任务的资源可行域。
+
+对于确定性任务，可以取相应的确定性质量条件。
+
+这里使用资源向量
+
+\begin{equation}
+\mathbf r
+=
+\left(
+I_{\max},
+C_{\max},
+B_{\max}^{\mathrm{physical}},
+T_{\mathrm{budget}},
+Q_{\max},
+M_{\max},
+X_{\max}
+\right),
+\end{equation}
+
+其中 $M_{\max}$ 为长期记忆及相关维护预算，$X_{\max}$ 为外部认知服务与工具预算。
+
+在更加一般的形式中，$\mathbf r$ 还可以包含随现实时间变化的资源可用过程。
+
+因此，资源可行域不是简单的累计计算量阈值，而是多维资源条件的集合。
+
+对于资源向量的分量偏序
+
+\begin{equation}
+\mathbf r_1\preceq\mathbf r_2,
+\end{equation}
+
+如果 $\mathbf r_2$ 只是放宽资源限制，并不改变任务规范、环境生成机制与评价方式，而且满足
+
+\begin{equation}
+\mathcal F(\mathbf r_1)
+\subseteq
+\mathcal F(\mathbf r_2),
+\end{equation}
+
+那么
+
+\begin{equation}
+\mathbf r_1\in\mathcal K_{\sigma}
+\quad\Longrightarrow\quad
+\mathbf r_2\in\mathcal K_{\sigma}.
+\end{equation}
+
+这意味着在上述条件下，资源可行域具有向上闭合性质。
+
+但是，这一性质仅适用于额外资源可以被选择性使用的情况。
+
+如果所谓增加资源同时改变了模型结构、环境要求、实时延迟或强制维护开销，则策略集合未必保持包含关系，资源可行域也不能直接假定具有相同单调性。
+
+因此，任务的资源可行域是由特定主体、具体任务条件与资源治理方式共同定义的。
+
+
+% ---------------------------------------------------------------------
+\subsection{Pareto 资源边界与学习引起的复杂度迁移}
+
+在多维资源可行域 $\mathcal K_{\sigma}$ 上，可以进一步定义其 Pareto 最小资源边界：
+
+\begin{equation}
+\begin{aligned}
+\partial_P\mathcal K_{\sigma}
+=
+\big\{
+\mathbf r\in\mathcal K_{\sigma}:\;&
+\nexists\,
+\widetilde{\mathbf r}
+\in\mathcal K_{\sigma},
+\\
+&
+\widetilde{\mathbf r}
+\preceq\mathbf r,
+\quad
+\widetilde{\mathbf r}\neq\mathbf r
+\big\}.
+\end{aligned}
+\label{eq:fwlt-pareto-resource-frontier}
+\end{equation}
+
+在最小资源点确实存在的条件下，这一边界描述了达到相同任务质量所需要的不同资源组合。
+
+例如，系统可以使用更多时间补偿部分计算带宽不足，也可以通过更有效的结构记忆降低实时工作空间占用。
+
+但不同资源之间的替代并非必然成立。
+
+如果任务具有不可压缩的瞬时信息要求，那么即使增加时间，也未必能够克服工作空间容量不足。
+
+因此，Pareto 资源边界比简单的认知成本标量更加接近此前有限认知界面三重约束的理论结构。
+
+设主体学习前后的状态分别为
+
+\begin{equation}
+\mathcal X_0
+\quad\text{与}\quad
+\mathcal X_1.
+\end{equation}
+
+在功能规范与评价标准保持一致的条件下，相应资源可行域为
+
+\begin{equation}
+\mathcal K_{\sigma}^{(0)}
+\quad\text{与}\quad
+\mathcal K_{\sigma}^{(1)}.
+\end{equation}
+
+如果学习保留了此前的有效策略，同时通过结构记忆、技能或调制机制形成了新的低成本有效策略，则可能出现
+
+\begin{equation}
+\mathcal K_{\sigma}^{(0)}
+\subsetneq
+\mathcal K_{\sigma}^{(1)}.
+\end{equation}
+
+这表示在原有资源可行域之外，出现了新的资源组合，使主体也能够完成相同功能要求。
+
+图 \ref{fig:fwlt-learning-resource-frontier} 给出了这一关系的二维概念性投影。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+% ---------------------------------------------------------
+% 资源可行域
+% ---------------------------------------------------------
+
+\fill[blue!8]
+    (1,6)
+    .. controls (2.0,3.8) and (5.5,2.8) ..
+    (10.4,2.35)
+    -- (10.4,6)
+    -- cycle;
+
+\fill[teal!13]
+    (0.65,4.85)
+    .. controls (1.75,2.8) and (5.5,1.55) ..
+    (10.4,1.2)
+    -- (10.4,2.35)
+    .. controls (5.5,2.8) and (2.0,3.8) ..
+    (1,6)
+    -- (.65,6)
+    -- cycle;
+
+% 坐标轴
+
+\draw[->,thick] (0,0)--(11,0)
+    node[below left]{有效计算时间预算};
+
+\draw[->,thick] (0,0)--(0,6.5)
+    node[above right]{可用计算带宽};
+
+\foreach \x in {2,4,6,8,10}{
+    \draw[gray!15] (\x,0)--(\x,6);
+}
+
+\foreach \y in {1,2,3,4,5,6}{
+    \draw[gray!15] (0,\y)--(10.4,\y);
+}
+
+% 学习前边界
+
+\draw[blue!75!black,very thick]
+    (1,6)
+    .. controls (2.0,3.8) and (5.5,2.8) ..
+    (10.4,2.35);
+
+% 学习后边界
+
+\draw[teal!80!black,very thick]
+    (.65,4.85)
+    .. controls (1.75,2.8) and (5.5,1.55) ..
+    (10.4,1.2);
+
+\node[blue!75!black,align=center]
+    at (7.3,4.8)
+    {学习前已有的\\资源可行域};
+
+\node[teal!80!black,align=center]
+    at (8.25,2.1)
+    {学习后新增的可行域};
+
+\node[gray!75,align=center]
+    at (3.5,.65)
+    {当前条件下的资源不可行区域};
+
+% 固定资源点
+
+\fill[orange!90!black] (4.4,2.7) circle (3pt);
+
+\draw[orange!90!black,dashed]
+    (4.4,2.7)--(4.4,0);
+
+\draw[orange!90!black,dashed]
+    (4.4,2.7)--(0,2.7);
+
+\draw[->,orange!90!black,thick]
+    (5.15,4.0)--(4.5,2.82);
+
+\node[orange!90!black,align=left]
+    at (6.25,4.3)
+    {固定资源点 $\mathbf r_0$\\
+    学习前不可行\\
+    学习后可行};
+
+% 边界迁移说明
+
+\draw[->,teal!80!black,very thick]
+    (2.4,3.75)--(2.4,2.6);
+
+\node[teal!80!black,align=left]
+    at (3.4,4.95)
+    {认知需求边界迁移};
+
+\end{tikzpicture}
+}
+\caption{主体相对资源可行域及其学习迁移。
+图中固定其他资源维度，仅展示计算带宽与有效计算时间的二维投影。
+学习可能通过经验内化、技能形成与认知调制降低相同任务的资源需求，
+从而使原先不可行的固定资源条件进入可行域。
+曲线仅为概念性示意，不代表已经得到验证的资源替代函数。}
+\label{fig:fwlt-learning-resource-frontier}
+\end{figure}
+
+该图描述的不是主体物理计算能力发生扩张，而是主体达到相同目标质量所需要的资源组合发生了变化。
+
+这一性质是有限资源适应性学习的关键。
+
+\begin{statementbox}
+认知边界探索可以通过扩大可用资源边界获得新的求解能力；
+个体适应性学习则可以通过改变任务的相对认知资源需求，
+使新的任务进入既有资源边界之内。
+\end{statementbox}
+
+需要强调，学习后的可行域包含学习前可行域，并不是持续学习必然满足的性质。
+
+如果学习造成遗忘、技能退化、记忆冲突或者负迁移，则可能存在
+
+\begin{equation}
+\mathcal K_{\sigma}^{(0)}
+\not\subseteq
+\mathcal K_{\sigma}^{(1)}.
+\end{equation}
+
+因此，资源可行域的扩张应当被理解为 AgentOS 希望实现并需要通过实验验证的适应性成长结果，而不是学习过程的无条件数学保证。
+
+
+% ---------------------------------------------------------------------
+\subsection{认知资源压力：任务需求与可用资源之间的结构关系}
+
+资源可行域提供了任务相对复杂度的集合表示。
+
+但是，对于运行态 AgentOS，还需要形成能够直接参与 AHC、TCE、CCM 与 Scheduler 调制的有限状态摘要。
+
+因此，可以进一步引入认知资源压力（Cognitive Resource Pressure，CRP）。
+
+考虑一种最简单的情形：所有其他约束保持不变，只研究累计计算预算。
+
+定义满足给定目标质量与失败概率要求所需的最小累计计算量：
+
+\begin{equation}
+\begin{aligned}
+Q_i^{*}
+(q,\epsilon)
+=
+\inf_{\pi\in\mathcal F_i}
+\big\{
+&
+\mathbb E[Q_i^{\pi}]:
+\\
+&
+\mathbb P^{\pi}
+(Q_{\sigma_i}\geq q)
+\geq1-\epsilon
+\big\}.
+\end{aligned}
+\end{equation}
+
+其中 $\mathcal F_i$ 已经包含其他固定资源约束与治理条件。
+
+若该任务可以获得的累计计算预算为 $Q_i^{\mathrm{avail}}>0$，则定义一个简化的认知资源压力指标：
+
+\begin{equation}
+P_{Q,i}
+=
+\frac{Q_i^{*}}
+{Q_i^{\mathrm{avail}}}.
+\end{equation}
+
+在上述标量模型与相同风险标准下：
+
+\begin{equation}
+P_{Q,i}>1
+\end{equation}
+
+意味着其最小期望计算需求超过当前可用累计预算。
+
+但
+
+\begin{equation}
+P_{Q,i}\leq1
+\end{equation}
+
+并不自动意味着任务具有严格的逐次运行可行性。
+
+期望成本满足预算，并不保证每条实际轨迹都满足硬资源上限。
+
+同时，累计计算预算充足，也不一定保证所需计算能够在关键截止时刻之前完成。
+
+因此，更严格的硬资源治理仍然需要使用轨迹级约束与资源可行域。
+
+在一般情况下，可以定义多维资源压力向量：
+
+\begin{equation}
+\mathbf P_i
+=
+\left(
+P_{I,i},
+P_{C,i},
+P_{B,i},
+P_{T,i},
+P_{Q,i},
+P_{M,i},
+P_{X,i}
+\right).
+\end{equation}
+
+这些分量分别描述工作界面、关系复杂度、计算带宽、有效时间、累计计算、长期记忆以及外部资源方面的压力。
+
+对于运行态系统，各分量通常只能通过当前经验、历史统计、局部预测与资源状态进行近似估计。
+
+因此，可以写为
+
+\begin{equation}
+\widehat{\mathbf P}_i(t)
+=
+\mathcal P_{\mathrm{resource}}
+\left(
+h(t),
+E(t),
+\Theta(t),
+G_i(t),
+\mathbf r(t)
+\right).
+\end{equation}
+
+这里的 $\widehat{\mathbf P}_i$ 不是对任务真实复杂度的精确测量，而是可以被 AgentOS 控制面使用的认知需求估计。
+
+对于需要统一描述多维资源压力的理论分析，还可以引入资源扩张系数。
+
+设 $\mathbf r_0$ 为给定资源条件，$\mathcal D$ 为允许扩张的资源维度集合，定义
+
+\begin{equation}
+\alpha^{*}
+=
+\inf
+\left\{
+\alpha>0:
+\operatorname{Scale}_{\mathcal D}
+(\mathbf r_0,\alpha)
+\in\mathcal K_{\sigma}
+\right\}.
+\label{eq:fwlt-resource-expansion-pressure}
+\end{equation}
+
+其中 $\operatorname{Scale}_{\mathcal D}$ 只改变允许扩张的资源维度。
+
+例如，可以允许扩大计算预算，却不允许扩大身体权限或改变安全边界。
+
+在适当的资源单调性与可行域闭合条件下，$\alpha^{*}$ 可以描述当前资源组合距离可行域的相对位置。
+
+但是，不同扩张方向会得到不同的压力系数。
+
+因此，认知压力本质上仍然具有方向性与多维性，不应被理解为脱离资源结构的绝对任务复杂度。
+
+这也解释了为什么 AgentOS 面对高认知压力时，不应该只有增加 Loop 次数一种反应。
+
+不同压力来源应当产生不同治理动作。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.19\linewidth}
+    p{.31\linewidth}
+    X
+}
+\hline
+\textbf{压力来源}
+&
+\textbf{可能的结构原因}
+&
+\textbf{候选调制与治理方式}
+\\
+\hline
+
+界面容量压力
+&
+同时激活的信息结构过多
+&
+输入截流、表示压缩、局部化、引用替代全量复制。
+\\[4pt]
+
+复杂度压力
+&
+当前关系结构超出可运行范围
+&
+目标分解、时序展开、关系重构、结构迁移。
+\\[4pt]
+
+带宽压力
+&
+单位时间内的有效计算机会不足
+&
+提高相关区域计算优先级、降低无关区域活动频率。
+\\[4pt]
+
+时间压力
+&
+有效行动窗口即将关闭
+&
+优先形成可提交的局部行为、采用已验证技能、
+安全回落或重新治理目标。
+\\[4pt]
+
+经验不足压力
+&
+缺少可以复用的历史或生成结构
+&
+情景召回、现实探索、外部知识调用、
+经过验证的结构学习。
+\\[4pt]
+
+外部资源压力
+&
+工具或认知委派成本过高
+&
+改变承载位置、延迟非紧迫计算、
+采用低成本内部近似策略。
+\\
+
+\hline
+\end{tabularx}
+\caption{不同认知资源压力与 AgentOS 候选治理方式之间的对应关系。
+压力信号只能参与合法可行域内的调制，
+不能覆盖安全、权限与主体治理约束。}
+\label{tab:fwlt-resource-pressure-modulation}
+\end{table}
+
+因此，认知资源压力可以成为 SPC--AHC--TCE 闭环中的一种综合调制信号。
+
+SPC 负责形成有限的自状态摘要，AHC 可以对持续资源压力进行动力学积分，TCE 则根据压力类型和目标状态改变认知活动方式。
+
+这使得有限资源条件下的任务难度能够真正参与认知动力学，而不再只是任务结束之后的外部评分。
+
+
+% ---------------------------------------------------------------------
+\subsection{资源的时间分布也是任务复杂度的一部分}
+
+资源总量相同，并不意味着资源条件相同。
+
+对于具身任务，认知资源是否在必要时刻可用，与资源总量本身同样重要。
+
+设任务在评价窗口 $[a_i,b_i)$ 内能够获得计算资源率 $b_i(t)$，定义累计可用计算资源曲线：
+
+\begin{equation}
+Q_i^{\mathrm{avail}}(t)
+=
+\int_{a_i}^{t}
+b_i(\tau)\,\mathrm d\tau,
+\qquad
+t\in[a_i,b_i].
+\end{equation}
+
+考虑两个资源分配过程 $b_i^{(1)}(t)$ 与 $b_i^{(2)}(t)$。
+
+即使满足
+
+\begin{equation}
+\int_{a_i}^{b_i}
+b_i^{(1)}(t)\,\mathrm dt
+=
+\int_{a_i}^{b_i}
+b_i^{(2)}(t)\,\mathrm dt,
+\end{equation}
+
+其阶段性资源供给仍然可能不同。
+
+设某个必要子目标必须在 $d_i$ 时刻之前形成有效输出，并且相关认知过程至少需要累计计算量 $Q_i^{\mathrm{req}}$。
+
+如果
+
+\begin{equation}
+Q_i^{\mathrm{avail}}(d_i)
+<
+Q_i^{\mathrm{req}},
+\end{equation}
+
+那么即使任务在整个评价窗口内获得了足够总量的计算资源，该必要子目标仍然无法通过所假定的计算过程及时完成。
+
+因此，任务资源需求不能只通过一个最终累计计算量定义，还需要考虑资源需求发生的时间位置。
+
+图 \ref{fig:fwlt-resource-arrival} 给出一个简单的示意。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\draw[->,thick] (0,0)--(10.8,0)
+    node[right] {$t$};
+
+\draw[->,thick] (0,0)--(0,6.0)
+    node[above right]{累计可用计算资源};
+
+\foreach \x in {2,4,6,8,10}{
+    \draw[gray!18] (\x,0)--(\x,5.5);
+}
+
+\foreach \y in {1,2,3,4,5}{
+    \draw[gray!18] (0,\y)--(10,\y);
+}
+
+% 相同最终预算，不同资源到达过程
+
+\draw[blue!75!black,very thick]
+    (0,0)--(3,3.6)--(10,5.2);
+
+\draw[orange!85!black,very thick]
+    (0,0)--(6,1.4)--(10,5.2);
+
+% 关键行动截止
+
+\draw[dashed,gray!80,thick]
+    (5,0)--(5,5.65);
+
+\node[below,align=center]
+    at (5,0)
+    {$d_i$\\关键行动截止};
+
+% 资源需求阈值
+
+\draw[dashed,purple!70!black,thick]
+    (0,3.15)--(5,3.15);
+
+\node[anchor=east,purple!70!black]
+    at (0,3.15)
+    {$Q_i^{\mathrm{req}}$};
+
+% 截止时的资源点
+
+\fill[blue!75!black]
+    (5,4.057) circle (2.8pt);
+
+\fill[orange!85!black]
+    (5,1.167) circle (2.8pt);
+
+\node[blue!75!black,align=left]
+    at (7.25,4.3)
+    {资源过程 A\\截止前资源充足};
+
+\node[orange!85!black,align=left]
+    at (7.6,1.8)
+    {资源过程 B\\截止前资源不足};
+
+\fill[gray!70] (10,5.2) circle (2.5pt);
+
+\node[align=center,gray!80]
+    at (8.4,5.7)
+    {最终累计预算相同};
+
+\end{tikzpicture}
+}
+\caption{相同累计计算预算下的不同资源时间分布。
+对于具有行动截止条件的任务，资源过程 A 在关键时刻之前已经满足假设的累计计算需求，
+而资源过程 B 虽然最终获得相同资源总量，却可能错过有效行动窗口。
+该图只展示资源供给必要条件，资源充足并不单独保证任务成功。}
+\label{fig:fwlt-resource-arrival}
+\end{figure}
+
+对于具有多个必要输出事件的复杂任务，可以定义一组截止时间与必要资源条件：
+
+\begin{equation}
+\left\{
+(d_{i,j},Q_{i,j}^{\mathrm{req}})
+\right\}_{j=1}^{N_i}.
+\end{equation}
+
+在必要资源需求能够被合理估计的条件下，需要满足
+
+\begin{equation}
+Q_i^{\mathrm{avail}}(d_{i,j})
+\geq
+Q_{i,j}^{\mathrm{req}},
+\qquad
+j=1,\ldots,N_i.
+\end{equation}
+
+这些不等式通常只是资源可行性的必要条件，而不是完整的充分条件。
+
+如果关键输入尚未到达，或者多个计算过程之间存在因果依赖，那么即使提前积累了足够的空闲计算机会，也未必能够提前完成相应认知。
+
+因此，更一般的任务资源治理还需要同时考虑输入到达过程、计算依赖图与资源服务曲线。
+
+这一性质进一步说明，在 FWLT 中，任务复杂度不只是需要多少认知资源的问题，同时也是这些资源需要在什么时候、以何种结构被提供的问题。
+
+
+% ---------------------------------------------------------------------
+\subsection{初始认知状态使任务复杂度具有路径依赖性}
+
+持续主体中的任务并不是从统一的空白状态开始。
+
+在时刻 $a_i$，其认知状态已经由此前全部经历与内部演化过程共同形成：
+
+\begin{equation}
+\mathcal X(a_i)
+=
+\operatorname{Flow}
+\left(
+\mathcal X(0),
+\Gamma_{[0,a_i)}
+\right).
+\end{equation}
+
+这里的 Flow 表示包含连续演化、离散事件、记忆组织与学习修改在内的广义状态演化过程。
+
+因此，任务开始时的状态取决于主体此前的因果历史。
+
+设两个 Agent 使用相同的基础认知模型，并具有相同物理资源边界：
+
+\begin{equation}
+F_{\vartheta}^{(1)}
+=
+F_{\vartheta}^{(2)},
+\end{equation}
+
+\begin{equation}
+\mathcal R^{(1)}
+=
+\mathcal R^{(2)}.
+\end{equation}
+
+但是，它们的历史经验与调制策略不同：
+
+\begin{equation}
+(E^{(1)},\Theta^{(1)},\Phi^{(1)})
+\neq
+(E^{(2)},\Theta^{(2)},\Phi^{(2)}).
+\end{equation}
+
+那么对于相同任务规范，可能存在
+
+\begin{equation}
+\mathcal K_{\sigma}^{(1)}
+\neq
+\mathcal K_{\sigma}^{(2)}.
+\end{equation}
+
+即使基础模型参数完全相同，两个主体面对同一任务时的实际资源需求与适应性表现仍然可能不同。
+
+这表明：
+
+\begin{statementbox}
+相对认知复杂度是主体状态的函数，
+而主体状态又是生命周期历史的函数。
+\end{statementbox}
+
+因此，任务复杂度具有路径依赖性。
+
+需要进一步澄清，这里的路径依赖并不意味着完整过去必须始终被保存。
+
+三相记忆理论恰恰说明，过去的经历可以通过 $E$ 的组织、$\Theta$ 的生成结构与调制策略沉淀到当前状态。
+
+从理想状态空间角度，如果当前状态已经包含未来演化所需要的充分信息，那么历史的影响可以通过当前状态间接表达：
+
+\begin{equation}
+\mathbb P
+\left(
+\Gamma_{[a_i,b_i)}
+\mid
+\Gamma_{[0,a_i)}
+\right)
+=
+\mathbb P
+\left(
+\Gamma_{[a_i,b_i)}
+\mid
+\mathcal X(a_i)
+\right).
+\end{equation}
+
+这一等式需要完整状态满足适当的 Markov 充分性条件。
+
+真实 AgentOS 的有限内部表示通常不能严格保证这一条件。
+
+但是，这一理论形式说明了结构记忆的重要价值：通过适当的历史压缩与生成结构形成，使过去对未来具有意义的影响能够以有限状态形式继续存在。
+
+任务的时域截取因此不能被解释为对过去因果历史的消除。
+
+截取只规定评价范围，而初始主体状态仍然承载此前经历留下的结构结果。
+
+
+% ---------------------------------------------------------------------
+\subsection{截取评价不等于独立因果实验}
+
+从一条已经发生的长轨迹中截取多个窗口，可以对主体行为进行多尺度评价。
+
+但是，这种事后截取并不自动构成独立任务求解实验。
+
+设
+
+\begin{equation}
+\Gamma^{\pi}
+\end{equation}
+
+是主体采用策略 $\pi$ 时产生的实际轨迹。
+
+从中截取任务窗口
+
+\begin{equation}
+\Gamma_i^{\pi}
+=
+\mathcal P_i
+\left(
+\Gamma^{\pi}\big|_{\mathcal W_i}
+\right).
+\end{equation}
+
+这一过程能够回答主体在该时间区间内实际表现如何。
+
+但是，它不能直接回答：如果主体只面对任务 $i$，或者获得不同资源预算，是否仍然会产生相同轨迹？
+
+因为其他同时存在的目标、此前形成的认知结构以及不同资源调制策略都可能影响当前过程。
+
+因此，
+
+\begin{equation}
+\Gamma^{\pi}
+\big|_{\mathcal W_i}
+\end{equation}
+
+一般不等价于在时刻 $a_i$ 独立初始化后，专门求解任务 $i$ 所得到的轨迹。
+
+需要区分：
+
+\begin{equation}
+\begin{aligned}
+\text{Observational Evaluation}
+&:\quad
+\text{评价已经发生的局部轨迹},
+\\
+\text{Interventional Evaluation}
+&:\quad
+\text{改变条件后重新评价轨迹}.
+\end{aligned}
+\end{equation}
+
+例如，改变资源预算后的任务效果必须通过真实重新运行、适当的环境模拟或者具有明确假设的反事实估计进行研究，而不能简单修改原轨迹中的成本字段。
+
+同样，使用未来已经发生的现实反馈对过去行为进行评价是允许的，但不应让未来信息参与过去认知策略的输入。
+
+设主体在时刻 $t$ 可访问的信息集合为 $\mathscr F_t$。
+
+合法运行策略应当满足相应因果性条件：
+
+\begin{equation}
+u(t)
+=
+\pi_u(\mathscr F_t),
+\end{equation}
+
+而不能依赖尚未获得的未来信息：
+
+\begin{equation}
+u(t)
+\not\leftarrow
+\mathscr F_{t+\Delta t}
+\setminus
+\mathscr F_t,
+\qquad
+\Delta t>0.
+\end{equation}
+
+这一原则对于 FWLT 的轨迹学习尤其重要。
+
+如果在构造训练窗口时无条件使用事后整理出的完整未来信息初始化过去状态，那么模型学习到的将不是真实资源约束下的认知适应，而是依赖未来信息的离线映射。
+
+因此：
+
+\begin{statementbox}
+评价可以使用事后证据，
+但实际认知与行为必须遵守当时的因果信息边界。
+\end{statementbox}
+
+
+% ---------------------------------------------------------------------
+\subsection{目标窗口、行为窗口与现实验证窗口不必一致}
+
+任务的时域截取还需要进一步区分三个不同功能阶段。
+
+第一，主体获得目标并能够开始为其组织资源的时间范围。
+
+第二，主体必须产生必要行为的时间范围。
+
+第三，现实结果最终能够被观察和验证的时间范围。
+
+设任务目标在时刻 $a_i$ 获得认知准入资格，行为必须在 $d_i$ 之前提交，而现实结果直到 $v_i$ 才能充分验证。
+
+则可能存在
+
+\begin{equation}
+a_i<d_i<v_i.
+\end{equation}
+
+例如，主体在较短时间内执行某项行为，而该行为的长期效果需要更长时间才能确定。
+
+因此，任务的认知资源窗口可以表示为
+
+\begin{equation}
+\mathcal W_i^{\mathrm{resource}}
+=
+[a_i,d_i],
+\end{equation}
+
+现实结果评价窗口可以表示为
+
+\begin{equation}
+\mathcal W_i^{\mathrm{verify}}
+=
+[a_i,v_i].
+\end{equation}
+
+二者不要求相同。
+
+目标在行为提交后可能进入等待验证状态，而不是立即被判定为完成。
+
+这与前文 Goal Closure 必须通过现实验证的原理完全一致。
+
+因此，任务闭合时刻应当由目标治理与现实验证共同决定，而不能直接等同于某个输出事件的时间：
+
+\begin{equation}
+t_i^{\mathrm{emit}}
+\neq
+t_i^{\mathrm{closure}}.
+\end{equation}
+
+更不能进一步将其等同于 FWLT 的认知终止时间。
+
+这一结构允许主体在等待某个行为的现实结果期间，将认知资源分配给其他任务。
+
+当现实反馈最终到来时，再通过情景记忆与学习调度完成相应的信用分配。
+
+由此，认知资源服务、现实行为提交、目标闭合以及学习反馈可以分布在不同时间窗口之中。
+
+
+% ---------------------------------------------------------------------
+\subsection{任务窗口之间允许重叠、嵌套与结构共享}
+
+在传统批处理式任务计算中，不同任务通常被表示为相互独立的计算过程。
+
+但对于持续具身主体，多个任务窗口可以相互重叠。
+
+设
+
+\begin{equation}
+\mathcal W_i=[a_i,b_i),
+\end{equation}
+
+以及
+
+\begin{equation}
+\mathcal W_j=[a_j,b_j).
+\end{equation}
+
+一般可以存在
+
+\begin{equation}
+\mathcal W_i
+\cap
+\mathcal W_j
+\neq
+\varnothing.
+\end{equation}
+
+也可以存在嵌套关系：
+
+\begin{equation}
+\mathcal W_i
+\subseteq
+\mathcal W_j.
+\end{equation}
+
+这些关系并不要求每个任务拥有独立的 FWLT 工作空间。
+
+多个目标可以共享环境对象、预测模型、已激活的情景经验及部分草稿结构。
+
+例如，某个主体形成了关于当前环境状态的统一认知结构。
+
+这一结构可以同时服务于身体安全、当前交互任务和长期目标规划，而不需要被独立计算三次。
+
+因此，任务资源成本的定义不能直接采用
+
+\begin{equation}
+C_{\mathrm{total}}
+=
+\sum_i C_i^{\mathrm{standalone}},
+\end{equation}
+
+其中 $C_i^{\mathrm{standalone}}$ 表示独立执行任务 $i$ 所需要的成本。
+
+对于共享认知结构的系统，这种简单相加通常会重复计算共同认知成本。
+
+设实际认知计算事件集合为
+
+\begin{equation}
+\mathcal U_{\mathrm{exec}}
+=
+\{v_1,\ldots,v_N\},
+\end{equation}
+
+事件 $v_j$ 的真实资源成本为 $c_j$。
+
+定义其资源归属权重
+
+\begin{equation}
+\alpha_{ij}\geq0,
+\end{equation}
+
+表示认知计算事件 $v_j$ 的成本分配给任务 $i$ 的比例。
+
+同时引入主体公共维护成本归属 $\alpha_{0j}$。
+
+要求
+
+\begin{equation}
+\alpha_{0j}
++
+\sum_i\alpha_{ij}
+=
+1.
+\end{equation}
+
+则任务 $i$ 的归属成本可以表示为
+
+\begin{equation}
+C_i^{\mathrm{allocated}}
+=
+\sum_j
+\alpha_{ij}c_j.
+\end{equation}
+
+主体公共成本为
+
+\begin{equation}
+C_0
+=
+\sum_j
+\alpha_{0j}c_j.
+\end{equation}
+
+于是有资源会计恒等式：
+
+\begin{equation}
+\boxed{
+C_{\mathrm{total}}
+=
+C_0
++
+\sum_i C_i^{\mathrm{allocated}}
+=
+\sum_j c_j.
+}
+\label{eq:fwlt-shared-resource-accounting}
+\end{equation}
+
+这里的成本分配权重只是一种资源核算方式，并不自动等价于真实因果贡献。
+
+一个计算事件可以对多个目标产生重要作用，但其物理资源成本仍然只能被支付一次。
+
+这一区分对 AgentOS 的自指学习调度尤其重要。
+
+学习信用可以同时分配给多个受益结构，但不能因此把同一份实际资源消耗重复计入系统总预算。
+
+因此，任务共享需要区分两种不同关系：
+
+\begin{equation}
+\begin{aligned}
+\text{Resource Attribution}
+&:\quad\text{资源成本归属},
+\\
+\text{Causal Credit Assignment}
+&:\quad\text{功能贡献与学习信用分配}.
+\end{aligned}
+\end{equation}
+
+前者要求实际资源核算的一致性，后者要求根据现实结果分析认知结构的功能贡献。
+
+二者共同构成有限资源多目标持续认知的重要理论基础。
+
+
+% ---------------------------------------------------------------------
+\subsection{多时间尺度任务评价与多频嵌套闭环}
+
+此前多频嵌套闭环理论已经指出，持续主体的认知、情绪、行为、记忆与身份结构具有不同特征时间尺度。
+
+任务的时域截取原理进一步为这些不同时间尺度上的功能评价提供统一形式。
+
+设评价尺度族为
+
+\begin{equation}
+\tau_1<\tau_2<\cdots<\tau_n.
+\end{equation}
+
+对于任意尺度 $\tau_\ell$，定义滑动评价窗口
+
+\begin{equation}
+\mathcal W_{\ell,t}
+=
+[t,t+\tau_\ell).
+\end{equation}
+
+对应的任务评价族为
+
+\begin{equation}
+\mathfrak T_{\tau_\ell}
+=
+\left\{
+\mathcal T_{\ell,t}:
+0\leq t\leq T_{\mathrm{life}}-\tau_\ell
+\right\}.
+\end{equation}
+
+于是，在同一条持续认知轨迹上，可以建立不同尺度的评价过程：
+
+\begin{equation}
+J_{\ell}(t)
+=
+\mathcal Q_{\ell}
+\left(
+\mathcal P_{\ell}
+\left[
+\Gamma\big|_{\mathcal W_{\ell,t}}
+\right]
+\right).
+\end{equation}
+
+其中，$\mathcal P_{\ell}$ 与 $\mathcal Q_{\ell}$ 可以随评价尺度而变化。
+
+短时间尺度主要关注感知变化、局部认知响应、动作及时性及事件输出。
+
+中等时间尺度主要关注目标过程、连续交互、策略协调与任务闭合。
+
+长时间尺度则关注经验内化、资源效率变化、环境适应、人格稳定性与生命周期连续性。
+
+因此，持续主体的适应性不应由单一时间尺度上的评分完全决定。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\node[anchor=west,font=\bfseries]
+    at (0,6.7)
+    {同一持续主体轨迹上的多尺度评价结构};
+
+% 持续认知与行为轨迹
+
+\draw[purple!75!black,very thick,smooth,
+    samples=180,domain=2.8:12.3]
+    plot (\x,{5.85+.20*sin(170*\x)+.10*sin(360*\x)});
+
+\node[anchor=east,align=right]
+    at (2.55,5.85)
+    {主体认知\\与行为轨迹};
+
+\foreach \x in {3.0,3.5,4.3,5.2,5.7,6.45,
+    7.15,8.1,8.7,9.3,10.1,10.7,11.5,12.1}{
+    \draw[gray!65] (\x,5.55)--(\x,5.25);
+    \fill[gray!65] (\x,5.25) circle (1.5pt);
+}
+
+% 高频尺度
+
+\node[anchor=east,align=right]
+    at (2.55,4.6)
+    {高频评价\\$\tau_1$};
+
+\foreach \i in {0,...,11}{
+    \draw[draw=blue!65!black,
+        fill=blue!9,
+        rounded corners=1pt]
+        ({2.8+\i*.8},4.27)
+        rectangle
+        ({3.52+\i*.8},4.93);
+}
+
+% 中频尺度
+
+\node[anchor=east,align=right]
+    at (2.55,3.45)
+    {中频评价\\$\tau_2$};
+
+\foreach \i in {0,...,3}{
+    \draw[draw=teal!70!black,
+        fill=teal!9,
+        rounded corners=2pt]
+        ({2.8+\i*2.4},3.10)
+        rectangle
+        ({5.1+\i*2.4},3.8);
+
+    \node[teal!70!black]
+        at ({3.95+\i*2.4},3.45)
+        {目标阶段};
+}
+
+% 低频尺度
+
+\node[anchor=east,align=right]
+    at (2.55,2.25)
+    {低频评价\\$\tau_3$};
+
+\foreach \i in {0,1}{
+    \draw[draw=orange!80!black,
+        fill=orange!9,
+        rounded corners=2pt]
+        ({2.8+\i*4.8},1.9)
+        rectangle
+        ({7.48+\i*4.8},2.6);
+
+    \node[orange!80!black]
+        at ({5.14+\i*4.8},2.25)
+        {经验内化与适应增长};
+}
+
+% 生命周期尺度
+
+\node[anchor=east,align=right]
+    at (2.55,1.0)
+    {生命周期评价\\$\tau_4$};
+
+\draw[draw=purple!70!black,
+    fill=purple!8,
+    rounded corners=3pt]
+    (2.8,.65) rectangle (12.28,1.35);
+
+\node[purple!70!black]
+    at (7.54,1.0)
+    {身份连续性、长期目标与资源适应性};
+
+% 时间轴
+
+\draw[->,thick]
+    (2.8,0)--(12.6,0)
+    node[right] {$t$};
+
+\end{tikzpicture}
+}
+\caption{持续主体运行轨迹的多时间尺度评价。
+不同尺度对应不同功能评价，而不要求在每个评价窗口边界重新启动认知计算。
+图中的规则嵌套仅用于说明尺度关系；
+真实任务窗口可以重叠、滑动并具有不规则边界。}
+\label{fig:fwlt-multiscale-task-evaluation}
+\end{figure}
+
+这里有一个重要的理论问题：长时间尺度上的评价能否被完全分解为短时间尺度评价的简单相加？
+
+一般不能。
+
+例如，一个主体可能在每一次局部交互中都获得较高评分，但这些局部行为长期积累之后却破坏了目标连续性、身体稳态或个体身份一致性。
+
+因此，一般而言，
+
+\begin{equation}
+J_{\mathrm{long}}
+\neq
+\sum_k J_{\mathrm{short},k}.
+\end{equation}
+
+只有当长时间评价满足适当的可加性、时间一致性和状态充分性条件时，才可以采用这种分解。
+
+对于具有长期结构约束的持续主体，长时间评价还必须包含无法由局部事件独立决定的轨迹性质。
+
+例如：
+
+\begin{equation}
+\begin{aligned}
+J_{\mathrm{long}}
+=
+&
+\sum_k
+w_k J_{\mathrm{short},k}
+\\
+&
++
+J_{\mathrm{coherence}}(\Gamma)
++
+J_{\mathrm{adaptation}}(\Gamma)
+\\
+&
+-
+L_{\mathrm{drift}}(\Gamma).
+\end{aligned}
+\end{equation}
+
+其中 $J_{\mathrm{coherence}}$ 表示跨时间认知与行为相干性，$J_{\mathrm{adaptation}}$ 表示长期适应性变化，$L_{\mathrm{drift}}$ 表示不可接受的身份、目标或策略漂移。
+
+这说明多频认知动力学需要与多尺度功能评价形成对应关系。
+
+低频评价不是高频输出评分的简单累积，而是对长期形成的认知结构和主体性质进行独立评价。
+
+这为前一章的自指学习调度进一步提供了评价尺度上的数学基础。
+
+
+% ---------------------------------------------------------------------
+\subsection{从静态输入输出训练转向资源约束下的轨迹训练}
+
+当任务被定义为持续认知轨迹的时域截取之后，FWLT 的训练对象也需要相应改变。
+
+传统监督学习通常采用静态样本
+
+\begin{equation}
+(x,y^{*}).
+\end{equation}
+
+而 FWLT 的训练样本可以进一步表示为
+
+\begin{equation}
+\mathcal D_i
+=
+\left(
+\mu_i^0,
+\mathcal I_i,
+\mathcal R_i,
+G_i,
+\mathcal W_i,
+\mathcal Y_i^{*},
+\mathcal Q_i
+\right),
+\end{equation}
+
+其中 $\mathcal Y_i^{*}$ 可以是参考输出事件轨迹、必要输出条件或者可接受输出事件集合。
+
+模型在相应条件下生成持续认知轨迹
+
+\begin{equation}
+\Gamma_i^{\pi}
+\sim
+\mathbb P_{\mathcal T_i}^{\pi}.
+\end{equation}
+
+训练不再只是使某个最终输出接近参考答案，而是使整个认知与行为轨迹在给定资源条件下满足功能评价要求。
+
+因此，训练目标可以写为
+
+\begin{equation}
+\begin{aligned}
+\min_{\vartheta,\Phi,\chi}
+\quad
+\mathbb E_{\mathcal T_i}
+\big[
+&
+\mathcal L_{\mathrm{functional}}
+(\Gamma_i^{\pi})
+\\
+&
++\lambda_R
+\mathcal L_{\mathrm{resource}}
+(\Gamma_i^{\pi})
+\\
+&
++\lambda_E
+\mathcal L_{\mathrm{event}}
+(\Gamma_i^{\pi})
+\\
+&
++\lambda_S
+\mathcal L_{\mathrm{stability}}
+(\Gamma_i^{\pi})
+\big].
+\end{aligned}
+\label{eq:fwlt-temporal-trajectory-training}
+\end{equation}
+
+其中 $\chi$ 表示输出事件触发与局部就绪评价相关参数。
+
+需要特别注意，轨迹训练不能要求每个 FWLT Loop 都产生一个目标 token。
+
+在某些时间区间，正确行为恰恰是保持无输出状态，同时继续进行必要认知演化。
+
+在另外一些时间区间，系统可能需要密集产生多个已经就绪的输出事件。
+
+因此，训练需要同时评价：
+
+\begin{equation}
+\begin{aligned}
+&\text{What should be emitted?}\\
+&\text{When should it be emitted?}\\
+&\text{What should remain internal?}\\
+&\text{How much cognition should be allocated?}
+\end{aligned}
+\end{equation}
+
+这四个问题分别对应输出内容、输出时机、内部草稿演化以及资源调制。
+
+更重要的是，同一条持续轨迹可以通过不同时间尺度上的评价窗口形成多种训练材料。
+
+设尺度 $\ell$ 上具有评价窗口集合 $\mathfrak T_{\tau_\ell}$，则可以建立多尺度训练损失
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{multi}}
+=
+\sum_{\ell=1}^{n}
+w_{\ell}
+\mathbb E_{\mathcal T_i
+\sim\mathfrak T_{\tau_\ell}}
+\left[
+\mathcal L_i
+\left(
+\Gamma\big|_{\mathcal W_i}
+\right)
+\right]
++
+\lambda_R C_{\mathrm{total}}.
+\end{aligned}
+\end{equation}
+
+其中 $w_{\ell}$ 控制不同评价尺度在训练目标中的相对作用。
+
+这里将全局实际资源成本 $C_{\mathrm{total}}$ 单独计入，避免重叠窗口导致同一认知计算成本被重复惩罚。
+
+如果各任务评价函数内部已经包含资源成本，则应当通过前述资源归属机制保持成本核算一致。
+
+此外，重叠窗口的训练信号通常具有统计相关性。
+
+因此，简单增加窗口数量不等价于获得相同数量的独立训练样本。
+
+实际训练还需要处理窗口采样、有效样本量、长程依赖、尺度权重与信用归因等问题。
+
+从而可以得到本节对于训练方式的重要结论：
+
+\begin{statementbox}
+FWLT 的学习对象不应只是从静态输入到最终输出的映射，
+而应当包括持续认知动力系统在不同输入过程、不同资源条件、
+不同评价时间尺度下形成有效轨迹的能力。
+\end{statementbox}
+
+任务的不同复杂度由此可以通过轨迹长度、输入依赖、资源边界、目标要求与初始主体状态的联合变化形成，而不需要为不同复杂度任务规定完全不同的底层认知计算架构。
+
+
+% ---------------------------------------------------------------------
+\subsection{目标、任务与学习信用之间的理论关系}
+
+基于此前目标治理理论，目标 $G$ 不是当前命令的简单表示，而是对主体未来状态施加的结构约束。
+
+在 FWLT 中，目标可以通过 AgentOS 调制改变当前认知动力学：
+
+\begin{equation}
+\dot H
+=
+F_{\vartheta}
+\left(
+H,I,u;G
+\right).
+\end{equation}
+
+对于多个合法目标，
+
+\begin{equation}
+G(t)
+=
+\{G_1(t),\ldots,G_m(t)\},
+\end{equation}
+
+它们可以共同影响认知区域激活、信息选择、资源分配与输出事件条件。
+
+任务则是在相应时间范围内评价这些方向约束是否产生了有效现实结果。
+
+因此，目标与任务之间不存在必然的一一对应关系。
+
+一个长期目标可以包含多个时间尺度上的任务评价。
+
+一个任务窗口也可以同时评价多个目标的协调程度。
+
+甚至某些任务评价并不要求主体显式建立相应目标，而是由外部评价器对主体的整体行为进行测量。
+
+例如，身份一致性可以持续作为约束存在，而不要求主体每次输出之前都显式激活一个独立的``保持人格''任务。
+
+因此，可以区分：
+
+\begin{equation}
+\begin{aligned}
+\text{Goal}
+&:\quad
+\text{Constraint on Possible Futures},
+\\
+\text{Task}
+&:\quad
+\text{Temporal Functional Evaluation},
+\\
+\text{Cognition}
+&:\quad
+\text{Persistent State Evolution},
+\\
+\text{Learning}
+&:\quad
+\text{Adaptation of Future Dynamics}.
+\end{aligned}
+\end{equation}
+
+目标规定未来方向，认知动力学形成实际过程，任务评价测量该过程产生的结果，学习则根据这些结果改变未来认知动力学。
+
+从前章的自指学习调度理论出发，不同时间尺度的评价信号可以共同形成学习信号空间：
+
+\begin{equation}
+\mathbf s^L(t)
+=
+\mathcal S_L
+\left(
+J_{\tau_1},
+J_{\tau_2},
+\ldots,
+J_{\tau_n},
+\mathbf c,
+\varepsilon_{\mathrm{pred}}
+\right).
+\end{equation}
+
+再通过学习信用分配映射
+
+\begin{equation}
+\mathbf c^L
+=
+\mathcal A_L
+\left(
+\mathbf s^L,
+\mathcal H_L,
+\mathcal X
+\right)
+\end{equation}
+
+将相关学习信号路由到适当的可塑结构。
+
+其中 $\mathcal H_L$ 表示前章定义的多尺度可塑性超图。
+
+然而，评价尺度不应被直接等同于学习尺度。
+
+一次长期任务失败可能由短时间尺度上的感知错误造成；一次局部认知异常也可能揭示长期结构记忆中的系统性偏差。
+
+因此，时间尺度可以为学习归因提供重要先验，却不能替代结构信用分配本身。
+
+这使任务的时域评价原理能够自然接入前章的自指学习调度，而不必另行建立一个与既有学习理论割裂的任务学习机制。
+
+
+% ---------------------------------------------------------------------
+\subsection{固定资源下的学习可以改变任务相对认知复杂度}
+
+设一个持续主体在时刻 $t_0$ 与 $t_1$ 的记忆及调制状态分别为
+
+\begin{equation}
+\mathcal M_{t_0}
+=
+(E_{t_0},\Theta_{t_0},\Phi_{t_0}),
+\end{equation}
+
+以及
+
+\begin{equation}
+\mathcal M_{t_1}
+=
+(E_{t_1},\Theta_{t_1},\Phi_{t_1}).
+\end{equation}
+
+假定基础认知模型参数、工作空间容量、计算带宽以及其他主要资源上限保持不变：
+
+\begin{equation}
+\vartheta_{t_0}
+=
+\vartheta_{t_1},
+\end{equation}
+
+\begin{equation}
+\mathcal R_{t_0}^{\max}
+=
+\mathcal R_{t_1}^{\max}
+=
+\mathcal R_0.
+\end{equation}
+
+对于相同功能规范 $\sigma$ 和可比较的环境初始状态分布，可以研究学习前后相对资源需求的变化。
+
+若存在
+
+\begin{equation}
+C_{t_1}^{*}(q,\epsilon)
+<
+C_{t_0}^{*}(q,\epsilon),
+\end{equation}
+
+其中 $C_t^{*}$ 表示相同目标质量与风险要求下可实现的最小资源成本，则说明主体通过学习获得了认知资源效率改善。
+
+如果学习前的固定资源条件不属于任务可行域：
+
+\begin{equation}
+\mathcal R_0
+\notin
+\mathcal K_{\sigma}^{(0)},
+\end{equation}
+
+而学习之后
+
+\begin{equation}
+\mathcal R_0
+\in
+\mathcal K_{\sigma}^{(1)},
+\end{equation}
+
+则说明该任务从原先主体的现实不可行区域进入了现实可行区域。
+
+这一变化没有要求扩大基础模型的物理计算资源。
+
+其可能来源包括：
+
+\begin{itemize}
+    \item 情景记忆使主体能够复用此前的认知与行为经验；
+    \item 结构记忆使复杂关系能够通过更低成本的生成结构获得；
+    \item 技能形成使原先需要高级显式认知的过程转移到局部控制层；
+    \item 调制策略学习使有限计算资源更加集中于有效认知区域；
+    \item 输出事件学习使已经形成的认知结构能够在适当时机产生现实作用；
+    \item 目标与复杂度治理使不必要的认知需求被压缩、重组或委派。
+\end{itemize}
+
+上述机制共同产生的不是简单的记忆容量增长，而是认知资源需求结构的变化。
+
+因此，从 BCRO 的角度看，持续学习的一个重要研究目标，就是使相同功能要求对于同一个主体逐渐变得更加低成本。
+
+但是，如果评价固定资源适应性成长，还必须把此前经验获取、结构学习与调制策略形成所消耗的资源纳入生命周期评价。
+
+不能只比较学习完成之后的单次执行成本，而忽略形成该能力所需要的历史学习投入。
+
+因此，需要同时研究在线执行效率和长期学习摊销价值。
+
+前者评价当前任务是否能够更加高效地完成，后者评价主体是否通过合理的历史资源投入形成了具有长期正收益的适应能力。
+
+这正是本章后续认知成本迁移理论需要回答的问题。
+
+
+% ---------------------------------------------------------------------
+\subsection{两条智能研究路线在任务定义上的进一步区别}
+
+上述任务定义还使本章此前关于认知边界探索与有限资源适应两条路线的区分获得更加严格的解释。
+
+对于认知边界探索，可以固定任务规范及其评价函数，研究不同模型和资源预算条件下能够获得的最高问题求解质量：
+
+\begin{equation}
+Q_{\mathrm{frontier}}^{*}(\mathbf r)
+=
+\sup_{\vartheta,\pi}
+\mathbb E
+\left[
+Q_{\sigma}
+(\Gamma^{\vartheta,\pi})
+\right],
+\end{equation}
+
+其中模型与策略必须属于相应资源条件允许的可行集合。
+
+这一研究主要关注通过基础认知技术与计算资源变化所能达到的能力边界。
+
+而对于有限资源适应性智能，则可以固定主体的主要认知资源上限，研究同一个持续主体随着生命周期经验增长，在任务分布上的相对资源可行域如何变化：
+
+\begin{equation}
+t
+\longmapsto
+\mathcal K_{\sigma}
+\left(
+q,\epsilon
+\mid
+\mathcal X(t)
+\right).
+\end{equation}
+
+或者研究固定资源条件下的实际适应性评价：
+
+\begin{equation}
+A(t\mid\mathcal R_0)
+=
+\mathbb E_{\sigma\sim\mathcal D_{\mathrm{eval}}}
+\left[
+J_{\sigma}
+\left(
+\pi_t,\mathcal X(t),\mathcal R_0
+\right)
+\right].
+\end{equation}
+
+其中 $\mathcal D_{\mathrm{eval}}$ 应当包含明确的任务规范、输入生成条件与评价时间尺度分布。
+
+为了将性能变化归因于主体适应性学习，需要控制评价分布，并区分训练经历与评价经历之间的关系。
+
+否则，系统可能只是熟记某些具体评价任务，而没有形成可迁移的认知适应能力。
+
+因此，两条路线分别关注
+
+\begin{equation}
+\begin{aligned}
+&\text{Expansion of the Cognitive Frontier},\\
+&\text{Evolution of the Relative Resource Requirement}.
+\end{aligned}
+\end{equation}
+
+即认知能力边界的扩展，以及主体相对认知资源需求的演化。
+
+二者都可以使用复杂任务作为评价对象，但其控制变量和研究目的不同。
+
+这一点也说明当前以静态问题、独立复杂任务及最终结果质量为中心的许多 LLM 评价方式，虽然对于认知边界探索具有充分合理性，却不足以单独评价持续主体的有限资源适应能力。
+
+对于 AgentOS，必须进一步研究：
+
+同一个主体在不扩大主要认知资源边界的情况下，是否能够通过长期经验改变任务的相对认知难度，并在现实时间约束下获得越来越有效的行为。
+
+这才是适应性智能评价需要独立回答的核心问题。
+
+
+% ---------------------------------------------------------------------
+\subsection{任务的时域截取与相对复杂度的条件性命题}
+
+基于本节的形式定义，可以提出以下几个条件性命题。
+
+
+\paragraph{命题一：任务边界与认知状态边界分离。}
+
+\begin{bookproposition}
+如果一个认知动力系统能够独立于局部任务持续维持和演化内部状态，
+并且任务仅通过时间截取、轨迹投影与评价函数进行定义，
+那么任务的评价边界不构成认知动力学必然的初始化或终止边界。
+\end{bookproposition}
+
+\begin{proofidea}
+时域截取算子 $\mathcal S_{\mathcal W_i}$ 的作用对象是已经定义的
+完整主体轨迹 $\Gamma$，其作用只是限制评价范围。
+如果系统的状态变换方程不要求在 $a_i$ 或 $b_i$ 处
+执行全局初始化或清空操作，那么对轨迹的截取不会改变
+原有动力学的存在区间。
+因此，任务边界与状态边界之间不存在架构上的必然等价关系。
+\end{proofidea}
+
+
+\paragraph{命题二：固定任务规范下的资源单调性。}
+
+\begin{bookproposition}
+在任务功能规范、初始状态分布、环境生成机制和评价函数保持一致，
+并且额外资源可以选择性使用的条件下，
+如果较大资源条件下的合法策略集合包含较小资源条件下的合法策略集合，
+那么扩大资源上限不会降低理论最优可行评价值。
+\end{bookproposition}
+
+设
+
+\begin{equation}
+\mathcal F(\mathbf r_1)
+\subseteq
+\mathcal F(\mathbf r_2),
+\end{equation}
+
+定义
+
+\begin{equation}
+V^{*}(\mathbf r)
+=
+\sup_{\pi\in\mathcal F(\mathbf r)}
+\mathbb E[J^{\pi}].
+\end{equation}
+
+则
+
+\begin{equation}
+\boxed{
+V^{*}(\mathbf r_1)
+\leq
+V^{*}(\mathbf r_2).
+}
+\end{equation}
+
+\begin{proofidea}
+由于所有在 $\mathbf r_1$ 下可行的策略在 $\mathbf r_2$ 下仍然可行，
+对较大策略集合求取收益上确界不可能小于对其子集求取上确界。
+该结论只描述最优可行值，不保证实际有限优化过程能够达到该值，
+也不适用于同时改变任务评价范围或现实目标要求的情况。
+\end{proofidea}
+
+
+\paragraph{命题三：评价窗口扩大与计算时间扩大不等价。}
+
+\begin{bookproposition}
+如果扩大任务评价窗口同时引入新的输入过程、现实事件、
+功能要求或者跨时间结构约束，
+则原任务与扩展任务一般不具有相同的可行策略集合和评价函数。
+因此，不能仅依据评价窗口变长推导任务的相对认知难度降低。
+\end{bookproposition}
+
+\begin{proofidea}
+资源单调性命题要求任务规范与评价函数保持一致。
+当评价窗口扩大导致被评价过程发生变化时，
+该前提不再成立。
+因此，即使扩展后的任务拥有更多累计计算机会，
+也可能因为新的现实要求而具有更高资源需求。
+\end{proofidea}
+
+
+\paragraph{命题四：初始状态依赖命题。}
+
+\begin{bookproposition}
+对于相同功能任务规范与资源边界，
+如果不同初始主体状态导致可实现认知策略、
+可调用技能或有效结构记忆发生变化，
+则任务的主体相对资源可行域也可能发生变化。
+\end{bookproposition}
+
+其直接含义是
+
+\begin{equation}
+\mathcal K_{\sigma}
+(q,\epsilon\mid\mu_0)
+\end{equation}
+
+不能一般性地化简为一个与主体状态无关的
+
+\begin{equation}
+\mathcal K_{\sigma}(q,\epsilon).
+\end{equation}
+
+因此，主体生命周期历史是相对认知复杂度的重要条件。
+
+
+\paragraph{命题五：固定资源下的适应性可行域扩张。}
+
+\begin{bookproposition}
+如果持续学习保留了此前有效的认知策略，
+并形成了至少一种能够在原先不可行的资源条件下达到规定质量与风险要求的新策略，
+那么该任务的主体相对资源可行域发生严格扩张。
+\end{bookproposition}
+
+设学习前后的资源可行域为
+
+\begin{equation}
+\mathcal K_0
+\quad\text{与}\quad
+\mathcal K_1.
+\end{equation}
+
+若
+
+\begin{equation}
+\mathcal K_0\subseteq\mathcal K_1,
+\end{equation}
+
+并且存在
+
+\begin{equation}
+\mathbf r'
+\in
+\mathcal K_1
+\setminus
+\mathcal K_0,
+\end{equation}
+
+则
+
+\begin{equation}
+\boxed{
+\mathcal K_0
+\subsetneq
+\mathcal K_1.
+}
+\end{equation}
+
+这一命题并不意味着持续学习必然产生可行域扩张。
+
+它给出了有限资源适应性增长的一种严格判定条件。
+
+
+\paragraph{命题六：多尺度评价的非一般可加性。}
+
+\begin{bookproposition}
+如果较长时间尺度上的任务评价包含跨窗口依赖、
+身份连续性、长期资源状态或结构演化等非局部性质，
+那么该评价一般不能由相互独立的短时间窗口评价简单相加得到。
+\end{bookproposition}
+
+这一命题为多频认知闭环与多尺度学习信号的统一提供理论依据。
+
+长期主体性质必须被独立评价，而不能仅依赖短期输出质量的累计统计。
+
+
+% ---------------------------------------------------------------------
+\subsection{任务时域截取与有限资源认知最优化的统一}
+
+通过以上讨论，可以重新审视本章即将建立的有限资源认知最优化问题。
+
+在传统任务求解范式中，系统主要优化从任务输入到目标输出的映射：
+
+\begin{equation}
+\pi^{*}
+=
+\operatorname*{arg\,max}_{\pi}
+Q
+\left(
+Y^{\pi}
+\right).
+\end{equation}
+
+在 FWLT 持续认知范式中，系统需要优化的则是一个持续认知与行为轨迹的生成策略：
+
+\begin{equation}
+\pi:
+\left(
+\mathcal X(t),
+H(t),
+\mathscr F_t,
+\mathbf r(t)
+\right)
+\longmapsto
+u(t),\mathcal Y(t).
+\end{equation}
+
+这一策略需要在现实时间与有限资源条件下，使主体持续产生有效认知演化，并在必要时通过输出事件对现实发生作用。
+
+设任务评价族为
+
+\begin{equation}
+\mathfrak T
+=
+\{\mathcal T_i\}_{i\in\mathcal I}.
+\end{equation}
+
+则可以建立一般的主体评价形式：
+
+\begin{equation}
+J_{\mathrm{subject}}
+=
+\mathfrak A
+\left(
+\left\{
+\mathcal Q_i
+\left(
+\mathcal P_i
+\left[
+\Gamma\big|_{\mathcal W_i}
+\right]
+\right)
+\right\}_{i\in\mathcal I}
+\right).
+\end{equation}
+
+其中 $\mathfrak A$ 为由目标治理所允许的跨任务、跨时间尺度评价聚合机制。
+
+它可以包含优先级结构、硬约束、风险条件与长期主体价值，而不必退化为简单加权求和。
+
+如果任务评价只包含功能收益，且允许采用可加近似，则可以写为
+
+\begin{equation}
+J_{\mathrm{subject}}
+=
+\sum_i w_i J_i
+-
+\lambda C_{\mathrm{total}}
++
+J_{\mathrm{continuity}}.
+\end{equation}
+
+其中 $C_{\mathrm{total}}$ 表示真实物理资源成本，
+$J_{\mathrm{continuity}}$ 表示跨任务与跨时间尺度的主体连续性评价。
+
+如果资源成本已经被计入各个任务评价，则需要采用相应的去重与资源归属机制，而不能再无条件扣除全部成本。
+
+由此，BCRO 所面对的问题不再只是单次认知过程的计算量选择，而成为
+
+\begin{equation}
+\begin{aligned}
+\text{Optimize:}\quad
+&
+\text{Continuous Cognitive Dynamics},
+\\
+&
+\text{Temporal Resource Allocation},
+\\
+&
+\text{Event-Driven Expression},
+\\
+&
+\text{Multiscale Functional Evaluation},
+\\
+&
+\text{Lifetime Learning}.
+\end{aligned}
+\end{equation}
+
+即联合优化持续认知动力学、时间资源分配、事件驱动输出、多尺度任务评价与生命周期学习。
+
+因此，任务的时域截取原理是连接 FWLT 内部认知动力学与 AgentOS 有限资源认知最优化的一个必要理论环节。
+
+它使得不同复杂度的任务不再要求拥有不同的基础认知时间范式。
+
+无论是极短时间内的局部判断，还是跨越长时间的复杂目标过程，都可以被描述为同一类持续动力系统在不同输入、资源、初始状态与评价窗口条件下的功能评价。
+
+
+% ---------------------------------------------------------------------
+\subsection{本节结论：主体是基本单位，任务是时域评价结构}
+
+本节从 FWLT 的持续认知动力学出发，重新定义了任务在智能理论中的位置。
+
+对于持续认知主体，输入事件、内部状态演化、外部输出、目标闭合和学习反馈并不具有共同的必然起止边界。
+
+任务只是为了描述和评价特定功能，在这些持续发生的过程中建立的局部时间结构。
+
+因此，任务的定义必须同时包含：
+
+\begin{equation}
+\begin{aligned}
+&\text{Initial Subject State},\\
+&\text{Temporal Input Process},\\
+&\text{Evaluation Window},\\
+&\text{Resource Envelope},\\
+&\text{Goal and Constraints},\\
+&\text{Functional Evaluation}.
+\end{aligned}
+\end{equation}
+
+在这一框架下，任务复杂度不能仅由输入长度、输出长度或者 FWLT 循环次数决定。
+
+相同的输入内容，在不同时间窗口、不同资源服务过程、不同历史经验以及不同初始认知状态下，可以形成不同的相对认知资源需求。
+
+相同的资源预算，在不同输入到达时序与行动截止条件下，也可以具有不同的现实可行性。
+
+因此，本节最终将任务的时域截取与相对认知复杂度原理凝结为：
+
+\begin{statementbox}
+对于具有持续认知动力学的智能体，任务是由时间窗口、初始主体状态、
+输入过程、可用资源、目标约束与评价函数共同定义的时域功能评价结构，
+而不是认知计算本身固有的起止过程。
+
+任务的主体相对认知复杂度，应当通过达到规定功能质量与风险要求所需要的资源可行域来描述。
+
+持续学习可以通过改变主体内部的经验结构、生成结构、技能及认知调制方式，
+改变该资源可行域，从而使主体在认知资源边界保持不变的条件下获得适应性增长。
+\end{statementbox}
+
+需要再次强调，任务截取的任意性不是指任意时间区间都天然构成有意义的任务。
+
+只有当相应的时间范围、功能目标、轨迹投影与评价条件被明确之后，某个时间切片才成为具有可操作定义的任务评价结构。
+
+与此同时，这一评价结构也不具有脱离主体因果历史的独立本体地位。
+
+主体在任务之外仍然存在，认知在输出之间仍然存在，过去则通过三相记忆、结构生成能力与自指学习持续影响未来。
+
+因此，可以把本节所建立的理论关系收束为：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\text{Subject}
+&:\quad
+\text{Persistent Existence},
+\\[3pt]
+\text{Cognition}
+&:\quad
+\text{State Evolution},
+\\[3pt]
+\text{Expression}
+&:\quad
+\text{Event Emission},
+\\[3pt]
+\text{Goal}
+&:\quad
+\text{Future Constraint},
+\\[3pt]
+\text{Task}
+&:\quad
+\text{Temporal Evaluation},
+\\[3pt]
+\text{Complexity}
+&:\quad
+\text{Relative Resource Requirement},
+\\[3pt]
+\text{Learning}
+&:\quad
+\text{Adaptation of Future Dynamics}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+由此，FWLT 不再需要以任务作为基础认知计算的本体单位。
+
+持续主体才是存在单位，认知状态演化轨迹才是计算与学习的基本对象，任务则是对这一轨迹的局部功能评价。
+
+这一结论进一步揭示了有限资源认知最优化的研究意义：
+
+系统需要学习的，不是在所有任务中无条件增加认知计算，而是在不同任务评价尺度、不同输入过程与不同资源条件下，如何组织自身有限的认知动力学，并在现实需要的时间产生必要而有效的输出。
+
+然而，要使上述任务评价与资源可行域真正成为可以被 AgentOS 运行时调制的对象，还必须进一步回答：有限工作界面、认知变换能力、计算带宽、累计计算预算与目标时间窗口如何形成统一的资源约束表示。
+
+这正是下一节需要建立的理论基础。
+
+% =====================================================================
+% End of Section:
+% 任务的时域截取与相对认知复杂度原理
+% =====================================================================
+
+
+
+% =====================================================================
 \section{认知资源约束的统一表示}
 
 前文已经提出工作记忆有限认知界面的三重约束：
@@ -2288,6 +5488,22 @@ AgentOS 的调制策略需要通过学习逐渐理解这些结构互补关系。
 
 % =====================================================================
 \section{有限资源认知最优化原理的正式定义}
+
+
+根据第 \ref{sec:fwlt-temporal-task-relative-complexity} 节建立的
+任务时域截取与相对认知复杂度原理，持续主体所面对的任务不再构成
+相互独立的模型计算过程，而是其持续认知与行为轨迹上的多尺度
+功能评价结构。
+
+因此，本节所定义的生命周期目标收益 $J_T$，
+应当被理解为在统一现实时间轴上，对不同目标、任务窗口、
+输出事件、现实反馈与学习过程进行一致评价所形成的主体级收益，
+而不是相互独立的模型调用收益的简单相加。
+
+特别是，当多个任务共享认知结构与实际计算资源时，
+系统必须保持真实资源成本核算的一致性，
+并通过目标治理与自指学习调度分别处理跨任务功能评价
+和跨结构学习信用分配。
 
 在上述理论基础上，可以正式提出本章的中心原理：
 
@@ -4784,9 +8000,9 @@ FWLT 的快速认知演化、AgentOS 的动态调制、现实输出事件、情�
 
 
 % =====================================================================
-\section{有限资源认知最优化的九条基本原则}
+\section{有限资源认知最优化的十条基本原则}
 
-通过上述理论推进，可以将本章进一步归纳为九条基本原则。
+通过上述理论推进，可以将本章进一步归纳为十条基本原则。
 
 \subsection{第一原则：有限工作空间原则}
 
@@ -4820,17 +8036,31 @@ AgentOS 调制的对象不是简单的模型调用次数或统一循环次数，
 
 有限认知时间约束具体目标与行为能够获得的认知资源窗口，而不等价于持续主体认知动力学的停止时间。
 
-\subsection{第七原则：认知成本迁移原则}
+\subsection{第七原则：任务时域截取与相对复杂度原则}
+
+任务不是认知动力学的固有起止过程，而是对持续主体认知与行为轨迹
+在给定初始状态、输入过程、时间窗口、资源边界及目标约束下
+进行的局部功能评价。
+
+任务的主体相对认知复杂度，应当通过达到规定目标质量与风险要求
+所需要的资源可行域进行描述，而不能仅由输入长度、输出长度
+或者认知循环次数决定。
+
+主体可以通过持续学习、经验内化、技能形成与认知调制，
+在主要物理认知资源边界保持不变的条件下改变任务的相对资源需求，
+从而扩大其现实有效可解域。
+
+\subsection{第八原则：认知成本迁移原则}
 
 具有长期复用价值的认知结构，应当在证据和治理允许的条件下，从高成本实时认知向情景记忆、结构记忆、技能与其他适当载体迁移。
 
-\subsection{第八原则：自指适应原则}
+\subsection{第九原则：自指适应原则}
 
 认知调制与资源治理机制自身也必须接受现实反馈，学习改善未来认知资源使用方式。
 
 但这一学习过程必须保持有界，并受到主体连续性、可塑性权限与资源预算的治理。
 
-\subsection{第九原则：主体级最优化原则}
+\subsection{第十原则：主体级最优化原则}
 
 认知最优化的最终评价对象不是一次 token 生成、一次模型调用或者单个孤立任务，而是持续主体在生命周期中的有效目标收益、资源利用效率、适应能力与身份连续性。
 
