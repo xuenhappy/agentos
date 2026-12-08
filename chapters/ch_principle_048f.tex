@@ -33,6 +33,26 @@
 并说明持续学习如何在物理认知资源边界不变的条件下，
 改变任务的相对认知难度及其现实有效可解性。
 
+进一步，本章将指出，FWLT 与传统终点求解型认知计算之间的区别，
+不仅表现为有限工作空间、循环计算与输出时间解耦，
+还表现为基础认知计算的训练目标发生了改变。
+
+持续认知动力学不应以全部内部状态收敛于某个静态最优点为最终目的，
+而应当学习一种有界、可调制、具有结构生成能力和现实响应能力的
+非平衡认知演化规律。
+
+这种规律允许局部认知结构形成稳定或亚稳定状态，
+允许认知区域根据资源条件进入低频活动或者可恢复休眠，
+但必须避免主体整体进入丧失未来认知能力的不可恢复吸收状态。
+
+因此，本章进一步建立认知动力学的非平衡活性与演化规律最优化原理，
+将基础模型的学习对象从终点状态与输出映射，
+推进到有限资源约束下产生有效持续认知轨迹的动力学规律。
+
+这也为后续关于认知流形、拓扑张力与更一般非平衡智能动力学
+的研究提供固定功能拓扑阶段的理论基础。
+
+
 最后，本章进一步讨论集中式认知边界探索与分布式具身适应之间的双向关系。大型模型路线类似于拥有较多时间和资源的集中式科研体系，负责探索高复杂度问题、形成通用知识与突破认知边界；AgentOS 路线类似于持续存在于现实社会中的有限认知个体，负责实践、适应、经验积累与知识内化。前者为后者提供尖端问题的解决方案，后者为前者提供真实经历、失败案例、尚未解决的问题以及资源约束下的认知与行为素材。二者可以保持独立的研究目标，同时通过知识下行与经验上行形成更加完整的智能演化生态。
 
 本章并不宣称 FWLT 已经获得相对于现有语言模型的实验优势，也不把有限资源最优化理解为在任意环境中获得严格全局最优策略。我们真正试图建立的是一个面向持续主体的研究框架，使基础模型、认知调制、记忆学习、现实时间和资源约束能够在同一个智能动力学理论中得到统一。
@@ -4508,6 +4528,46 @@ FWLT 的学习对象不应只是从静态输入到最终输出的映射，
 
 任务的不同复杂度由此可以通过轨迹长度、输入依赖、资源边界、目标要求与初始主体状态的联合变化形成，而不需要为不同复杂度任务规定完全不同的底层认知计算架构。
 
+注意，根据第\ref{sec:fwlt-non-equilibrium-cognitive-dynamics}
+节建立的认知动力学非平衡活性与演化规律最优化原理，
+FWLT 的联合训练目标应当同时考虑现实锚定、功能有效性、
+资源经济性、动力学有序性、认知活性与主体连续性。
+
+因此，可以采用式
+\eqref{eq:fwlt-total-dynamical-loss}
+所定义的统一轨迹损失：
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{FWLT}}
+={}&
+\alpha\mathcal L_{\mathrm{ground}}
++
+\beta\mathcal L_{\mathrm{function}}
+\\
+&+
+\gamma\mathcal L_{\mathrm{resource}}
++
+\delta\mathcal L_{\mathrm{order}}
+\\
+&+
+\lambda\mathcal L_{\mathrm{activity}}
++
+\zeta\mathcal L_{\mathrm{continuity}}.
+\end{aligned}
+\end{equation}
+
+其中，动力学有序项不以消除全部状态变化为目标，
+而是维持有限认知空间中的必要结构稳定与有效关系。
+
+认知活性项也不以最大化内部状态运动为目标，
+而是评价系统经过持续演化之后，
+能否在新的输入、目标与资源条件下恢复并形成有效认知功能。
+
+因此，FWLT 允许训练参数收敛，
+但不将整个运行态认知系统的固定点收敛
+作为基础认知计算的统一目标。
+
 
 % ---------------------------------------------------------------------
 \subsection{目标、任务与学习信用之间的理论关系}
@@ -6076,6 +6136,4684 @@ Epistemic Correctness.
 
 持续认知系统真正需要的是：内部演化保持有界，必要结构保持连续，错误假设能够被新的证据修正，已经形成的候选表达只有在满足相应功能条件时才被提交。
 
+
+% =====================================================================
+%
+% 认知动力学的非平衡活性与演化规律最优化原理
+%
+% =====================================================================
+
+
+\section{认知动力学的非平衡活性与演化规律最优化原理}
+\label{sec:fwlt-non-equilibrium-cognitive-dynamics}
+
+此前各节已经从有限认知界面出发，建立了 FWLT 的持续认知动力学、认知时间与输出时间的解耦、多模态事件驱动输出机制，以及任务的时域截取与相对认知复杂度原理。在这一理论框架中，认知不再是由任务触发、以输出完成为终点的一次独立计算过程，而是持续主体内部认知结构在有限工作空间中的时间演化。
+
+然而，仅仅将传统 Transformer 改造为具有共享参数的循环 Transformer，或者允许模型在没有输出的情况下进行多次隐空间计算，并不足以建立真正意义上的持续认知动力系统。
+
+如果循环计算所学习的仍然是将初始认知状态逐渐映射到某个静态最优状态，那么即使模型具有动态计算深度，其基本计算逻辑依然属于终点求解范式。此时，循环只是延长了抵达某个目标状态所需要的计算过程，并没有改变认知计算本身的理论性质。
+
+对于以复杂问题求解为主要目标的认知模型，这种计算方式具有独立合理性。一个数学问题、一项逻辑证明或者一个静态优化问题，可以具有明确的目标状态和终止条件，模型完全可以通过反复计算逐渐逼近相应的有效解。
+
+但对于具有持续生命周期的具身主体，认知空间本身并不存在一个能够代表全部未来认知活动完成的终极状态。
+
+现实仍然在变化，目标仍然在产生和闭合，身体仍然在运行，新的认知需求仍然可能出现，而已经形成的认知结构也必须能够在新的证据、目标与资源条件下重新组织。
+
+因此，FWLT 所需要学习的，不应只是从输入状态到目标状态的映射，也不应只是从初始状态到某个固定点的收敛过程，而应是一套能够在有限认知资源下持续生成有效认知轨迹的演化规律。
+
+这一改变涉及基础认知模型的训练目标、内部状态空间的动力学结构、认知调制的作用对象、任务评价的时间性质以及持续学习的最终方向。
+
+本节由此提出认知动力学的非平衡活性与演化规律最优化原理。
+
+\begin{statementbox}
+对于具有有限认知界面与持续生命周期的智能主体，基础认知计算系统的全局目标不是使认知状态收敛于某个静态最优点，而是学习并维持一种有界、可调制、可恢复、具有结构生成能力和现实响应能力的认知演化规律。
+
+该规律允许局部认知结构形成稳定或亚稳定状态，但必须避免主体整体进入丧失后续认知能力的不可恢复吸收状态，并通过不同时间尺度上的任务轨迹评价，在有限资源约束下不断改善认知演化的功能有效性。
+\end{statementbox}
+
+这里的非平衡活性并不是要求所有认知变量始终变化，也不是要求系统在任何时刻维持最大的计算活动。
+
+它所描述的是持续认知系统能够保留并组织有功能意义的状态转移能力，使主体在现实需要时重新形成有效认知结构，并在适当的时间产生必要的现实作用。
+
+因此，本节研究的不是单纯的动力学非收敛，而是有限资源下的功能性非平衡动力学。
+
+
+% ---------------------------------------------------------------------
+\subsection{从终点求解范式到持续演化范式}
+
+传统监督学习通常可以表示为
+
+\begin{equation}
+\vartheta^{*}
+\in
+\operatorname*{arg\,min}_{\vartheta}
+\mathbb E_{(x,y^{*})\sim\mathcal D}
+\left[
+\mathcal L
+\left(
+F_{\vartheta}(x),y^{*}
+\right)
+\right].
+\label{eq:fwlt-conventional-training}
+\end{equation}
+
+模型所学习的是输入 $x$ 与目标输出 $y^{*}$ 之间的有效映射。
+
+对于标准自回归语言模型，这一映射进一步展开为条件序列概率：
+
+\begin{equation}
+p_{\vartheta}(y_{1:N}\mid x)
+=
+\prod_{j=1}^{N}
+p_{\vartheta}
+\left(
+y_j\mid x,y_{1:j-1}
+\right).
+\end{equation}
+
+其典型训练损失为
+
+\begin{equation}
+\mathcal L_{\mathrm{AR}}
+=
+-
+\mathbb E_{\mathcal D}
+\left[
+\sum_{j=1}^{N}
+\log
+p_{\vartheta}
+\left(
+y_j^{*}
+\mid
+x,y_{1:j-1}^{*}
+\right)
+\right].
+\end{equation}
+
+在这种范式下，模型的内部状态主要作为形成正确条件输出分布的中间计算结构。
+
+进一步，对于以循环深度提高问题求解能力的模型，可以定义
+
+\begin{equation}
+H_{k+1}
+=
+F_{\vartheta}(H_k,x).
+\end{equation}
+
+如果其设计目标是通过反复迭代逐渐获得一个稳定的求解状态，则可能具有
+
+\begin{equation}
+H_k
+\longrightarrow
+H^{*},
+\end{equation}
+
+以及
+
+\begin{equation}
+y
+=
+P_{\vartheta}(H^{*}).
+\end{equation}
+
+这是一种典型的终点导向循环计算。
+
+需要强调，并非所有循环神经网络、循环 Transformer 或当前大型语言模型都以内部固定点收敛为训练目标。这里所比较的是一种具有代表性的终点求解抽象，而不是对所有既有模型动力学性质的统一断言。
+
+终点求解范式的重要特征是：认知轨迹的主要价值最终由其所抵达的结果状态决定。
+
+而在 FWLT 中，基本认知对象为
+
+\begin{equation}
+\boxed{
+H(t)
+=
+\left(
+I(t),D_F(t),O(t)
+\right),
+}
+\end{equation}
+
+并满足受控混合动力学
+
+\begin{equation}
+\begin{aligned}
+\dot H(t)
+&=
+F_{\vartheta}
+\left(
+H(t),u(t),\xi(t)
+\right),
+\\
+Y_j
+&=
+P_{m_j}
+\left(
+H(t_j^-)
+\right),
+\\
+H(t_j^+)
+&=
+\mathcal J_{e_j}
+\left(
+H(t_j^-),e_j
+\right).
+\end{aligned}
+\label{eq:fwlt-persistent-dynamics-training}
+\end{equation}
+
+这里不存在一个由整个认知器官必须抵达的统一终点 $H^{*}$。
+
+不同任务所要求的有效状态、有效输出和行为结果，可以在同一条持续认知轨迹的不同时间位置出现。
+
+因此，FWLT 的学习对象从
+
+\begin{equation}
+x\longmapsto y
+\end{equation}
+
+转向
+
+\begin{equation}
+\boxed{
+\left(
+H(t),I(t),u(t)
+\right)
+\longmapsto
+F_{\vartheta}
+\left(
+H(t),I(t),u(t)
+\right).
+}
+\end{equation}
+
+也就是从学习静态输入输出映射，进一步转向学习产生认知状态变化的受控演化算子。
+
+与此同时，模型还必须学习输出投影与事件条件：
+
+\begin{equation}
+H(t_j^-)
+\longmapsto
+Y_j,
+\end{equation}
+
+但这些输出事件不再规定整个动力学系统的终止时间。
+
+图 \ref{fig:fwlt-endpoint-vs-dynamics} 给出了两种认知计算范式的概念性区别。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    state/.style={
+        circle,
+        draw=blue!70!black,
+        fill=blue!10,
+        minimum size=.8cm
+    },
+    event/.style={
+        circle,
+        fill=teal!75!black,
+        inner sep=2.1pt
+    }
+]
+
+% ---------------------------------------------------------
+% 第一部分：终点求解
+% ---------------------------------------------------------
+
+\node[anchor=west,font=\bfseries]
+    at (0,6.6)
+    {（a）终点导向的循环求解范式};
+
+\node[state] (H0) at (1.0,5.0) {$H_0$};
+\node[state] (H1) at (3.0,5.0) {$H_1$};
+\node[state] (H2) at (5.0,5.0) {$H_2$};
+
+\node[state,draw=orange!80!black,fill=orange!12,
+    minimum size=1.0cm]
+    (Hs) at (8.0,5.0) {$H^{*}$};
+
+\node[draw=teal!70!black,
+    fill=teal!10,
+    rounded corners=3pt,
+    minimum width=1.65cm,
+    minimum height=.8cm]
+    (Y) at (10.5,5.0) {输出};
+
+\draw[->,thick] (H0)--(H1);
+\draw[->,thick] (H1)--(H2);
+
+\draw[->,thick,dashed] (H2)--(Hs)
+    node[midway,above] {$F_{\vartheta}^{K}$};
+
+\draw[->,thick] (Hs)--(Y);
+
+\node[align=center,gray!80]
+    at (5.7,3.95)
+    {认知计算围绕求解目标组织，\\
+    有效终点具有明确功能意义};
+
+\draw[gray!40] (0,3.35)--(11.6,3.35);
+
+% ---------------------------------------------------------
+% 第二部分：持续动力学
+% ---------------------------------------------------------
+
+\node[anchor=west,font=\bfseries]
+    at (0,2.95)
+    {（b）FWLT 持续认知动力学范式};
+
+\draw[draw=purple!65!black,
+    fill=purple!5,
+    rounded corners=3pt]
+    (.4,.65) rectangle (11.2,2.15);
+
+\draw[purple!75!black,very thick,smooth,
+    samples=180,domain=.5:11.1]
+    plot (\x,{1.4+.28*sin(125*\x)+.12*sin(335*\x)});
+
+\foreach \x in {1.1,2.8,4.6,6.1,8.5,10.6}{
+    \draw[->,blue!70!black,thick]
+        (\x,2.55)--(\x,2.15);
+}
+
+\node[blue!70!black,anchor=west]
+    at (.4,2.6) {};
+
+\foreach \x in {1.7,3.2,3.55,5.9,7.0,9.5,9.85,10.2}{
+    \draw[->,teal!70!black,thick]
+        (\x,.65)--(\x,.18);
+    \node[event] at (\x,.10) {};
+}
+
+\draw[->,thick] (.4,-.45)--(11.5,-.45)
+    node[right] {$t$};
+
+\node[purple!75!black,align=center]
+    at (5.8,-1.05)
+    {输入、输出、任务闭合与学习反馈\\
+    均发生在同一持续认知轨迹之中};
+
+\end{tikzpicture}
+}
+\caption{终点导向求解与持续认知动力学之间的区别。
+前者可以把某个有效结果状态作为计算终点；
+后者将整个受控状态演化规律作为主要学习对象，
+并在必要时产生局部输出事件。}
+\label{fig:fwlt-endpoint-vs-dynamics}
+\end{figure}
+
+因此，本节所建立的第一个基本区分是：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\text{Endpoint Optimization}
+&:\quad
+\text{Find an Effective State},
+\\[4pt]
+\text{Dynamics Optimization}
+&:\quad
+\text{Learn an Effective Evolution Law}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+终点最优化寻找有效状态，演化规律最优化学习怎样持续形成有效状态。
+
+前者可以成为后者的局部功能，但不能替代后者的全部理论目标。
+
+
+% ---------------------------------------------------------------------
+\subsection{训练收敛、状态收敛与功能稳定的严格区分}
+
+为了避免将非平衡认知动力学误解为拒绝一切数学意义上的收敛，必须首先区分不同空间中的优化和演化过程。
+
+至少存在以下三个彼此不同的数学空间：
+
+\begin{equation}
+\begin{aligned}
+\mathcal P_{\vartheta}
+&:\quad
+\text{模型参数空间},
+\\
+\mathcal H
+&:\quad
+\text{认知活动状态空间},
+\\
+\mathcal F
+&:\quad
+\text{认知功能评价空间}.
+\end{aligned}
+\end{equation}
+
+模型参数在训练时间 $\tau_{\mathrm{train}}$ 上的优化过程可以表示为
+
+\begin{equation}
+\frac{\mathrm d\vartheta}
+{\mathrm d\tau_{\mathrm{train}}}
+=
+-\eta
+\nabla_{\vartheta}
+\mathcal L_{\mathrm{train}}.
+\end{equation}
+
+而认知状态在认知演化时间 $s$ 上的变化为
+
+\begin{equation}
+\frac{\mathrm dH}{\mathrm ds}
+=
+F_{\vartheta}(H,I,u).
+\end{equation}
+
+功能评价则作用于持续认知与行为轨迹：
+
+\begin{equation}
+J_i
+=
+\mathcal Q_i
+\left(
+\mathcal P_i
+\left[
+\Gamma\big|_{\mathcal W_i}
+\right]
+\right).
+\end{equation}
+
+三个过程具有不同的作用对象、时间变量与评价含义。
+
+参数空间中的训练收敛可以表示为
+
+\begin{equation}
+\vartheta(\tau_{\mathrm{train}})
+\longrightarrow
+\vartheta^{*}.
+\end{equation}
+
+认知状态空间中的固定点收敛则表示为
+
+\begin{equation}
+H(s)
+\longrightarrow
+H^{*}.
+\end{equation}
+
+功能空间中的稳定性可以表示为
+
+\begin{equation}
+\mathbb P
+\left(
+J_i\geq q_i
+\right)
+\geq
+1-\epsilon_i.
+\end{equation}
+
+上述三种性质之间不存在一般性的等价关系。
+
+例如，即使模型参数已经完成训练，
+
+\begin{equation}
+\frac{\mathrm d\vartheta}
+{\mathrm d\tau_{\mathrm{train}}}
+=
+0,
+\end{equation}
+
+认知状态仍然可以持续演化：
+
+\begin{equation}
+\frac{\mathrm dH}{\mathrm ds}
+\neq
+0.
+\end{equation}
+
+一个模型可以准确学习一个具有稳定周期轨道的动力系统，使训练损失趋近于零，同时该动力系统自身并不收敛于固定点。
+
+反过来，一个模型的训练损失即使保持较大，也不能保证它具有有效认知活性。
+
+因此，
+
+\begin{equation}
+\boxed{
+\mathcal L_{\mathrm{train}}\to0
+\quad
+\not\Rightarrow
+\quad
+\dot H\to0.
+}
+\end{equation}
+
+这一区分对于理解本书后续关于非平衡智能、认知流形与智能热寂的讨论具有重要意义。
+
+所谓智能热寂，不应该直接被定义为训练损失趋近于零，而应该首先被定义为认知动力系统失去有效的状态转移、结构生成、现实响应与持续适应能力。
+
+训练损失的降低可能意味着模型更加准确地学习了这种非平衡动力学，而不是意味着动力学本身正在消失。
+
+因此，FWLT 不需要拒绝训练优化意义上的收敛。
+
+它需要拒绝的是将全部认知活动的不可恢复静止作为认知系统的最终功能目标。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.23\linewidth}
+    p{.27\linewidth}
+    X
+}
+\hline
+
+\textbf{性质}
+&
+\textbf{数学对象}
+&
+\textbf{FWLT 的理论要求}
+\\
+\hline
+
+训练优化收敛
+&
+$\vartheta\to\vartheta^{*}$
+&
+允许并可以追求有效的参数优化收敛。
+\\[4pt]
+
+局部状态收敛
+&
+$H_i\to H_i^{*}$
+&
+允许局部认知结构形成稳定结果。
+\\[4pt]
+
+全局状态静止
+&
+$\dot H\to0$
+&
+不作为持续认知系统的统一终极目标；
+允许可恢复休眠及暂时静止。
+\\[4pt]
+
+统计稳态
+&
+状态概率分布的稳定性
+&
+在相应环境与资源条件下可以存在，
+但不要求个体状态停止变化。
+\\[4pt]
+
+动力学有界性
+&
+$\sup_t\|H(t)\|<\infty$
+&
+避免数值发散与不可控状态增长。
+\\[4pt]
+
+功能稳定性
+&
+目标收益、响应质量与风险
+&
+需要在有限资源及现实时间条件下持续维持。
+\\[4pt]
+
+主体连续性
+&
+$E,\Theta,\Psi,\Omega$
+&
+需要在学习与认知变化过程中维持必要的跨时间结构。
+\\
+
+\hline
+\end{tabularx}
+\caption{认知系统中不同收敛与稳定性概念的区分。
+参数优化收敛、局部认知稳定与全局动力学活性可以同时成立。}
+\label{tab:fwlt-convergence-distinction}
+\end{table}
+
+
+% ---------------------------------------------------------------------
+\subsection{纯梯度耗散系统为什么不足以描述持续认知}
+
+考虑一个最简单的认知动力学模型：
+
+\begin{equation}
+\dot H
+=
+-
+\nabla_H V(H),
+\label{eq:fwlt-pure-gradient-flow}
+\end{equation}
+
+其中 $V(H)$ 是某个定义在认知状态空间上的标量势函数。
+
+沿着系统轨迹，有
+
+\begin{equation}
+\begin{aligned}
+\frac{\mathrm dV(H(t))}{\mathrm dt}
+&=
+\nabla_H V(H)^{\mathsf T}\dot H
+\\
+&=
+-
+\|\nabla_H V(H)\|^2
+\\
+&\leq
+0.
+\end{aligned}
+\end{equation}
+
+因此，该系统具有单调势能下降性质。
+
+若 $V$ 有下界，轨迹保持在紧致区域内，并满足相应的正则性条件，则可以进一步利用不变性原理研究系统极限集与临界点集合之间的关系。
+
+对于满足更强收敛条件的系统，轨迹最终可能趋近某个临界点。
+
+这种动力学对于局部问题求解具有直接价值。
+
+例如，约束满足、误差校正、候选结构整合以及某些局部表示优化，都可以采用类似的下降过程。
+
+然而，如果将全部持续认知活动都表示为对一个固定全局势函数的单调下降，那么该系统将难以在固定条件下维持具有非零运动速度的持续闭合轨道。
+
+事实上，假设系统存在一个非平凡周期轨道，其周期为 $T_p$，则
+
+\begin{equation}
+H(t+T_p)=H(t).
+\end{equation}
+
+于是
+
+\begin{equation}
+V(H(t+T_p))-V(H(t))
+=
+0.
+\end{equation}
+
+另一方面，根据式
+\eqref{eq:fwlt-pure-gradient-flow}，
+
+\begin{equation}
+V(H(t+T_p))-V(H(t))
+=
+-
+\int_t^{t+T_p}
+\|\nabla_H V(H(\tau))\|^2
+\,\mathrm d\tau.
+\end{equation}
+
+因此，
+
+\begin{equation}
+\int_t^{t+T_p}
+\|\nabla_H V(H(\tau))\|^2
+\,\mathrm d\tau
+=
+0.
+\end{equation}
+
+在连续性条件下，这意味着整个周期内
+
+\begin{equation}
+\nabla_H V(H(\tau))=0,
+\end{equation}
+
+从而
+
+\begin{equation}
+\dot H(\tau)=0.
+\end{equation}
+
+这与非平凡周期轨道的假设矛盾。
+
+因此，自治纯梯度下降系统不存在这样的非平凡周期轨道。
+
+这一结果并不说明持续认知一定需要周期运动，而是说明：
+
+如果我们希望一个固定认知动力学在持续活动模式下保留自主的、非静态的结构演化能力，那么单一静态全局势函数上的纯梯度下降通常不足以作为完整描述。
+
+实际开放系统也可以通过时变输入或时变势函数维持持续变化，而不必具有自治旋转动力学。
+
+因此，持续认知活性既可以来自系统内部的非梯度演化机制，也可以来自现实输入、目标变化和慢尺度调制所产生的持续驱动。
+
+FWLT 的设计不应将其限制在单一来源之上。
+
+\begin{bookproposition}
+自治纯梯度下降动力学不能维持非平凡周期轨道。
+若持续认知系统需要在固定条件下形成自主的非静态持续动力学，
+则必须超越单一静态全局势函数上的纯梯度下降形式，
+或者引入其他能够维持演化的内部状态机制。
+\end{bookproposition}
+
+这一命题为 FWLT 的动力学架构提供了一个具体的数学设计动机。
+
+但它并不意味着传统 Transformer 本身就是纯梯度流，也不意味着任何有效认知过程都必须具有显式旋度分量。
+
+纯梯度流只是本节用来说明终点耗散与持续动力学差异的一种可分析模型。
+
+
+% ---------------------------------------------------------------------
+\subsection{开放认知系统与功能性非平衡}
+
+AgentOS 所描述的持续主体不是一个与外部世界隔离的封闭计算系统。
+
+它通过 Body、Boundary、环境感知、工具调用与行为事件不断和现实发生信息与资源交换。
+
+因此，更适合将 FWLT 表示为一个开放受控认知动力系统：
+
+\begin{equation}
+\dot H
+=
+F_{\vartheta}
+\left(
+H,I,u,G,\xi
+\right).
+\end{equation}
+
+其中 $I$ 表示当前获得准入资格的输入结构，$G$ 表示目标约束，$u$ 表示认知调制，$\xi$ 表示相应扰动。
+
+系统内部状态的变化不再只由某个固定认知势函数决定，而同时受到现实变化、目标变化、结构关系、身体状态与历史经验的影响。
+
+为此，可以考虑一种候选动力学分解：
+
+\begin{equation}
+\boxed{
+\dot H
+=
+F_{\mathrm{diss}}
++
+F_{\mathrm{trans}}
++
+F_{\mathrm{drive}}
++
+F_{\mathrm{explore}}.
+}
+\label{eq:fwlt-non-equilibrium-decomposition}
+\end{equation}
+
+其中：
+
+\begin{align}
+F_{\mathrm{diss}}
+&:\quad
+\text{局部耗散、误差修正与稳定作用},
+\\
+F_{\mathrm{trans}}
+&:\quad
+\text{结构传播、关系重组与状态转移},
+\\
+F_{\mathrm{drive}}
+&:\quad
+\text{现实输入、目标与内部需求驱动},
+\\
+F_{\mathrm{explore}}
+&:\quad
+\text{受控探索及候选结构生成}.
+\end{align}
+
+上述分解是一种面向架构设计的功能分解，并不是一般向量场的唯一数学分解。
+
+其理论价值在于明确：持续认知系统不仅需要使局部误差下降的能力，还需要形成新结构、迁移旧结构以及在新现实条件下打破不再适用的局部稳定状态的能力。
+
+局部耗散使认知结构能够形成；
+
+结构转移使认知能够持续组织；
+
+现实驱动使认知能够重新获得方向；
+
+受控探索使系统能够在必要时超越已有解释。
+
+四者共同构成功能意义上的非平衡认知动力学。
+
+需要说明，本文所称开放系统、耗散、认知势能和非平衡，首先是认知状态动力学层面的形式描述。
+
+除非进一步建立认知变量、硬件能耗、热力学状态量与物理交换过程之间的严格映射，否则不能直接将这些变量等同于真实物理热力学量。
+
+这一点使本节能够为本书后续关于更一般智能耗散结构的研究提供基础，同时避免在固定拓扑 AgentOS 阶段引入尚未建立的物理等价假设。
+
+
+% ---------------------------------------------------------------------
+\subsection{非梯度演化分量与局部耗散分量的统一}
+
+为了给出更加具体的模型构造，可以考虑具有对称耗散分量与反对称转移分量的受控认知动力学。
+
+设 $\mathcal V(H)$ 为某个局部认知结构势函数，定义
+
+\begin{equation}
+M(H,u)
+=
+M(H,u)^{\mathsf T}
+\succeq0,
+\end{equation}
+
+以及
+
+\begin{equation}
+J(H,u)
+=
+-J(H,u)^{\mathsf T}.
+\end{equation}
+
+其中 $M$ 为半正定耗散矩阵，$J$ 为反对称结构转移矩阵。
+
+可以构造
+
+\begin{equation}
+\boxed{
+\dot H
+=
+\left[
+J(H,u)-M(H,u)
+\right]
+\nabla_H\mathcal V(H)
++
+B(H,u)w(t).
+}
+\label{eq:fwlt-dissipative-rotational-flow}
+\end{equation}
+
+其中 $w(t)$ 表示经过认知准入和调制后的驱动信号，可以包含现实输入、目标残差、预测残差与内部状态需求。
+
+对于固定的 $\mathcal V$，沿轨迹有
+
+\begin{equation}
+\begin{aligned}
+\dot{\mathcal V}
+={}&
+\nabla_H\mathcal V^{\mathsf T}
+J
+\nabla_H\mathcal V
+\\
+&-
+\nabla_H\mathcal V^{\mathsf T}
+M
+\nabla_H\mathcal V
+\\
+&+
+\nabla_H\mathcal V^{\mathsf T}
+B w.
+\end{aligned}
+\end{equation}
+
+由于 $J$ 为反对称矩阵，
+
+\begin{equation}
+\nabla_H\mathcal V^{\mathsf T}
+J
+\nabla_H\mathcal V
+=
+0.
+\end{equation}
+
+因此，
+
+\begin{equation}
+\boxed{
+\dot{\mathcal V}
+=
+-
+\nabla_H\mathcal V^{\mathsf T}
+M
+\nabla_H\mathcal V
++
+\nabla_H\mathcal V^{\mathsf T}
+B w.
+}
+\label{eq:fwlt-abstract-energy-balance}
+\end{equation}
+
+该方程揭示了三个不同作用。
+
+第一，耗散分量可以降低局部认知结构势函数，使无效偏差得到修正。
+
+第二，反对称分量可以沿等势方向进行状态转移，而不必直接改变对应势函数的值。
+
+第三，驱动分量可以通过现实与目标条件改变认知活动，使系统不必持续沿单一势函数下降。
+
+如果 $\mathcal V$ 本身还依赖于时变目标、输入和调制变量，则其全导数还必须包含相应显式时间变化项。
+
+例如，
+
+\begin{equation}
+\mathcal V
+=
+\mathcal V(H,G,u,t),
+\end{equation}
+
+则
+
+\begin{equation}
+\begin{aligned}
+\frac{\mathrm d\mathcal V}{\mathrm dt}
+=
+&
+\nabla_H\mathcal V^{\mathsf T}\dot H
++
+\nabla_G\mathcal V^{\mathsf T}\dot G
+\\
+&
++
+\nabla_u\mathcal V^{\mathsf T}\dot u
++
+\partial_t\mathcal V.
+\end{aligned}
+\end{equation}
+
+这意味着即使某个局部认知结构已经达到此前目标条件下的稳定状态，目标变化也可能重新改变其认知势结构。
+
+不过，仅仅加入反对称分量并不能保证系统永远不收敛。
+
+如果 $M$ 严格正定，外部驱动消失，而且系统保持适当的耗散条件，那么轨迹仍然可能逐渐趋近临界点。
+
+因此，非梯度分量只是建立持续状态转移能力的一种候选机制，而不是保证非平衡活性的充分条件。
+
+真正的 FWLT 需要同时通过架构、调制与功能学习建立所要求的动力学性质。
+
+
+% ---------------------------------------------------------------------
+\subsection{一个有界非收敛动力学的最小构造}
+
+为了明确说明训练目标与状态非收敛可以同时成立，可以构造一个二维内部状态子系统。
+
+设
+
+\begin{equation}
+z
+=
+\begin{pmatrix}
+z_1\\
+z_2
+\end{pmatrix},
+\end{equation}
+
+定义
+
+\begin{equation}
+J_0
+=
+\begin{pmatrix}
+0 & -1\\
+1 & 0
+\end{pmatrix}.
+\end{equation}
+
+考虑如下动力系统：
+
+\begin{equation}
+\boxed{
+\dot z
+=
+\kappa
+\left(
+r_0^2-\|z\|^2
+\right)z
++
+\omega J_0z,
+}
+\label{eq:fwlt-minimal-limit-cycle}
+\end{equation}
+
+其中 $\kappa>0$，$r_0>0$，$\omega\neq0$。
+
+将 $z$ 写为极坐标：
+
+\begin{equation}
+z
+=
+r
+\begin{pmatrix}
+\cos\phi\\
+\sin\phi
+\end{pmatrix},
+\end{equation}
+
+则对于 $r>0$，
+
+\begin{equation}
+\begin{aligned}
+\dot r
+&=
+\kappa(r_0^2-r^2)r,
+\\
+\dot\phi
+&=
+\omega.
+\end{aligned}
+\end{equation}
+
+因此，对于任意非零初始状态，
+
+\begin{equation}
+r(t)
+\longrightarrow
+r_0,
+\end{equation}
+
+而
+
+\begin{equation}
+\phi(t)
+=
+\phi(0)+\omega t.
+\end{equation}
+
+也就是说，径向状态收敛于稳定活动幅度，而角向状态持续演化。
+
+整个系统不收敛于单一固定点，而趋于一个稳定周期轨道：
+
+\begin{equation}
+\mathcal A
+=
+\left\{
+z\in\mathbb R^2:
+\|z\|=r_0
+\right\}.
+\end{equation}
+
+这一简单构造说明：
+
+\begin{statementbox}
+局部收敛可以成为全局非静态动力学有序性的组成部分。
+\end{statementbox}
+
+系统可以在某些维度上保持稳定，在另外一些维度上持续演化。
+
+图 \ref{fig:fwlt-non-equilibrium-limit-cycle} 给出了这种动力学的相空间示意。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+% ---------------------------------------------------------
+% 左图：固定点吸引子
+% ---------------------------------------------------------
+
+\begin{scope}
+
+\node[font=\bfseries]
+    at (0,3.15)
+    {（a）固定点吸引子};
+
+\draw[->,gray!70] (-2.5,0)--(2.5,0)
+    node[right] {$z_1$};
+
+\draw[->,gray!70] (0,-2.4)--(0,2.4)
+    node[above] {$z_2$};
+
+\foreach \a in {30,90,150,210,270,330}{
+    \draw[->,blue!65!black,thick]
+        (\a:2.1)--(\a:.22);
+}
+
+\fill[blue!75!black] (0,0) circle (3pt);
+
+\node[blue!75!black,anchor=west]
+    at (.18,.22) {$z^{*}$};
+
+\node[align=center]
+    at (0,-3.05)
+    {状态逐渐趋于固定点\\
+    全部运动最终消失};
+
+\end{scope}
+
+% ---------------------------------------------------------
+% 右图：稳定周期轨道
+% ---------------------------------------------------------
+
+\begin{scope}[xshift=7.0cm]
+
+\node[font=\bfseries]
+    at (0,3.15)
+    {（b）有界非静态吸引子};
+
+\draw[->,gray!70] (-2.5,0)--(2.5,0)
+    node[right] {$z_1$};
+
+\draw[->,gray!70] (0,-2.4)--(0,2.4)
+    node[above] {$z_2$};
+
+\fill[teal!8] (0,0) circle (1.45cm);
+
+\draw[teal!75!black,very thick]
+    (0,0) circle (1.45cm);
+
+\foreach \a in {30,90,150,210,270,330}{
+    \draw[->,orange!80!black,thick]
+        (\a:2.15)--(\a:1.57);
+
+    \draw[->,orange!80!black,thick]
+        (\a:.55)--(\a:1.30);
+}
+
+\foreach \a in {20,110,200,290}{
+    \draw[->,teal!80!black,very thick]
+        (\a:1.45)
+        arc[start angle=\a,
+            end angle={\a+35},
+            radius=1.45cm];
+}
+
+\fill[gray!70] (0,0) circle (2pt);
+
+\node[teal!75!black,align=center]
+    at (1.65,2.2)
+    {$\mathcal A$\\稳定活动轨道};
+
+\node[align=center]
+    at (0,-3.05)
+    {活动幅度保持有界\\
+    内部状态持续演化};
+
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{固定点吸引子与有界非静态吸引子的区别。
+右图对应一种具有径向稳定性和持续角向演化的最小数学构造。
+该构造只说明有界性与非收敛可以共存，
+并不意味着周期运动本身具有认知功能。}
+\label{fig:fwlt-non-equilibrium-limit-cycle}
+\end{figure}
+
+必须特别强调，这个二维动力系统并不是智能模型。
+
+它只提供一个数学反例，说明稳定、有界与不收敛于固定点可以同时成立。
+
+如果把这样的振荡机制直接附加到 FWLT 上，却不使它参与有效认知结构的生成、资源治理与现实响应，那么该振荡仍然只是无功能计算。
+
+因此，FWLT 所追求的不是简单加入一个周期时钟，而是学习具有现实功能的认知状态转移机制。
+
+
+% ---------------------------------------------------------------------
+\subsection{非收敛只是排除条件，而不是智能的充分目标}
+
+如果仅仅要求认知系统不收敛，那么存在大量不具有智能意义的动力学过程满足这一条件。
+
+例如：
+
+\begin{equation}
+H_{k+1}
+=
+H_k+\xi_k,
+\end{equation}
+
+其中 $\xi_k$ 为随机扰动。
+
+该系统可能长期不收敛，但也可能不断积累无效变化，甚至产生无界随机漂移。
+
+另一个简单例子为
+
+\begin{equation}
+H_{k+1}
+=
+-H_k.
+\end{equation}
+
+当 $H_0\neq0$ 时，系统永远在两个状态之间振荡。
+
+但这种非收敛并没有产生任何新的认知关系、目标收益或者现实适应能力。
+
+因此，
+
+\begin{equation}
+\text{Non-Convergence}
+\not\Rightarrow
+\text{Intelligence}.
+\end{equation}
+
+持续认知系统必须区分至少四种不同的动力学形态：
+
+\begin{enumerate}
+    \item 全局静态固定点收敛；
+    \item 无界发散；
+    \item 无功能的随机或周期振荡；
+    \item 具有功能价值的有界动态有序。
+\end{enumerate}
+
+FWLT 真正需要追求的是第四种动力学性质。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+% ---------------------------------------------------------
+% 固定点
+% ---------------------------------------------------------
+
+\begin{scope}
+
+\node[font=\bfseries] at (2.5,3.1)
+    {（a）固定点收敛};
+
+\draw[->,gray!70] (0,-.1)--(5.25,-.1)
+    node[right] {$t$};
+
+\draw[->,gray!70] (0,-.1)--(0,2.65);
+
+\draw[gray!40,dashed] (0,1.2)--(5,1.2);
+
+\draw[blue!70!black,very thick,smooth,
+    samples=100,domain=0:5]
+    plot (\x,{1.2+1.1*exp(-.9*\x)*cos(330*\x)});
+
+\node[align=center,gray!80]
+    at (2.5,-.75)
+    {状态变化逐渐消失};
+
+\end{scope}
+
+% ---------------------------------------------------------
+% 无界发散
+% ---------------------------------------------------------
+
+\begin{scope}[xshift=6.8cm]
+
+\node[font=\bfseries] at (2.5,3.1)
+    {（b）无界发散};
+
+\draw[->,gray!70] (0,-.1)--(5.25,-.1)
+    node[right] {$t$};
+
+\draw[->,gray!70] (0,-.1)--(0,2.65);
+
+\draw[red!70!black,very thick,smooth,
+    samples=120,domain=0:5]
+    plot (\x,{1.15+.10*exp(.50*\x)*sin(360*\x)});
+
+\node[align=center,gray!80]
+    at (2.5,-.75)
+    {状态振幅持续增长};
+
+\end{scope}
+
+% ---------------------------------------------------------
+% 无功能振荡
+% ---------------------------------------------------------
+
+\begin{scope}[yshift=-4.5cm]
+
+\node[font=\bfseries] at (2.5,3.1)
+    {（c）无功能振荡};
+
+\draw[->,gray!70] (0,-.1)--(5.25,-.1)
+    node[right] {$t$};
+
+\draw[->,gray!70] (0,-.1)--(0,2.65);
+
+\draw[orange!85!black,thick,smooth,
+    samples=200,domain=0:5]
+    plot (\x,{1.2+
+        .36*sin(1130*\x)+
+        .24*sin(1837*\x)+
+        .18*sin(2973*\x)});
+
+\node[align=center,gray!80]
+    at (2.5,-.75)
+    {持续变化但缺少功能价值};
+
+\end{scope}
+
+% ---------------------------------------------------------
+% 动态有序
+% ---------------------------------------------------------
+
+\begin{scope}[xshift=6.8cm,yshift=-4.5cm]
+
+\node[font=\bfseries] at (2.5,3.1)
+    {（d）功能性动态有序};
+
+\fill[teal!8] (0,.55) rectangle (5,1.95);
+
+\draw[->,gray!70] (0,-.1)--(5.25,-.1)
+    node[right] {$t$};
+
+\draw[->,gray!70] (0,-.1)--(0,2.65);
+
+\draw[teal!75!black,very thick,smooth,
+    samples=180,domain=0:5]
+    plot (\x,{1.25+
+        .35*sin(150*\x)+
+        .17*sin(380*\x)});
+
+\foreach \x in {.8,1.65,3.1,4.3}{
+    \draw[->,blue!70!black,thick]
+        (\x,.55)--(\x,.10);
+    \fill[blue!70!black] (\x,.03) circle (1.7pt);
+}
+
+\node[align=center,gray!80]
+    at (2.5,-.75)
+    {有界演化并产生必要输出事件};
+
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{四类概念性认知动力学形态。
+非收敛本身不能区分无意义振荡与有效持续认知。
+FWLT 需要通过功能评价、资源治理与现实反馈共同定义动态有序性。}
+\label{fig:fwlt-four-dynamical-regimes}
+\end{figure}
+
+因此，所谓人为设计 FWLT 使其不能收敛，应当进一步严格解释为：
+
+在持续认知活动模式下，系统不应仅以无条件全局收敛为计算目的，也不应进入无法响应后续合法输入和目标变化的吸收状态。
+
+对于确实需要持续内部活动的状态区域，可以通过结构性约束建立非静态演化机制。
+
+对于不需要持续计算的状态区域，则允许局部冻结、低频运行或可恢复休眠。
+
+二者共同服从 BCRO 所规定的有限资源最优化目标。
+
+
+% ---------------------------------------------------------------------
+\subsection{活动模式中的非静态约束与休眠模式中的可恢复性}
+
+为了进一步消除持续认知活性与资源经济性之间的潜在矛盾，可以将 FWLT 的运行模式表示为
+
+\begin{equation}
+q(t)
+\in
+\mathcal Q_{\mathrm{mode}},
+\end{equation}
+
+其中
+
+\begin{equation}
+\mathcal Q_{\mathrm{mode}}
+=
+\{
+q_{\mathrm{active}},
+q_{\mathrm{maintain}},
+q_{\mathrm{dormant}},
+q_{\mathrm{reorganize}}
+\}.
+\end{equation}
+
+四种模式分别表示：
+
+\begin{itemize}
+    \item 活跃认知模式：存在需要持续处理的认知需求；
+    \item 低频维持模式：主要保持已有结构及必要环境预测；
+    \item 可恢复休眠模式：暂停部分或全部高级计算；
+    \item 结构重组模式：在异常残差或目标变化下重新组织认知结构。
+\end{itemize}
+
+不同模式对应不同动力学：
+
+\begin{equation}
+\dot H
+=
+F_{\vartheta,q(t)}
+\left(
+H,I,u,\xi
+\right).
+\end{equation}
+
+对于活跃认知模式，可以要求认知系统在规定的活动条件下不进入失活区域。
+
+例如，设 $\phi_{\mathrm{act}}(H,u)$ 表示具有功能意义的认知活动度，定义
+
+\begin{equation}
+A_{\mathrm{act}}(t,\tau)
+=
+\frac{1}{\tau}
+\int_t^{t+\tau}
+\phi_{\mathrm{act}}
+\left(
+H(s),u(s)
+\right)
+\,\mathrm ds.
+\end{equation}
+
+则对于需要保持持续活动的运行窗口，可以要求
+
+\begin{equation}
+A_{\mathrm{act}}(t,\tau)
+\geq
+A_{\min}(q,G).
+\end{equation}
+
+其中 $A_{\min}$ 必须依赖具体运行模式与现实目标，而不能是对所有认知状态统一施加的固定正数。
+
+尤其是，活动度不应简单等同于
+
+\begin{equation}
+\|\dot H\|^2.
+\end{equation}
+
+因为这种定义可能奖励无功能的振荡与内部噪声。
+
+活动度应当与有效结构形成、信息整合、预测改进、目标相关状态变化或者必要输出事件之间建立功能联系。
+
+对于休眠模式，则可以允许
+
+\begin{equation}
+\dot H=0,
+\end{equation}
+
+甚至允许将部分认知活动状态迁移到低成本持久载体。
+
+但必须存在合法唤醒事件与资源条件，使系统能够恢复有效认知：
+
+\begin{equation}
+(H,q_{\mathrm{dormant}})
+\xrightarrow{\ e_{\mathrm{wake}}\ }
+(H',q_{\mathrm{active}}).
+\end{equation}
+
+因此，认知热寂与认知休眠具有本质区别。
+
+休眠是一种可恢复的资源调度状态；
+
+热寂则是系统丧失必要认知转移与恢复能力的退化状态。
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\text{Reversible Dormancy}
+\neq
+\text{Irreversible Cognitive Collapse}.
+\)}
+\end{statementbox}
+
+持续主体的存在要求状态与因果关系能够连续，而不是要求所有计算器官始终进行满负荷运算。
+
+这一点对于 AgentOS 的具身运行尤其重要，因为实际智能体必须受到能耗、热量、计算预算与身体维护条件的约束。
+
+
+% ---------------------------------------------------------------------
+\subsection{认知活性域与有限资源可生存核}
+
+为了从数学上描述 FWLT 应该维持怎样的状态空间性质，可以引入认知活性域的概念。
+
+设 FWLT 的内部认知状态空间为
+
+\begin{equation}
+\mathcal H.
+\end{equation}
+
+结合完整主体状态、资源状态以及环境状态，定义增广状态
+
+\begin{equation}
+Z(t)
+=
+\left(
+H(t),
+\mathcal X(t),
+x(t),
+q(t)
+\right).
+\end{equation}
+
+其中 $\mathcal X(t)$ 包含三相记忆、自我、生命周期方向、调制状态与当前资源。
+
+设可接受状态集合为
+
+\begin{equation}
+\mathcal S_{\mathrm{adm}}(t),
+\end{equation}
+
+其约束包括：
+
+\begin{equation}
+\begin{aligned}
+\mathfrak I(H(t))
+&\leq I_{\max},
+\\
+C_{\mathrm{run}}(h(t))
+&\leq C_{\max}(W),
+\\
+B_{\mathrm{physical}}(t)
+&\leq B_{\max}^{\mathrm{physical}},
+\\
+\mathbf r(t)
+&\in\mathcal R_{\mathrm{adm}},
+\\
+\Psi(t)
+&\in\mathcal S_{\Psi}^{\mathrm{adm}}.
+\end{aligned}
+\end{equation}
+
+然而，可接受状态并不一定具有有效未来认知能力。
+
+一个内部状态即使数值有界、没有违反资源约束，也可能无法响应后续必要输入。
+
+因此，需要进一步定义能够在规定条件下维持有效认知活动的状态集合。
+
+设 $\mathcal E_{\mathrm{test}}$ 为与当前功能有关的合法输入、目标变化及现实扰动集合。
+
+对于任意扰动 $e\in\mathcal E_{\mathrm{test}}$，定义有限资源响应评价
+
+\begin{equation}
+Q_{\mathrm{resp}}
+\left(
+Z,e;\mathcal R_e,T_e
+\right).
+\end{equation}
+
+其中 $\mathcal R_e$ 为响应过程可使用的资源边界，$T_e$ 为相应的有效行动时间窗口。
+
+定义状态的响应能力下界：
+
+\begin{equation}
+A_{\mathrm{resp}}(Z)
+=
+\inf_{e\in\mathcal E_{\mathrm{test}}}
+Q_{\mathrm{resp}}
+\left(
+Z,e;\mathcal R_e,T_e
+\right).
+\end{equation}
+
+对于不适合采用最坏情况评价的任务，也可以使用期望值、分位数或者机会约束形式。
+
+由此定义认知活性域：
+
+\begin{equation}
+\boxed{
+\mathcal V_{\mathrm{cog}}(t)
+=
+\left\{
+Z\in\mathcal S_{\mathrm{adm}}(t):
+A_{\mathrm{resp}}(Z)
+\geq a_{\min}
+\right\}.
+}
+\label{eq:fwlt-cognitive-viability-domain}
+\end{equation}
+
+这一状态集合强调的不是当前认知状态变化幅度，而是系统是否仍然保有在有限资源下形成必要认知响应的能力。
+
+进一步，对于给定评价窗口 $[0,T]$，定义有限时域认知可生存核：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathcal K_{\mathrm{cog}}^{T}
+=
+\big\{
+Z_0:\;&
+\exists\pi\in\Pi_{\mathrm{adm}},
+\\
+&
+Z^{\pi}(t)
+\in\mathcal V_{\mathrm{cog}}(t),
+\\
+&
+\forall t\in[0,T]
+\big\}.
+\end{aligned}
+}
+\label{eq:fwlt-cognitive-viability-kernel}
+\end{equation}
+
+这里借用了可生存性理论中关于约束集合与可行控制轨迹的思想。
+
+对于具有随机扰动的系统，可以进一步采用概率约束：
+
+\begin{equation}
+\mathbb P^{\pi}
+\left[
+Z(t)
+\in\mathcal V_{\mathrm{cog}}(t),
+\ \forall t\in[0,T]
+\right]
+\geq
+1-\epsilon.
+\end{equation}
+
+对于具有对抗性或者有界不确定扰动的系统，则需要相应的鲁棒可生存性定义，并明确控制策略对扰动的因果信息边界。
+
+因此，认知活性域描述有效状态应当具有怎样的功能性质，而认知可生存核进一步描述哪些初始状态能够在合法策略与资源条件下持续维持这种性质。
+
+FWLT 不再需要寻找唯一的全局最优认知状态：
+
+\begin{equation}
+H(t)\longrightarrow H^{*}.
+\end{equation}
+
+它需要使持续主体保持在能够支持未来有效认知活动的可生存区域内。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.90\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\draw[draw=gray!70,
+    fill=gray!5,
+    thick,
+    rounded corners=12pt]
+    (-5.3,-3.2) rectangle (5.3,3.2);
+
+\node[gray!80,font=\bfseries]
+    at (0,2.85)
+    {有限增广认知状态空间};
+
+\draw[draw=blue!65!black,
+    fill=blue!7,
+    thick]
+    plot[smooth cycle,tension=.65]
+    coordinates {
+        (-4.2,-.3)
+        (-3.9,1.4)
+        (-1.2,2.2)
+        (2.2,1.95)
+        (4.3,.8)
+        (3.7,-1.6)
+        (.6,-2.55)
+        (-2.5,-2.0)
+    };
+
+\node[blue!70!black]
+    at (0,1.95)
+    {$\mathcal S_{\mathrm{adm}}$};
+
+\draw[draw=teal!75!black,
+    fill=teal!13,
+    very thick]
+    plot[smooth cycle,tension=.62]
+    coordinates {
+        (-3.0,-.15)
+        (-2.4,1.1)
+        (-.3,1.4)
+        (2.1,1.05)
+        (3.0,-.15)
+        (1.9,-1.55)
+        (-.6,-1.85)
+        (-2.5,-1.2)
+    };
+
+\node[teal!75!black,font=\bfseries]
+    at (.1,1.05)
+    {认知活性域 $\mathcal V_{\mathrm{cog}}$};
+
+\draw[->,purple!75!black,very thick]
+    (-2.5,-.55)
+    .. controls (-2.0,.8) and (-.9,.75) ..
+    (-.8,-.25)
+    .. controls (-.65,-1.2) and (1.0,-1.4) ..
+    (1.55,-.45)
+    .. controls (2.0,.35) and (2.5,.45) ..
+    (2.6,-.65);
+
+\foreach \x/\y in {
+    -2.5/-.55,
+    -.8/-.25,
+    1.55/-.45
+}{
+    \fill[teal!80!black] (\x,\y) circle (2.6pt);
+}
+
+\draw[->,orange!85!black,dashed,thick]
+    (-4.7,2.25)--(-2.25,.35);
+
+\node[orange!85!black,align=center]
+    at (-4.1,2.7)
+    {现实扰动};
+
+\draw[->,orange!85!black,dashed,thick]
+    (4.6,2.15)--(1.75,.5);
+
+\node[orange!85!black,align=center]
+    at (4.0,2.7)
+    {目标变化};
+
+\fill[red!65!black] (3.6,-1.6) circle (3pt);
+
+\node[red!65!black,align=center]
+    at (4.0,-2.25)
+    {可能有界但\\缺少有效响应能力};
+
+\node[align=center,purple!75!black]
+    at (-.4,-.95)
+    {持续认知轨迹};
+
+\end{tikzpicture}
+}
+\caption{有限认知状态空间、可接受状态集合与认知活性域之间的概念关系。
+数值有界并不自动意味着系统具有有效认知活性。
+持续主体需要通过认知调制，在资源与现实约束下维持有效状态转移能力。
+图中区域与轨迹均为理论示意。}
+\label{fig:fwlt-cognitive-viability-domain}
+\end{figure}
+
+需要注意，认知活性域不是直接可观察的固定几何对象。
+
+它依赖于任务分布、主体能力、环境扰动集合、目标质量要求、风险阈值以及资源条件。
+
+因此，真实 AgentOS 通常只能通过历史经验、局部预测、功能测试和现实反馈对该区域进行近似估计。
+
+这一估计可以成为 SPC、AHC、TCE 与 Scheduler 的重要控制依据。
+
+
+% ---------------------------------------------------------------------
+\subsection{吸收状态、认知热寂与不可恢复退化}
+
+在随机动力系统或状态转移系统中，吸收状态通常指一旦进入便不会离开的状态。
+
+但是，对于开放认知系统，仅仅在无输入条件下保持静止，并不足以将某个状态定义为认知失活状态。
+
+例如，一个等待外部事件的低功耗系统可以长期保持状态不变，却仍然能够在合法唤醒事件发生之后恢复完整功能。
+
+因此，应当从功能角度定义 FWLT 中需要避免的不可恢复退化。
+
+设 $\mathcal G_{\mathrm{eff}}$ 为满足某类必要认知功能的目标状态集合。
+
+对于初始状态 $Z_0$，在允许的输入、调制与资源条件下，定义其可达状态集合
+
+\begin{equation}
+\operatorname{Reach}
+\left(
+Z_0;
+\Pi_{\mathrm{adm}},
+\mathcal E_{\mathrm{adm}},
+\mathcal R
+\right).
+\end{equation}
+
+如果
+
+\begin{equation}
+\operatorname{Reach}(Z_0)
+\cap
+\mathcal G_{\mathrm{eff}}
+=
+\varnothing,
+\end{equation}
+
+则该状态相对于相应功能要求表现为不可恢复。
+
+进一步，如果某个状态区域 $\mathcal A_{\mathrm{dead}}$ 同时满足：
+
+\begin{equation}
+\operatorname{Reach}
+\left(
+\mathcal A_{\mathrm{dead}}
+\right)
+\subseteq
+\mathcal A_{\mathrm{dead}},
+\end{equation}
+
+以及
+
+\begin{equation}
+\mathcal A_{\mathrm{dead}}
+\cap
+\mathcal G_{\mathrm{eff}}
+=
+\varnothing,
+\end{equation}
+
+那么该区域可以被视为相对于规定功能和资源边界的认知失活吸收域。
+
+因此，本节将认知热寂定义为一种功能性动力学退化：
+
+\begin{statementbox}
+认知热寂是指持续认知系统进入一个相对于合法输入、可用资源与允许调制机制而言无法恢复必要认知功能的状态区域，从而失去形成新有效结构、响应现实变化或者维持主体适应性的能力。
+\end{statementbox}
+
+这一定义不要求认知状态必须完全静止。
+
+一个系统也可能持续振荡、持续生成内容或者持续消耗资源，却始终无法脱离某种错误解释或无效行为循环。
+
+从功能角度看，这同样可能属于认知退化。
+
+因此，FWLT 的反退化设计不仅需要防止静态吸收状态，还需要防止：
+
+\begin{enumerate}
+    \item 无法被新证据纠正的错误吸引子；
+    \item 反复生成相同无效认知结构的闭合循环；
+    \item 丧失对象区分能力的表示塌缩；
+    \item 不能重新配置认知资源的调制锁死；
+    \item 无法满足必要现实响应的过度耗散或过度抑制。
+\end{enumerate}
+
+这些失活现象比单纯测量 $\|\dot H\|$ 是否为零更加接近持续主体的真实功能风险。
+
+
+% ---------------------------------------------------------------------
+\subsection{亚稳态：局部认知有序性与全局开放演化}
+
+FWLT 并不需要使每一个局部认知结构始终保持不稳定。
+
+相反，复杂认知活动必须能够在一定时间内维持已经形成的对象关系、目标约束、语义绑定、候选计划和现实预测。
+
+如果所有内部状态都高速变化，那么系统将难以维持任何稳定的认知结构。
+
+因此，持续认知更适合采用具有多个局部稳定区域和可调制转移条件的动力学形式。
+
+设认知状态空间中存在若干亚稳态区域：
+
+\begin{equation}
+\mathcal A_1,
+\mathcal A_2,
+\ldots,
+\mathcal A_N.
+\end{equation}
+
+对于某个局部认知区域 $\mathcal A_i$，系统可以在一段时间内维持相应功能结构。
+
+但当目标、现实输入或认知调制发生变化时，可以形成转移：
+
+\begin{equation}
+\mathcal A_i
+\xrightarrow{\ I,u,G\ }
+\mathcal A_j.
+\end{equation}
+
+在随机动力学近似下，可以定义状态区域的首次离开时间：
+
+\begin{equation}
+\tau_i^{\mathrm{exit}}
+=
+\inf
+\left\{
+t>0:
+H(t)\notin\mathcal A_i
+\right\}.
+\end{equation}
+
+如果某个认知结构的内部调整时间明显小于其典型离开时间，则可以在相应条件下把该区域理解为具有亚稳态性质。
+
+即
+
+\begin{equation}
+\tau_i^{\mathrm{relax}}
+\ll
+\mathbb E
+\left[
+\tau_i^{\mathrm{exit}}
+\right].
+\end{equation}
+
+其具体数学定义还需要根据动力学形式、扰动结构与区域边界确定。
+
+从功能角度看，亚稳态允许认知系统同时拥有两种能力：
+
+一方面，已经获得证据支持的结构可以暂时稳定，不必在每个计算周期重新生成。
+
+另一方面，当现实出现足够强的结构失配时，系统仍然能够离开当前认知状态并形成新的解释。
+
+因此，认知活动可以具有如下循环：
+
+\begin{equation}
+\begin{aligned}
+\text{Formation}
+&\longrightarrow
+\text{Local Stabilization}
+\\
+&\longrightarrow
+\text{Perturbation}
+\\
+&\longrightarrow
+\text{Reorganization}
+\\
+&\longrightarrow
+\text{New Formation}.
+\end{aligned}
+\end{equation}
+
+即认知结构形成、局部稳定、现实扰动、结构重组与新的认知结构形成。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\draw[->,thick] (0,0)--(11.5,0)
+    node[below left]{认知状态坐标};
+
+\draw[->,thick] (0,0)--(0,5.6)
+    node[above right]{局部认知势函数};
+
+\draw[fill=gray!7,draw=none]
+    (.4,3.7)
+    .. controls (1.2,3.7) and (1.3,.9) ..
+    (2.3,1.0)
+    .. controls (3.3,1.0) and (3.5,4.4) ..
+    (4.6,4.2)
+    .. controls (5.3,4.1) and (5.6,.65) ..
+    (6.8,.65)
+    .. controls (7.8,.65) and (8.0,3.8) ..
+    (8.8,3.8)
+    .. controls (9.6,3.8) and (9.7,1.35) ..
+    (10.5,1.35)
+    -- (10.5,0)
+    -- (.4,0)
+    -- cycle;
+
+\draw[gray!80,very thick]
+    (.4,3.7)
+    .. controls (1.2,3.7) and (1.3,.9) ..
+    (2.3,1.0)
+    .. controls (3.3,1.0) and (3.5,4.4) ..
+    (4.6,4.2)
+    .. controls (5.3,4.1) and (5.6,.65) ..
+    (6.8,.65)
+    .. controls (7.8,.65) and (8.0,3.8) ..
+    (8.8,3.8)
+    .. controls (9.6,3.8) and (9.7,1.35) ..
+    (10.5,1.35);
+
+\fill[teal!75!black] (2.3,1.10) circle (3pt);
+\fill[teal!75!black] (6.8,.75) circle (3pt);
+\fill[teal!75!black] (10.5,1.45) circle (3pt);
+
+\node[teal!75!black,below] at (2.3,.95)
+    {$\mathcal A_1$};
+
+\node[teal!75!black,below] at (6.8,.60)
+    {$\mathcal A_2$};
+
+\node[teal!75!black,below] at (10.5,1.30)
+    {$\mathcal A_3$};
+
+\draw[->,purple!75!black,very thick,dashed]
+    (2.45,1.35)
+    .. controls (3.2,5.5) and (5.8,5.6) ..
+    (6.65,1.0);
+
+\node[purple!75!black,align=center]
+    at (4.5,5.1)
+    {目标变化与认知调制};
+
+\draw[->,blue!75!black,very thick,dashed]
+    (7.0,1.0)
+    .. controls (7.9,4.85) and (9.3,4.85) ..
+    (10.4,1.7);
+
+\node[blue!75!black,align=center]
+    at (8.8,4.55)
+    {新的现实证据};
+
+\end{tikzpicture}
+}
+\caption{认知结构的亚稳态与受控状态转移。
+局部结构可以在一定时间内保持稳定，
+又能够在新目标、现实证据和调制作用下迁移至其他有效结构。
+本图采用势函数作概念性表达，不假定完整 FWLT 必然具有全局标量势函数。}
+\label{fig:fwlt-metastable-cognition}
+\end{figure}
+
+这一性质与本书此前的多频嵌套闭环理论具有直接一致性。
+
+较慢变化的结构可以为较快认知活动提供稳定边界，而较快认知活动无法持续消除的残差则可能推动较慢结构发生变化。
+
+因此，动态有序并不是在稳定与变化之间进行简单二选一，而是通过多时间尺度组织，使稳定与变化分别作用于不同认知结构。
+
+
+% ---------------------------------------------------------------------
+\subsection{局部耗散与全局非平衡之间的多时间尺度关系}
+
+沿用此前 AgentOS 的多频嵌套闭环理论，将认知状态分解为
+
+\begin{equation}
+Z
+=
+\left(
+H,
+a,
+E,
+\Theta,
+\Phi,
+\Psi,
+\Omega
+\right).
+\end{equation}
+
+其中 FWLT 的快速认知状态满足
+
+\begin{equation}
+\dot H
+=
+F_H
+\left(
+H,a,E,\Theta,\Phi,\Psi,\Omega,I
+\right).
+\end{equation}
+
+较慢结构则满足相应的受控演化方程：
+
+\begin{equation}
+\begin{aligned}
+\dot a
+&=
+F_a(a,H,\mathbf r,G),
+\\
+\dot E
+&=
+F_E(E,H,\mathcal Y,\mathcal F),
+\\
+\dot\Theta
+&=
+F_{\Theta}(E,\Theta,\mathbf c^L),
+\\
+\dot\Phi
+&=
+F_{\Phi}(E,\Phi,\mathbf c^L),
+\\
+\dot\Psi
+&=
+F_{\Psi}(\Psi,E,\Theta,\mathbf c^L),
+\\
+\dot\Omega
+&=
+F_{\Omega}(\Omega,\Psi,E,\Theta).
+\end{aligned}
+\end{equation}
+
+对于一个足够短的认知时间窗口，可以把部分慢变量近似视为固定：
+
+\begin{equation}
+\Theta(t+\Delta t)
+\approx
+\Theta(t),
+\end{equation}
+
+以及
+
+\begin{equation}
+\Psi(t+\Delta t)
+\approx
+\Psi(t).
+\end{equation}
+
+因此，快速认知过程可以在由慢变量形成的局部约束条件下进行误差修正和结构整合。
+
+但是，从更长时间尺度来看，慢变量本身也会受到经历、目标和现实反馈的影响。
+
+这意味着局部认知动力学所面对的有效结构边界并不是永久不变的。
+
+可以将其概念化表示为
+
+\begin{equation}
+F_H
+=
+F_H
+\left(
+H;
+\Theta(t),\Phi(t),\Psi(t),\Omega(t)
+\right).
+\end{equation}
+
+即使快速状态能够在某些时刻接近局部稳定结构，慢尺度变化仍然可以改变未来认知状态的有效演化条件。
+
+因此，
+
+\begin{equation}
+\text{Local Dissipation}
++
+\text{Multiscale Modulation}
+\end{equation}
+
+可以共同形成
+
+\begin{equation}
+\text{Persistent Non-Equilibrium Dynamics}.
+\end{equation}
+
+这里不需要假定整个 AgentOS 始终处于某个特定动力学临界点，也不要求所有时间尺度严格分离。
+
+本书所强调的是：局部认知活动能够获得必要稳定性，同时整体主体仍然保留在现实驱动与慢尺度学习下继续改变的能力。
+
+这也进一步解释了为什么三相记忆与认知调制并不是持续认知器官之外的附属功能。
+
+它们共同参与定义快速认知动力学未来的演化条件。
+
+
+% ---------------------------------------------------------------------
+\subsection{认知活性需要受到现实驱动，而不是任意增加内部运动}
+
+对于开放具身主体，认知活动应当首先由具有功能意义的现实变化和内部需求驱动。
+
+沿用此前预测闭环与目标治理理论，可以将主要认知驱动来源抽象为
+
+\begin{equation}
+w(t)
+=
+\left(
+w_{\mathrm{obs}},
+w_{\mathrm{pred}},
+w_{\mathrm{goal}},
+w_{\mathrm{homeo}},
+w_{\mathrm{novel}},
+w_{\mathrm{learn}}
+\right).
+\end{equation}
+
+其中：
+
+\begin{align}
+w_{\mathrm{obs}}
+&:\quad
+\text{新的现实观测与环境事件},
+\\
+w_{\mathrm{pred}}
+&:\quad
+\text{预测结构与现实反馈之间的残差},
+\\
+w_{\mathrm{goal}}
+&:\quad
+\text{当前状态与目标要求之间的偏差},
+\\
+w_{\mathrm{homeo}}
+&:\quad
+\text{身体与内部资源状态的调节需求},
+\\
+w_{\mathrm{novel}}
+&:\quad
+\text{具有潜在功能价值的新颖结构},
+\\
+w_{\mathrm{learn}}
+&:\quad
+\text{历史经验重组与结构学习需求}.
+\end{align}
+
+这些驱动来源并不要求直接使用相同数值空间。
+
+它们可以通过 SPC、AHC、TCE 以及相关 Agent-CSO 表示机制进行语义整合与调制映射。
+
+例如，预测残差可以表示为
+
+\begin{equation}
+\varepsilon_{\mathrm{pred}}(t)
+=
+d_{\mathrm{obs}}
+\left(
+\widehat x(t\mid t-\Delta t),
+x_{\mathrm{obs}}(t)
+\right),
+\end{equation}
+
+其中预测必须基于此前可用信息，而不是在获得当前真实观测后再反向构造。
+
+目标残差则可以表示为
+
+\begin{equation}
+\varepsilon_{\mathrm{goal}}(t)
+=
+d_G
+\left(
+\widehat x_G(t),
+\mathcal S_G
+\right),
+\end{equation}
+
+其中 $\mathcal S_G$ 为目标允许的状态或轨迹集合。
+
+在固定功能拓扑下，AgentOS 可以通过调制策略
+
+\begin{equation}
+u(t)
+=
+\pi_{\Phi}
+\left(
+\mathcal S_{\mathrm{SPC}}(Z(t)),
+w(t),
+\mathbf r(t)
+\right)
+\end{equation}
+
+改变 FWLT 的认知活动强度及局部演化方向。
+
+但并不是所有残差都值得被消除，也并不是所有新颖性都值得被探索。
+
+某些预测误差来自无法消除的环境随机性，某些目标残差对应当前没有权限或者资源处理的问题，某些新颖信息与主体长期目标无关。
+
+因此，认知活性必须经过资源与目标治理。
+
+\begin{statementbox}
+持续认知系统需要保留发现和处理有效认知残差的能力，
+而不是无条件追求残差数量、内部变化幅度或探索强度的最大化。
+\end{statementbox}
+
+这一区分使 FWLT 的非平衡动力学与 BCRO 保持一致。
+
+系统不需要人为制造错误来维持活性，而需要防止自身失去处理未来错误、新颖性与现实变化的能力。
+
+
+% ---------------------------------------------------------------------
+\subsection{耗散、驱动与认知资源之间的抽象平衡关系}
+
+在式 \eqref{eq:fwlt-abstract-energy-balance} 的候选动力学分解下，可以进一步建立一个抽象的状态活动平衡关系。
+
+定义耗散率
+
+\begin{equation}
+\mathcal D(t)
+=
+\nabla_H\mathcal V^{\mathsf T}
+M
+\nabla_H\mathcal V
+\geq0.
+\end{equation}
+
+定义驱动功率形式
+
+\begin{equation}
+\mathcal P_{\mathrm{drive}}(t)
+=
+\nabla_H\mathcal V^{\mathsf T}
+B w(t).
+\end{equation}
+
+则在势函数没有显式时间依赖且暂时忽略离散跳变时，
+
+\begin{equation}
+\dot{\mathcal V}
+=
+\mathcal P_{\mathrm{drive}}
+-
+\mathcal D.
+\end{equation}
+
+在时间窗口 $[a,b]$ 内积分：
+
+\begin{equation}
+\begin{aligned}
+\mathcal V(H(b))
+-
+\mathcal V(H(a))
+=
+\int_a^b
+\left[
+\mathcal P_{\mathrm{drive}}(t)
+-
+\mathcal D(t)
+\right]
+\,\mathrm dt.
+\end{aligned}
+\end{equation}
+
+如果 $\mathcal V(H(t))$ 长期保持有界，并且相应时间平均存在，则
+
+\begin{equation}
+\lim_{T\to\infty}
+\frac{
+\mathcal V(H(T))
+-
+\mathcal V(H(0))
+}{T}
+=
+0.
+\end{equation}
+
+于是可以得到时间平均意义下的关系：
+
+\begin{equation}
+\overline{\mathcal P}_{\mathrm{drive}}
+=
+\overline{\mathcal D}.
+\end{equation}
+
+这一关系表明，在特定动力学形式与有界条件下，内部认知结构势函数可以保持长期有界，而系统仍然存在持续驱动与耗散。
+
+然而，这里必须强调三点。
+
+第一，$\mathcal V$ 是认知状态空间上的抽象储存函数或候选势函数，不自动等于物理能量。
+
+第二，$\mathcal P_{\mathrm{drive}}$ 不一定在所有时刻为正，它的符号取决于驱动方向与当前状态。
+
+第三，实际物理计算能耗必须通过独立的计算资源模型测量。
+
+因此，不能直接把
+
+\begin{equation}
+\mathcal D(t)
+\end{equation}
+
+解释为芯片真实散热功率，也不能直接将
+
+\begin{equation}
+\mathcal P_{\mathrm{drive}}(t)
+\end{equation}
+
+解释为物理能量输入。
+
+本节使用这些数学形式，是为了说明持续活动、局部耗散与长期状态有界可以具有一致的动力学描述。
+
+后续关于智能热力学的理论如果需要建立真实物理意义上的对应关系，则必须额外给出相应的状态量映射、物理单位、能量交换机制与可测量条件。
+
+
+% ---------------------------------------------------------------------
+\subsection{从状态最优化转向演化算子最优化}
+
+此前第
+\ref{sec:fwlt-temporal-task-relative-complexity}
+节已经将任务定义为持续认知与行为轨迹上的时域截取和功能评价。
+
+设任务实例为
+
+\begin{equation}
+\mathcal T_i
+=
+\left(
+\mathcal W_i,
+\mu_i^0,
+\mathcal I_i,
+\mathcal R_i,
+G_i,
+\mathcal C_i,
+\mathcal P_i,
+\mathcal Q_i
+\right).
+\end{equation}
+
+其中 $\mathcal W_i$ 为评价时间窗口，$\mathcal I_i$ 为输入生成条件，$\mathcal R_i$ 为资源可行域，$\mathcal Q_i$ 为功能评价函数。
+
+因此，FWLT 的训练不需要预先指定整个认知轨迹最终应该抵达哪个内部状态。
+
+它需要通过任务评价，学习能够生成有效认知轨迹的动力学规律。
+
+令
+
+\begin{equation}
+\Gamma^{\vartheta,\Phi}
+\sim
+\mathbb P_{\mathcal T}
+^{\vartheta,\Phi}
+\end{equation}
+
+表示基础认知演化算子 $F_{\vartheta}$ 与认知调制策略 $\pi_{\Phi}$ 共同形成的主体--环境联合轨迹。
+
+对于评价窗口 $\mathcal W_i$，
+
+\begin{equation}
+J_i^{\vartheta,\Phi}
+=
+\mathcal Q_i
+\left(
+\mathcal P_i
+\left[
+\Gamma^{\vartheta,\Phi}
+\big|_{\mathcal W_i}
+\right]
+\right).
+\end{equation}
+
+定义多尺度任务评价族
+
+\begin{equation}
+\mathfrak T
+=
+\bigcup_{\ell=1}^{L}
+\mathfrak T_{\tau_{\ell}},
+\end{equation}
+
+其中 $\tau_{\ell}$ 表示不同任务评价时间尺度。
+
+则可以建立演化规律最优化目标：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\sup_{\vartheta,\Phi,\chi}\quad
+&
+\mathbb E_{\mathcal T_i\sim\mathfrak T}
+\left[
+J_i^{\vartheta,\Phi,\chi}
+\right]
+-
+\lambda_R C_{\mathrm{total}}
+\\
+\mathrm{s.t.}\quad
+&
+\Gamma^{\vartheta,\Phi,\chi}
+\in\mathcal G_{\mathrm{adm}},
+\\
+&
+Z(t)\in\mathcal V_{\mathrm{cog}}(t)
+\quad
+\text{或满足规定的可生存概率},
+\\
+&
+\mathcal R(t)
+\in\mathcal R_{\mathrm{adm}}.
+\end{aligned}
+}
+\label{eq:fwlt-dynamics-operator-optimization}
+\end{equation}
+
+其中 $\chi$ 表示输出事件触发与就绪评价相关参数，$\mathcal G_{\mathrm{adm}}$ 为合法主体轨迹集合。
+
+该目标函数直接体现此前 BCRO 的基本思想。
+
+但它进一步明确了一个重要训练对象：产生认知轨迹的演化算子本身。
+
+任务不是基础模型演化的终点，而是塑造基础模型动力学的选择压力。
+
+不同复杂度的任务通过不同的时间窗口、输入过程、资源条件与功能要求，对同一个持续认知计算系统施加不同评价。
+
+因此：
+
+\begin{statementbox}
+任务提供评价边界，而不提供认知存在边界；
+
+学习优化演化规律，而不要求全部认知状态抵达共同终点。
+\end{statementbox}
+
+
+% ---------------------------------------------------------------------
+\subsection{FWLT 的轨迹级智能损失函数}
+
+为了使上述理论能够转化为实际训练机制，本节提出一个面向固定拓扑 FWLT 的候选轨迹级损失函数。
+
+定义
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathcal L_{\mathrm{FWLT}}
+={}&
+\alpha\mathcal L_{\mathrm{ground}}
++
+\beta\mathcal L_{\mathrm{function}}
+\\
+&+
+\gamma\mathcal L_{\mathrm{resource}}
++
+\delta\mathcal L_{\mathrm{order}}
+\\
+&+
+\lambda\mathcal L_{\mathrm{activity}}
++
+\zeta\mathcal L_{\mathrm{continuity}}.
+\end{aligned}
+}
+\label{eq:fwlt-total-dynamical-loss}
+\end{equation}
+
+其中各权重为非负数。
+
+这六个损失分量分别对应：
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{ground}}
+&:\quad\text{现实锚定},
+\\
+\mathcal L_{\mathrm{function}}
+&:\quad\text{功能有效性},
+\\
+\mathcal L_{\mathrm{resource}}
+&:\quad\text{资源经济性},
+\\
+\mathcal L_{\mathrm{order}}
+&:\quad\text{动力学有序性},
+\\
+\mathcal L_{\mathrm{activity}}
+&:\quad\text{认知活性},
+\\
+\mathcal L_{\mathrm{continuity}}
+&:\quad\text{主体与认知连续性}.
+\end{aligned}
+\end{equation}
+
+这些损失项是按照不同功能职责进行的分解，并不要求它们在数学意义上彼此正交。
+
+例如，现实预测能力的提高可能同时降低现实锚定损失和功能损失；记忆连续性的改善也可能降低资源成本。
+
+因此，实际训练需要处理这些目标之间的耦合、梯度冲突及尺度差异。
+
+更重要的是，安全、权限、身份治理和硬资源边界不能仅作为普通软惩罚项存在。
+
+对于不能被其他收益补偿的约束，必须通过可行域、运行时资源限制与行为提交门控直接实施。
+
+上述损失函数是候选训练目标，而不是完整智能可以由六个标量无条件定义的结论。
+
+
+% ---------------------------------------------------------------------
+\subsection{现实锚定项：认知结构必须持续接受现实校正}
+
+现实锚定的理论基础来自此前 AgentOS 的现实验证与预测残差机制。
+
+设主体在时刻 $t$ 根据当时可用信息 $\mathscr F_t$ 形成对未来观测的预测分布：
+
+\begin{equation}
+p_{\vartheta}
+\left(
+x_{\mathrm{obs}}(t+\Delta)
+\mid
+\mathscr F_t
+\right).
+\end{equation}
+
+则一种候选预测损失为
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{ground}}
+=
+\mathbb E
+\int_0^{T-\Delta}
+&
+-\log
+p_{\vartheta}
+\left(
+x_{\mathrm{obs}}(t+\Delta)
+\mid
+\mathscr F_t
+\right)
+\,\mathrm dt.
+\end{aligned}
+\end{equation}
+
+对于适合采用确定性预测误差的连续模态，也可以使用
+
+\begin{equation}
+\mathcal L_{\mathrm{ground}}
+=
+\mathbb E
+\int_0^{T-\Delta}
+d_{\mathrm{obs}}^2
+\left(
+\widehat x_{\mathrm{obs}}(t+\Delta\mid t),
+x_{\mathrm{obs}}(t+\Delta)
+\right)
+\,\mathrm dt.
+\end{equation}
+
+其中距离函数 $d_{\mathrm{obs}}$ 需要根据具体模态与任务定义。
+
+这一损失项的作用不是使未来现实完全可预测。
+
+对于具有不可约随机性的环境，预测误差可能无法被完全消除。
+
+现实锚定真正要求的是：
+
+当真实观测与此前内部解释发生失配时，系统必须能够在合法认知时间与资源条件下形成必要的结构修正。
+
+因此，现实锚定同时为认知系统提供约束与驱动。
+
+已经形成的认知结构可以因为现实反馈而稳定，也可以因为新的现实证据而被打破。
+
+
+% ---------------------------------------------------------------------
+\subsection{功能有效性项：多尺度任务轨迹的评价}
+
+根据任务的时域截取原理，定义功能损失为
+
+\begin{equation}
+\mathcal L_{\mathrm{function}}
+=
+\sum_{\ell=1}^{L}
+w_{\ell}
+\mathbb E_{\mathcal T_i
+\sim\mathfrak T_{\tau_{\ell}}}
+\left[
+\ell_i
+\left(
+\mathcal Q_i
+\left[
+\mathcal P_i
+\left(
+\Gamma|_{\mathcal W_i}
+\right)
+\right]
+\right)
+\right].
+\label{eq:fwlt-functional-loss}
+\end{equation}
+
+其中 $\ell_i$ 将功能评价转换为训练损失。
+
+这一损失可以包含：
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{function}}
+={}&
+\mathcal L_{\mathrm{content}}
++
+\mathcal L_{\mathrm{timing}}
+\\
+&+
+\mathcal L_{\mathrm{coverage}}
++
+\mathcal L_{\mathrm{outcome}}.
+\end{aligned}
+\end{equation}
+
+内容损失评价产生的 token、动作或工具参数是否符合功能要求。
+
+时间损失评价输出事件是否发生在有效时间窗口内。
+
+覆盖损失评价必要的输出机会是否被正确满足。
+
+现实结果损失则评价主体行为是否真正产生预期环境变化。
+
+因此，功能训练不再只针对输出内容，还需要针对输出必要性与输出时机。
+
+对于没有输出必要性的时间区间，正确行为可以是持续内部认知但保持外部沉默。
+
+对于已经具有有效局部表达结构的时间区间，则不要求整个认知工作空间先达到全局稳定。
+
+这一性质正是 FWLT 认知时钟与输出时钟解耦的训练体现。
+
+
+% ---------------------------------------------------------------------
+\subsection{资源经济项：最小必要计算而非最大内部活动}
+
+定义系统在评价窗口中的真实物理资源消耗为
+
+\begin{equation}
+\begin{aligned}
+C_{\mathrm{total}}
+={}&
+\int_0^T
+\boldsymbol w_R^{\mathsf T}
+\mathbf c_{\mathrm{continuous}}(t)
+\,\mathrm dt
+\\
+&+
+\sum_j
+C_j^{\mathrm{event}}
++
+\sum_p
+C_p^{\mathrm{learning}}.
+\end{aligned}
+\end{equation}
+
+其中离散事件成本与学习成本只包括尚未计入连续资源消耗率的部分，以避免重复核算。
+
+定义
+
+\begin{equation}
+\mathcal L_{\mathrm{resource}}
+=
+\mathbb E[C_{\mathrm{total}}].
+\end{equation}
+
+这一损失项要求系统在维持必要认知活性的同时，减少无功能的重复计算、无效状态振荡、过度探索、低价值输出和不必要的外部调用。
+
+因此，FWLT 不应该通过持续满负荷计算来简单维持所谓非平衡状态。
+
+相反，在已有结构足够有效时，系统应该降低相应认知区域的活动频率，将资源分配给更需要计算的区域。
+
+在没有新的高级认知需求时，系统可以进入低频维持模式或者可恢复休眠模式。
+
+因此，资源经济项与认知活性项之间需要形成明确分工：
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{activity}}
+&:\quad
+\text{维持必要未来认知能力},
+\\
+\mathcal L_{\mathrm{resource}}
+&:\quad
+\text{减少维持该能力的实际成本}.
+\end{aligned}
+\end{equation}
+
+两者共同避免认知系统向两个相反方向退化。
+
+一方面避免过度节约资源而丧失必要认知功能；
+
+另一方面避免为了维持活动而持续制造无功能计算。
+
+
+% ---------------------------------------------------------------------
+\subsection{动力学有序项：稳定有效结构而非抑制全部变化}
+
+对于持续认知模型，稳定性损失不能简单定义为
+
+\begin{equation}
+\mathcal L_{\mathrm{stability}}
+=
+\int_0^T
+\|\dot H(t)\|^2
+\,\mathrm dt.
+\end{equation}
+
+因为当这一项权重过高时，模型可能通过抑制一切内部状态变化来降低损失。
+
+这与持续认知动力学的目标相矛盾。
+
+因此，动力学有序项应当评价状态是否进入无效区域，而不是评价状态是否发生变化。
+
+例如，可以定义
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{order}}
+=
+\mathbb E
+\int_0^T
+\big[
+&
+d_{\mathrm{adm}}^2
+(H(t),\mathcal H_{\mathrm{adm}})
+\\
+&+
+\lambda_{\mathrm{col}}
+\ell_{\mathrm{collapse}}(H(t))
+\\
+&+
+\lambda_{\mathrm{irr}}
+\ell_{\mathrm{irrelevant}}(H(t))
+\big]
+\,\mathrm dt.
+\end{aligned}
+\end{equation}
+
+其中：
+
+$d_{\mathrm{adm}}$ 衡量状态相对于可接受认知区域的偏离；
+
+$\ell_{\mathrm{collapse}}$ 衡量任务相关表示是否发生功能性塌缩；
+
+$\ell_{\mathrm{irrelevant}}$ 衡量内部活动是否产生与当前目标、现实预测或学习需求无关的资源消耗。
+
+这些量不能仅通过状态方差或者隐空间维度变化确定。
+
+例如，高方差表示未必具有认知价值，而低方差表示也未必发生功能塌缩。
+
+真正需要测量的是对象区分、关系保持、目标相关信息以及后续功能表现。
+
+对于局部认知结构，还可以通过有限扰动下的功能保持评价稳定性。
+
+设 $H'$ 为从 $H$ 出发受到允许扰动后的状态，则可以研究
+
+\begin{equation}
+d_{\mathrm{function}}
+\left(
+P(H),P(H')
+\right).
+\end{equation}
+
+对于不改变任务相关语义的扰动，系统应当保持必要功能一致性；
+
+对于改变任务真实条件的扰动，系统反而需要形成适当响应。
+
+因此，动力学有序性不是一律对扰动保持不变，而是学习区分哪些变化应该被吸收，哪些变化应该推动认知结构发生改变。
+
+
+% ---------------------------------------------------------------------
+\subsection{认知活性项：从状态运动奖励转向功能可恢复性}
+
+认知活性是 FWLT 区别于单纯终点求解模型的重要训练目标。
+
+但它也是最容易被错误设计的目标。
+
+如果直接使用
+
+\begin{equation}
+\mathcal L_{\mathrm{activity}}^{\mathrm{naive}}
+=
+-
+\int_0^T
+\|\dot H(t)\|^2
+\,\mathrm dt,
+\end{equation}
+
+则模型可能通过增加无意义振荡、放大内部噪声或者形成高频状态变化来降低损失。
+
+因此，认知活性不能被定义为状态运动量的最大化。
+
+真正需要维持的是系统从当前状态出发，在新的现实与目标条件下形成有效未来认知轨迹的能力。
+
+设在评价时刻 $t$，系统状态为 $Z(t)$。
+
+从合法扰动分布中采样新的认知需求
+
+\begin{equation}
+e
+\sim
+\mathcal D_{\mathrm{probe}}.
+\end{equation}
+
+该扰动可以是新的现实输入、目标变化、此前未完成任务的重新激活、相关事实更新或者认知资源突然变化。
+
+为相应响应过程规定资源与时间约束：
+
+\begin{equation}
+\mathcal R_e,
+\qquad
+T_e.
+\end{equation}
+
+定义响应评价
+
+\begin{equation}
+Q_{\mathrm{resp}}
+\left(
+Z(t),e;
+\mathcal R_e,T_e
+\right).
+\end{equation}
+
+则可以构造功能性认知活性损失：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathcal L_{\mathrm{activity}}
+=
+\mathbb E_{t,e}
+\bigg[
+\big(
+q_e^{\min}
+-
+Q_{\mathrm{resp}}
+(
+Z(t),e;\mathcal R_e,T_e
+)
+\big)_+
+\bigg].
+\end{aligned}
+}
+\label{eq:fwlt-functional-activity-loss}
+\end{equation}
+
+其中
+
+\begin{equation}
+(x)_+
+=
+\max(0,x).
+\end{equation}
+
+这一损失项要求系统在持续演化一段时间之后，仍然能够在必要资源条件下响应新认知需求。
+
+它不要求系统时时刻刻产生输出，也不要求内部状态始终以最大速度变化。
+
+进一步，可以引入恢复时间损失：
+
+\begin{equation}
+\mathcal L_{\mathrm{recover}}
+=
+\mathbb E_{t,e}
+\left[
+\left(
+T_{\mathrm{recover}}(Z(t),e)
+-
+T_e
+\right)_+
+\right].
+\end{equation}
+
+其中不能恢复的情况需要使用明确的失败惩罚或者截断评价方式处理。
+
+由此可以定义扩展活性损失：
+
+\begin{equation}
+\mathcal L_{\mathrm{activity}}'
+=
+\mathcal L_{\mathrm{activity}}
++
+\lambda_{\mathrm{recover}}
+\mathcal L_{\mathrm{recover}}.
+\end{equation}
+
+如果还需要确保系统在特定活跃模式下具有自主持续演化能力，则可以加入模式相关约束：
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{active-mode}}
+=
+\mathbb E_{t,\tau}
+\big[
+&
+\mathbf 1[
+q(t)=q_{\mathrm{active}}
+]
+\\
+&
+\cdot
+(A_{\min}-A_{\mathrm{func}}(t,\tau))_+
+\big].
+\end{aligned}
+\end{equation}
+
+但 $A_{\mathrm{func}}$ 必须定义为具有实际功能意义的认知活动指标，并且需要与资源成本共同评价。
+
+由此，FWLT 可以同时具有两个互补目标：
+
+\begin{statementbox}
+活动模式下维持有功能意义的持续演化；
+
+非活动模式下维持有限资源条件中的可恢复性。
+\end{statementbox}
+
+这比直接规定 $\dot H\neq0$ 更加严格，也更加符合持续具身主体的资源经济要求。
+
+
+% ---------------------------------------------------------------------
+\subsection{认知转移可控性：保留未来有效认知状态的可达性}
+
+除了测量实际扰动响应，还可以从控制理论角度研究当前认知状态是否保留有效转移能力。
+
+在某个局部运行区域，对受控认知动力学进行线性化：
+
+\begin{equation}
+\delta\dot H
+=
+A(t)\delta H
++
+B(t)\delta u.
+\end{equation}
+
+其中
+
+\begin{equation}
+A(t)
+=
+\left.
+\frac{\partial F_{\vartheta}}
+{\partial H}
+\right|_{H(t),u(t)},
+\end{equation}
+
+以及
+
+\begin{equation}
+B(t)
+=
+\left.
+\frac{\partial F_{\vartheta}}
+{\partial u}
+\right|_{H(t),u(t)}.
+\end{equation}
+
+令 $\Phi_A(t,\tau)$ 为对应线性时变系统的状态转移矩阵。
+
+则在时间窗口 $[t,t+T]$ 内，可以定义局部可控 Gramian：
+
+\begin{equation}
+\begin{aligned}
+W_c(t,T)
+=
+\int_t^{t+T}
+&
+\Phi_A(t+T,\tau)
+B(\tau)B(\tau)^{\mathsf T}
+\\
+&
+\cdot
+\Phi_A(t+T,\tau)^{\mathsf T}
+\,\mathrm d\tau.
+\end{aligned}
+\end{equation}
+
+如果某些重要认知方向对应的可控性指标长期退化，那么系统可能逐渐失去通过合法调制改变相关认知结构的能力。
+
+但对于高维认知状态空间，并不需要要求所有隐空间方向都具有同等可控性。
+
+大量方向可能是冗余表示、不可辨识自由度或者与当前任务无关的内部变量。
+
+因此，应该关注功能相关认知子空间。
+
+设 $P_G$ 为目标相关局部子空间的投影，则可以研究
+
+\begin{equation}
+W_c^{G}
+=
+P_G
+W_c
+P_G^{\mathsf T}.
+\end{equation}
+
+一种候选局部正则项为
+
+\begin{equation}
+\mathcal L_{\mathrm{control}}
+=
+\left(
+\lambda_{\min}^{\mathrm{req}}
+-
+\lambda_{\min}(W_c^{G})
+\right)_+.
+\end{equation}
+
+该形式只有在目标相关子空间定义合理、局部线性化有效并且相应尺度可比较时才具有直接解释。
+
+此外，线性可控 Gramian 一般不包含全部现实输入准入、执行权限、硬资源和非线性状态约束。
+
+因此，它只能作为局部动力学退化诊断工具，而不能替代完整的有限资源可达性评价。
+
+真正的认知可控性仍然需要通过实际调制与功能结果进行验证。
+
+这一研究方向的价值在于，它使认知活性不再只是一个抽象的哲学性质，而可以进一步关联到有效状态空间方向是否能够被 AgentOS 调制机制重新组织。
+
+
+% ---------------------------------------------------------------------
+\subsection{认知连续性项：持续演化必须保留有效历史结构}
+
+持续认知模型不能为了避免固定点收敛而不断破坏此前形成的有效状态。
+
+输出事件、目标变化和现实输入应该能够改变必要认知结构，但不能无条件清空全部工作空间及主体历史。
+
+设 $C_{\mathrm{keep}}(t)$ 为当前需要保持的认知结构集合。
+
+定义其功能表示为
+
+\begin{equation}
+P_{\mathrm{keep}}(H(t)).
+\end{equation}
+
+对于不改变这些结构真实条件的事件 $e_j$，可以要求事件前后保持必要功能关系：
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{event-cont}}
+=
+\mathbb E_j
+\big[
+d_{\mathrm{keep}}^2
+(&
+P_{\mathrm{keep}}(H(t_j^-)),
+\\
+&
+P_{\mathrm{keep}}(H(t_j^+))
+)
+\big].
+\end{aligned}
+\end{equation}
+
+这里的 $d_{\mathrm{keep}}$ 应当衡量应该保持的语义与功能结构，而不是要求全部隐状态逐元素保持不变。
+
+对于已经被现实证据否定的认知结构，则不应继续施加保持约束。
+
+因此，连续性训练还需要与现实锚定机制共同确定哪些结构应该保留，哪些应该发生修改。
+
+从完整持续主体角度，可以进一步定义
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{continuity}}
+={}&
+\mathcal L_{\mathrm{event-cont}}
++
+\lambda_E\mathcal L_{\mathrm{experience}}
+\\
+&+
+\lambda_{\Psi}\mathcal L_{\mathrm{identity}}
++
+\lambda_{\Omega}\mathcal L_{\mathrm{direction}}.
+\end{aligned}
+\end{equation}
+
+其中身份和生命周期方向的合法变化仍然必须服从此前自指学习调度与主体治理原则。
+
+这一损失不是要求主体永远不变，而是要求其变化具有因果连续性、证据基础与合法学习权限。
+
+因此，持续认知的真正目标是：
+
+\begin{statementbox}
+保留能够服务于未来认知的有效结构，
+释放已经失效或不再必要的结构，
+并维持产生新结构的能力。
+\end{statementbox}
+
+这使认知系统能够在有限工作空间中同时实现变化、稳定、选择性遗忘和经验复用。
+
+
+% ---------------------------------------------------------------------
+\subsection{认知演化规律的最优化与任务时域评价的统一}
+
+上述轨迹损失可以通过不同时间尺度的任务评价共同产生。
+
+按照此前任务时域截取原理，同一个持续认知轨迹
+
+\begin{equation}
+\Gamma_{\vartheta,\Phi,\chi}
+\end{equation}
+
+可以被截取为不同评价窗口：
+
+\begin{equation}
+\Gamma_{\vartheta,\Phi,\chi}
+\big|_{\mathcal W_{\ell,t}}.
+\end{equation}
+
+短时间窗口可以评价局部状态转移、必要输出内容与响应延迟。
+
+中等时间窗口可以评价连续目标处理、异步输入适应、认知资源分配与行为时效。
+
+长时间窗口则可以评价状态连续性、结构记忆利用、学习后的资源效率以及经历多次任务之后的认知活性保持。
+
+因此，不同任务窗口并不需要拥有不同基础动力学。
+
+它们共同作用于同一个认知演化算子：
+
+\begin{equation}
+F_{\vartheta}.
+\end{equation}
+
+形式上，可以建立
+
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{multi}}
+=
+&
+\sum_{\ell=1}^{L}
+w_{\ell}
+\mathbb E_{\mathcal T_i
+\sim\mathfrak T_{\tau_{\ell}}}
+\left[
+\mathcal L_i
+(
+\Gamma|_{\mathcal W_i}
+)
+\right]
+\\
+&
++
+\lambda_R C_{\mathrm{total}}
++
+\lambda_V
+\mathcal L_{\mathrm{activity}}.
+\end{aligned}
+\end{equation}
+
+如果各局部任务损失已经包含资源成本或活性评价，则需要通过资源归属及损失权重设计避免无条件重复计算。
+
+这里的训练对象不是某个任务结束时的状态，而是整个主体在不同时间尺度条件下产生有效轨迹的能力。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    block/.style={
+        draw,
+        rounded corners=3pt,
+        align=center,
+        minimum height=.9cm
+    }
+]
+
+\node[block,fill=blue!8,draw=blue!65!black,
+    minimum width=3.1cm]
+    (short) at (-4,6.0)
+    {短时间窗口\\局部响应与输出};
+
+\node[block,fill=teal!8,draw=teal!65!black,
+    minimum width=3.1cm]
+    (mid) at (0,6.0)
+    {中时间窗口\\目标与资源效率};
+
+\node[block,fill=orange!9,draw=orange!80!black,
+    minimum width=3.1cm]
+    (long) at (4,6.0)
+    {长时间窗口\\活性与主体连续};
+
+\node[block,fill=gray!9,draw=gray!70,
+    minimum width=11.1cm]
+    (loss) at (0,4.25)
+    {多尺度轨迹评价与功能损失
+    $\mathcal L_{\mathrm{FWLT}}$};
+
+\node[block,fill=purple!9,draw=purple!70!black,
+    minimum width=11.1cm,
+    minimum height=1.3cm]
+    (learn) at (0,2.65)
+    {认知演化规律与调制策略最优化\\[3pt]
+    $\vartheta,\Phi,\chi$};
+
+\node[block,fill=purple!4,draw=purple!65!black,
+    minimum width=11.1cm,
+    minimum height=1.45cm]
+    (flow) at (0,.55)
+    {};
+
+\draw[purple!75!black,very thick,smooth,
+    samples=180,domain=-5.2:5.2]
+    plot (\x,{.55+.21*sin(135*\x)+.10*sin(345*\x)});
+
+\node[purple!75!black]
+    at (0,1.05)
+    {FWLT 持续认知轨迹};
+
+\draw[->,thick] (short.south)
+    --++(0,-.45)
+    -| ([xshift=-3.5cm]loss.north);
+
+\draw[->,thick] (mid)--(loss);
+
+\draw[->,thick] (long.south)
+    --++(0,-.45)
+    -| ([xshift=3.5cm]loss.north);
+
+\draw[->,very thick] (loss)--(learn);
+\draw[->,very thick] (learn)--(flow);
+
+\foreach \x in {-4.5,-3.7,-1.2,.4,1.0,3.1,4.6}{
+    \draw[->,teal!75!black,thick]
+        (\x,-.18)--(\x,-.75);
+    \fill[teal!75!black] (\x,-.80) circle (1.8pt);
+}
+
+\node[block,fill=teal!8,draw=teal!65!black,
+    minimum width=11.1cm]
+    (world) at (0,-1.9)
+    {输出事件、现实行为与环境验证};
+
+\draw[->,dashed,blue!70!black,thick]
+    (world.east)--++(.65,0)
+    |- (loss.east);
+
+\node[rotate=90,blue!70!black]
+    at (6.45,1.15)
+    {现实评价反馈};
+
+\end{tikzpicture}
+}
+\caption{FWLT 的演化规律最优化闭环。
+不同时间尺度上的任务窗口对同一持续认知轨迹产生功能评价，
+训练过程据此改善基础认知动力学、调制策略与输出事件机制。
+任务评价结束不意味着底层认知演化结束。}
+\label{fig:fwlt-multiscale-dynamics-training}
+\end{figure}
+
+这一训练方式使得短期高效输出与长期认知活性可以被同时评价。
+
+如果模型能够正确完成大量局部任务，却在持续演化之后逐渐丧失新任务响应能力，那么长时间窗口中的活性评价应当揭示这一退化。
+
+反过来，如果模型具有丰富的内部动力学，却无法及时产生必要输出，那么短时间窗口中的功能评价应当揭示其无效活动。
+
+因此，真正的演化规律最优化必须同时受到短期功能压力与长期持续性压力。
+
+
+% ---------------------------------------------------------------------
+\subsection{训练过程应当主动检验认知动力学的长期退化}
+
+如果只在较短的固定 Loop 数量内训练 FWLT，那么模型可能只学习在训练长度附近维持有效状态。
+
+当实际运行时间远超训练窗口时，可能出现数值漂移、表示退化、无效循环或者无法恢复的新任务响应下降。
+
+因此，持续认知模型的训练需要与长期展开能力共同设计。
+
+设模型训练期间的典型展开长度为
+
+\begin{equation}
+K_{\mathrm{train}}.
+\end{equation}
+
+而实际运行期间的认知演化步数可能满足
+
+\begin{equation}
+K_{\mathrm{runtime}}
+\gg
+K_{\mathrm{train}}.
+\end{equation}
+
+这要求实验不仅评价训练长度范围内的表现，还必须评价超出训练展开长度之后的功能保持。
+
+一种候选训练过程可以包括以下阶段：
+
+\begin{enumerate}
+
+    \item 在有限工作空间内训练局部认知状态变换，
+    建立必要的关系表达与输出投影能力。
+
+    \item 随机改变认知展开长度，
+    使模型不依赖固定 Loop 数量形成有效输出。
+
+    \item 在无输出窗口内继续执行认知演化，
+    检验内部状态是否出现无功能漂移或塌缩。
+
+    \item 在长时间演化之后注入新的输入与目标，
+    评价系统能否恢复必要认知功能。
+
+    \item 在多个任务窗口之间保留活动状态，
+    评价此前结构是否被合理复用，
+    以及失效结构是否能够被适当释放。
+
+    \item 改变认知资源供应与局部调制条件，
+    评价动力学对资源变化的适应能力。
+
+\end{enumerate}
+
+长时间训练不意味着必须对整个主体生命周期执行完整反向传播。
+
+实际训练可以采用截断反向传播、状态检查点、随机窗口采样、多尺度辅助目标以及其他适合持续状态模型的训练机制。
+
+但需要明确，截断梯度只是训练计算技术，不应该被解释为认知状态必须在截断边界重置。
+
+因此，
+
+\begin{equation}
+\text{Training Gradient Boundary}
+\neq
+\text{Cognitive State Boundary}.
+\end{equation}
+
+这与此前任务时域截取原理形成直接对应。
+
+任务截取是功能评价边界，梯度截断是训练计算边界，主体状态则属于持续因果演化过程。
+
+三者不能混为一谈。
+
+
+% ---------------------------------------------------------------------
+\subsection{认知动力学的长期压力测试与反退化训练}
+
+为了验证非平衡活性是否具有实际意义，需要建立专门针对持续认知动力学的压力测试。
+
+第一类测试为长时间无输出测试。
+
+系统在没有必要外部表达的条件下继续进行一定时间的认知活动，然后接收新的合法任务输入。
+
+评价系统是否仍能在规定资源与时间内形成有效输出。
+
+第二类测试为连续任务切换测试。
+
+多个目标依次或者重叠出现，要求系统在不清空全部认知状态的条件下完成必要结构迁移。
+
+第三类测试为错误吸引子恢复测试。
+
+通过允许的输入条件使系统形成某种暂时错误解释，再提供能够纠正该解释的真实证据，评价系统能否重新组织认知结构。
+
+第四类测试为资源突变测试。
+
+在运行期间改变可用带宽、工作空间容量或者外部认知服务条件，评价系统是否能够通过调制改变认知活动方式。
+
+第五类测试为长期休眠恢复测试。
+
+允许系统进入低频维持或者休眠状态，然后在规定唤醒条件下检验其功能恢复时间。
+
+第六类测试为长期重复与结构退化测试。
+
+让系统长期经历高度重复但存在少量关键变化的环境，评价其是否能够利用熟悉经验，同时保持对真实变化的敏感性。
+
+可以将相应实验评价写为
+
+\begin{equation}
+\mathfrak B_{\mathrm{dynamics}}
+=
+\left\{
+B_{\mathrm{silent}},
+B_{\mathrm{switch}},
+B_{\mathrm{recover}},
+B_{\mathrm{resource}},
+B_{\mathrm{wake}},
+B_{\mathrm{drift}}
+\right\}.
+\end{equation}
+
+这些测试与传统问题求解 Benchmark 的评价对象不同。
+
+传统 Benchmark 主要研究模型能否解决给定问题；
+
+持续认知动力学测试则进一步研究模型在长期活动、资源变化与状态积累之后是否仍然具有解决新问题的能力。
+
+因此，不能只在每次测试之前重新初始化模型内部状态。
+
+如果每个测试都从相同空白状态开始，就无法观察长期认知轨迹所导致的退化、恢复、经验沉淀与个体适应性变化。
+
+
+% ---------------------------------------------------------------------
+\subsection{非平衡活性与有限资源最优化的统一}
+
+FWLT 的非平衡活性最终必须服务于此前已经建立的 BCRO。
+
+如果维持认知活性需要无限计算资源，那么它不适合有限具身主体。
+
+反过来，如果资源最优化将系统压缩为完全丧失未来认知能力的状态，那么这种节约也不具有主体级合理性。
+
+因此，可以将问题表示为有限资源约束下的最小必要认知活性控制。
+
+定义功能收益评价
+
+\begin{equation}
+J_{\mathrm{function}}(\pi),
+\end{equation}
+
+以及认知响应能力评价
+
+\begin{equation}
+J_{\mathrm{activity}}(\pi).
+\end{equation}
+
+则可以建立资源最小化形式：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\min_{\pi}\quad&
+\mathbb E
+\left[
+C_{\mathrm{total}}^{\pi}
+\right],
+\\
+\mathrm{s.t.}\quad&
+J_{\mathrm{function}}(\pi)
+\geq q_{\min},
+\\
+&
+J_{\mathrm{activity}}(\pi)
+\geq a_{\min},
+\\
+&
+Z^{\pi}(t)
+\in\mathcal S_{\mathrm{adm}}(t),
+\\
+&
+\mathbf r^{\pi}(t)
+\in\mathcal R_{\mathrm{adm}}.
+\end{aligned}
+}
+\label{eq:fwlt-minimal-necessary-activity}
+\end{equation}
+
+或者采用与本章 BCRO 一致的净收益最优化形式：
+
+\begin{equation}
+\begin{aligned}
+\sup_{\pi,\pi_L}\quad
+&
+J_{\mathrm{life}}(\pi,\pi_L)
+-
+\lambda_R C_{\mathrm{total}}
+\\
+\mathrm{s.t.}\quad
+&
+J_{\mathrm{activity}}
+\geq a_{\min},
+\\
+&
+\Gamma^{\pi,\pi_L}
+\in\mathcal G_{\mathrm{adm}}.
+\end{aligned}
+\end{equation}
+
+这里的认知活性下界不是要求系统必须达到某种固定的全局计算频率。
+
+它是对未来有效认知能力的约束。
+
+因此，AgentOS 可以通过调制在不同运行模式下组织不同程度的认知活动。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.22\linewidth}
+    p{.32\linewidth}
+    X
+}
+\hline
+
+\textbf{现实状态}
+&
+\textbf{候选认知动力学}
+&
+\textbf{资源治理目标}
+\\
+\hline
+
+熟悉且稳定的环境
+&
+局部结构保持、低频更新、技能复用
+&
+减少重复显式认知计算。
+\\[4pt]
+
+新的有效信息
+&
+相关区域重新激活、局部关系传播
+&
+优先处理能够改变当前判断的信息。
+\\[4pt]
+
+持续预测残差
+&
+加强相关结构校正与现实验证
+&
+避免无效重复，识别结构失配来源。
+\\[4pt]
+
+目标发生变化
+&
+改变认知方向与有效吸引子条件
+&
+重新组织目标相关资源分配。
+\\[4pt]
+
+行动时间紧迫
+&
+高优先级局部计算与必要事件提交
+&
+保证现实有效性与安全约束。
+\\[4pt]
+
+长时间缺少认知需求
+&
+低频维持、局部冻结或可恢复休眠
+&
+降低空闲资源消耗并保持唤醒能力。
+\\[4pt]
+
+重大结构失配
+&
+扩大相关认知区域、经验重组与外部卸载
+&
+在有限资源内恢复有效认知结构。
+\\
+
+\hline
+\end{tabularx}
+\caption{不同现实条件下的候选认知动力学与资源治理方式。
+持续活性不是固定计算强度，而是根据现实需要动态组织认知能力。}
+\label{tab:fwlt-activity-resource-modes}
+\end{table}
+
+由此可以得到一个具有重要理论意义的结论：
+
+\begin{statementbox}
+成熟的持续认知系统不是拥有最大的内部活动量，
+而是在有限资源下维持足够的认知活性，
+并使这种活性尽可能转化为有效现实作用。
+\end{statementbox}
+
+认知非平衡不是资源经济性的对立面。
+
+相反，BCRO 的一个重要任务，就是学习以更加有限的资源维持具有现实功能的非平衡认知动力学。
+
+
+% ---------------------------------------------------------------------
+\subsection{AgentOS 调制的是动力学形态，而不仅是计算强度}
+
+此前 FWLT 调制接口已经包括输入准入、活动区域、局部时钟、传播强度、探索程度、目标方向、记忆访问和输出节律。
+
+在非平衡认知动力学框架下，可以进一步理解这些调制信号的作用。
+
+设
+
+\begin{equation}
+u
+=
+\left(
+u_{\mathrm{rate}},
+u_{\mathrm{diss}},
+u_{\mathrm{trans}},
+u_{\mathrm{drive}},
+u_{\mathrm{explore}},
+u_{\mathrm{emit}}
+\right).
+\end{equation}
+
+分别作用于认知演化速度、局部耗散、结构转移、驱动准入、探索强度与事件输出。
+
+则受控认知动力学可以写为
+
+\begin{equation}
+\begin{aligned}
+\dot H
+={}&
+\Lambda_{\mathrm{rate}}(u)
+\big[
+J(H,u_{\mathrm{trans}})
+\\
+&-
+M(H,u_{\mathrm{diss}})
+\big]
+\nabla_H\mathcal V(H)
+\\
+&+
+B(H,u_{\mathrm{drive}})w.
+\end{aligned}
+\end{equation}
+
+这一形式用于说明调制机制可以作用于整个向量场，而不是仅仅改变统一 Loop 次数。
+
+对于实际模型，$\Lambda_{\mathrm{rate}}$ 可以通过局部更新频率、条件执行或稀疏计算实现；$M$ 与 $J$ 可以通过受约束的网络结构或局部状态更新机制实现。
+
+但是，如果 $\Lambda_{\mathrm{rate}}$ 为一般矩阵，则不能直接沿用此前反对称分量的能量平衡公式。
+
+不同区域演化速率可能改变有效度量与耗散性质，因此需要根据具体调制结构重新分析稳定性。
+
+这一点说明，调制不是一个可以随意乘在动力学输出上的工程附加项。
+
+它可能直接改变认知系统的稳定性、可达性、转移模式与实际资源消耗。
+
+因此，TCE 的长期学习不仅需要研究什么调制能够提高当前任务收益，还需要研究什么调制能够保持未来认知动力学的有效性。
+
+从这一角度看，AgentOS 所学习的并不是简单的
+
+\begin{equation}
+\text{When to Think More},
+\end{equation}
+
+而是更加一般的
+
+\begin{equation}
+\text{How to Organize Cognitive Dynamics}.
+\end{equation}
+
+即在不同现实、目标和资源条件下，选择怎样的认知动力学形态。
+
+这使认知调制从表示层和资源分配层进一步进入状态演化规律层。
+
+
+% ---------------------------------------------------------------------
+\subsection{自指学习是对未来认知演化规律的修改}
+
+在前一章自指学习调度原理中，学习已经被理解为现实反馈对不同可塑认知结构的信用分配与结构修改。
+
+非平衡动力学框架进一步明确了这些结构修改的功能意义。
+
+假设当前认知动力学为
+
+\begin{equation}
+\dot H
+=
+F_{\vartheta}
+\left(
+H;
+E,\Theta,\Phi,\Psi,\Omega
+\right).
+\end{equation}
+
+经过一段生命周期经历之后，相关慢结构发生变化：
+
+\begin{equation}
+(E,\Theta,\Phi)
+\longrightarrow
+(E',\Theta',\Phi').
+\end{equation}
+
+即使基础模型参数保持不变，
+
+\begin{equation}
+\vartheta'=\vartheta,
+\end{equation}
+
+系统的有效认知演化规律仍然可能发生改变：
+
+\begin{equation}
+\begin{aligned}
+F_{\mathrm{eff}}^{(0)}(H)
+&=
+F_{\vartheta}
+(H;E,\Theta,\Phi,\Psi,\Omega),
+\\
+F_{\mathrm{eff}}^{(1)}(H)
+&=
+F_{\vartheta}
+(H;E',\Theta',\Phi',\Psi,\Omega).
+\end{aligned}
+\end{equation}
+
+因此，
+
+\begin{equation}
+F_{\mathrm{eff}}^{(1)}
+\neq
+F_{\mathrm{eff}}^{(0)}
+\end{equation}
+
+并不要求基础模型发生参数更新。
+
+情景记忆可以改变当前认知状态的初始化及相关经验激活；
+
+结构记忆可以改变认知关系的生成方式；
+
+调制策略可以改变认知演化路径、局部计算强度与结构传播；
+
+技能则可以使部分高成本认知过程迁移到更低成本执行结构。
+
+因此，持续学习不仅表现为知识内容发生改变，也表现为有效认知动力学发生改变。
+
+设学习前后在相同任务规范与资源边界下的轨迹评价分别为
+
+\begin{equation}
+J_0
+=
+\mathbb E
+\left[
+\mathcal Q
+(
+\Gamma^{F_{\mathrm{eff}}^{(0)}}
+)
+\right],
+\end{equation}
+
+以及
+
+\begin{equation}
+J_1
+=
+\mathbb E
+\left[
+\mathcal Q
+(
+\Gamma^{F_{\mathrm{eff}}^{(1)}}
+)
+\right].
+\end{equation}
+
+如果在保持主体连续性、必要认知活性与资源约束的条件下，
+
+\begin{equation}
+J_1>J_0,
+\end{equation}
+
+则可以认为相应学习改善了主体的有效认知演化规律。
+
+这一解释将此前自指学习调度与本章 BCRO 进一步统一。
+
+\begin{statementbox}
+学习不仅是获得新的认知结构，
+也是修改未来认知结构形成、演化、稳定与迁移的方式。
+\end{statementbox}
+
+这正是固定基础模型条件下仍然能够实现个体适应性增长的重要理论基础。
+
+
+% ---------------------------------------------------------------------
+\subsection{固定功能拓扑与认知动力学非平衡之间的关系}
+
+本书第二编的基本研究边界是固定功能拓扑 AgentOS。
+
+因此，本节所讨论的认知演化规律最优化，不要求系统必须产生新的核心功能节点、改变全部认知器官之间的接口或者重新构造主体功能拓扑。
+
+设固定功能拓扑为
+
+\begin{equation}
+\mathcal T_{\mathrm{core}}
+=
+(V_F,E_F,\mathcal L_F).
+\end{equation}
+
+在本编理论条件下，可以取
+
+\begin{equation}
+\mathcal T_{\mathrm{core}}(t)
+=
+\mathcal T_{\mathrm{core}}(0).
+\end{equation}
+
+但是，内部认知状态、有效关系图、局部动力学参数以及调制策略可以发生变化：
+
+\begin{equation}
+\begin{aligned}
+H(t+\Delta t)
+&\neq H(t),
+\\
+A_{\mathrm{eff}}(t+\Delta t)
+&\neq A_{\mathrm{eff}}(t),
+\\
+\Phi(t+\Delta t)
+&\neq\Phi(t).
+\end{aligned}
+\end{equation}
+
+因此，在固定功能拓扑条件下，系统仍然可以形成丰富的非平衡认知动力学。
+
+这一层次属于
+
+\begin{equation}
+\boxed{
+\text{Dynamics on Topology}.
+}
+\end{equation}
+
+即拓扑之上的动力学。
+
+当进一步允许核心功能节点、功能连接关系以及更一般的认知流形拓扑发生演化时，则进入
+
+\begin{equation}
+\boxed{
+\text{Dynamics of Topology}.
+}
+\end{equation}
+
+即拓扑自身的动力学。
+
+后者属于本书后续更一般的智能主体与流体自我理论所需要研究的问题。
+
+因此，第一代 FWLT 不需要通过真实功能拓扑生长才能维持认知活性。
+
+有限工作空间内的状态转移、局部亚稳态、认知关联变化、现实驱动、记忆更新与调制学习，已经可以构成一套非平衡认知计算机制的候选基础。
+
+这使本节成为固定拓扑持续认知理论与后续可演化拓扑智能理论之间的前置连接。
+
+
+% ---------------------------------------------------------------------
+\subsection{与后续智能总损失函数及拓扑张力理论的关系}
+
+本书后续关于更一般智能形态的讨论，将从认知状态动力学进一步推进到认知流形、功能拓扑、结构生成与流体自我的研究。
+
+在这一更一般的框架中，可以考虑由现实锚定、逻辑结构、作用效率与拓扑张力共同构成的智能总损失函数：
+
+\begin{equation}
+\mathcal L_{\mathrm{total}}
+=
+\alpha\mathcal L_{\mathrm{ground}}
++
+\beta\mathcal L_{\mathrm{logic}}
++
+\gamma\mathcal L_{\mathrm{action}}
++
+\lambda\mathcal L_{\mathrm{tension}}.
+\end{equation}
+
+本节的轨迹级 FWLT 损失与上述更一般理论具有概念性对应，但二者的作用对象并不完全相同。
+
+固定拓扑 FWLT 首先研究有限认知空间内的状态演化与功能活性。
+
+后续拓扑张力理论则进一步研究认知结构承载空间自身的形态变化、拓扑结构生成与更长期的非平衡性质。
+
+因此，可以建立如下对应关系。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.22\linewidth}
+    p{.34\linewidth}
+    X
+}
+\hline
+
+\textbf{理论性质}
+&
+\textbf{固定拓扑 FWLT}
+&
+\textbf{后续更一般智能动力学}
+\\
+\hline
+
+现实约束
+&
+现实预测、观测校正与行为验证
+&
+认知流形与外部现实的持续锚定
+\\[4pt]
+
+结构有序性
+&
+对象区分、语义绑定与有效认知关系
+&
+更一般的几何、逻辑与拓扑组织
+\\[4pt]
+
+资源经济性
+&
+真实计算、时间、记忆与外部资源成本
+&
+进一步研究结构变换及作用代价
+\\[4pt]
+
+持续活性
+&
+有限资源下的响应能力、可达性与恢复能力
+&
+进一步研究拓扑张力与结构生成能力
+\\[4pt]
+
+变化对象
+&
+固定功能拓扑上的认知状态与调制策略
+&
+认知状态及承载认知的拓扑结构
+\\[4pt]
+
+主要研究目标
+&
+持续有效认知轨迹
+&
+更一般的持续认知与拓扑共同演化
+\\
+
+\hline
+\end{tabularx}
+\caption{固定拓扑 FWLT 的认知活性理论与后续智能动力学理论的概念性对应。
+该表描述理论递进关系，不意味着各损失项在数学上已经建立严格等价。}
+\label{tab:fwlt-topological-tension-relation}
+\end{table}
+
+在固定功能拓扑阶段，防止认知退化可以首先依赖于功能响应、状态可达性、局部结构可恢复性及受控认知活性。
+
+因此，暂时不需要把拓扑复杂度最大化直接作为 FWLT 的训练目标。
+
+在允许拓扑演化的后续理论中，也需要进一步区分有功能价值的结构复杂度与冗余结构复杂度。
+
+例如，如果某种拓扑张力项采用负复杂度形式
+
+\begin{equation}
+\mathcal L_{\mathrm{tension}}
+=
+-
+\mathfrak C_{\mathrm{topology}}(\mathcal M),
+\end{equation}
+
+那么在缺少结构规模限制与功能收益约束的情况下，最小化该损失可能推动系统增加大量没有实际认知价值的拓扑结构。
+
+因此，拓扑张力需要与资源约束、结构选择、现实验证以及功能评价共同定义。
+
+本书在这里建立的理论递进关系是：
+
+\begin{equation}
+\begin{aligned}
+\text{State Activity}
+&\longrightarrow
+\text{Functional Viability}
+\\
+&\longrightarrow
+\text{Structural Reorganization}
+\\
+&\longrightarrow
+\text{Topology Evolution}.
+\end{aligned}
+\end{equation}
+
+从状态活性出发，逐步建立功能可生存性、结构重组与更一般拓扑演化理论。
+
+这一研究顺序可以避免在尚未建立固定拓扑持续认知基本机制之前，直接将智能的全部复杂性归因于拓扑生长或者非平衡物理类比。
+
+
+% ---------------------------------------------------------------------
+\subsection{认知活动不必维持最大熵，也不必始终处于临界状态}
+
+非平衡智能理论还容易引出另一个需要严格区分的问题：持续认知是否意味着系统应该不断提高内部熵，或者永远维持在某种自组织临界状态？
+
+一般不能直接作出这样的结论。
+
+对于某个离散认知状态分布 $p(H)$，可以定义 Shannon 熵：
+
+\begin{equation}
+\mathcal S_H
+=
+-
+\sum_H
+p(H)\log p(H).
+\end{equation}
+
+但是，高熵分布并不自动意味着系统具有更好的认知能力。
+
+完全随机的状态过程可能具有较高熵，却不能形成稳定对象关系与有效目标行为。
+
+反过来，经过充分学习的技能可能具有很低的行为不确定性，却能够以很少资源完成复杂现实任务。
+
+因此，
+
+\begin{equation}
+\text{High Entropy}
+\not\Rightarrow
+\text{High Cognitive Function}.
+\end{equation}
+
+同样，某些认知系统可能在特定参数区域具有较强的扰动传播、长程关联或者多尺度结构变化，但不能因此直接断言所有智能系统都必须处于严格的自组织临界状态。
+
+临界动力学可以成为一种值得研究的候选机制，但它需要通过相应的尺度关系、统计分布、有限尺度效应以及功能表现获得验证。
+
+对于 FWLT，更基础的目标是保持适当的结构分化、关系传播、稳定性与可恢复性。
+
+这些功能性质可以由多种不同动力学机制实现。
+
+因此，本节不将最大熵、最大混沌度、最大拓扑复杂度或者特定临界指数预先规定为智能的普遍最优化目标。
+
+真正具有理论优先地位的，是有限资源下的现实功能有效性与持续适应能力。
+
+
+% ---------------------------------------------------------------------
+\subsection{非平衡认知动力学的候选工程实现}
+
+为了使上述理论能够落实到未来 FWLT 的基础模型研发，可以考虑以下几类结构性机制。
+
+\paragraph{第一，状态保持与残差式循环。}
+
+每次 Loop 不应无条件重建全部工作空间。
+
+可以采用
+
+\begin{equation}
+H_{k+1}
+=
+H_k
++
+G_k
+\odot
+\Delta F_{\vartheta}(H_k,I_k,u_k).
+\end{equation}
+
+其中 $G_k$ 控制局部认知区域的更新。
+
+通过有限容量、可写状态和局部保留机制，使持续认知不必依赖不断增长的中间 token 序列。
+
+但实际有界性仍然需要通过归一化、受控更新、状态约束或者其他稳定机制建立。
+
+\paragraph{第二，结构性非梯度演化。}
+
+可以在部分认知子空间中引入受约束的反对称耦合、状态传输或者其他非纯梯度结构。
+
+例如，
+
+\begin{equation}
+J_{\vartheta}
+=
+K_{\vartheta}
+-
+K_{\vartheta}^{\mathsf T},
+\end{equation}
+
+以及
+
+\begin{equation}
+M_{\vartheta}
+=
+L_{\vartheta}
+L_{\vartheta}^{\mathsf T}.
+\end{equation}
+
+由此在参数化层面分别建立反对称分量与半正定耗散分量。
+
+需要注意，离散数值实现不会自动保持连续系统的全部性质。
+
+例如，显式 Euler 方法对纯旋转动力学的离散化可能引入人为振幅增长。
+
+对于特定反对称线性算子，可以研究正交变换、Cayley 变换或其他具有相应稳定性质的实现方式。
+
+一般非线性模型仍然需要独立分析其离散动力学稳定性。
+
+\paragraph{第三，动态局部激活与亚稳态形成。}
+
+不同认知区域可以具有不同活动频率与稳定程度。
+
+已经形成有效结构的区域可以降低更新频率，而具有新现实残差的区域重新获得认知资源。
+
+这需要真实的条件计算和资源调度，而不仅是对已经完成的稠密计算结果进行数值门控。
+
+\paragraph{第四，事件驱动输出机制。}
+
+输出区应该允许局部认知结构在成熟后产生必要 token、动作或其他模态事件。
+
+输出事件不能无条件终止整个认知动力学。
+
+\paragraph{第五，长期功能探针。}
+
+在持续演化过程中，通过受控新输入、目标变化和资源变化，测试当前状态是否仍然具有必要认知功能。
+
+训练与评价过程不能只测量最终输出准确率，也需要测量经过长时间演化后的功能可恢复性。
+
+\paragraph{第六，认知失活监测与局部恢复机制。}
+
+AgentOS 的运行时可以检测长期无收益活动、错误吸引子、异常资源消耗及结构退化。
+
+必要时通过重新激活、局部状态重置、情景记忆召回、结构记忆访问或外部认知卸载恢复有效动力学。
+
+局部恢复不应无条件清空主体历史。
+
+这些机制共同构成 FWLT 非平衡动力学的候选工程基础。
+
+但其中每一项机制是否产生正功能收益、是否减少真实计算成本，以及能否与现有 Transformer 计算架构有效结合，仍然需要受控实验验证。
+
+
+% ---------------------------------------------------------------------
+\subsection{面向非平衡认知动力学的独立实验指标}
+
+为了使本节理论具有可证伪性，需要建立区别于传统最终答案准确率的动力学评价指标。
+
+\paragraph{一、长期认知功能保持率。}
+
+设 $Q_{\mathrm{resp}}(t)$ 表示系统在持续演化到时刻 $t$ 后，对标准化认知探针的平均响应质量。
+
+定义
+
+\begin{equation}
+\eta_{\mathrm{retain}}(t)
+=
+\frac{
+Q_{\mathrm{resp}}(t)
+}{
+Q_{\mathrm{resp}}(0)
+},
+\end{equation}
+
+其中 $Q_{\mathrm{resp}}(0)>0$。
+
+评价时必须控制探针难度、资源预算及风险条件。
+
+该指标用于研究持续运行是否导致认知功能退化。
+
+\paragraph{二、认知失活概率。}
+
+在具有明确功能失活判定条件的情况下，定义
+
+\begin{equation}
+P_{\mathrm{collapse}}(T)
+=
+\mathbb P
+\left[
+\exists t\leq T:
+Z(t)\in\mathcal A_{\mathrm{dead}}
+\right].
+\end{equation}
+
+真实实验通常只能通过有限探针估计失活状态，而不能直接识别完整理论吸收域。
+
+因此，工程测量需要明确具体的失活操作定义。
+
+\paragraph{三、扰动恢复时间。}
+
+设合法扰动发生于 $t_e$，定义
+
+\begin{equation}
+T_{\mathrm{recover}}
+=
+\inf
+\left\{
+\tau\geq0:
+Q_{\mathrm{resp}}(t_e+\tau)
+\geq q_{\min}
+\right\}.
+\end{equation}
+
+对于具有持续性要求的任务，可以进一步规定恢复后的性能必须维持一定时间。
+
+\paragraph{四、空闲资源消耗。}
+
+设 $\mathcal W_{\mathrm{idle}}$ 表示没有显著高级认知需求的评价窗口，则定义
+
+\begin{equation}
+C_{\mathrm{idle}}
+=
+\frac{
+\int_{\mathcal W_{\mathrm{idle}}}
+c_{\mathrm{physical}}(t)
+\,\mathrm dt
+}{
+|\mathcal W_{\mathrm{idle}}|
+}.
+\end{equation}
+
+这一指标必须与唤醒延迟及恢复质量共同评价。
+
+低空闲消耗只有在系统仍能及时恢复必要功能时才具有适应性价值。
+
+\paragraph{五、功能性活性维持成本。}
+
+定义
+
+\begin{equation}
+\begin{aligned}
+C_{\mathrm{viable}}^{*}(a,q)
+=
+\inf_{\pi}
+\big\{
+&
+\mathbb E[C_{\mathrm{total}}^{\pi}]:
+\\
+&
+J_{\mathrm{activity}}(\pi)\geq a,
+\\
+&
+J_{\mathrm{function}}(\pi)\geq q
+\big\}.
+\end{aligned}
+\end{equation}
+
+该指标研究在维持相同认知活性与功能质量时，系统需要消耗多少资源。
+
+如果持续学习使
+
+\begin{equation}
+C_{\mathrm{viable},t_1}^{*}(a,q)
+<
+C_{\mathrm{viable},t_0}^{*}(a,q),
+\end{equation}
+
+那么主体获得了与认知活性维持有关的资源效率增长。
+
+\paragraph{六、错误结构可恢复率。}
+
+对于经过预先定义的错误解释与新证据纠正测试，设 $N_{\mathrm{error}}$ 为错误状态试验数量，$N_{\mathrm{recover}}$ 为成功恢复必要功能的数量。
+
+定义
+
+\begin{equation}
+S_{\mathrm{reorganize}}
+=
+\frac{
+N_{\mathrm{recover}}
+}{
+N_{\mathrm{error}}
+}.
+\end{equation}
+
+该指标评价系统能否离开已经形成但不再有效的认知结构。
+
+\paragraph{七、跨时间尺度功能保持。}
+
+定义任务尺度族上的评价向量：
+
+\begin{equation}
+\mathbf Q_{\mathrm{multi}}
+=
+\left(
+Q_{\tau_1},
+Q_{\tau_2},
+\ldots,
+Q_{\tau_L}
+\right).
+\end{equation}
+
+要求系统不能仅通过提高某一个短期评价指标而掩盖长时间尺度的认知退化。
+
+因此，FWLT 的实验目标应当表现为多维功能、活性与资源成本之间的 Pareto 改善，而不必强行压缩为单一标量排名。
+
+这些指标与此前任务时域截取、认知资源压力及相对资源可行域理论共同构成面向持续适应性智能的评价体系。
+
+
+% ---------------------------------------------------------------------
+\subsection{非平衡动力学与传统模型训练路线的进一步区分}
+
+通过以上讨论，可以更加严格地理解 FWLT 与当前大型语言模型路线之间的区别。
+
+当前大型语言模型的主要研究目标，是在给定或者扩张的认知资源条件下，提高复杂问题的求解能力。
+
+即使采用循环计算、自适应计算深度、隐空间推理或 Agent 搜索机制，其主要评价对象仍然可以是任务成功率、答案质量及问题求解能力前沿。
+
+这一路线不需要首先建立能够跨越多个任务窗口持续存在的主体认知动力学。
+
+相反，FWLT 所面向的 AgentOS 路线从持续主体出发。
+
+其研究对象是有限认知工作空间中的状态演化规律，以及该规律如何受到现实输入、身体状态、目标结构、记忆和资源调制的持续作用。
+
+因此，两条路线的区别可以进一步表示为：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.23\linewidth}
+    X
+    X
+}
+\hline
+
+\textbf{研究维度}
+&
+\textbf{认知边界探索路线}
+&
+\textbf{AgentOS--FWLT 路线}
+\\
+\hline
+
+主要研究对象
+&
+复杂问题求解模型与求解策略
+&
+持续主体及其认知演化规律
+\\[4pt]
+
+基本时间结构
+&
+任务级计算与评价窗口
+&
+持续认知时间轴及局部任务截取
+\\[4pt]
+
+内部计算目的
+&
+形成有效问题解决方案
+&
+持续组织有效认知结构
+\\[4pt]
+
+输出的地位
+&
+任务求解的重要结果
+&
+认知动力学中的功能事件
+\\[4pt]
+
+非平衡活性
+&
+不必作为独立核心评价对象
+&
+属于持续认知的重要功能约束
+\\[4pt]
+
+资源研究重点
+&
+能力前沿及单位求解成本
+&
+固定资源下的认知适应与长期资源组织
+\\[4pt]
+
+主要学习目标
+&
+知识、问题求解与推理能力
+&
+演化规律、调制策略与经验内化
+\\[4pt]
+
+长期评价
+&
+模型能力与技术代际进步
+&
+主体适应性增长、资源效率与身份连续
+\\
+
+\hline
+\end{tabularx}
+\caption{认知边界探索与 AgentOS--FWLT 持续认知路线的研究目标区别。
+两条路线可以共享基础技术，表中区别描述其理论优化重心，
+而不是对全部现有模型进行排他性分类。}
+\label{tab:fwlt-frontier-adaptation-training}
+\end{table}
+
+这一差异也解释了为什么仅仅缩小大型语言模型，并不足以获得 FWLT 所需要的基础认知器官。
+
+如果小模型仍然采用完全相同的任务初始化、输出终止与静态样本训练逻辑，那么它所解决的主要问题仍然是模型规模与求解效率，而不一定是持续认知动力学的适应性问题。
+
+因此，FWLT 不只是一个小型化模型方案。
+
+它所提出的是另一种基础认知计算目标：
+
+在有限工作界面中学习具有功能性非平衡活性的持续演化规律。
+
+当然，这并不意味着大型语言模型不能采用相同的动力学机制，也不意味着 FWLT 只能采用小模型。
+
+两条路线的根本独立性仍然来自研究目标，而不是参数规模或具体计算技术。
+
+
+% ---------------------------------------------------------------------
+\subsection{认知动力学非平衡活性的条件性命题}
+
+基于本节上述定义，可以进一步给出以下条件性命题。
+
+
+\paragraph{命题一：训练收敛与状态非收敛的相容性。}
+
+\begin{bookproposition}
+模型训练参数收敛与运行态认知状态不收敛于固定点可以同时成立。
+训练损失趋近于零不构成运行态动力学趋于静止的充分条件。
+\end{bookproposition}
+
+\begin{proofidea}
+参数优化发生在 $\mathcal P_{\vartheta}$ 中，而运行态认知演化
+发生在 $\mathcal H$ 中。
+即使模型参数固定，
+由该参数确定的动力学仍然可以具有非静态吸引子。
+式 \eqref{eq:fwlt-minimal-limit-cycle}
+提供了一个具有固定参数、有界状态及非平凡周期轨道的构造。
+如果训练能够准确学习该动力学，
+则训练误差可以很小，而运行态仍然持续变化。
+\end{proofidea}
+
+
+\paragraph{命题二：非收敛与功能性认知活性的非等价性。}
+
+\begin{bookproposition}
+认知状态不收敛于固定点，并不是系统具有有效持续认知能力的充分条件。
+有效认知活性还必须结合功能评价、现实响应、资源约束和状态可恢复性进行定义。
+\end{bookproposition}
+
+\begin{proofidea}
+考虑状态转移 $H_{k+1}=-H_k$。
+对于非零初始状态，该系统可以无限振荡而不收敛。
+但是，如果相应输出投影与功能评价均不产生有效现实收益，
+则该系统不具有所要求的认知功能。
+因此，状态非收敛不能推出功能性认知活性。
+\end{proofidea}
+
+
+\paragraph{命题三：局部稳定与全局动态活性的相容性。}
+
+\begin{bookproposition}
+在具有多个状态分量或多个时间尺度的认知系统中，
+部分状态分量的稳定收敛可以与其他状态分量的持续演化同时存在。
+因此，局部认知结构稳定不必导致整个认知动力学进入静止状态。
+\end{bookproposition}
+
+\begin{proofidea}
+在式 \eqref{eq:fwlt-minimal-limit-cycle}
+的构造中，径向状态 $r(t)$ 收敛于 $r_0$，
+而角向状态 $\phi(t)$ 持续演化。
+由此可知，某些状态性质达到稳定与整体状态不收敛于固定点
+在数学上可以同时成立。
+实际认知系统中，这一性质可以进一步通过多区域与多时间尺度动力学实现。
+\end{proofidea}
+
+
+\paragraph{命题四：可恢复休眠与认知失活的非等价性。}
+
+\begin{bookproposition}
+如果认知系统在暂停活动之后仍然存在满足资源与时间条件的合法恢复路径，
+则其暂时静止不能被直接判定为认知热寂或者不可恢复认知退化。
+\end{bookproposition}
+
+这一命题意味着持续主体可以通过休眠降低运行成本，而不必持续维持全部计算活动。
+
+
+\paragraph{命题五：最小必要认知活性命题。}
+
+\begin{bookproposition}
+在任务功能质量、主体连续性、风险条件与认知活性要求保持一致的情况下，
+能够以更低真实资源成本维持上述性质的认知策略，
+在 BCRO 资源评价下具有更高净收益。
+\end{bookproposition}
+
+这一命题直接来自此前有限资源认知最优化目标。
+
+其工程难点在于建立可靠的认知活性评价与资源核算，而不是单纯测量模型内部状态变化幅度。
+
+
+\paragraph{命题六：演化算子优化与固定资源适应性增长。}
+
+\begin{bookproposition}
+在固定基础模型资源边界与相同评价条件下，
+如果记忆学习、技能形成或认知调制策略的改变，
+使主体能够生成具有更高功能收益、
+更低实际认知成本或者更强恢复能力的认知轨迹，
+则主体的有效认知演化规律获得适应性改善。
+\end{bookproposition}
+
+这一结论并不要求基础模型参数规模发生增长。
+
+它为通过三相记忆与自指学习调度实现固定资源适应性增长提供了理论解释。
+
+上述命题中的相容性、非等价性及条件性收益关系可以由相应数学构造说明。
+
+但具体 FWLT 架构是否能够通过训练形成这些性质，仍然属于需要实验验证的模型与系统研究问题。
+
+
+% ---------------------------------------------------------------------
+\subsection{FWLT 非平衡活性的统一数学表达}
+
+至此，可以将本节的主要理论关系收束为一个具有运行态动力学、事件输出、资源约束与学习适应的统一形式。
+
+定义主体增广状态
+
+\begin{equation}
+Z
+=
+(H,\mathcal X,x,q).
+\end{equation}
+
+认知状态演化为
+
+\begin{equation}
+\dot H
+=
+F_{\vartheta,q}
+\left(
+H,I,u,\xi
+\right).
+\end{equation}
+
+认知调制为
+
+\begin{equation}
+u
+=
+\pi_{\Phi}
+\left(
+\mathcal S_{\mathrm{SPC}}(Z),
+\mathbf r,G
+\right).
+\end{equation}
+
+必要输出事件为
+
+\begin{equation}
+Y_j
+=
+\mathcal K_{m_j}
+\left(
+P_{m_j}(H(t_j^-)),
+Z(t_j^-)
+\right).
+\end{equation}
+
+离散事件状态转移为
+
+\begin{equation}
+Z(t_j^+)
+=
+\mathcal J_{e_j}
+\left(
+Z(t_j^-),e_j
+\right).
+\end{equation}
+
+学习适应过程为
+
+\begin{equation}
+\Delta\mathcal X_L
+=
+F_L
+\left(
+E,\mathcal X,\mathbf c^L
+\right).
+\end{equation}
+
+资源变化则满足
+
+\begin{equation}
+\dot{\mathbf r}
+=
+\mathbf J_{\mathrm{replenish}}
+-
+\mathbf J_{\mathrm{consume}}.
+\end{equation}
+
+这些过程共同受到
+
+\begin{equation}
+\begin{aligned}
+\mathfrak I(H)
+&\leq I_{\max},
+\\
+C_{\mathrm{run}}(h)
+&\leq C_{\max}(W),
+\\
+B_{\mathrm{physical}}
+&\leq B_{\max}^{\mathrm{physical}},
+\\
+Z
+&\in\mathcal S_{\mathrm{adm}},
+\\
+\Delta\mathcal X_L
+&\in\mathcal P_{\mathrm{adm}}
+\end{aligned}
+\end{equation}
+
+等约束。
+
+在此基础上，演化规律最优化可以表达为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\min_{\vartheta,\Phi,\chi,\pi_L}\quad&
+\mathbb E
+\left[
+\mathcal L_{\mathrm{FWLT}}
+(
+\Gamma_{\vartheta,\Phi,\chi,\pi_L}
+)
+\right],
+\\
+\mathrm{s.t.}\quad&
+\Gamma_{\vartheta,\Phi,\chi,\pi_L}
+\in\mathcal G_{\mathrm{adm}},
+\\
+&
+\mathbb P
+\left[
+Z(t)\in\mathcal V_{\mathrm{cog}}(t),
+\ \forall t\in[0,T]
+\right]
+\geq1-\epsilon.
+\end{aligned}
+}
+\label{eq:fwlt-unified-non-equilibrium-optimization}
+\end{equation}
+
+其中 $T$ 为训练或功能评价窗口，而不是持续认知动力学必须结束的时刻。
+
+这一统一表达明确指出，FWLT 所要学习的是产生有效持续认知轨迹的动力学规律，AgentOS 则负责组织、调制、治理并持续改善这种规律在有限资源条件下的实际使用方式。
+
+任务通过时域截取提供功能评价；
+
+现实通过输入与反馈提供认知驱动；
+
+三相记忆与自指学习改变未来有效动力学；
+
+主体治理保证这些变化发生在合法生命周期边界内。
+
+因此，整个系统并不需要通过使全部认知状态收敛来证明其有效性。
+
+它需要在持续演化中不断形成必要的局部稳定结构、及时产生有效行为，并保持面对未来现实变化的认知能力。
+
+
+% ---------------------------------------------------------------------
+\subsection{本节理论边界}
+
+本节提出的非平衡活性与演化规律最优化原理仍然具有明确的理论边界。
+
+首先，持续动力学不自动意味着智能。
+
+随机过程、周期振荡、混沌系统与其他非收敛动力学都可能缺少认知功能。
+
+因此，非平衡性质只能作为持续认知架构的一个重要研究对象，而不能替代现实功能评价。
+
+其次，连续时间形式不自动意味着计算效率更高。
+
+真实计算成本取决于状态维度、局部更新机制、积分方法、硬件结构、内存访问及调制开销。
+
+再次，本节所引入的认知势函数、抽象耗散率与驱动项，并不自动具有严格物理热力学意义。
+
+它们首先是描述认知状态变化的数学工具。
+
+此外，局部稳定性、可控性与可恢复性指标并不自动保证整个高维混合认知系统具有全局功能稳定性。
+
+输出事件、环境变化、资源突变及慢尺度学习都会改变实际动力学条件。
+
+最后，非平衡活性也不意味着系统需要拒绝所有形式的休眠、固定点或局部终止。
+
+相反，一个资源有效的持续主体应该能够根据现实需要选择稳定、演化、冻结、恢复和结构迁移等不同活动方式。
+
+本节真正反对的是将不可恢复的全局认知终止作为整个持续主体的统一优化终点。
+
+本节真正提出的是一套候选理论与训练方向，而不是已经通过实验确认的模型性能规律。
+
+
+% ---------------------------------------------------------------------
+\subsection{本节结论：智能所学习的是怎样持续认知}
+
+通过以上讨论，可以进一步明确 FWLT 所代表的基础认知计算方向。
+
+在传统终点求解范式中，认知计算可以围绕某个问题的有效结果进行组织。
+
+模型通过输入、计算与输出形成相应求解过程。
+
+这对于以认知边界探索为目标的智能系统具有独立合理性。
+
+但对于持续具身主体，认知计算不能以每个局部任务作为全局存在边界。
+
+主体需要在有限工作空间中持续形成、稳定、修正、释放和重组认知结构，并在现实要求的时间产生必要输出。
+
+因此，FWLT 的内部循环不应该被理解为寻找唯一静态认知终点的求解过程。
+
+它应该被理解为持续认知动力学的一种离散实现。
+
+非平衡活性要求系统保留未来有效认知状态的转移能力；
+
+动力学有序性要求这些变化不会退化为无界发散或无功能振荡；
+
+有限资源最优化要求系统以尽可能合理的资源成本维持上述性质；
+
+现实功能评价则要求这些性质最终能够转化为有效目标行为。
+
+由此，本节将认知动力学的非平衡活性与演化规律最优化原理最终表述为：
+
+\begin{statementbox}
+持续智能的基础认知器官不应以全局状态收敛为统一终极目标，
+而应学习一种在有限认知空间与有限认知资源下，
+能够持续形成有效结构、保持必要局部稳定、
+响应现实变化并产生适时输出的认知演化规律。
+
+系统应当允许局部耗散、局部收敛与可恢复休眠，
+同时避免不可恢复的认知失活、
+错误吸引子锁定以及无功能的持续计算。
+
+其最终优化对象不是内部状态运动量本身，
+而是有限资源下认知演化轨迹的现实功能、
+持续适应能力与主体级长期收益。
+\end{statementbox}
+
+因此，可以将本节所建立的理论转变凝结为
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\text{State Optimization}
+&\longrightarrow
+\text{Evolution Law Optimization},
+\\[5pt]
+\text{Global Fixed-Point Convergence}
+&\longrightarrow
+\text{Dynamic Viability},
+\\[5pt]
+\text{Maximum Internal Activity}
+&\longrightarrow
+\text{Minimum Necessary Activity},
+\\[5pt]
+\text{Isolated Task Completion}
+&\longrightarrow
+\text{Persistent Adaptation}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+从状态最优化转向演化规律最优化；
+
+从全局固定点收敛转向动力学可生存性；
+
+从最大内部活动转向最小必要认知活性；
+
+从孤立任务完成转向持续主体适应。
+
+这四个转变共同构成 FWLT 与 AgentOS 在基础认知计算层面的统一研究方向。
+
+然而，认知动力学的持续活性并不是最终目的。
+
+一个主体如果每次遇到相似现实问题，都必须重新进行相同规模的高成本认知演化，那么即使它具有良好的非平衡动力学，也仍然没有充分实现有限资源适应性增长。
+
+因此，持续主体还必须能够将此前形成的有效认知结构迁移到长期记忆、生成结构、认知调制策略与技能之中，使未来认知活动不必重复支付相同成本。
+
+这将进一步引出下一节关于三相记忆与认知计算成本时间迁移的理论。
+
+认知动力学负责持续形成有效结构，三相记忆负责使其中具有长期价值的结构获得适当承载形式，而自指学习调度则负责决定这些结构应该如何改变未来认知演化规律。
+
+由此，有限资源认知最优化才真正从一次认知活动的资源治理，进入持续主体生命周期中的认知能力组织与适应性成长。
+
+% =====================================================================
+% End of Section:
+% 认知动力学的非平衡活性与演化规律最优化原理
+% =====================================================================
 
 % =====================================================================
 \section{三相记忆与认知计算成本的时间迁移}
@@ -8000,9 +12738,9 @@ FWLT 的快速认知演化、AgentOS 的动态调制、现实输出事件、情�
 
 
 % =====================================================================
-\section{有限资源认知最优化的十条基本原则}
+\section{有限资源认知最优化的基本原则}
 
-通过上述理论推进，可以将本章进一步归纳为十条基本原则。
+通过上述理论推进，可以将本章进一步归纳为一些基本原则。
 
 \subsection{第一原则：有限工作空间原则}
 
@@ -8050,17 +12788,38 @@ AgentOS 调制的对象不是简单的模型调用次数或统一循环次数，
 在主要物理认知资源边界保持不变的条件下改变任务的相对资源需求，
 从而扩大其现实有效可解域。
 
-\subsection{第八原则：认知成本迁移原则}
+\subsection{第八原则：非平衡活性与演化规律最优化原则}
+
+持续认知系统的基础学习对象，
+不是某个静态最优认知状态，
+而是在有限资源条件下能够持续形成有效认知轨迹的演化规律。
+
+系统可以通过局部耗散形成稳定认知结构，
+通过亚稳态保持必要的关系与目标连续性，
+并通过现实驱动、认知调制和结构重组
+形成新的有效认知状态。
+
+全局认知活性不等于所有内部状态始终变化，
+也不等于最大化计算活动。
+系统允许局部收敛、低频维持与可恢复休眠，
+但应避免不可恢复的认知失活和无功能动力学退化。
+
+因此，认知动力学需要同时满足有界性、功能有效性、
+现实响应能力、可恢复性与资源经济性，
+并通过多时间尺度任务评价与自指学习，
+持续改善自身有效演化规律。
+
+\subsection{第九原则：认知成本迁移原则}
 
 具有长期复用价值的认知结构，应当在证据和治理允许的条件下，从高成本实时认知向情景记忆、结构记忆、技能与其他适当载体迁移。
 
-\subsection{第九原则：自指适应原则}
+\subsection{第十原则：自指适应原则}
 
 认知调制与资源治理机制自身也必须接受现实反馈，学习改善未来认知资源使用方式。
 
 但这一学习过程必须保持有界，并受到主体连续性、可塑性权限与资源预算的治理。
 
-\subsection{第十原则：主体级最优化原则}
+\subsection{第十一原则：主体级最优化原则}
 
 认知最优化的最终评价对象不是一次 token 生成、一次模型调用或者单个孤立任务，而是持续主体在生命周期中的有效目标收益、资源利用效率、适应能力与身份连续性。
 
