@@ -16268,7 +16268,5019 @@ of Cognitive Dynamics}.
 % =====================================================================
 
 
+
 % =====================================================================
+
+
+\section{工作记忆相态的自适应与恢复原理}
+\label{sec:agentos-cognitive-phase-adaptation-resilience}
+
+前一节已经将固定拓扑 AgentOS 的整体认知动力学统一为
+FWLT、三相记忆与认知控制面之间的三元耦合动力学。
+
+其中，FWLT 提供有限工作界面内认知结构的基础状态演化能力；
+三相记忆提供认知结构在不同时间尺度上的承载、迁移、
+生成与历史连续性；
+认知控制面则提供对认知演化方向、局部活动强度、
+资源分配以及长期结构可塑性的自适应调制。
+
+三者共同形成持续主体的内部认知动力学：
+
+\begin{equation}
+\mathscr D_{\mathrm{AgentOS}}
+=
+\mathscr D_{\mathrm{FWLT}}
+\bowtie
+\mathscr D_{\mathrm{Mem}}
+\bowtie
+\mathscr D_{\mathrm{Ctrl}}.
+\end{equation}
+
+此前已经进一步指出，这一整体动力学不以全局认知状态的收敛
+作为普遍目标。
+
+FWLT 的循环次数描述认知状态演化的离散时间，
+而不是某个任务必须经历的计算深度；
+输出是认知演化过程中的必要功能事件，
+而不是整个认知动力系统的终止条件；
+任务则是对持续主体轨迹在特定时间范围、
+输入条件、资源边界与目标要求下进行的局部功能评价。
+
+但是，如果认知动力学不以终态收敛作为普遍目标，
+那么它究竟应该追求怎样的动力学性质？
+
+这一问题不能仅仅通过输出正确率、
+局部隐状态稳定性或者单次任务完成质量得到回答。
+
+对于具有持续现实交互能力的主体，
+认知系统必须能够在不同环境条件下形成与当前需求相适应的
+认知组织状态，
+在必要时打破已经形成的局部认知秩序，
+在陌生输入与结构冲突下重新组织认知关系，
+并在功能受到扰动之后恢复有效认知与现实行为能力。
+
+这一性质，正是本书此前工作记忆相态理论所描述的
+基态、临界态、湍流态等宏观认知动力学状态的
+自适应形成、转换与恢复能力。
+
+因此，工作记忆相态理论并不是独立于 FWLT 和 AgentOS
+整体动力学之外的另一种认知现象描述。
+
+相反，它构成了连接微观认知计算、
+宏观认知组织、主体认知调制以及持续功能评价的重要理论层次。
+
+本节将这一统一关系称为工作记忆相态的自适应与恢复原理
+（Cognitive Phase Adaptation and Resilience Principle，CPAR）。
+
+\begin{statementbox}
+对于具有有限认知界面和持续认知动力学的主体，
+其内部认知动力学的持续有效性，
+不应以全局状态收敛作为普遍评价标准，
+而应通过工作记忆相态在不同现实输入、目标条件与资源约束下的
+自适应形成、动态维持、受控转换及功能恢复能力进行评价。
+
+FWLT 提供认知相态形成与演化的微观动力学，
+三相记忆提供认知相态的历史条件与结构生成机制，
+认知控制面提供认知相态的动态调制与治理。
+
+三者通过现实反馈与自指学习共同改善主体的相态适应能力，
+使主体能够在有限认知资源条件下，
+维持、恢复或者重新建立适合当前现实条件的功能性认知组织。
+\end{statementbox}
+
+需要强调的是，本节所研究的认知相态并不是对物理相变理论的
+直接复制，也不预设认知系统已经具有严格意义上的
+热力学相变、临界指数、湍流谱或者自组织临界性。
+
+本节沿用此前工作记忆相态理论的功能性含义，
+进一步建立其与 FWLT 微观状态演化、
+AgentOS 宏观调制以及 BCRO 优化目标之间的数学联系。
+
+相应相态的具体观测量、判别边界与动力学性质，
+仍然需要通过具体计算实现与可重复实验加以确定。
+
+
+% =====================================================================
+\subsection{从状态收敛转向认知组织的持续有效性}
+
+在以终端求解为主要目的的循环认知模型中，
+循环计算通常围绕某个预先规定的任务结果组织。
+
+设内部计算状态为 $H_k$，
+则其状态变换可以写为
+
+\begin{equation}
+H_{k+1}
+=
+F_{\vartheta}(H_k,X).
+\end{equation}
+
+经过有限次循环之后，通过读出算子产生任务结果：
+
+\begin{equation}
+Y_K
+=
+\mathcal P_{\mathrm{out}}(H_K).
+\end{equation}
+
+在这种计算组织方式下，
+内部状态演化的价值主要通过某个读出时刻的结果质量得到评价。
+
+某些循环求解器进一步具有固定点逼近、
+局部误差下降或者其他形式的收敛性质。
+
+但是，终端结果监督本身并不意味着模型隐状态必然收敛。
+因此，本节所讨论的区别，
+并不是将现有 LLM 一概视为数学上的收敛动力系统，
+而是区分两种不同的功能优化方向：
+
+\begin{equation}
+\begin{aligned}
+\text{Terminal-Oriented Computation}
+&:\quad
+\text{Effective Result at a Readout Time},
+\\
+\text{Persistent Cognitive Dynamics}
+&:\quad
+\text{Effective Organization across Time}.
+\end{aligned}
+\end{equation}
+
+对于 FWLT 所描述的持续认知动力学，
+认知状态在输出事件前后均可以继续演化：
+
+\begin{equation}
+\dot H(t)
+=
+F_{\vartheta}
+\left(
+H(t),I(t),u(t)
+\right).
+\end{equation}
+
+相应输出事件为
+
+\begin{equation}
+Y_j
+=
+\mathcal K_{m_j}
+\left(
+\mathcal P_{m_j}(H(t_j^-))
+\right).
+\end{equation}
+
+输出的发生并不要求
+
+\begin{equation}
+\dot H(t_j^-)=0,
+\end{equation}
+
+也不要求存在统一的终端认知状态 $H^*$，
+使得
+
+\begin{equation}
+\lim_{t\to\infty}H(t)=H^*.
+\end{equation}
+
+对于持续变化的现实环境，
+过强的全局收敛倾向甚至可能与认知适应能力产生冲突。
+
+例如，已经形成的解释结构可能需要在新证据出现后发生重组；
+已经稳定的行为策略可能因环境变化而失效；
+原先不相关的认知对象可能在新目标作用下形成新的关系；
+原先具有较高确信度的认知结构也可能因现实残差而被重新评价。
+
+因此，一个持续认知系统必须允许：
+
+\begin{equation}
+\begin{aligned}
+&\text{Formation of Cognitive Order},
+\\
+&\text{Maintenance of Cognitive Order},
+\\
+&\text{Dissolution of Obsolete Order},
+\\
+&\text{Reorganization of Cognitive Structure}.
+\end{aligned}
+\end{equation}
+
+即认知秩序的形成、维持、解除与重组。
+
+这四种能力并非相互独立。
+
+如果系统不能形成稳定认知结构，
+则难以获得可靠认知结果；
+
+如果系统不能维持已经形成的有效结构，
+则会发生重复计算与认知资源浪费；
+
+如果系统不能解除已经失效的认知结构，
+则会形成认知固着；
+
+如果系统不能在旧结构解除后重新组织认知，
+则可能进入持续失稳或者功能停滞状态。
+
+因此，持续认知动力学的目标既不是单纯提高内部活动强度，
+也不是单纯降低内部状态变化率，
+而是使状态变化能够在现实需要时产生适当的认知组织。
+
+\begin{statementbox}
+Cognitive effectiveness is not the absence of change.
+
+It is the ability to organize, maintain, transform
+and recover useful cognitive structures under change.
+\end{statementbox}
+
+认知有效性不是认知变化的消失，
+而是在持续变化中形成、维持、转换与恢复有效认知结构的能力。
+
+
+% =====================================================================
+\subsection{工作记忆相态是整体认知动力学的宏观组织形式}
+
+在此前三相记忆理论中，
+工作记忆 $h$ 并不是一个被动的信息缓存区，
+而是当前认知对象、关系结构、活动状态与现实交互
+发生直接耦合的有限认知状态空间。
+
+FWLT 则进一步提供了这一有限状态空间中的基础计算演化机制。
+
+沿用前一节的工作记忆实现关系：
+
+\begin{equation}
+h
+=
+(h_{\mathrm{aux}},H),
+\qquad
+H=(I,D_F,O).
+\end{equation}
+
+其中 $H$ 为 FWLT 的内部活动状态，
+$h_{\mathrm{aux}}$ 表示其他必要的语义绑定、
+结构引用、认知对象以及运行态信息。
+
+从微观计算层面观察，
+工作记忆内部可能同时存在大量局部活动关系、
+认知结构传播、候选解释竞争、
+记忆结构激活以及输出准备过程。
+
+但是，从主体控制层面观察，
+AgentOS 不可能对这些内部状态逐一建立完整的控制描述。
+
+这不仅会产生高昂的控制开销，
+而且会使认知控制本身违反有限认知界面原理。
+
+因此，需要在微观活动状态与主体控制之间
+建立一个有限的宏观描述层。
+
+设工作记忆的宏观状态为
+
+\begin{equation}
+\mathbf z(t)
+=
+\mathcal P_h
+\left(
+h(t),H(t),\Gamma_h^{\delta}(t)
+\right),
+\label{eq:cpar-macro-projection}
+\end{equation}
+
+其中
+
+\begin{equation}
+\Gamma_h^{\delta}(t)
+=
+h\big|_{[t-\delta,t]}
+\end{equation}
+
+表示当前时刻之前有限时间窗口内的工作记忆活动轨迹。
+
+$\mathcal P_h$ 表示从微观认知状态及其近期演化过程中
+提取有限宏观状态的投影算子。
+
+进一步地，可以定义工作记忆相态：
+
+\begin{equation}
+q_h(t)
+=
+\mathcal Q_{\mathrm{phase}}
+\left(
+\mathbf z(t)
+\right).
+\label{eq:cpar-phase-definition}
+\end{equation}
+
+这里的 $q_h$ 表示原有工作记忆相态理论中的宏观相态，
+例如基态、临界态与湍流态等。
+
+具体实现中，可以采用离散相态分类，
+也可以采用连续相态坐标、模糊隶属度
+或者不同局部认知区域的相态分布。
+
+因此，认知相态不是一个与微观认知状态相互独立的新增状态变量。
+
+它首先是对大量微观认知活动所形成的
+宏观组织性质的有限描述。
+
+这种描述可以帮助主体识别：
+
+当前认知是否处于低成本维持状态；
+
+当前认知是否具有明确而稳定的结构组织方向；
+
+当前认知是否接近结构转换边界；
+
+当前认知是否存在高强度结构竞争与重组；
+
+当前认知活动是否已经偏离现实功能所允许的范围。
+
+这些性质共同决定认知系统需要怎样的进一步调制。
+
+由此，可以建立三个理论层次：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\text{Microscopic Dynamics}
+&:\quad H(t),
+\\
+\text{Macroscopic Organization}
+&:\quad \mathbf z(t),q_h(t),
+\\
+\text{Subject-Level Dynamics}
+&:\quad \mathcal X_A(t).
+\end{aligned}
+}
+\label{eq:cpar-three-dynamical-levels}
+\end{equation}
+
+FWLT 描述微观认知状态如何变化；
+
+工作记忆相态描述这些状态变化形成了怎样的宏观组织；
+
+AgentOS 整体动力学描述这些认知组织
+如何在记忆、控制与现实反馈作用下持续存在和适应。
+
+
+% ---------------------------------------------------------------------
+% 图一：微观动力学、宏观相态与主体调制
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    ctrl/.style={
+        draw=blue!70!black,
+        fill=blue!7,
+        rounded corners=4pt,
+        align=center
+    },
+    phase/.style={
+        draw=teal!70!black,
+        fill=teal!8,
+        rounded corners=4pt,
+        align=center
+    },
+    mem/.style={
+        draw=orange!80!black,
+        fill=orange!8,
+        rounded corners=3pt,
+        align=center
+    }
+]
+
+\node[ctrl,minimum width=11.6cm,minimum height=1.45cm]
+    (C) at (0,8)
+    {\textbf{AgentOS 主体认知控制面}\\[4pt]
+    SPC / AHC / TCE / CCM / Scheduler / Boundary};
+
+\node[phase,minimum width=11.6cm,minimum height=2.0cm]
+    (P) at (0,5.35) {};
+
+\node[font=\bfseries,teal!70!black]
+    at (0,5.98)
+    {工作记忆宏观相态 $\mathbf z(t),q_h(t)$};
+
+\foreach \x/\name in {
+    -3.7/基态,
+    -1.25/临界态,
+    1.2/湍流态,
+    3.65/其他相态
+}{
+    \node[
+        phase,
+        fill=white,
+        minimum width=2.15cm,
+        minimum height=.65cm
+    ] at (\x,5.18) {\name};
+}
+
+\node[font=\scriptsize]
+    at (0,4.67)
+    {活动强度、结构相干性、重组速率、响应性与资源压力};
+
+\draw[->,very thick,blue!70!black]
+    ([xshift=-3cm]C.south)
+    --
+    ([xshift=-3cm]P.north);
+
+\draw[->,very thick,teal!70!black]
+    ([xshift=3cm]P.north)
+    --
+    ([xshift=3cm]C.south);
+
+\node[blue!70!black,font=\scriptsize]
+    at (-2,6.7) {相态调制};
+
+\node[teal!70!black,font=\scriptsize]
+    at (2,6.7) {宏观状态反馈};
+
+\node[
+    draw=purple!70!black,
+    fill=purple!5,
+    rounded corners=4pt,
+    minimum width=11.6cm,
+    minimum height=2.45cm
+] (F) at (0,2.25) {};
+
+\node[font=\bfseries,purple!70!black]
+    at (0,3.13)
+    {FWLT 微观认知动力学 $H(t)$};
+
+\foreach \i in {0,...,9}{
+    \foreach \j in {0,1}{
+        \pgfmathsetmacro{\opa}{.2+.15*mod(\i+\j,5)}
+        \fill[purple!75!black,opacity=\opa]
+            ({-4.7+\i*1.04},{1.8+\j*.65})
+            circle (3.6pt);
+    }
+}
+
+\foreach \i in {0,...,8}{
+    \draw[purple!55,opacity=.65]
+        ({-4.7+\i*1.04},1.8)
+        --
+        ({-4.7+(\i+1)*1.04},2.45);
+
+    \draw[purple!55,opacity=.35]
+        ({-4.7+\i*1.04},2.45)
+        --
+        ({-4.7+(\i+1)*1.04},1.8);
+}
+
+\node[font=\scriptsize]
+    at (0,1.28)
+    {局部激活、结构传播、关系绑定、竞争、融合与重组};
+
+\draw[->,very thick,purple!70!black]
+    (F.north)--(P.south)
+    node[midway,right,font=\scriptsize]
+    {宏观投影 $\mathcal P_h$};
+
+\draw[->,dashed,thick,blue!70!black]
+    (C.west)--++(-.85,0)
+    |- (F.west);
+
+\node[rotate=90,font=\scriptsize,blue!70!black]
+    at (-6.95,5.15)
+    {受治理的微观动力学调制};
+
+\node[mem,minimum width=5.25cm,minimum height=1.05cm]
+    (E) at (-3,-.25)
+    {\textbf{情景记忆 $E$}\\历史扰动与恢复经验};
+
+\node[mem,minimum width=5.25cm,minimum height=1.05cm]
+    (T) at (3,-.25)
+    {\textbf{结构记忆 $\Theta$}\\生成结构、技能与稳定先验};
+
+\draw[<->,thick,orange!80!black]
+    (E.north)--(E.north|-F.south);
+
+\draw[<->,thick,orange!80!black]
+    (T.north)--(T.north|-F.south);
+
+\draw[<->,thick,orange!80!black]
+    (E)--(T);
+
+\node[
+    draw=gray!65,
+    fill=gray!6,
+    rounded corners=3pt,
+    minimum width=11.6cm,
+    minimum height=.7cm,
+    align=center
+] (W) at (0,-2.05)
+    {Body / World：输入、扰动、必要输出与现实验证};
+
+\draw[->,thick,gray!75]
+    (W.west)--++(-1.2,0)
+    |- (F.west);
+
+\draw[->,thick,gray!75]
+    (F.east)--++(1.2,0)
+    |- (W.east);
+
+\end{tikzpicture}
+}
+\caption{FWLT 微观动力学、工作记忆宏观相态与 AgentOS
+主体控制面之间的统一关系。
+工作记忆相态是对微观认知活动的宏观组织描述，
+三相记忆改变其历史与生成条件，
+认知控制面通过有限的相态观测对实际认知动力学实施调制。
+宏观相态不是独立于工作记忆之外的额外记忆相位。}
+\label{fig:cpar-micro-macro-subject-dynamics}
+\end{figure}
+
+
+% =====================================================================
+\subsection{认知相态的有限观测量与候选序参量}
+
+为了使认知相态能够参与实际控制，
+需要建立可以通过有限观测获得的宏观状态量。
+
+设 FWLT 中可被调制的局部活动结构集合为
+
+\begin{equation}
+\mathcal V_H
+=
+\{v_1,v_2,\ldots,v_N\}.
+\end{equation}
+
+这些结构可以是隐空间槽位、认知对象、
+局部关系簇、计算区域或者具有功能意义的状态子空间。
+
+对于任意局部区域 $v_i$，
+可以定义其激活门控 $g_i(t)$、
+状态变化量以及与其他区域之间的有效关系。
+
+在具有适当状态坐标与观测接口的条件下，
+可以考虑以下候选宏观观测量。
+
+
+\paragraph{第一，认知活动强度。}
+
+定义
+
+\begin{equation}
+A_h(t)
+=
+\frac{
+\sum_{i=1}^{N}w_i g_i(t)
+}{
+\sum_{i=1}^{N}w_i
+},
+\qquad
+w_i>0.
+\end{equation}
+
+其中
+
+\begin{equation}
+g_i(t)\in[0,1]
+\end{equation}
+
+描述局部认知区域的活动程度。
+
+这一量主要反映当前有多少认知区域
+获得了实际活动机会。
+
+但是，活动强度与真实物理计算消耗并不完全等价。
+
+某个区域在表示上具有较高激活程度，
+并不意味着该区域一定获得了更多硬件计算资源。
+
+因此，实际工程中需要进一步通过执行统计、
+稀疏计算率或硬件计量获得真实资源成本。
+
+
+\paragraph{第二，认知结构变化速率。}
+
+对于离散 FWLT 演化过程，可以定义
+
+\begin{equation}
+V_h(k)
+=
+\frac{
+d_H(H_{k+1},H_k)
+}{
+\Delta t_k
+}.
+\end{equation}
+
+其中 $d_H$ 是具有适当功能意义的状态距离，
+$\Delta t_k$ 表示相应演化过程实际占用的现实时间。
+
+在连续状态近似成立时，可以采用
+
+\begin{equation}
+V_h(t)
+=
+\|\dot H(t)\|_H.
+\end{equation}
+
+这里的状态距离不能无条件使用未经校准的
+隐空间欧氏距离。
+
+因为较大的隐空间坐标变化未必对应较大的语义变化，
+而较小的状态变化也可能导致重要的行为差异。
+
+因此，$d_H$ 应当根据具体模型表示、
+功能投影或局部结构变化进行定义。
+
+
+\paragraph{第三，认知结构相干性。}
+
+设当前工作记忆中存在具有功能约束的关系集合
+
+\begin{equation}
+\mathcal E_h(t).
+\end{equation}
+
+对每一项关系 $e$，
+定义局部功能兼容程度
+
+\begin{equation}
+\kappa_e(t)\in[0,1].
+\end{equation}
+
+则可以构造一种关系相干性观测量：
+
+\begin{equation}
+K_h(t)
+=
+\frac{
+\sum_{e\in\mathcal E_h(t)}
+w_e\kappa_e(t)
+}{
+\sum_{e\in\mathcal E_h(t)}
+w_e
+}.
+\end{equation}
+
+这里假定有效关系集合非空。
+
+该观测量可以反映认知对象的身份绑定、
+局部关系结构、候选解释与现实证据之间的
+相对兼容程度。
+
+但内部结构相干性并不等同于现实正确性。
+
+一个内部高度一致的错误解释，
+仍然可能产生较高的相干性观测值。
+
+因此，相干性必须与现实预测残差、
+外部验证以及认知不确定性联合使用。
+
+
+\paragraph{第四，认知不确定性。}
+
+如果当前存在经过校准的候选解释概率分布
+
+\begin{equation}
+p_h(c_i),
+\end{equation}
+
+则可以采用信息熵形式
+
+\begin{equation}
+U_h(t)
+=
+-\sum_i
+p_h(c_i)\log p_h(c_i).
+\end{equation}
+
+但 FWLT 的隐空间状态并不必然对应
+显式的候选解释概率分布。
+
+在没有适当概率语义时，
+不应该直接将内部 attention 权重、
+激活幅值或输出概率解释为完整认知不确定性。
+
+此时可以采用预测分歧、
+多次读出差异、局部结构冲突
+或者现实反馈残差作为替代观测量。
+
+
+\paragraph{第五，认知扰动响应性。}
+
+对于相同主体状态与可比较输入条件，
+可以研究小扰动引起的有限时间状态变化。
+
+设参考输入为 $I$，
+扰动输入为 $I+\Delta I$。
+
+定义有限时间响应指标
+
+\begin{equation}
+\chi_h(t,\Delta t)
+=
+\frac{
+d_z
+\left(
+\mathbf z_{I+\Delta I}(t+\Delta t),
+\mathbf z_I(t+\Delta t)
+\right)
+}{
+\|\Delta I\|+\varepsilon
+}.
+\end{equation}
+
+其中 $\varepsilon>0$ 用于避免分母退化。
+
+该量可以用于研究认知系统对输入变化的敏感程度。
+
+但它主要属于受控实验量，
+因为实际运行中的主体通常不能同时观察
+同一初始状态在有扰动与无扰动两种条件下的完整轨迹。
+
+在线 AgentOS 只能通过近似模型、
+历史经验或局部响应预测对其进行估计。
+
+
+\paragraph{第六，认知资源压力。}
+
+沿用前文关于主体相对认知复杂度的定义，
+认知资源压力可以表示为多维向量
+
+\begin{equation}
+\mathbf P_h(t)
+=
+\left(
+P_I,P_C,P_B,P_T,P_Q,P_M,P_X
+\right).
+\end{equation}
+
+它反映当前认知需求与有限认知界面、
+关系复杂度、计算带宽、行动时间、
+累计计算预算、记忆和外部资源之间的关系。
+
+资源压力可以参与相态形成，
+但不能单独决定相态。
+
+高资源压力下可能存在稳定而高效的技能执行，
+低资源压力下也可能出现没有现实意义的认知活动。
+
+
+\paragraph{第七，现实功能残差。}
+
+设当前认知结构形成的现实预测为
+
+\begin{equation}
+\widehat x(t+\Delta t\mid t),
+\end{equation}
+
+当相应现实反馈到来后，
+可以定义预测残差
+
+\begin{equation}
+\varepsilon_{\mathrm{pred}}(t+\Delta t)
+=
+d_x
+\left(
+\widehat x(t+\Delta t\mid t),
+x_{\mathrm{obs}}(t+\Delta t)
+\right).
+\end{equation}
+
+此外，还可以定义目标残差、
+行为实现残差、输出时机残差与资源治理残差。
+
+这些残差使认知相态评价能够与真实功能联系起来，
+从而避免将内部活动形态本身误认为认知成功。
+
+
+综合上述观测量，可以形成候选宏观状态向量：
+
+\begin{equation}
+\boxed{
+\mathbf z_h(t)
+=
+\left(
+A_h,V_h,K_h,U_h,
+\chi_h,\mathbf P_h,
+\boldsymbol\varepsilon_h
+\right).
+}
+\label{eq:cpar-candidate-order-parameters}
+\end{equation}
+
+本节将这些量称为候选认知序参量或宏观观测量。
+
+其中并非所有变量都具有严格统计物理意义上的序参量性质。
+
+是否能够从这些变量中进一步识别
+真正具有状态组织判别能力的低维序参量，
+需要根据实际 FWLT 模型的动力学结构进行研究。
+
+对于 AgentOS 运行态控制，
+这些观测量首先需要满足可观测性、
+有限性、低开销以及功能相关性要求。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.17\linewidth}
+    p{.28\linewidth}
+    X
+}
+\hline
+\textbf{观测量}
+&
+\textbf{主要动力学含义}
+&
+\textbf{控制与评价意义}
+\\
+\hline
+
+$A_h$
+&
+认知区域活动强度
+&
+判断当前活动范围及是否存在不必要的广域激活。
+\\[4pt]
+
+$V_h$
+&
+认知状态变化速率
+&
+区分结构维持、快速重组与异常持续振荡。
+\\[4pt]
+
+$K_h$
+&
+关系结构相干性
+&
+识别有效结构组织、局部冲突及结构退化。
+\\[4pt]
+
+$U_h$
+&
+认知不确定性
+&
+辅助决定探索、验证、继续认知或安全回落。
+\\[4pt]
+
+$\chi_h$
+&
+有限时间扰动响应性
+&
+研究认知结构的敏感性及转换能力。
+\\[4pt]
+
+$\mathbf P_h$
+&
+多维认知资源压力
+&
+支持 AHC、TCE、CCM 与 Scheduler 的资源调制。
+\\[4pt]
+
+$\boldsymbol\varepsilon_h$
+&
+现实预测及功能残差
+&
+判断认知组织是否产生实际功能价值。
+\\
+
+\hline
+\end{tabularx}
+\caption{工作记忆宏观相态的候选观测量。
+这些量需要根据具体 FWLT 实现进行定义与校准；
+任何单一观测量均不足以独立判定完整认知相态。}
+\label{tab:cpar-macro-observables}
+\end{table}
+
+
+% =====================================================================
+\subsection{相态分类不能退化为单一活动强度的划分}
+
+在分析基态、临界态、湍流态等认知相态时，
+需要特别避免将不同相态简单地排列在
+从低活动强度到高活动强度的一维坐标轴上。
+
+工作记忆相态是一种多维动态组织性质。
+
+例如，基态可能具有较低的内部活动强度，
+但仍然维持必要的现实响应能力。
+
+然而，认知冻结或者系统失去输入响应能力时，
+也可能表现出较低的内部活动强度。
+
+两者在活动强度上可能接近，
+但在实际功能上具有本质区别。
+
+同样，高强度认知活动可能来自有效的结构探索与关系重组，
+也可能来自无法解除的内部冲突与重复计算。
+
+因此，不能仅依据
+
+\begin{equation}
+A_h(t)>A_{\mathrm{threshold}}
+\end{equation}
+
+就判定系统进入某种功能性的湍流态。
+
+也不能仅依据
+
+\begin{equation}
+V_h(t)\approx0
+\end{equation}
+
+就判定系统已经恢复健康基态。
+
+更加一般地，可以将相态识别写为
+
+\begin{equation}
+q_h(t)
+=
+\mathcal Q_{\mathrm{phase}}
+\left(
+A_h,V_h,K_h,U_h,\chi_h,
+\mathbf P_h,\boldsymbol\varepsilon_h
+\right).
+\end{equation}
+
+不同认知相态对应的是上述宏观状态空间中的
+不同组织区域或概率分布，
+而不是某一个标量的固定取值区间。
+
+同时，认知相态本身也具有时间结构。
+
+一次短暂的高活动状态，
+未必构成具有持续动力学意义的相态转换。
+
+因此，可以进一步引入相态观测窗口
+
+\begin{equation}
+\mathcal W_h(t)
+=
+[t-\delta_h,t],
+\end{equation}
+
+通过窗口内的活动均值、变化率、
+结构保持程度与扰动响应特征进行相态识别：
+
+\begin{equation}
+q_h(t)
+=
+\mathcal Q_{\mathrm{phase}}
+\left(
+\mathbf z_h\big|_{\mathcal W_h(t)}
+\right).
+\end{equation}
+
+这一形式与此前任务的时域截取原理具有直接联系。
+
+任务是对持续主体轨迹的功能截取评价，
+认知相态则是对工作记忆轨迹的局部动力学组织描述。
+
+两者可以采用不同的评价时间尺度，
+但不需要为每一个评价窗口重新初始化 FWLT。
+
+
+% =====================================================================
+\subsection{基态、临界态与湍流态的功能性解释}
+
+在保持原有工作记忆相态定义的前提下，
+可以从持续认知动力学角度对这些相态进行进一步解释。
+
+本节重点研究基态、临界态与湍流态
+所代表的不同认知组织作用，
+而不要求全部工作记忆状态必须被划分为这三类。
+
+
+\paragraph{基态：低成本认知组织的持续维持。}
+
+基态不应被理解为工作记忆没有任何活动，
+更不应被理解为持续主体的停止状态。
+
+一个处于基态的主体仍然可以维持：
+
+\begin{itemize}
+    \item 必要的现实感知与事件响应；
+    \item 当前主体身份与目标背景；
+    \item 已经形成的有效认知关系；
+    \item 低成本的预测和常规行为；
+    \item 面向新颖输入的必要响应准备。
+\end{itemize}
+
+因此，基态的主要功能在于，
+当不存在需要大规模认知重组的现实需求时，
+以较低资源成本维持持续主体的有效认知组织。
+
+基态可以具有局部稳定性，
+但不必对应唯一固定点。
+
+对于持续变化的环境，
+基态也可能表现为低活动强度的动态平衡、
+有限范围内的周期性活动或受控状态迁移。
+
+
+\paragraph{临界态：认知组织对结构转换的准备。}
+
+在此前相态理论的功能性含义下，
+临界态描述工作记忆具有较高结构转换敏感性、
+认知关系重组潜力与新结构形成可能性的状态区域。
+
+当新的现实输入不足以由既有认知结构直接吸收，
+但系统仍然保留一定结构组织能力时，
+可能需要增强部分认知区域之间的传播、
+扩大相关记忆的访问范围，
+或者降低对原有解释结构的过强约束。
+
+临界态由此可以成为旧认知组织向新认知组织
+发生转换的重要动力学区域。
+
+但需要强调，
+临界态的功能价值并不意味着系统必须长期
+维持在某种数学上的临界点附近。
+
+不同任务、资源条件和现实时间要求
+可能具有不同的适宜敏感程度。
+
+在高风险实时控制任务中，
+过高的扰动敏感性可能降低行为可靠性；
+
+在陌生环境探索中，
+过低的扰动敏感性则可能阻碍新结构形成。
+
+因此，临界态应当根据现实功能进行评价，
+而不是被预设为一种普遍最优的智能状态。
+
+
+\paragraph{湍流态：认知结构竞争与快速重组。}
+
+湍流态可以描述大量认知结构在有限工作空间内
+发生竞争、传播、解除、融合与重新组织的动态过程。
+
+当现实输入与原有认知结构之间存在较大失配，
+或者多个目标、解释与行动方案同时竞争有限资源时，
+工作记忆可能出现较高活动强度、
+较快结构变化率以及较大的局部组织波动。
+
+在适当的调制和资源条件下，
+这种认知活动可能具有重要功能。
+
+例如，主体可以通过快速重新绑定认知对象、
+搜索不同历史经验、构建新的关系结构，
+从而形成此前不存在的有效认知组织。
+
+因此，湍流态不应直接等同于认知失败。
+
+真正需要被控制的是没有有效功能收益、
+无法在现实时间内形成必要结构，
+或者持续违反资源约束的认知活动。
+
+本节由此区分：
+
+\begin{equation}
+\begin{aligned}
+\text{Functional Turbulence}
+&:\quad
+\text{Reorganization with Functional Contribution},
+\\
+\text{Dysfunctional Turbulence}
+&:\quad
+\text{Uncontrolled Activity with Functional Loss}.
+\end{aligned}
+\end{equation}
+
+这一区分属于功能评价维度，
+而不是对原有相态分类强制增加新的物理相态。
+
+一个被识别为湍流态的工作记忆轨迹，
+可能具有较高的认知重组收益，
+也可能表现为无效振荡和资源浪费。
+
+究竟属于哪种情况，
+必须通过实际功能、资源成本与后续现实反馈进行判断。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.14\linewidth}
+    X
+    X
+}
+\hline
+\textbf{典型相态}
+&
+\textbf{可能具有的功能价值}
+&
+\textbf{需要防止的动力学退化}
+\\
+\hline
+
+基态
+&
+低成本维持、经验复用、稳定响应、
+保留必要认知结构。
+&
+认知冻结、反应不足、
+对新颖输入缺少有效响应。
+\\[5pt]
+
+临界态
+&
+提高结构转换能力、
+发现新关系、增强适应性探索。
+&
+扰动过度放大、相态反复切换、
+无法形成稳定功能结构。
+\\[5pt]
+
+湍流态
+&
+解除失效组织、
+处理复杂冲突、
+进行大范围认知重组。
+&
+持续无效振荡、资源耗尽、
+目标丢失、必要输出延迟。
+\\
+
+\hline
+\end{tabularx}
+\caption{典型工作记忆相态的功能性解释。
+同一相态可以具有不同的现实功能价值；
+具体分类与判别边界仍沿用此前相态理论及实际实现定义。}
+\label{tab:cpar-functional-phase-interpretation}
+\end{table}
+
+因此，不能把主体适应性简单地定义为
+基态占比、临界态占比或者湍流态占比的最大化。
+
+\begin{statementbox}
+There is no universally optimal cognitive phase.
+
+There is only context-dependent effectiveness
+of cognitive phase organization.
+\end{statementbox}
+
+不存在脱离现实情境的普遍最优认知相态，
+只有与当前功能需求相适应的认知组织方式。
+
+
+% =====================================================================
+\subsection{认知相态之间的转换不是预先规定的任务流水线}
+
+对于持续认知系统，
+相态转换不应被理解为一个固定顺序的任务计算流程。
+
+例如，不能要求每个任务都必须经历
+
+\begin{equation}
+\text{Ground}
+\longrightarrow
+\text{Critical}
+\longrightarrow
+\text{Turbulent}
+\longrightarrow
+\text{Ground}.
+\end{equation}
+
+这种固定相态序列会重新引入
+以任务起止边界组织认知计算的思维方式，
+与 FWLT 持续演化原理发生冲突。
+
+真实认知活动可以在不同相态之间直接转换，
+也可以长期维持某种适宜的宏观组织，
+还可以在不同局部认知区域中同时存在不同相态特征。
+
+设工作记忆的相态集合为
+
+\begin{equation}
+\mathcal Q_h
+=
+\{q_G,q_C,q_T,\ldots\}.
+\end{equation}
+
+相态转换可以表示为
+
+\begin{equation}
+q_h(t^+)
+=
+\mathcal J_q
+\left(
+q_h(t^-),
+\mathbf z_h(t),
+\kappa(t),
+u(t)
+\right).
+\end{equation}
+
+其中
+
+\begin{equation}
+\kappa(t)
+=
+\left(
+G(t),
+x_{\mathrm{obs}}(t),
+E(t),
+\Theta(t),
+\mathbf r(t),
+\Psi(t),
+\Omega(t)
+\right)
+\end{equation}
+
+表示当前认知所处的主体与现实情境。
+
+需要注意，
+这里的相态转换算子主要是对宏观状态变化的描述，
+不一定对应一个独立于微观动力学的实际执行模块。
+
+在某些实现中，
+相态转换可以通过显式控制模式切换发生；
+
+在其他实现中，
+它可以是 FWLT 局部传播与认知调制连续变化后
+自然形成的宏观组织变化。
+
+因此，相态转换既可以具有连续性，
+也可以通过离散事件进行描述。
+
+
+% ---------------------------------------------------------------------
+% 图二：多方向相态转换
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    phase/.style={
+        draw,
+        rounded corners=5pt,
+        minimum width=3.8cm,
+        minimum height=1.55cm,
+        align=center
+    },
+    txt/.style={
+        fill=white,
+        inner sep=2pt,
+        font=\scriptsize,
+        align=center
+    }
+]
+
+\node[phase,draw=blue!70!black,fill=blue!7]
+    (G) at (0,5.4)
+    {\textbf{基态}\\
+    低成本维持\\必要功能保持};
+
+\node[phase,draw=teal!70!black,fill=teal!8]
+    (C) at (-4.5,0)
+    {\textbf{临界态}\\
+    敏感性与结构转换\\认知重组准备};
+
+\node[phase,draw=purple!70!black,fill=purple!8]
+    (T) at (4.5,0)
+    {\textbf{湍流态}\\
+    结构竞争与传播\\快速认知重组};
+
+\draw[->,thick,blue!70!black]
+    (G.south west)
+    to[out=230,in=105]
+    node[txt,left]
+    {新颖输入\\结构失配}
+    ([xshift=-.55cm]C.north);
+
+\draw[->,thick,teal!70!black]
+    ([xshift=.55cm]C.north)
+    to[out=70,in=255]
+    node[txt,right]
+    {形成有效结构\\降低资源活动}
+    ([xshift=-.45cm]G.south);
+
+\draw[->,thick,purple!70!black]
+    ([yshift=.28cm]C.east)
+    --
+    node[txt,above]
+    {扩大重组与探索}
+    ([yshift=.28cm]T.west);
+
+\draw[->,thick,teal!70!black]
+    ([yshift=-.28cm]T.west)
+    --
+    node[txt,below]
+    {重新组织与选择性抑制}
+    ([yshift=-.28cm]C.east);
+
+\draw[->,thick,blue!70!black]
+    (G.south east)
+    to[out=310,in=75]
+    node[txt,right]
+    {突发扰动\\高强度认知需求}
+    ([xshift=.55cm]T.north);
+
+\draw[->,thick,purple!70!black]
+    ([xshift=-.55cm]T.north)
+    to[out=110,in=285]
+    node[txt,left]
+    {经验重用\\快速恢复}
+    ([xshift=.45cm]G.south);
+
+\node[
+    draw=gray!60,
+    dashed,
+    circle,
+    fill=gray!5,
+    minimum size=2.1cm,
+    align=center
+] at (0,2.1)
+    {输入\\目标\\资源\\调制};
+
+\node[gray!80,align=center]
+    at (0,-1.65)
+    {相态转换路径取决于现实条件，
+    不存在普遍固定的转换顺序。};
+
+\end{tikzpicture}
+}
+\caption{典型工作记忆相态之间的多方向转换示意。
+相态转换可以由现实扰动、记忆生成、目标变化与认知调制共同引起。
+图中的边只表示可能的功能转换关系，
+并不预设任意相态之间均能够在所有资源条件下直接到达。}
+\label{fig:cpar-phase-transition-graph}
+\end{figure}
+
+因此，主体相态适应性的研究对象并不是某一条固定转换路径，
+而是一个具有情境条件的相态转换可达关系。
+
+可以定义
+
+\begin{equation}
+\mathcal R_q
+\left(
+q_i,q_j\mid\kappa,\mathcal R
+\right)
+\in\{0,1\},
+\end{equation}
+
+用于描述在给定主体状态、现实情境和资源条件下，
+是否存在合法认知调制策略，
+使工作记忆能够由相态 $q_i$
+进入具有功能意义的相态 $q_j$。
+
+但是，仅仅存在相态可达路径仍然不足以保证认知成功。
+
+还需要考虑转换时间、转换成本、
+转换过程中必要功能是否保持，
+以及目标相态能否满足当前现实需求。
+
+
+% =====================================================================
+\subsection{宏观相态动力学及其非封闭性}
+
+由统一三元动力学可知，
+
+\begin{equation}
+\dot H
+=
+F_H(H,E,\Theta,Z_C,x_{\mathrm{obs}},\mathbf r).
+\end{equation}
+
+在宏观投影 $\mathcal P_h$ 具有适当可微性，
+并且工作记忆状态具有局部连续坐标的条件下，
+
+\begin{equation}
+\mathbf z_h=\mathcal P_h(h)
+\end{equation}
+
+可以得到
+
+\begin{equation}
+\dot{\mathbf z}_h
+=
+D_h\mathcal P_h(h)\,\dot h.
+\end{equation}
+
+进一步代入完整工作记忆动力学，
+
+\begin{equation}
+\dot{\mathbf z}_h
+=
+D_h\mathcal P_h(h)
+F_h
+\left(
+h,E,\Theta,Z_C,x_{\mathrm{obs}},\mathbf r
+\right).
+\end{equation}
+
+这一表达式建立了微观认知演化
+与宏观相态变化之间的基本关系。
+
+然而，由于 $\mathcal P_h$ 通常是有损压缩，
+不同微观认知状态可能产生相同宏观观测：
+
+\begin{equation}
+\mathcal P_h(h_1)
+=
+\mathcal P_h(h_2).
+\end{equation}
+
+但二者的未来演化可能不同：
+
+\begin{equation}
+D_h\mathcal P_h(h_1)F_h(h_1,\ldots)
+\neq
+D_h\mathcal P_h(h_2)F_h(h_2,\ldots).
+\end{equation}
+
+因此，不能一般性地假定宏观相态满足
+严格封闭的自治动力学
+
+\begin{equation}
+\dot{\mathbf z}_h
+=
+F_{\mathrm{phase}}(\mathbf z_h).
+\end{equation}
+
+更加合理的运行态近似形式是
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\dot{\mathbf z}_h
+\approx
+F_{\mathrm{phase}}
+\big(
+&
+\mathbf z_h,
+\eta_h,
+\widehat E,
+\widehat\Theta,
+\\
+&
+\widehat Z_C,
+x_{\mathrm{obs}},
+\mathbf r
+\big)
++
+\varepsilon_{\mathrm{closure}}.
+\end{aligned}
+}
+\label{eq:cpar-effective-phase-dynamics}
+\end{equation}
+
+其中 $\eta_h$ 表示有限近期历史或宏观隐状态估计，
+$\widehat E$、$\widehat\Theta$ 与 $\widehat Z_C$
+表示获得合法访问资格的有限状态摘要，
+$\varepsilon_{\mathrm{closure}}$ 表示宏观闭合近似所产生的残差。
+
+这一形式说明，宏观相态控制并不要求
+认知控制面获得对 FWLT 全部内部状态的精确观测。
+
+它需要的是具有足够功能意义的有限状态反馈，
+以及对宏观演化趋势的合理估计。
+
+如果当前宏观观测不足以支持控制，
+系统可以在资源允许范围内增加局部观测、
+调用相关情景经验或者执行必要的认知验证。
+
+但宏观控制器本身不能因此被赋予无限观测能力。
+
+这一有限观测条件，
+正是 SPC 在相态动力学中的理论意义。
+
+
+% =====================================================================
+\subsection{认知相态可以具有空间异质性}
+
+此前有限工作空间与局部认知区域理论已经指出，
+FWLT 的不同认知区域不必以相同频率、
+相同活动强度以及相同传播方式进行演化。
+
+因此，工作记忆的宏观相态未必需要被压缩为
+整个认知系统共享的唯一离散状态。
+
+设工作记忆在功能上可以划分为 $N_R$ 个局部认知区域：
+
+\begin{equation}
+h
+=
+\operatorname{Couple}
+(h_1,h_2,\ldots,h_{N_R}).
+\end{equation}
+
+这些区域可以对应感知结构、
+当前目标、记忆关联、候选解释、
+行为准备以及其他认知功能关系。
+
+对于每个局部区域，可以定义局部宏观状态
+
+\begin{equation}
+\mathbf z_i
+=
+\mathcal P_i(h_i,h_{\mathcal N(i)}),
+\end{equation}
+
+其中 $\mathcal N(i)$ 表示与区域 $i$
+具有有效认知依赖关系的邻域。
+
+相应局部相态为
+
+\begin{equation}
+q_i
+=
+\mathcal Q_i^{\mathrm{phase}}(\mathbf z_i).
+\end{equation}
+
+于是，完整工作记忆的相态组织
+可以用局部相态分布表示：
+
+\begin{equation}
+\mathbf q_h
+=
+(q_1,q_2,\ldots,q_{N_R}).
+\end{equation}
+
+例如，当主体正在处理某个陌生问题时，
+部分关系推理区域可能具有较高的重组活动，
+而身份结构、常规环境感知与身体控制相关区域
+仍然保持相对稳定。
+
+因此，整个系统可以同时包含基态特征、
+临界态特征和湍流态特征。
+
+这一性质具有重要的有限资源意义。
+
+面对局部新颖输入，
+系统不应无条件提升整个认知工作空间的活动强度。
+
+更加有效的方式是尽可能将认知扰动、
+结构搜索与高成本计算限制在具有实际功能需求的局部区域。
+
+设局部认知调制为
+
+\begin{equation}
+u_i(t)
+=
+\left(
+g_i(t),
+\nu_i(t),
+\kappa_i(t),
+u_i^{\mathrm{explore}}(t),
+u_i^{\mathrm{inhibit}}(t)
+\right).
+\end{equation}
+
+则局部认知演化可以写为
+
+\begin{equation}
+\dot H_i
+=
+g_i\nu_i
+F_{\vartheta,i}
+\left(
+H_i,
+\mathcal A_{\mathcal N(i)}(H),
+I_i,
+u_i
+\right).
+\end{equation}
+
+整体物理计算资源则受到统一约束：
+
+\begin{equation}
+\sum_{i=1}^{N_R}b_i(t)
++
+b_{\mathrm{coupling}}(t)
++
+b_{\mathrm{ctrl}}(t)
+\leq
+B_{\max}^{\mathrm{physical}}(t).
+\end{equation}
+
+由此，认知相态调制可以具有空间选择性。
+
+局部认知结构可以进入高活动重组过程，
+而其他区域继续以低成本方式维持必要功能。
+
+但是，局部门控只有在实际计算实现能够减少或重新分配
+物理执行成本时，
+才具有真实资源节约意义。
+
+仅仅改变隐空间激活数值，
+并不自动意味着计算资源消耗下降。
+
+这进一步说明，FWLT 的相态动力学研究
+必须与实际稀疏执行、计算调度及资源计量相结合。
+
+
+% ---------------------------------------------------------------------
+% 图三：局部相态共存与扰动控制
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    region/.style={
+        draw,
+        rounded corners=4pt,
+        minimum width=2.65cm,
+        minimum height=1.65cm,
+        align=center
+    }
+]
+
+\node[font=\bfseries] at (0,5.4)
+    {有限工作记忆中的局部相态共存};
+
+\node[region,draw=blue!70!black,fill=blue!7]
+    (A) at (-4.5,3)
+    {现实感知\\基态特征};
+
+\node[region,draw=teal!70!black,fill=teal!12]
+    (B) at (-1.5,3)
+    {关系整合\\临界态特征};
+
+\node[region,draw=purple!70!black,fill=purple!15]
+    (C) at (1.5,3)
+    {候选解释\\湍流态特征};
+
+\node[region,draw=purple!70!black,fill=purple!12]
+    (D) at (4.5,3)
+    {结构搜索\\湍流态特征};
+
+\node[region,draw=blue!70!black,fill=blue!7]
+    (E) at (-4.5,.6)
+    {身份与目标\\稳定保持};
+
+\node[region,draw=teal!70!black,fill=teal!8]
+    (F) at (-1.5,.6)
+    {记忆关联\\局部重组};
+
+\node[region,draw=blue!70!black,fill=blue!9]
+    (G) at (1.5,.6)
+    {输出准备\\局部稳定};
+
+\node[region,draw=blue!70!black,fill=blue!7]
+    (H) at (4.5,.6)
+    {常规控制\\低成本维持};
+
+\foreach \a/\b in {
+    A/B,B/C,C/D,E/F,F/G,G/H,A/E,B/F,C/G,D/H
+}{
+    \draw[<->,gray!55] (\a)--(\b);
+}
+
+\node[
+    draw=purple!75!black,
+    dashed,
+    very thick,
+    rounded corners=5pt,
+    fit=(B)(C)(D),
+    inner sep=5pt
+] {};
+
+\node[font=\scriptsize,purple!75!black]
+    at (1.5,4.25)
+    {当前主要认知扰动与高资源活动区域};
+
+\draw[->,very thick,orange!80!black]
+    (4.5,5.1)--(D.north);
+
+\node[orange!80!black,font=\scriptsize]
+    at (5.1,4.95) {新颖输入};
+
+\draw[->,very thick,teal!70!black]
+    (G.south)--++(0,-.9)
+    node[below] {必要输出事件};
+
+\node[
+    draw=gray!60,
+    rounded corners=5pt,
+    dashed,
+    fit=(A)(B)(C)(D)(E)(F)(G)(H),
+    inner sep=10pt
+] {};
+
+\node[gray!80,font=\scriptsize,align=center]
+    at (0,-2)
+    {局部认知结构可以进行高强度重组，\\
+    而其他区域继续维持必要功能。};
+
+\end{tikzpicture}
+}
+\caption{工作记忆局部相态共存的概念性示意。
+不同功能区域可以具有不同认知活动状态，
+相态调制不必总是作用于整个工作记忆。
+局部认知区域的实际划分及其相态特征需要由具体实现确定。}
+\label{fig:cpar-spatial-heterogeneous-phases}
+\end{figure}
+
+这一局部相态观点与 FWLT 输出事件的独立性直接一致。
+
+某个认知区域已经形成满足当前功能要求的输出结构时，
+即使其他区域仍然处于探索或者重组状态，
+也可以在合法治理条件下产生相应输出事件。
+
+因此，不仅整个 FWLT 不需要等待全局状态收敛，
+必要输出也不必等待整个工作记忆恢复到同一相态。
+
+
+% =====================================================================
+\subsection{功能性相态域与主体可生存域}
+
+在前一节三元耦合动力学中，
+已经引入主体状态约束集合与可生存核的概念。
+
+现在需要进一步在工作记忆宏观层面
+建立与现实情境相关的功能性相态域。
+
+设当前主体与现实情境为 $\kappa(t)$。
+
+定义工作记忆宏观功能可接受域：
+
+\begin{equation}
+\boxed{
+\mathcal K_h^{\mathrm{fun}}(\kappa)
+=
+\left\{
+\mathbf z:
+\mathcal C_h^{\mathrm{fun}}(\mathbf z,\kappa)=1
+\right\}.
+}
+\label{eq:cpar-functional-phase-domain}
+\end{equation}
+
+其中 $\mathcal C_h^{\mathrm{fun}}$ 表示根据当前情境定义的
+宏观认知功能约束。
+
+它可以包括以下要求：
+
+必要认知结构具有足够的组织能力；
+
+相关认知区域能够在现实截止时间内形成有效输出；
+
+认知活动没有超出有限工作界面及资源边界；
+
+当前认知组织没有破坏主体的必要身份与目标约束；
+
+认知相态具有适当的扰动响应与结构恢复能力。
+
+因此，对于不同现实情境，
+功能性相态域也可能不同：
+
+\begin{equation}
+\mathcal K_h^{\mathrm{fun}}(\kappa_1)
+\neq
+\mathcal K_h^{\mathrm{fun}}(\kappa_2).
+\end{equation}
+
+例如，低认知需求环境所允许的有效宏观状态，
+与复杂新颖环境下所需要的有效宏观状态，
+可以具有不同的活动强度、结构相干程度和响应敏感性。
+
+这进一步说明，认知相态适应性的控制目标
+不是使主体始终停留在某个固定宏观状态，
+而是根据当前情境选择具有功能意义的状态组织。
+
+但是，宏观功能可接受域本身并不是完整主体的可生存核。
+
+原因在于，宏观状态压缩可能隐藏重要的微观结构差异。
+
+即使满足
+
+\begin{equation}
+\mathbf z_h(t)
+\in
+\mathcal K_h^{\mathrm{fun}}(\kappa(t)),
+\end{equation}
+
+也不能单独保证完整主体满足所有现实行为、
+权限、身体安全与长期身份连续性要求。
+
+因此，需要区分：
+
+\begin{equation}
+\begin{aligned}
+\mathcal K_h^{\mathrm{fun}}
+&:\quad
+\text{工作记忆宏观功能可接受域},
+\\
+\mathcal K_A
+&:\quad
+\text{完整主体状态约束域},
+\\
+\operatorname{Viab}(\mathcal K_A)
+&:\quad
+\text{完整主体可生存核}.
+\end{aligned}
+\end{equation}
+
+三者之间具有不同理论层次。
+
+工作记忆宏观功能可接受域主要用于运行态认知控制；
+
+完整主体状态约束域用于规定主体必须满足的全部状态条件；
+
+完整主体可生存核则用于研究在允许扰动与合法控制条件下，
+主体能否持续满足必要约束。
+
+本节的相态恢复主要研究工作记忆宏观功能的恢复，
+而持续主体的最终有效性仍然需要在完整主体层面得到验证。
+
+
+% =====================================================================
+\subsection{认知恢复不是返回原状态，而是重新获得功能可行性}
+
+在许多传统稳定性分析中，
+系统恢复可以通过返回某个平衡状态或者参考轨迹来描述。
+
+例如，
+
+\begin{equation}
+d_H(H(t),H^*)\longrightarrow0.
+\end{equation}
+
+但对于具有持续学习能力的认知主体，
+这种恢复定义并不具有普遍适用性。
+
+设主体在时刻 $t_d$ 之前处于有效认知组织状态
+
+\begin{equation}
+H^- = H(t_d^-).
+\end{equation}
+
+此时现实情境为
+
+\begin{equation}
+\kappa^-=\kappa(t_d^-).
+\end{equation}
+
+在时刻 $t_d$ 发生新的输入或环境扰动后，
+主体进入新的现实情境
+
+\begin{equation}
+\kappa^+=\kappa(t_d^+).
+\end{equation}
+
+如果
+
+\begin{equation}
+\kappa^+\neq\kappa^-,
+\end{equation}
+
+那么此前有效的认知组织状态
+未必仍然适合新的现实条件。
+
+即使主体完全恢复此前内部状态，
+
+\begin{equation}
+H(t_r)=H^-,
+\end{equation}
+
+也可能继续产生错误现实预测或者无效行为。
+
+因此，需要区分两种不同性质的恢复。
+
+第一种是状态复原（State Restoration）。
+
+其目标是尽可能恢复扰动前的内部状态：
+
+\begin{equation}
+d_H(H(t_r),H^-)\leq\epsilon_H.
+\end{equation}
+
+第二种是功能恢复（Functional Recovery）。
+
+其目标是使主体重新获得当前现实情境所需要的
+有效认知与行为能力：
+
+\begin{equation}
+\mathbf z_h(t_r)
+\in
+\mathcal K_h^{\mathrm{fun}}(\kappa(t_r)).
+\end{equation}
+
+同时还需要通过现实功能评价确认，
+相应认知组织能够满足必要目标与治理要求。
+
+对于没有实质环境变化的短暂扰动，
+状态复原可能是一种有效的功能恢复方式。
+
+但对于现实条件已经变化的情况，
+功能恢复可能要求形成不同于此前状态的新认知结构。
+
+因此，一般不能要求
+
+\begin{equation}
+H(t_r)=H(t_d^-).
+\end{equation}
+
+相反，可能存在
+
+\begin{equation}
+H(t_r)\neq H(t_d^-),
+\end{equation}
+
+但主体已经恢复了现实功能，
+甚至形成了更加适合当前情境的认知组织。
+
+\begin{statementbox}
+Cognitive recovery is not necessarily
+the restoration of the previous state.
+
+It is the restoration of functional viability
+under the current conditions.
+\end{statementbox}
+
+认知恢复不必是过去认知状态的复原，
+而是当前条件下功能可行性的恢复。
+
+
+% ---------------------------------------------------------------------
+% 图四：状态复原与适应性功能恢复
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\draw[->,gray!70] (0,0)--(12.2,0)
+    node[right] {$z_1$};
+
+\draw[->,gray!70] (0,0)--(0,6.6)
+    node[above] {$z_2$};
+
+\draw[
+    blue!70!black,
+    fill=blue!7,
+    dashed,
+    thick
+]
+    (3.0,3.0) ellipse (2.3cm and 2.0cm);
+
+\draw[
+    teal!70!black,
+    fill=teal!8,
+    dashed,
+    thick
+]
+    (9.0,3.25) ellipse (2.45cm and 2.35cm);
+
+\node[blue!70!black,align=center]
+    at (3,5.7)
+    {旧现实情境\\
+    $\mathcal K_h^{\mathrm{fun}}(\kappa^-)$};
+
+\node[teal!70!black,align=center]
+    at (9,5.95)
+    {新现实情境\\
+    $\mathcal K_h^{\mathrm{fun}}(\kappa^+)$};
+
+\fill[blue!75!black] (2.65,2.75) circle (3.2pt);
+
+\node[below left]
+    at (2.65,2.75)
+    {$\mathbf z^-$};
+
+\draw[->,very thick,orange!85!black]
+    (2.65,2.75)
+    .. controls (3.8,4.9) and (5.6,4.5) ..
+    (6.0,3.4);
+
+\fill[orange!85!black] (6.0,3.4) circle (3.3pt);
+
+\node[above,orange!85!black]
+    at (6.0,3.4)
+    {受扰状态};
+
+\node[orange!85!black,font=\scriptsize]
+    at (4.9,4.95)
+    {现实变化与认知扰动};
+
+\draw[->,dashed,thick,gray!75]
+    (6.0,3.4)
+    .. controls (5.4,.9) and (3.7,.75) ..
+    (2.65,2.75);
+
+\node[gray!75,align=center]
+    at (4.35,.65)
+    {状态复原\\未必满足新的现实要求};
+
+\draw[->,very thick,teal!80!black]
+    (6.0,3.4)
+    .. controls (7.6,1.4) and (8.0,4.5) ..
+    (9.4,3.8);
+
+\fill[teal!80!black] (9.4,3.8) circle (3.3pt);
+
+\node[above right,teal!80!black]
+    at (9.4,3.8)
+    {$\mathbf z^+$};
+
+\node[teal!80!black,align=center]
+    at (9.3,1.35)
+    {适应性功能恢复\\形成新的有效认知组织};
+
+\end{tikzpicture}
+}
+\caption{状态复原与适应性功能恢复的区别。
+当现实情境发生变化时，
+扰动前的认知状态可能已经不属于新的功能可接受域。
+有效恢复可以通过记忆、认知重组与控制调制
+形成不同于原状态的新认知组织。
+二维区域仅为宏观相态空间的概念性示意。}
+\label{fig:cpar-restoration-versus-adaptive-recovery}
+\end{figure}
+
+因此，认知恢复的本质并不是使认知活动返回过去，
+而是使主体重新获得面向未来的有效认知能力。
+
+这也说明，适应性恢复本身可能成为学习的重要来源。
+
+主体不仅可以通过恢复重新获得功能，
+还可以通过恢复过程中形成的新经验、
+新关系结构与新调制策略改变未来的认知动力学。
+
+
+% =====================================================================
+\subsection{鲁棒性、恢复力与适应性的严格区分}
+
+为了进一步描述工作记忆相态的持续有效性，
+需要区分三个相互关联但并不等价的系统性质。
+
+第一，鲁棒性（Robustness）。
+
+鲁棒性描述主体受到一定范围内的现实扰动时，
+仍然能够维持必要功能的能力。
+
+第二，恢复力（Resilience）。
+
+恢复力描述主体在必要功能已经发生退化之后，
+能够在有限时间与有限资源条件下重新获得有效功能的能力。
+
+第三，适应性（Adaptability）。
+
+适应性描述主体能够通过改变内部认知组织、
+记忆结构或者调制策略，
+形成适合新的现实条件的有效动力学的能力。
+
+设扰动集合为
+
+\begin{equation}
+\mathcal D_{\mathrm{adm}},
+\end{equation}
+
+评价窗口为 $[t_d,t_d+T]$。
+
+定义必要功能集合上的实际功能质量为
+
+\begin{equation}
+\mathbf Q_{\mathrm{ess}}(t)
+=
+(Q_1(t),\ldots,Q_m(t)).
+\end{equation}
+
+相应最低功能要求为
+
+\begin{equation}
+\mathbf q_{\min}(\kappa(t)).
+\end{equation}
+
+则一种有限时间鲁棒性条件可以表示为
+
+\begin{equation}
+\mathbf Q_{\mathrm{ess}}(t)
+\succeq
+\mathbf q_{\min}(\kappa(t)),
+\qquad
+\forall t\in[t_d,t_d+T].
+\end{equation}
+
+这里的分量偏序表示各项必要功能
+分别满足相应最低要求。
+
+对于已经发生功能退化的情形，
+恢复力则要求存在有限的恢复时间 $T_{\mathrm{rec}}$，
+使得主体在之后重新满足必要功能要求。
+
+适应性则进一步允许主体的慢结构发生变化：
+
+\begin{equation}
+(E,\Theta,\Phi)
+\longrightarrow
+(E',\Theta',\Phi'),
+\end{equation}
+
+从而改变未来的有效认知动力学。
+
+因此，三种能力可以分别理解为：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\text{Robustness}
+&:\quad
+\text{Maintain Function under Disturbance},
+\\
+\text{Resilience}
+&:\quad
+\text{Recover Function after Degradation},
+\\
+\text{Adaptability}
+&:\quad
+\text{Reorganize Dynamics for Changed Conditions}.
+\end{aligned}
+}
+\end{equation}
+
+适应性并不要求每一次扰动都形成永久学习修改。
+
+某些扰动只需要快速认知调制即可被吸收；
+某些扰动需要局部工作记忆重组；
+只有具有适当长期价值的扰动经验，
+才需要进一步进入情景记忆、结构记忆
+或者调制策略学习过程。
+
+因此，鲁棒性、恢复力与适应性
+应当通过多频嵌套闭环形成合理分工。
+
+这与此前自指学习调度原理直接一致：
+
+系统不应该将所有当前认知残差
+无条件提升为长期结构学习信号。
+
+
+% =====================================================================
+\subsection{认知功能恢复的时间度量}
+
+为了建立可操作的相态恢复评价，
+首先需要定义恢复时间。
+
+设扰动发生时刻为 $t_d$，
+定义联合功能有效性判别函数
+
+\begin{equation}
+\mathcal V_{\mathrm{fun}}(t)
+\in\{0,1\}.
+\end{equation}
+
+其中
+
+\begin{equation}
+\mathcal V_{\mathrm{fun}}(t)=1
+\end{equation}
+
+表示在当前情境下，
+工作记忆的宏观组织满足必要功能要求，
+并且相应现实功能、安全与资源治理条件得到满足。
+
+这里的判别函数属于评价层定义。
+
+真实运行中的 AgentOS
+可能只能获得其有限估计
+
+\begin{equation}
+\widehat{\mathcal V}_{\mathrm{fun}}(t).
+\end{equation}
+
+对于具有延迟反馈的任务，
+最终功能恢复还可能需要等待现实结果验证。
+
+为了避免瞬时进入可接受域
+被误判为稳定恢复，
+引入必要功能保持时间 $\Delta_{\mathrm{hold}}>0$。
+
+定义功能恢复时间为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+T_{\mathrm{rec}}
+=
+\inf\big\{
+\tau\geq0:\;&
+\mathcal V_{\mathrm{fun}}(s)=1,
+\\
+&
+\forall s\in
+[t_d+\tau,t_d+\tau+\Delta_{\mathrm{hold}}]
+\big\}.
+\end{aligned}
+}
+\label{eq:cpar-functional-recovery-time}
+\end{equation}
+
+如果在规定评价期限内不存在满足条件的恢复时间，
+则应记录为恢复失败或右删失样本，
+而不能简单地将最大评价时间当作真实恢复时间。
+
+在具有明确行动截止要求的任务中，
+还需要区分：
+
+\begin{equation}
+T_{\mathrm{rec}}
+\leq
+T_{\mathrm{deadline}}
+\end{equation}
+
+和
+
+\begin{equation}
+T_{\mathrm{rec}}
+>
+T_{\mathrm{deadline}}.
+\end{equation}
+
+后者即使最终恢复了认知功能，
+也可能已经错过现实中的有效行动窗口。
+
+因此，认知恢复不仅需要能够发生，
+还需要在现实功能允许的时间范围内发生。
+
+同时，恢复时间不等同于 FWLT 的循环次数。
+
+设认知演化时间为
+
+\begin{equation}
+s(t)
+=
+\int_0^t\nu(\tau)\,\mathrm d\tau.
+\end{equation}
+
+则恢复过程中经历的内部认知演化量为
+
+\begin{equation}
+\Delta s_{\mathrm{rec}}
+=
+s(t_d+T_{\mathrm{rec}})-s(t_d).
+\end{equation}
+
+不同硬件条件、计算调度方式和局部激活模式
+可以使相同内部演化量对应不同现实恢复时间。
+
+因此，评价持续主体的恢复能力时，
+需要将内部演化量、现实时间和实际资源成本分别记录。
+
+
+% =====================================================================
+\subsection{认知扰动造成的功能损失与恢复资源成本}
+
+仅仅使用恢复时间不足以完整评价主体恢复能力。
+
+两个主体可能具有相同恢复时间，
+但其中一个主体在恢复过程中仍然维持了大部分必要功能，
+而另一个主体则完全失去了有效现实响应。
+
+因此，还需要测量恢复过程中的功能损失。
+
+设情境要求的参考功能水平为
+
+\begin{equation}
+Q_{\mathrm{ref}}(t),
+\end{equation}
+
+主体实际功能水平为
+
+\begin{equation}
+Q_{\mathrm{act}}(t).
+\end{equation}
+
+在固定评价期限 $T$ 内，
+可以定义累积功能退化损失：
+
+\begin{equation}
+\boxed{
+L_{\mathrm{disruption}}(T)
+=
+\int_{t_d}^{t_d+T}
+\left[
+Q_{\mathrm{ref}}(t)
+-
+Q_{\mathrm{act}}(t)
+\right]_+
+\,\mathrm dt.
+}
+\label{eq:cpar-disruption-loss}
+\end{equation}
+
+其中
+
+\begin{equation}
+[x]_+=\max(x,0).
+\end{equation}
+
+采用固定评价期限的好处是，
+即使某个主体没有在评价期间恢复，
+仍然可以对其功能退化过程进行一致评价。
+
+$Q_{\mathrm{ref}}$ 可以表示最低功能需求、
+可比较的无扰动参考轨迹，
+或者任务规范所规定的时变功能标准。
+
+不同参考定义具有不同评价含义，
+不能在实验中混用。
+
+对于多项不可相互替代的必要功能，
+还可以采用分量形式：
+
+\begin{equation}
+L_{\mathrm{disruption}}^{(i)}
+=
+\int_{t_d}^{t_d+T}
+[Q_{\mathrm{ref}}^{(i)}(t)
+-
+Q_{\mathrm{act}}^{(i)}(t)]_+
+\,\mathrm dt.
+\end{equation}
+
+只有在相应治理允许聚合时，
+才进一步形成加权损失。
+
+除了功能退化损失，
+还需要测量实际恢复所需的认知资源。
+
+设恢复期间主体的真实物理资源消耗率为
+
+\begin{equation}
+\mathbf c_A(t).
+\end{equation}
+
+则恢复窗口内的资源成本可以表示为
+
+\begin{equation}
+C_{\mathrm{window}}
+=
+\int_{t_d}^{t_r}
+\boldsymbol\lambda^{\mathsf T}
+\mathbf c_A(t)
+\,\mathrm dt.
+\end{equation}
+
+这一量描述整个恢复窗口内的实际资源消耗，
+并不自动等价于恢复机制自身的增量成本。
+
+如果需要研究扰动引起的额外认知开销，
+则需要在可比较的参考条件下估计
+
+\begin{equation}
+\Delta C_{\mathrm{rec}}
+=
+C_{\mathrm{window}}^{\mathrm{disturbed}}
+-
+C_{\mathrm{window}}^{\mathrm{reference}}.
+\end{equation}
+
+这里必须控制相应评价时间、外生环境过程、
+初始主体状态及资源边界。
+
+否则，成本差异可能来自其他同时发生的任务，
+而不完全来自当前认知恢复过程。
+
+因此，本节将恢复能力视为一个多维评价对象：
+
+\begin{equation}
+\boxed{
+\mathcal M_{\mathrm{rec}}
+=
+\left(
+T_{\mathrm{rec}},
+L_{\mathrm{disruption}},
+C_{\mathrm{window}},
+P_{\mathrm{fail}},
+R_{\mathrm{retain}},
+R_{\mathrm{adapt}}
+\right).
+}
+\label{eq:cpar-recovery-metrics}
+\end{equation}
+
+其中 $P_{\mathrm{fail}}$ 表示规定期限内的恢复失败概率，
+$R_{\mathrm{retain}}$ 表示必要有效认知结构的保留程度，
+$R_{\mathrm{adapt}}$ 表示恢复后认知组织
+对新现实条件的适应程度。
+
+
+% ---------------------------------------------------------------------
+% 图五：功能退化面积与恢复时间
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.97\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\draw[->,thick] (0,0)--(12.5,0)
+    node[right] {$t$};
+
+\draw[->,thick] (0,0)--(0,6.4)
+    node[above right] {现实功能质量};
+
+\draw[gray!25] (0,1)--(12,1);
+\draw[gray!25] (0,2)--(12,2);
+\draw[gray!25] (0,3)--(12,3);
+\draw[gray!25] (0,4)--(12,4);
+
+\draw[gray!80,dashed,thick]
+    (0,5.3)--(12,5.3);
+
+\node[gray!80,anchor=east]
+    at (12,5.65)
+    {参考功能水平 $Q_{\mathrm{ref}}$};
+
+\draw[teal!70!black,dashed]
+    (0,4.5)--(12,4.5);
+
+\node[teal!70!black,anchor=east,font=\scriptsize]
+    at (12,4.15)
+    {最低功能恢复要求};
+
+% 学习前功能退化面积
+
+\fill[purple!10]
+    (2.5,5.3)
+    .. controls (2.7,2.0) and (3.0,.9) ..
+    (3.7,1.2)
+    .. controls (5.0,1.6) and (6.2,3.1) ..
+    (7.7,4.5)
+    .. controls (9.2,5.1) and (10.7,5.3) ..
+    (12,5.3)
+    -- (2.5,5.3)
+    -- cycle;
+
+\draw[purple!75!black,very thick]
+    (0,5.3)--(2.5,5.3)
+    .. controls (2.7,2.0) and (3.0,.9) ..
+    (3.7,1.2)
+    .. controls (5.0,1.6) and (6.2,3.1) ..
+    (7.7,4.5)
+    .. controls (9.2,5.1) and (10.7,5.3) ..
+    (12,5.3);
+
+% 学习后的恢复
+
+\draw[teal!80!black,very thick]
+    (0,5.3)--(2.5,5.3)
+    .. controls (2.7,3.0) and (3.1,2.7) ..
+    (3.5,3.1)
+    .. controls (4.0,3.6) and (4.4,4.2) ..
+    (4.9,4.5)
+    .. controls (5.8,5.2) and (7.1,5.3) ..
+    (12,5.3);
+
+\draw[orange!85!black,dashed,thick]
+    (2.5,0)--(2.5,5.9);
+
+\node[orange!85!black,above]
+    at (2.5,5.9)
+    {现实扰动 $t_d$};
+
+\draw[teal!70!black,dashed]
+    (4.9,0)--(4.9,4.5);
+
+\draw[purple!70!black,dashed]
+    (7.7,0)--(7.7,4.5);
+
+\fill[teal!80!black] (4.9,4.5) circle (2.8pt);
+\fill[purple!75!black] (7.7,4.5) circle (2.8pt);
+
+\node[purple!75!black,align=center]
+    at (6.4,2.2)
+    {功能退化损失\\
+    $L_{\mathrm{disruption}}$};
+
+\node[teal!80!black]
+    at (6.0,3.95)
+    {学习后};
+
+\node[purple!75!black]
+    at (9.5,3.5)
+    {学习前};
+
+\draw[<->,teal!80!black,thick]
+    (2.5,-.55)--(4.9,-.55)
+    node[midway,below,font=\scriptsize]
+    {$T_{\mathrm{rec}}^{(1)}$};
+
+\draw[<->,purple!75!black,thick]
+    (2.5,-1.25)--(7.7,-1.25)
+    node[midway,below,font=\scriptsize]
+    {$T_{\mathrm{rec}}^{(0)}$};
+
+\end{tikzpicture}
+}
+\caption{认知功能退化与恢复能力的理论评价示意。
+恢复能力的改善可以表现为较小的功能退化幅度、
+较短的恢复时间以及较低的累积功能损失。
+实际恢复判定仍然需要满足保持时间与其他治理条件。
+图中曲线为示意性轨迹，不代表学习必然产生单调改善。}
+\label{fig:cpar-recovery-functional-loss}
+\end{figure}
+
+
+% =====================================================================
+\subsection{必要认知结构的选择性保留与重组}
+
+认知恢复并不是越快越好，
+也不能通过无条件清空工作记忆获得表面上的恢复。
+
+设扰动发生之前，
+工作记忆中具有持续功能价值的认知结构集合为
+
+\begin{equation}
+\mathcal C_{\mathrm{valid}}^-.
+\end{equation}
+
+当环境发生变化之后，
+这些结构中的一部分可能失去原有功能价值。
+
+因此，需要首先定义在新情境下仍然有效的
+历史结构集合：
+
+\begin{equation}
+\mathcal C_{\mathrm{keep}}
+=
+\left\{
+c\in\mathcal C_{\mathrm{valid}}^-:
+\operatorname{Valid}(c,\kappa^+)=1
+\right\}.
+\end{equation}
+
+对恢复后的工作记忆状态 $h^+$，
+定义可被保留或者功能等价重建的结构集合
+
+\begin{equation}
+\mathcal C_{\mathrm{retained}}
+=
+\left\{
+c\in\mathcal C_{\mathrm{keep}}:
+\operatorname{Preserve}(c,h^+)=1
+\right\}.
+\end{equation}
+
+在有限结构集合且分母非零的条件下，
+可以定义加权结构保留率：
+
+\begin{equation}
+R_{\mathrm{retain}}
+=
+\frac{
+\sum_{c\in\mathcal C_{\mathrm{retained}}}w_c
+}{
+\sum_{c\in\mathcal C_{\mathrm{keep}}}w_c
+},
+\qquad
+w_c>0.
+\end{equation}
+
+这里的结构保留并不要求其底层表示完全相同。
+
+如果同一个认知对象经过表示迁移、
+局部结构重组或者技能生成之后，
+仍然保持其必要功能身份与因果关系，
+则可以被视为功能性保留。
+
+这与此前 CSO / Agent-CSO 理论中的
+跨表示功能身份保持原则相一致。
+
+与此同时，
+对于已经失去现实有效性的认知结构，
+系统应当具有解除、修正、降权或者归档能力。
+
+因此，相态恢复涉及两个相互补充的过程：
+
+\begin{equation}
+\begin{aligned}
+&\text{Preserve What Remains Valid},
+\\
+&\text{Reorganize What Has Become Invalid}.
+\end{aligned}
+\end{equation}
+
+即保留仍然有效的认知结构，
+重新组织已经失效的认知结构。
+
+这使认知恢复不同于简单的清空、回滚或者全量重新计算。
+
+一个具有成熟恢复能力的持续主体，
+应当尽可能通过局部结构调整恢复有效功能，
+而不是因为局部认知冲突而破坏全部已有认知组织。
+
+但局部恢复也不能被视为普遍最优。
+
+当失配已经扩展到关键生成结构、
+目标组织或广泛认知依赖关系时，
+更加大范围的认知重组可能是必要的。
+
+因此，恢复过程需要根据失配的范围、
+结构依赖关系与未来功能收益
+决定适当的认知重组粒度。
+
+
+% =====================================================================
+\subsection{三相记忆对认知相态恢复的动力学作用}
+
+前一节已经说明，
+FWLT、三相记忆与认知控制面共同构成 AgentOS 的整体动力学。
+
+现在可以进一步明确，
+三相记忆在认知相态形成与恢复过程中
+承担怎样的动力学职责。
+
+
+\paragraph{工作记忆：局部认知组织的即时恢复。}
+
+工作记忆 $h$ 承载当前活动认知结构，
+因此是认知扰动与即时认知重组直接发生的空间。
+
+局部结构引用、关系绑定、候选解释保留
+以及不同区域之间的选择性传播，
+都可以参与当前认知相态的恢复。
+
+例如，当某个局部认知结构受到新输入冲击时，
+系统可以尽量维持其他仍然有效的认知区域，
+只对发生失配的结构进行重新计算。
+
+FWLT 在这一过程中提供基础的认知状态变换能力。
+
+
+\paragraph{情景记忆：恢复过程的历史经验。}
+
+情景记忆 $E$ 可以保存此前发生的相似扰动、
+主体的认知响应、实际调制方式、
+行为结果以及恢复成本。
+
+因此，当前相态恢复不必完全依赖
+从空白状态开始的重新搜索。
+
+设过去某次恢复经历为
+
+\begin{equation}
+e_i^{\mathrm{rec}}
+=
+\left(
+\kappa_i,
+d_i,
+\widehat{\Gamma}_{h,i},
+u_i,
+\mathcal F_i,
+\mathcal M_{\mathrm{rec},i}
+\right).
+\end{equation}
+
+其中 $d_i$ 表示扰动描述，
+$\widehat{\Gamma}_{h,i}$ 表示经过有限记录的工作记忆演化摘要，
+$u_i$ 表示恢复过程中采用的认知调制，
+$\mathcal F_i$ 表示现实反馈，
+$\mathcal M_{\mathrm{rec},i}$ 表示相应恢复评价。
+
+当主体面对新的扰动时，
+可以在有限认知界面内召回与当前条件相关的恢复经验：
+
+\begin{equation}
+\widehat E_{\mathrm{rec}}
+=
+\operatorname{Recall}
+\left(
+E;
+\kappa(t),
+\mathbf z_h(t),
+G(t),
+\mathbf r(t)
+\right).
+\end{equation}
+
+这一召回过程能够为认知相态恢复提供历史先验。
+
+但历史恢复经验并不自动适用于当前情境。
+
+系统仍然需要对新旧条件的相似性、
+关键差异及现实风险进行判断。
+
+因此，情景记忆提供的是恢复候选材料，
+而不是无条件正确的恢复命令。
+
+
+\paragraph{结构记忆：恢复能力的低成本生成。}
+
+结构记忆 $\Theta$ 不仅保存长期知识，
+还可以保存由多次经历抽象形成的生成规律、
+关系结构、技能与认知组织策略。
+
+当相似扰动反复出现时，
+主体可以通过结构学习将此前高成本的恢复过程
+转化为更加低成本的结构生成机制。
+
+例如，原先需要大范围搜索的认知恢复过程，
+在学习之后可能只需要激活一个已经形成的局部技能结构。
+
+可以表示为
+
+\begin{equation}
+\widehat E_{\mathrm{rec}}
+\xrightarrow{\ \operatorname{Learn}\ }
+\Theta_{\mathrm{rec}}.
+\end{equation}
+
+在新的现实扰动到来时，
+
+\begin{equation}
+\widehat h_{\mathrm{rec}}
+=
+\operatorname{Generate}
+\left(
+\Theta_{\mathrm{rec}},
+\kappa(t),
+\mathbf z_h(t)
+\right).
+\end{equation}
+
+其中 $\widehat h_{\mathrm{rec}}$ 表示能够参与当前恢复过程的
+候选认知结构。
+
+它仍然需要通过 FWLT 的认知演化、
+现实反馈与认知治理获得有效使用资格。
+
+因此，三相记忆对相态恢复的价值
+不仅在于保存更多过去信息，
+更在于改变未来恢复所需要的认知资源结构。
+
+这一过程可以形成从高成本临时认知重组
+到低成本经验复用与技能生成的长期成本迁移。
+
+它与此前关于认知成本摊销、
+结构记忆生成以及固定资源适应性增长的理论直接一致。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.18\linewidth}
+    p{.29\linewidth}
+    X
+}
+\hline
+\textbf{记忆相位}
+&
+\textbf{主要恢复机制}
+&
+\textbf{对未来动力学的意义}
+\\
+\hline
+
+工作记忆 $h$
+&
+局部结构保持、解除、
+重新绑定与即时重组。
+&
+限制扰动传播范围，
+恢复当前必要认知功能。
+\\[5pt]
+
+情景记忆 $E$
+&
+召回历史扰动、恢复轨迹、
+调制经验与现实反馈。
+&
+减少重复探索，
+为当前恢复提供情境先验。
+\\[5pt]
+
+结构记忆 $\Theta$
+&
+形成生成规律、稳定结构、
+恢复技能与可复用策略。
+&
+降低未来相似扰动的实时恢复成本，
+改变主体相对资源需求边界。
+\\
+
+\hline
+\end{tabularx}
+\caption{三相记忆在工作记忆相态恢复中的动力学职责。
+三相之间形成跨时间的经验沉积、结构抽象与再生成过程，
+使恢复能力具有生命周期学习的可能性。}
+\label{tab:cpar-memory-recovery-roles}
+\end{table}
+
+
+% =====================================================================
+\subsection{SPC--AHC--TCE 闭环作为认知相态调制机制}
+
+由上述理论可知，
+AgentOS 认知控制面所面对的运行态控制对象，
+不仅是当前任务描述和有限资源状态，
+还包括工作记忆当前所形成的宏观认知组织。
+
+因此，可以将此前 SPC--AHC--TCE 闭环
+进一步理解为认知相态观测、压力积分与动态调制的控制机制。
+
+
+\paragraph{SPC：有限认知相态观测。}
+
+SPC 对当前认知与主体状态进行有限压缩：
+
+\begin{equation}
+s_{\mathrm{SPC}}(t)
+=
+\mathcal P_{\mathrm{SPC}}
+\left(
+h,E,\Theta,Z_C,\mathbf r
+\right).
+\end{equation}
+
+在 FWLT 实现中，
+SPC 可以进一步包含有限的宏观相态观测：
+
+\begin{equation}
+\widehat{\mathbf z}_h(t)
+=
+\mathcal O_{\mathrm{SPC}}
+\left(
+h,
+\widehat{\Gamma}_h^\delta,
+\mathbf r,
+\boldsymbol\varepsilon_h
+\right).
+\end{equation}
+
+其中 $\widehat{\Gamma}_h^\delta$ 表示有限的近期认知活动摘要。
+
+SPC 不需要完整恢复 FWLT 的全部内部活动状态，
+而需要提取对认知调制具有足够功能价值的信息。
+
+
+\paragraph{AHC：认知压力的连续调节。}
+
+AHC 根据当前相态观测、
+目标需求、现实残差与资源状态形成内部调制动力学：
+
+\begin{equation}
+\dot a
+=
+F_{\mathrm{AHC}}
+\left(
+a,
+\widehat{\mathbf z}_h,
+\mathbf P_h,
+G,
+\boldsymbol\varepsilon_h,
+\mathbf r
+\right).
+\end{equation}
+
+AHC 的作用并不是将所有认知状态
+强制拉回某一个静态平衡点。
+
+相反，它需要根据主体当前现实条件，
+形成适合当前认知活动的内部调节状态。
+
+某些情况下，需要提高对现实扰动的敏感程度；
+
+某些情况下，需要降低不必要的广域认知活动；
+
+某些情况下，需要维持一定探索活动，
+直到关键结构能够形成；
+
+某些情况下，需要优先保证身体安全、
+必要输出与低成本稳定控制。
+
+因此，AHC 应当参与情境相关的动态稳态调节，
+而不是单纯追求认知活动量最小化。
+
+
+\paragraph{TCE：认知演化方式的调制。}
+
+TCE 根据当前主体状态、AHC 调制信号、
+目标结构以及有限历史经验产生候选控制：
+
+\begin{equation}
+\widetilde u_h(t)
+=
+\pi_{\Phi}
+\left(
+s_{\mathrm{SPC}},
+a,
+\widehat{\mathbf z}_h,
+G,
+\widehat E,
+\widehat\Theta,
+\mathbf r
+\right).
+\end{equation}
+
+候选认知调制可以涉及：
+
+\begin{equation}
+\widetilde u_h
+=
+\left(
+u_I,u_A,u_\nu,u_\kappa,
+u_{\mathrm{explore}},
+u_{\mathrm{inhibit}},
+u_M,u_O
+\right).
+\end{equation}
+
+其作用分别涉及输入准入、局部激活、
+认知演化速度、结构传播强度、
+探索、选择性抑制、记忆访问与输出事件。
+
+因此，TCE 可以被进一步理解为
+能够调制工作记忆相态演化的认知控制机制。
+
+但 TCE 不应被实现为仅依据相态标签
+选择固定计算流程的简单状态机。
+
+它所控制的是实际认知演化条件，
+相态标签只是其中一种有限状态摘要。
+
+
+\paragraph{CCM、Scheduler 与 Boundary：相态调制的合法化。}
+
+候选相态调制并不能直接获得无条件执行资格。
+
+实际作用于 FWLT 的认知调制必须满足
+有限认知界面、复杂度边界、
+计算资源以及主体权限要求：
+
+\begin{equation}
+u_h(t)
+=
+\mathcal G_{\mathrm{adm}}
+\left(
+\widetilde u_h(t);
+\mathbf r(t),
+G(t),
+\mathcal C_{\mathrm{hard}}
+\right).
+\end{equation}
+
+相应约束包括
+
+\begin{equation}
+\begin{aligned}
+\mathfrak I(h)
+&\leq I_{\max},
+\\
+C_{\mathrm{run}}(h)
+&\leq C_{\max}(W),
+\\
+b_A(t)
+&\leq B_{\max}^{\mathrm{physical}}(t),
+\\
+u_h(t)
+&\in\mathcal U_{\mathrm{adm}}(t).
+\end{aligned}
+\end{equation}
+
+当候选认知调制需要超出当前合法资源边界时，
+系统可以采用局部化、时间展开、
+目标分解、记忆召回、外部卸载或者安全回落等机制。
+
+但不能以恢复认知相态为理由，
+无条件突破主体安全、身份和权限边界。
+
+
+% ---------------------------------------------------------------------
+% 图六：SPC--AHC--TCE 相态控制闭环
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    block/.style={
+        draw,
+        rounded corners=4pt,
+        minimum width=9.6cm,
+        minimum height=.95cm,
+        align=center
+    }
+]
+
+\node[block,draw=blue!65!black,fill=blue!8]
+    (SPC) at (0,8)
+    {\textbf{SPC：有限相态观测}\\
+    $\widehat{\mathbf z}_h,s_{\mathrm{SPC}}$};
+
+\node[block,draw=blue!65!black,fill=blue!8]
+    (AHC) at (0,6.15)
+    {\textbf{AHC：认知压力与动态调节}\\
+    $a,\mathbf P_h,\boldsymbol\varepsilon_h$};
+
+\node[block,draw=blue!65!black,fill=blue!8]
+    (TCE) at (0,4.3)
+    {\textbf{TCE：认知演化方式调制}\\
+    $\widetilde u_h=\pi_{\Phi}(\cdot)$};
+
+\node[block,draw=orange!80!black,fill=orange!8]
+    (GOV) at (0,2.45)
+    {\textbf{CCM / Scheduler / Boundary}\\
+    复杂度、资源、权限与硬约束治理};
+
+\node[
+    block,
+    draw=purple!70!black,
+    fill=purple!8,
+    minimum height=1.25cm
+] (F) at (0,.35)
+    {\textbf{FWLT 与工作记忆动力学}\\
+    相态形成、维持、转换及功能恢复};
+
+\node[block,draw=gray!70,fill=gray!7]
+    (W) at (0,-1.7)
+    {\textbf{Body / World}\\
+    必要输出、现实扰动与功能验证};
+
+\foreach \a/\b in {
+    SPC/AHC,AHC/TCE,TCE/GOV,GOV/F,F/W
+}{
+    \draw[->,very thick] (\a)--(\b);
+}
+
+\node[draw=teal!70!black,fill=teal!8,
+    rounded corners=3pt,
+    minimum width=2.85cm,
+    minimum height=1.3cm,
+    align=center]
+    (M) at (7.15,3.4)
+    {三相记忆\\$E,\Theta$\\历史与生成};
+
+\draw[->,teal!70!black,thick]
+    (M.west)--++(-.45,0)
+    |- (TCE.east);
+
+\draw[<->,teal!70!black,thick]
+    (M.south)--++(0,-1.25)
+    |- (F.east);
+
+\draw[->,very thick,teal!70!black]
+    (F.west)--++(-1.25,0)
+    |- (SPC.west);
+
+\node[rotate=90,font=\scriptsize,teal!70!black]
+    at (-6.4,4.2)
+    {认知状态与资源消耗反馈};
+
+\draw[->,thick,orange!80!black]
+    (W.west)--++(-2.1,0)
+    |- (AHC.west);
+
+\node[rotate=90,font=\scriptsize,orange!80!black]
+    at (-7.2,1.75)
+    {现实功能与预测残差};
+
+\node[
+    draw=gray!60,
+    dashed,
+    rounded corners=4pt,
+    align=center,
+    minimum width=2.85cm,
+    minimum height=1.3cm
+] (L) at (7.15,-1.7)
+    {自指学习\\调度\\结构修改};
+
+\draw[->,thick] (W)--(L);
+
+\draw[->,dashed,teal!70!black,thick]
+    (L.east)--++(.5,0)
+    |- (M.east);
+
+\draw[->,dashed,blue!70!black,thick]
+    (L.north)--++(0,.5)
+    --++(2,0)
+    |- (TCE.east);
+
+\end{tikzpicture}
+}
+\caption{AgentOS 认知相态调制与恢复闭环。
+SPC 提供有限宏观状态观测，
+AHC 形成情境相关的连续调制状态，
+TCE 选择实际认知演化方式，
+CCM、Scheduler 与 Boundary 负责资源和权限治理。
+三相记忆与自指学习通过历史经验持续改善相态调制能力。
+图中的功能路径可以异步运行，
+不要求形成严格串行的计算流水线。}
+\label{fig:cpar-spc-ahc-tce-control-loop}
+\end{figure}
+
+由此，工作记忆相态成为 AgentOS 控制面
+可以观测和调制的重要宏观动力学对象。
+
+这也进一步解释了此前认知控制理论中
+SPC、AHC 与 TCE 的功能关系：
+
+SPC 不仅压缩当前认知内容，
+还需要形成对认知组织状态的有限描述；
+
+AHC 不仅调节一般性内部状态，
+还可以根据认知压力和功能残差
+形成适合当前情境的动态调节信号；
+
+TCE 不仅选择认知策略，
+还可以改变 FWLT 的实际认知演化方式。
+
+三者共同构成有限认知资源条件下
+工作记忆相态的动态调制闭环。
+
+
+% =====================================================================
+\subsection{相态适应与多频嵌套闭环}
+
+工作记忆相态的形成与恢复
+并不是只发生在单一时间尺度上的动力学过程。
+
+在较快时间尺度上，
+FWLT 可以通过局部认知传播、激活变化与关系重组
+吸收部分现实扰动。
+
+在中等时间尺度上，
+AHC、TCE 与 Scheduler 可以改变认知模式、
+资源服务过程和记忆访问策略。
+
+在较慢时间尺度上，
+情景记忆可以组织扰动经验，
+结构记忆可以形成具有长期价值的生成规律，
+调制策略可以通过学习改善未来恢复方式。
+
+因此，工作记忆相态恢复可以表示为
+多个时间尺度上的联合作用：
+
+\begin{equation}
+\begin{aligned}
+\tau_H\dot H
+&=
+f_H(H,E,\Theta,u),
+\\
+\tau_a\dot a
+&=
+f_a(a,\widehat{\mathbf z}_h,\mathbf r),
+\\
+\tau_E\dot E
+&=
+f_E(E,\widehat\Gamma_h,\mathcal F),
+\\
+\tau_{\Theta}\dot\Theta
+&=
+f_{\Theta}(\Theta,E,\mathbf c^L),
+\\
+\tau_{\Phi}\dot\Phi
+&=
+f_{\Phi}(\Phi,E,\mathbf c^L).
+\end{aligned}
+\end{equation}
+
+对于离散记忆结构及事件驱动学习，
+上述方程应当被理解为有效连续近似，
+并与相应结构更新算子联合使用。
+
+在典型时间尺度分离条件下，
+
+\begin{equation}
+\tau_H
+\ll
+\tau_E
+\ll
+\tau_{\Theta}.
+\end{equation}
+
+但控制面可以横跨多个频段，
+不能被归入唯一时间尺度。
+
+其中，快速认知残差首先由
+能够在当前时间窗口内产生有效功能的机制处理。
+
+只有当局部恢复能力不足、
+类似残差持续出现，
+或者存在具有长期价值的新结构时，
+才需要通过自指学习调度
+使相应经验影响更慢的认知结构。
+
+这意味着恢复过程具有一种多尺度治理原则：
+
+\begin{statementbox}
+Whenever functionally sufficient,
+disturbances should be absorbed
+at an appropriate local and fast dynamical level.
+
+Persistent or structurally significant residuals
+may drive slower adaptation under learning governance.
+\end{statementbox}
+
+在功能允许的情况下，
+扰动应当优先由适当的局部快速动力学吸收；
+持续存在或者具有结构意义的残差，
+则可以在学习治理下推动较慢结构发生适应性变化。
+
+需要注意，
+这里的快速层优先原则
+并不意味着主体必须无条件尝试所有低层恢复方式之后，
+才允许修改较慢结构。
+
+对于已经具有可靠历史证据的结构性错误，
+或者会持续破坏现实功能的关键认知冲突，
+系统可以根据治理条件直接启动适当尺度的结构修改。
+
+其本质不是固定的恢复顺序，
+而是恢复尺度与问题结构之间的功能匹配。
+
+
+% =====================================================================
+\subsection{认知扰动的跨尺度传播与恢复边界}
+
+现实扰动不仅可能作用于 FWLT 当前活动状态，
+也可能改变情景记忆、目标结构、
+长期生成先验以及主体的内部调制条件。
+
+设扰动在不同动力学层面上的作用分别为
+
+\begin{equation}
+d(t)
+=
+\left(
+d_H,d_E,d_{\Theta},d_C,d_{\mathrm{env}}
+\right).
+\end{equation}
+
+完整主体动力学可抽象表示为
+
+\begin{equation}
+\dot{\mathcal X}_A
+=
+\mathfrak F_A(\mathcal X_A,u,d).
+\end{equation}
+
+某一局部扰动是否会扩展为整体认知失稳，
+取决于工作记忆内部传播结构、
+记忆耦合关系以及认知控制面的调制能力。
+
+例如，一个错误现实观测可能只需要
+局部认知对象重新绑定即可被修正。
+
+但是，如果错误观测被无条件沉积为长期经验，
+并进一步改变结构记忆中的生成规律，
+那么原本局部的认知错误就可能进入更慢的主体动力学层次，
+对未来大量认知过程产生持续影响。
+
+因此，相态恢复不仅需要控制当前活动状态，
+还需要治理扰动是否具有跨相位传播资格。
+
+这一过程可以形式化为
+
+\begin{equation}
+d_H
+\xrightarrow{\ \mathcal G_{H\rightarrow E}\ }
+d_E
+\xrightarrow{\ \mathcal G_{E\rightarrow\Theta}\ }
+d_{\Theta}.
+\end{equation}
+
+其中 $\mathcal G$ 表示相应结构迁移与学习准入机制。
+
+这里的目标不是阻止所有扰动经验进入长期记忆。
+
+相反，具有真实证据和长期价值的扰动经验
+正是主体获得适应性成长的重要材料。
+
+需要防止的是未经验证的当前认知失配
+被直接转化为长期生成结构的错误修改。
+
+因此，工作记忆相态恢复需要同时具备：
+
+\begin{equation}
+\begin{aligned}
+&\text{Local Disturbance Containment},
+\\
+&\text{Selective Cross-Scale Propagation},
+\\
+&\text{Governed Long-Term Adaptation}.
+\end{aligned}
+\end{equation}
+
+即局部扰动约束、选择性跨尺度传播
+以及受治理的长期适应。
+
+这进一步说明，
+持续主体的恢复能力不只是快速认知器官的能力，
+而是完整三元耦合动力学的整体性质。
+
+
+% =====================================================================
+\subsection{相态调制需要避免过度控制与恢复振荡}
+
+如果认知控制面仅根据瞬时宏观状态变化
+频繁调整认知活动方式，
+则控制器本身可能成为新的认知扰动来源。
+
+例如，当工作记忆活动强度略微上升时，
+控制面立即强烈抑制认知活动；
+
+当活动强度下降时，
+控制面又立即扩大认知探索；
+
+这种过度灵敏的反复调制
+可能导致相态不断切换，
+使系统难以形成稳定的局部认知组织。
+
+因此，相态调制需要考虑：
+
+控制信号的更新频率；
+
+宏观相态观测的时间延迟；
+
+认知状态与控制状态之间的耦合强度；
+
+相态判别噪声与估计误差；
+
+局部认知结构完成有效演化所需要的时间。
+
+对于采用显式相态分类的控制实现，
+可以考虑引入滞回判别机制。
+
+设某一控制模式的进入条件为
+
+\begin{equation}
+p_h(t)\geq p_{\mathrm{enter}},
+\end{equation}
+
+退出条件为
+
+\begin{equation}
+p_h(t)\leq p_{\mathrm{exit}},
+\end{equation}
+
+其中
+
+\begin{equation}
+p_{\mathrm{exit}}
+<
+p_{\mathrm{enter}}.
+\end{equation}
+
+这里 $p_h$ 只是针对某一具体调制机制所构造的观测指标，
+不代表完整相态能够由单一标量决定。
+
+通过适当滞回区间，
+系统可以减少由观测噪声引起的频繁模式切换。
+
+同样，也可以对非紧急控制模式引入
+最小保持时间 $\Delta_{\mathrm{dwell}}$：
+
+\begin{equation}
+t_{k+1}^{\mathrm{switch}}
+-
+t_k^{\mathrm{switch}}
+\geq
+\Delta_{\mathrm{dwell}}.
+\end{equation}
+
+但是，任何保持时间和滞回条件
+均不能阻止必要的高优先级安全中断。
+
+对于具有紧迫现实约束的异常事件，
+Boundary 与其他硬治理机制
+必须保留相应抢占能力。
+
+此外，控制器的观测与决策成本
+同样需要计入整个主体资源预算。
+
+如果为了判断相态变化而执行过于复杂的持续分析，
+控制机制可能反而减少 FWLT
+能够用于当前有效认知的计算机会。
+
+因此，认知相态控制本身也必须遵循 BCRO。
+
+\begin{statementbox}
+The regulation of cognition
+must itself be resource-bounded.
+\end{statementbox}
+
+对认知动力学的调制，
+本身也是一个受到有限认知资源约束的过程。
+
+
+% =====================================================================
+\subsection{相态恢复与必要输出事件的解耦}
+
+FWLT 的非终态导向认知演化原理指出，
+输出事件的发生不要求整个认知动力学停止。
+
+在相态恢复过程中，
+这一性质具有更加明确的现实功能意义。
+
+主体面对复杂现实扰动时，
+可能无法立即完成全部认知结构的重新组织。
+
+但是，现实中某些必要行为
+不能等待整个认知过程完成恢复。
+
+例如，主体可以在尚未形成完整环境解释时，
+先产生必要的安全行为；
+
+可以在复杂问题仍然处于关系重组过程中，
+先输出已经得到充分验证的局部结论；
+
+也可以在等待外部反馈期间，
+继续处理其他具有独立功能价值的认知需求。
+
+因此，需要区分整体工作记忆相态
+与局部输出结构的就绪状态。
+
+设输出候选区域 $O_m$ 的功能就绪条件为
+
+\begin{equation}
+\mathcal C_m^{\mathrm{ready}}
+\left(
+O_m(t),h(t),G(t),\kappa(t)
+\right)
+=1.
+\end{equation}
+
+同时满足输出权限与现实约束：
+
+\begin{equation}
+\mathcal C_m^{\mathrm{adm}}(t)=1.
+\end{equation}
+
+则相应输出事件可以获得提交资格：
+
+\begin{equation}
+\Gamma_m^{\mathrm{emit}}(t)
+=
+\mathcal C_m^{\mathrm{ready}}(t)
+\land
+\mathcal C_m^{\mathrm{adm}}(t).
+\end{equation}
+
+这里的提交条件并不要求
+
+\begin{equation}
+q_h(t)=q_G.
+\end{equation}
+
+也不要求
+
+\begin{equation}
+T_{\mathrm{rec}}\leq t-t_d.
+\end{equation}
+
+因此，局部输出可以发生在整体认知恢复之前。
+
+当然，局部就绪判断本身仍然可能存在误差，
+所以输出提交后还需要根据相应行为类型
+进行现实验证与必要反馈修正。
+
+由此可见，
+成熟认知动力学不仅需要具有整体恢复能力，
+还需要在恢复过程中维持局部必要功能。
+
+这使持续主体能够避免一种不合理的运行方式：
+
+只有当整个认知空间完全稳定之后，
+系统才允许对现实产生任何作用。
+
+相反，FWLT 可以使局部有效认知结构
+在持续演化过程中及时产生必要功能事件，
+而其他认知区域继续完成自身演化。
+
+
+% =====================================================================
+\subsection{任务时域截取中的相态适应与恢复评价}
+
+根据本章前文建立的任务时域截取原理，
+任务不构成持续认知动力学的固有起止边界。
+
+任务实例由评价窗口、
+初始主体状态、输入生成过程、
+资源条件、目标约束及功能评价共同定义。
+
+设任务窗口为
+
+\begin{equation}
+\mathcal W_i=[a_i,b_i).
+\end{equation}
+
+完整主体运行轨迹为 $\Gamma_A$。
+
+则任务评价为
+
+\begin{equation}
+J_i
+=
+\mathcal Q_i
+\left(
+\mathcal P_i
+\left[
+\Gamma_A\big|_{\mathcal W_i}
+\right]
+\right).
+\end{equation}
+
+现在，可以进一步在任务评价中
+引入工作记忆相态轨迹：
+
+\begin{equation}
+\Gamma_{q,i}
+=
+\left\{
+\mathbf z_h(t),q_h(t),u_h(t):
+t\in\mathcal W_i
+\right\}.
+\end{equation}
+
+对于包含认知扰动与恢复过程的任务，
+可以定义
+
+\begin{equation}
+J_i
+=
+\mathcal Q_i
+\left(
+\Gamma_{q,i},
+\mathcal Y_i,
+\mathcal F_i,
+\mathcal M_{\mathrm{rec},i},
+\mathcal R_i
+\right).
+\end{equation}
+
+这一评价方式使不同复杂度任务
+可以通过不同相态演化要求进行描述。
+
+短时间窗口的任务可能主要评价局部必要响应；
+
+中等时间窗口的任务可能评价认知结构重组、
+持续交互与恢复能力；
+
+长时间窗口的任务可以进一步评价
+反复扰动下的资源效率、
+经验内化以及相态调制策略的改善。
+
+因此，任务复杂度不仅可以表现为
+输入关系结构的复杂程度，
+还可以表现为：
+
+\begin{equation}
+\begin{aligned}
+&\text{Disturbance Intensity},
+\\
+&\text{Structural Reorganization Requirement},
+\\
+&\text{Phase Transition Requirement},
+\\
+&\text{Recovery Deadline},
+\\
+&\text{Available Cognitive Resources}.
+\end{aligned}
+\end{equation}
+
+即扰动强度、结构重组需求、
+相态转换要求、恢复截止时间与可用认知资源。
+
+但是，不应仅仅依据某个任务中出现的相态数量
+或者相态转换次数定义任务复杂度。
+
+因为较复杂的任务可以通过已经形成的技能
+以低活动相态完成；
+
+较简单的任务也可能因为错误认知调制、
+不适当记忆召回或者内部结构冲突
+产生不必要的高强度认知活动。
+
+因此，认知相态轨迹首先描述主体实际处理任务的
+动力学组织方式，
+而不是问题固有复杂度的直接测量。
+
+这一点与此前任务相对认知复杂度理论一致。
+
+成熟主体的适应性增长，
+可能表现为对相同任务使用更加低成本的相态组织方式，
+但也可能表现为在必要时更有效地进入高活动重组过程，
+并更加及时地恢复功能。
+
+
+% =====================================================================
+\subsection{相态恢复的资源可行域}
+
+此前任务相对认知复杂度原理已经将
+达到规定功能质量所需要的认知资源
+表示为多维资源可行域。
+
+相同的理论形式可以用于描述
+工作记忆相态恢复能力。
+
+设扰动分布为 $\mathbb P_d$，
+初始主体状态分布为 $\mu^0$，
+最低功能恢复要求为 $q$，
+允许恢复失败概率为 $\epsilon$，
+现实恢复期限为 $T$。
+
+定义
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathcal K_{\mathrm{rec}}
+(q,\epsilon,T\mid\mu^0,\mathbb P_d)
+=
+\big\{
+\mathbf r:\;&
+\exists\pi\in\Pi_{\mathrm{adm}}(\mathbf r),
+\\
+&
+\mathbb P^{\pi}
+\left(
+\mathcal E_{\mathrm{rec}}(q,T)
+\right)
+\geq1-\epsilon
+\big\}.
+\end{aligned}
+}
+\label{eq:cpar-recovery-resource-domain}
+\end{equation}
+
+其中 $\mathcal E_{\mathrm{rec}}(q,T)$ 表示联合恢复成功事件，
+包括在规定期限内重新获得必要功能、
+满足相应质量要求，
+并且没有违反轨迹级硬资源和主体治理约束。
+
+这里的策略集合包含满足因果信息边界的
+认知调制、记忆访问与必要行为控制策略。
+
+资源向量可以包括
+
+\begin{equation}
+\mathbf r
+=
+\left(
+I_{\max},
+C_{\max},
+B_{\max},
+Q_{\max},
+M_{\max},
+X_{\max}
+\right).
+\end{equation}
+
+其中恢复期限 $T$ 已经作为独立任务条件给定。
+
+因此，相态恢复的能力可以通过资源可行域进行比较。
+
+在基础模型、功能规范、扰动条件和评价要求
+保持一致的情况下，
+学习可能使恢复所需资源边界发生变化。
+
+设学习前后的恢复资源可行域分别为
+
+\begin{equation}
+\mathcal K_{\mathrm{rec}}^{(0)}
+\quad\text{与}\quad
+\mathcal K_{\mathrm{rec}}^{(1)}.
+\end{equation}
+
+如果存在固定资源点 $\mathbf r_0$，
+满足
+
+\begin{equation}
+\mathbf r_0
+\notin
+\mathcal K_{\mathrm{rec}}^{(0)},
+\end{equation}
+
+但在学习之后
+
+\begin{equation}
+\mathbf r_0
+\in
+\mathcal K_{\mathrm{rec}}^{(1)},
+\end{equation}
+
+则说明主体能够在不增加该资源点的情况下，
+获得此前无法满足的恢复能力。
+
+例如，原先需要较长认知时间完成的结构重组，
+在形成相关经验与恢复技能之后，
+可以在相同现实截止条件下完成。
+
+因此，认知相态恢复能力的成长
+也是固定资源适应性增长的一种具体表现。
+
+但这一成长并不意味着所有扰动条件下的恢复能力
+必然同时改善。
+
+某类经验可能使系统更容易恢复某种熟悉扰动，
+却因过度泛化而降低其他环境条件下的适应能力。
+
+因此，恢复资源可行域的变化
+需要在具有适当新颖性和扰动多样性的评价分布上进行研究。
+
+
+% ---------------------------------------------------------------------
+% 图七：恢复能力的资源边界迁移
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\draw[->,thick] (0,0)--(11,0)
+    node[below left] {允许恢复时间 $T$};
+
+\draw[->,thick] (0,0)--(0,6.6)
+    node[above right] {可用认知计算资源};
+
+\fill[blue!7]
+    (1.2,6.0)
+    .. controls (2.4,4.25) and (6.5,3.0) ..
+    (10.4,2.65)
+    --(10.4,6.0)--cycle;
+
+\fill[teal!12]
+    (.65,4.95)
+    .. controls (1.8,3.0) and (6.0,1.8) ..
+    (10.4,1.35)
+    --(10.4,2.65)
+    .. controls (6.5,3.0) and (2.4,4.25) ..
+    (1.2,6.0)
+    --(.65,6.0)--cycle;
+
+\draw[blue!75!black,very thick]
+    (1.2,6.0)
+    .. controls (2.4,4.25) and (6.5,3.0) ..
+    (10.4,2.65);
+
+\draw[teal!80!black,very thick]
+    (.65,4.95)
+    .. controls (1.8,3.0) and (6.0,1.8) ..
+    (10.4,1.35);
+
+\node[blue!75!black,align=center]
+    at (7.6,4.95)
+    {原恢复资源可行域};
+
+\node[teal!80!black,align=center]
+    at (8.3,2.3)
+    {学习后新增恢复可行域};
+
+\node[gray!70]
+    at (4.7,.65)
+    {当前资源条件下恢复不可行};
+
+\fill[orange!85!black] (4.6,3.0) circle (3.2pt);
+
+\draw[orange!85!black,dashed]
+    (4.6,3.0)--(4.6,0);
+
+\draw[orange!85!black,dashed]
+    (4.6,3.0)--(0,3.0);
+
+\node[orange!85!black,align=center]
+    at (3.5,5.55)
+    {固定资源点};
+
+\draw[->,orange!85!black,thick]
+    (3.6,5.1)--(4.5,3.12);
+
+\draw[->,teal!80!black,very thick]
+    (6.8,3.45)--(6.8,2.15);
+
+\node[teal!80!black,font=\scriptsize]
+    at (7.9,3.55)
+    {恢复需求降低};
+
+\end{tikzpicture}
+}
+\caption{相态恢复资源边界的学习迁移示意。
+在其他条件可比较时，
+经验内化、结构生成与调制学习
+可能降低规定功能恢复所需的时间及计算资源，
+从而扩大固定资源主体的恢复可行范围。
+曲线形态并非预设的普遍资源替代规律。}
+\label{fig:cpar-recovery-resource-frontier}
+\end{figure}
+
+
+% =====================================================================
+\subsection{自指学习调度与恢复能力的生命周期增长}
+
+认知相态恢复所产生的价值
+不仅体现在当前功能恢复，
+还体现在恢复过程本身能够成为未来学习的材料。
+
+设第 $n$ 次扰动及恢复经历为
+
+\begin{equation}
+e_n^{\mathrm{rec}}
+=
+\left(
+d_n,
+\kappa_n,
+\widehat\Gamma_n,
+u_n,
+\mathcal F_n,
+\mathcal M_{\mathrm{rec},n}
+\right).
+\end{equation}
+
+其中 $\widehat\Gamma_n$ 表示经过有限记录的认知与行为轨迹。
+
+当相应经历具有足够学习价值时，
+可以形成认知恢复相关的学习信号：
+
+\begin{equation}
+\mathbf s_n^{L,\mathrm{rec}}
+=
+\left(
+\varepsilon_{\mathrm{pred}},
+\varepsilon_{\mathrm{goal}},
+T_{\mathrm{rec}},
+L_{\mathrm{disruption}},
+C_{\mathrm{window}},
+\varepsilon_{\mathrm{constraint}}
+\right).
+\end{equation}
+
+但是，恢复表现退化并不能直接说明
+需要修改哪一个内部结构。
+
+例如，恢复时间过长可能来自基础 FWLT 的认知整合能力不足，
+也可能来自不适当的情景召回、
+结构记忆错误、认知调制延迟、
+资源调度不合理或者外部反馈迟滞。
+
+因此，需要沿用前章的可塑性超图
+
+\begin{equation}
+\mathcal H_L
+\end{equation}
+
+及结构信用分配机制。
+
+设可塑结构节点为 $\xi_i$，
+则恢复相关学习信用可以写为
+
+\begin{equation}
+\mathbf c_i^{L,\mathrm{rec}}
+=
+g_i
+\mathcal Q_i^L
+\left(
+\mathbf s_n^{L,\mathrm{rec}},
+\mathcal H_L,
+\mathcal X_A
+\right).
+\end{equation}
+
+相应学习控制为
+
+\begin{equation}
+u_i^L
+=
+C_{\Phi_C}
+\left(
+\xi_i,
+\mathbf c_i^{L,\mathrm{rec}},
+\mathcal X_A
+\right).
+\end{equation}
+
+通过合法结构更新，
+
+\begin{equation}
+\xi_i^+
+=
+\mathcal J_i^L(\xi_i^-,u_i^L),
+\end{equation}
+
+使未来认知相态的形成、转换与恢复能力
+获得相应改变。
+
+因此，恢复能力的长期增长可以由多种学习路径共同形成：
+
+基础认知动力学学习，
+改善 FWLT 对复杂认知扰动的处理能力；
+
+情景学习，
+使当前认知能够复用过去的恢复经历；
+
+结构学习，
+使复杂恢复过程获得低成本生成形式；
+
+调制学习，
+使认知控制面更加准确地判断当前相态需求；
+
+资源调度学习，
+使有限计算机会能够在关键恢复窗口内得到有效分配。
+
+对于固定基础模型参数的主体，
+
+\begin{equation}
+\vartheta(t)=\vartheta_0,
+\end{equation}
+
+仍然可能通过
+
+\begin{equation}
+(E,\Theta,\Phi)
+\longrightarrow
+(E',\Theta',\Phi')
+\end{equation}
+
+改善未来恢复轨迹。
+
+因此，认知恢复能力的成长
+不必等同于基础模型能力的代际提升。
+
+它也可以是持续主体通过生命周期学习
+获得的个体适应性增长。
+
+这正是 AgentOS 个体学习路线的重要理论意义。
+
+
+% =====================================================================
+\subsection{FWLT 的训练目标：学习相态形成与恢复动力学}
+
+上述相态理论也为 FWLT 的基础模型训练
+提供了更加具体的研究方向。
+
+此前已经指出，
+FWLT 不应将全局隐状态收敛
+作为所有认知过程的统一训练目标。
+
+现在可以进一步说明，
+FWLT 需要学习的基础动力学能力至少包括
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+&\text{Cognitive Organization Formation},
+\\
+&\text{Cognitive Organization Maintenance},
+\\
+&\text{Context-Dependent Phase Transition},
+\\
+&\text{Disturbance Absorption},
+\\
+&\text{Functional Recovery}.
+\end{aligned}
+}
+\end{equation}
+
+即认知组织形成、认知组织维持、
+情境相关相态转换、扰动吸收以及功能恢复。
+
+这些能力可以共同通过多时间尺度认知轨迹进行训练。
+
+设训练轨迹为
+
+\begin{equation}
+\Gamma^{\vartheta,\Phi,\chi},
+\end{equation}
+
+其中 $\vartheta$ 表示基础认知动力学参数，
+$\Phi$ 表示认知调制策略参数，
+$\chi$ 表示输出事件策略参数。
+
+训练任务由不同时间窗口、输入过程、
+扰动条件、初始状态和资源预算共同定义：
+
+\begin{equation}
+\mathcal T_i
+=
+\left(
+\mathcal W_i,
+\mu_i^0,
+\mathcal I_i,
+\mathcal R_i,
+G_i,
+\mathcal Q_i
+\right).
+\end{equation}
+
+可以建立包含功能、输出事件、
+恢复能力与实际资源成本的训练目标：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\min_{\vartheta,\Phi,\chi}
+\quad
+\mathbb E_{\mathcal T_i,d}
+\bigg[
+&
+\mathcal L_{\mathrm{functional}}
+\\
+&+
+\lambda_O\mathcal L_{\mathrm{emit}}
+\\
+&+
+\lambda_D\widetilde L_{\mathrm{disruption}}
+\\
+&+
+\lambda_T\widetilde L_{\mathrm{rec}}
+\\
+&+
+\lambda_R\widetilde C_{\mathrm{total}}
+\\
+&+
+\lambda_S\mathcal L_{\mathrm{structure}}
+\bigg].
+\end{aligned}
+}
+\label{eq:cpar-fwlt-training-objective}
+\end{equation}
+
+其中带波浪号的量表示经过任务尺度、
+资源量纲与评价范围归一化的损失。
+
+$\mathcal L_{\mathrm{rec}}$ 可以包含恢复时间、
+恢复失败以及必要功能保持条件等评价。
+
+由于恢复时间包含首次进入集合、
+保持窗口与失败截断等非光滑结构，
+实际训练中可能需要采用适当的可微代理损失、
+强化学习、轨迹评价或者其他优化方法。
+
+本节并不预设唯一的模型训练算法。
+
+同时，$\mathcal L_{\mathrm{structure}}$
+不应被无条件定义为内部状态变化率最小化：
+
+\begin{equation}
+\mathcal L_{\mathrm{structure}}
+\not\equiv
+\|\dot H\|^2.
+\end{equation}
+
+因为这种损失如果被普遍施加，
+可能使模型倾向于降低所有内部状态变化，
+从而削弱必要认知重组能力。
+
+更加合理的结构损失
+需要区分应该维持的功能结构、
+允许变化的认知关系
+以及需要主动解除的错误组织。
+
+例如，可以在适当任务中约束
+无功能意义的重复振荡、
+必要对象身份丢失或者不合理的结构坍缩。
+
+但不应该将任何高活动状态
+无条件视为训练失败。
+
+同样，训练过程也不需要为每个内部演化时刻
+指定唯一正确的隐空间状态。
+
+如果不同认知轨迹能够满足相同的现实功能、
+资源与治理要求，
+那么它们都可以属于功能可接受的轨迹集合。
+
+因此，FWLT 相态学习的目标
+不是模仿某条预设的内部相态转换路径，
+而是在不同现实条件下形成
+具有有效组织能力与恢复能力的认知动力学。
+
+这也说明，
+基态、临界态与湍流态等相态标签
+未必需要作为基础模型训练的直接监督对象。
+
+当缺少可靠相态标签时，
+模型可以首先通过功能轨迹损失、
+扰动恢复评价和资源约束进行学习，
+再通过宏观动力学分析研究相应认知组织形态。
+
+相态理论由此既可以提供训练结构，
+也可以提供模型动力学的分析与评价工具。
+
+
+% =====================================================================
+\subsection{相态自适应作为 BCRO 的运行态优化对象}
+
+有限资源认知最优化原理所优化的，
+是持续主体在现实约束下的整体有效性。
+
+前一节已经将这一目标扩展为
+FWLT、三相记忆与认知控制面共同形成的
+三元耦合动力学优化。
+
+本节进一步使这一目标获得宏观运行态解释。
+
+设主体在评价窗口 $[0,T]$ 内
+产生的真实功能收益为 $J_{\mathrm{fun}}$，
+总物理资源成本为 $C_{\mathrm{total}}$，
+相应扰动造成的功能退化损失为
+$L_{\mathrm{disruption}}$。
+
+则可以构造一种相态适应相关的 BCRO 评价形式：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\sup_{\pi,\pi_L}\quad
+J_{\mathrm{CPAR}}
+=
+\mathbb E\big[
+&
+J_{\mathrm{fun}}
+-
+\lambda_C C_{\mathrm{total}}
+\\
+&
+-
+\lambda_D L_{\mathrm{disruption}}
+-
+\lambda_T L_{\mathrm{deadline}}
+\big].
+\end{aligned}
+}
+\label{eq:cpar-bcro-optimization}
+\end{equation}
+
+其中 $L_{\mathrm{deadline}}$ 表示与恢复截止要求、
+必要行为延迟及功能时效相关的损失。
+
+需要注意，
+如果 $J_{\mathrm{fun}}$ 已经完整包含功能退化损失，
+则不应再次无条件扣除
+$L_{\mathrm{disruption}}$。
+
+同样，如果延迟损失已经被计入任务功能评价，
+则应避免重复计算相应成本。
+
+因此，上述形式是一种可根据评价条件选择的
+目标函数分解方式，
+而不是要求所有 BCRO 实现采用固定的损失项组合。
+
+完整优化仍然需要满足
+
+\begin{equation}
+\begin{aligned}
+\mathfrak I(h(t))
+&\leq I_{\max},
+\\
+C_{\mathrm{run}}(h(t))
+&\leq C_{\max}(W),
+\\
+b_A(t)
+&\leq B_{\max}^{\mathrm{physical}}(t),
+\\
+\Gamma_A
+&\in\mathfrak G_{\mathrm{continuity}},
+\\
+u_h(t)
+&\in\mathcal U_{\mathrm{adm}}(t),
+\\
+\mathcal Y
+&\in\mathfrak Y_{\mathrm{adm}},
+\\
+\mathcal L
+&\in\mathfrak L_{\mathrm{adm}}.
+\end{aligned}
+\end{equation}
+
+主体的硬治理条件不能仅通过提高功能收益权重
+而被任意覆盖。
+
+因此，CPAR 并不是取代 BCRO 的另一套总体目标函数。
+
+它是在工作记忆宏观动力学层面，
+将 BCRO 所追求的持续有效性进一步分解为
+可研究的认知组织能力。
+
+可以形成如下理论对应：
+
+\begin{equation}
+\begin{aligned}
+\text{FWLT}
+&:\quad
+\text{Effective Microscopic Evolution},
+\\
+\text{Working-Memory Phase}
+&:\quad
+\text{Macroscopic Cognitive Organization},
+\\
+\text{CPAR}
+&:\quad
+\text{Adaptation and Functional Recovery},
+\\
+\text{BCRO}
+&:\quad
+\text{Resource-Bounded Subject Effectiveness}.
+\end{aligned}
+\end{equation}
+
+其中 CPAR 主要回答：
+
+在有限认知资源下，
+工作记忆如何形成适当的认知组织，
+如何吸收现实扰动，
+如何在必要时完成认知重组，
+以及如何恢复现实功能？
+
+BCRO 则进一步回答：
+
+主体应当怎样在整个生命周期内
+组织认知、记忆、控制与学习资源，
+使这些能力能够产生最大的合法现实价值？
+
+
+% =====================================================================
+\subsection{持续有效性与主体恢复能力的多目标关系}
+
+在上述理论中，
+较短恢复时间并不必然意味着整体主体性能更优。
+
+例如，如果一个主体通过忽略关键现实证据、
+放弃必要目标或者清空仍然有效的认知结构
+获得较短的表面恢复时间，
+那么这种恢复不具有充分的功能价值。
+
+另一方面，如果系统为了获得更加完整的认知组织，
+在现实行动窗口已经关闭之后仍然持续投入大量计算，
+也可能降低整个主体的实际收益。
+
+因此，相态恢复是一个多目标约束问题。
+
+可以定义恢复评价向量：
+
+\begin{equation}
+\mathbf J_{\mathrm{rec}}
+=
+\left(
+J_{\mathrm{fun}},
+-T_{\mathrm{rec}},
+-C_{\mathrm{rec}},
+-L_{\mathrm{disruption}},
+R_{\mathrm{retain}},
+-P_{\mathrm{fail}}
+\right).
+\end{equation}
+
+不同资源配置与恢复策略可以形成不同的评价结果。
+
+在治理条件允许的范围内，
+可以进一步研究相应 Pareto 可行边界。
+
+例如，一个恢复策略可能使用更多计算资源，
+但明显缩短现实功能恢复时间；
+
+另一个恢复策略可能具有更低资源消耗，
+但需要更长恢复窗口。
+
+究竟采用何种策略，
+应当由当前目标、现实截止要求、
+主体资源状态与风险条件共同决定。
+
+这进一步说明，
+认知控制面不应将恢复时间最小化
+设定为所有情境下的唯一运行目标。
+
+更加合理的原则是：
+
+\begin{statementbox}
+Recover the required function,
+within the required time,
+at an admissible resource cost,
+while preserving the structures that should remain valid.
+\end{statementbox}
+
+在规定现实时间内，
+以合法资源成本恢复必要功能，
+并保留仍然具有价值的认知结构。
+
+这一原则同时包含功能、时间、资源与结构连续性要求，
+从而避免将认知相态恢复退化为单一动力学指标优化。
+
+
+% =====================================================================
+\subsection{工作记忆相态自适应与恢复的条件性命题}
+
+基于上述定义，可以进一步提出以下条件性命题。
+
+
+\paragraph{命题一：非收敛认知演化与功能稳定的相容性。}
+
+\begin{bookproposition}
+如果主体的功能有效性由允许的认知组织区域、
+现实行为与轨迹约束共同定义，
+而不是由唯一终端内部状态定义，
+则主体内部认知状态可以持续演化，
+同时保持必要的功能稳定性。
+\end{bookproposition}
+
+\begin{proofidea}
+设存在非单点的功能可接受域
+$\mathcal K_h^{\mathrm{fun}}(\kappa(t))$，
+并且存在合法认知轨迹，
+使工作记忆状态在持续变化的同时满足
+相应宏观功能与完整主体约束。
+
+那么功能有效性并不要求状态变化率为零，
+也不要求全部认知状态趋于同一个固定点。
+因此，持续状态演化与功能稳定可以相容。
+
+这一命题依赖相应可行轨迹的存在，
+并不自动证明任意 FWLT 动力学具有稳定性。
+\end{proofidea}
+
+
+\paragraph{命题二：状态复原与功能恢复的非等价性。}
+
+\begin{bookproposition}
+如果现实情境变化导致认知功能可接受域发生变化，
+则恢复扰动之前的认知状态，
+一般不能作为当前现实功能恢复的充分条件。
+\end{bookproposition}
+
+\begin{proofidea}
+设扰动前宏观状态为 $\mathbf z^-$，
+且
+$\mathbf z^-\in\mathcal K_h^{\mathrm{fun}}(\kappa^-)$。
+
+如果新的现实情境满足
+$\mathbf z^-\notin\mathcal K_h^{\mathrm{fun}}(\kappa^+)$，
+那么即使主体完全恢复到 $\mathbf z^-$，
+也不能满足新情境所要求的宏观功能条件。
+
+因此，适应性恢复一般需要面向当前现实条件，
+而不是无条件复原过去状态。
+\end{proofidea}
+
+
+\paragraph{命题三：单一相态普遍最优性的非一般成立。}
+
+\begin{bookproposition}
+如果不同现实情境对应不同功能要求、
+资源边界与认知组织需求，
+并且不存在同一相态能够同时最优地满足全部情境要求，
+则持续主体的适应性不能通过最大化某一种固定相态的
+生命周期占比得到充分实现。
+\end{bookproposition}
+
+该命题说明，
+是否应该维持基态、临界态或者湍流态，
+需要由具体功能条件决定。
+
+不能仅依据某个相态在特定任务中的良好表现，
+推导该相态在所有现实情境中均具有最优性。
+
+
+\paragraph{命题四：局部功能输出与整体相态恢复的可分离性。}
+
+\begin{bookproposition}
+如果局部输出功能具有独立的合法提交条件，
+并且其必要认知依赖结构已经得到充分满足，
+那么局部输出事件可以发生在整体工作记忆相态
+尚未完成恢复的时间区间内。
+\end{bookproposition}
+
+\begin{proofidea}
+设局部输出区域满足
+$\mathcal C_m^{\mathrm{ready}}=1$
+与
+$\mathcal C_m^{\mathrm{adm}}=1$。
+
+如果上述条件不依赖整个工作记忆
+进入统一终端相态，
+则该输出具有合法提交资格。
+
+因此，整体相态恢复并不是局部必要输出
+发生的普遍先决条件。
+
+实际系统仍然需要保证局部就绪判断
+具有足够的可靠性与现实验证能力。
+\end{proofidea}
+
+
+\paragraph{命题五：固定资源条件下恢复能力增长的可能性。}
+
+\begin{bookproposition}
+如果情景学习、结构学习或者认知调制学习
+使主体形成新的合法恢复策略，
+并且该策略能够在原先不可满足恢复要求的资源条件下
+达到规定功能质量、恢复时间及风险要求，
+那么固定资源主体的恢复可行范围可以获得扩展。
+\end{bookproposition}
+
+设存在资源点 $\mathbf r_0$ 满足
+
+\begin{equation}
+\mathbf r_0
+\notin
+\mathcal K_{\mathrm{rec}}^{(0)},
+\end{equation}
+
+而
+
+\begin{equation}
+\mathbf r_0
+\in
+\mathcal K_{\mathrm{rec}}^{(1)}.
+\end{equation}
+
+则相应资源点上的恢复能力得到改善。
+
+若进一步保证原有全部有效恢复策略得到保留，
+才可以推出完整恢复资源可行域的严格包含关系：
+
+\begin{equation}
+\mathcal K_{\mathrm{rec}}^{(0)}
+\subsetneq
+\mathcal K_{\mathrm{rec}}^{(1)}.
+\end{equation}
+
+因此，局部恢复能力改善与全局恢复可行域扩张
+需要分别进行评价。
+
+
+\paragraph{命题六：局部快速恢复与慢结构学习的成本关系。}
+
+\begin{bookproposition}
+在两种恢复策略具有相同必要功能质量、
+相同风险要求与可比较现实条件的情况下，
+如果慢结构修改不能产生足以补偿其学习及维护成本的
+未来功能收益，
+则仅采用局部快速恢复可能具有更高的生命周期净收益。
+\end{bookproposition}
+
+这一命题说明，
+不是所有认知扰动都需要通过长期结构学习解决。
+
+合理的自指学习调度应当选择适合当前扰动性质的
+可塑结构与学习时间尺度。
+
+
+\paragraph{命题七：宏观相态有效性与主体整体有效性的非充分关系。}
+
+\begin{bookproposition}
+如果工作记忆宏观相态是对完整主体状态的有损投影，
+并且完整主体功能还依赖身体动力学、
+现实环境及其他未被相态观测充分包含的状态结构，
+则宏观相态满足内部功能条件
+一般不能单独保证完整主体持续有效。
+\end{bookproposition}
+
+\begin{proofidea}
+设两个不同主体状态具有相同的宏观相态投影，
+但其身体执行能力、现实观测或者长期目标条件不同。
+
+如果这些差异能够影响最终现实功能，
+则相同宏观相态可以对应不同现实评价结果。
+
+因此，工作记忆相态是持续有效性的重要内部机制
+与宏观评价对象，但不能取代完整主体的现实功能验证。
+\end{proofidea}
+
+上述命题共同明确了本节理论的边界。
+
+相态适应与恢复能力能够为 AgentOS
+持续有效性提供重要动力学解释，
+但其最终功能价值仍然需要通过现实任务、
+主体连续性与资源效率进行联合验证。
+
+
+% =====================================================================
+\subsection{认知相态自适应与恢复的实验验证体系}
+
+本节提出的理论需要通过具体 FWLT 实现
+与持续主体生命周期实验获得验证。
+
+实验目标不应只是观察模型内部
+是否出现类似基态、临界态或者湍流态的活动形态。
+
+更重要的是研究这些宏观组织状态
+是否具有可重复识别的动力学性质，
+以及其转换与恢复过程是否能够解释
+主体现实功能与资源效率的变化。
+
+因此，可以从以下几个层次建立实验体系。
+
+
+\paragraph{第一层：相态可观测性实验。}
+
+在固定基础模型与工作空间条件下，
+通过不同输入过程、目标要求和资源调制，
+记录有限的 FWLT 内部活动统计与工作记忆结构变化。
+
+研究是否存在具有稳定功能意义的宏观观测量，
+能够区分不同认知组织状态。
+
+需要检验：
+
+相态判别在不同运行实例之间是否具有可重复性；
+
+候选宏观观测量是否具有足够的预测价值；
+
+相态分类是否对任意隐空间坐标变换过度敏感；
+
+相态观测成本是否处于实际资源预算允许范围内。
+
+这一实验主要验证工作记忆相态
+能否成为可操作的认知动力学描述。
+
+
+\paragraph{第二层：受控扰动与恢复实验。}
+
+保持基础 FWLT 参数、工作空间容量、
+资源预算及初始主体条件可比较。
+
+在持续认知过程中分别引入：
+
+\begin{enumerate}
+    \item 新颖输入与现实环境变化；
+
+    \item 与当前认知解释冲突的可靠证据；
+
+    \item 输入缺失、观测噪声与反馈延迟；
+
+    \item 目标优先级及行动截止条件变化；
+
+    \item 计算带宽下降或者外部资源不可用；
+
+    \item 已有记忆结构的局部失配。
+\end{enumerate}
+
+这些扰动不需要统一映射到某种预先规定的相态。
+
+实验需要观察在不同扰动条件下，
+主体形成了怎样的认知组织，
+以及相应组织能否维持或恢复实际功能。
+
+主要评价量包括
+
+\begin{equation}
+T_{\mathrm{rec}},
+\quad
+L_{\mathrm{disruption}},
+\quad
+C_{\mathrm{window}},
+\quad
+P_{\mathrm{fail}},
+\quad
+R_{\mathrm{retain}}.
+\end{equation}
+
+
+\paragraph{第三层：局部与全局认知调制对照。}
+
+比较以下不同认知控制方式：
+
+统一提高整个 FWLT 的认知演化强度；
+
+根据局部认知结构需求实施选择性调制；
+
+通过情景经验召回辅助局部恢复；
+
+通过结构记忆生成适合当前情境的恢复结构。
+
+在相同实际资源上限下，
+研究局部相态调制能否减少不必要的认知重组，
+并维持其他必要功能。
+
+这一实验可以检验
+有限认知界面条件下局部相态控制的资源价值。
+
+
+\paragraph{第四层：三元耦合恢复机制的消融实验。}
+
+固定基础认知动力学与主要资源边界，
+分别控制记忆恢复机制和相态调制机制是否启用。
+
+设
+
+\begin{equation}
+m\in\{0,1\},
+\qquad
+c\in\{0,1\},
+\end{equation}
+
+其中 $m$ 表示适应性记忆恢复机制是否启用，
+$c$ 表示自适应相态调制是否启用。
+
+得到四类对照主体：
+
+\begin{equation}
+A_{00},\quad A_{10},\quad A_{01},\quad A_{11}.
+\end{equation}
+
+设相应主体级恢复评价为 $J_{mc}$，
+则可以构造记忆与调制之间的交互效应：
+
+\begin{equation}
+\Delta J_{\mathrm{rec,int}}
+=
+J_{11}-J_{10}-J_{01}+J_{00}.
+\end{equation}
+
+如果在相应评价条件下
+$\Delta J_{\mathrm{rec,int}}>0$，
+则表明记忆恢复与认知调制
+可能存在超出简单加和的正向功能互补。
+
+但这一结论仍然需要合理控制实验条件、
+统计不确定性以及训练和资源差异。
+
+如果交互效应为负，
+则应进一步研究二者之间的资源竞争、
+信息冲突及控制耦合问题。
+
+因此，三元耦合机制本身也需要通过实际功能结果
+而不是架构形式获得评价。
+
+
+\paragraph{第五层：生命周期恢复能力增长实验。}
+
+在基础 FWLT 参数、
+工作空间容量、长期记忆容量、
+实际计算预算与外部资源预算保持可比较的条件下，
+使主体经历连续现实交互与多类扰动。
+
+然后定期在独立评价环境中
+测量相应恢复能力。
+
+定义生命周期阶段 $n$ 上的评价为
+
+\begin{equation}
+A_{\mathrm{rec}}(n)
+=
+\mathbb E_{d\sim\mathcal D_{\mathrm{eval}}}
+\left[
+J_{\mathrm{rec}}
+\left(
+\mathcal X_A^{(n)},
+d,
+\mathcal R_0
+\right)
+\right].
+\end{equation}
+
+其中 $\mathcal D_{\mathrm{eval}}$ 应当包含熟悉扰动、
+相似但未经历的扰动以及具有适当结构变化的新颖扰动。
+
+通过比较
+
+\begin{equation}
+A_{\mathrm{rec}}(n_2)
+-
+A_{\mathrm{rec}}(n_1),
+\qquad
+n_2>n_1,
+\end{equation}
+
+研究主体恢复能力是否通过生命周期学习获得改善。
+
+实验必须将经验获取、学习、结构维护与控制器开销
+纳入完整资源核算。
+
+否则，所谓恢复效率增长
+可能仅仅是将大量计算成本转移到了
+没有被评价的历史训练阶段。
+
+这一实验所回答的核心问题是：
+
+在不扩大主要认知资源边界的条件下，
+持续主体能否通过经历、记忆内化与认知调制学习，
+获得更好的相态适应、扰动吸收与功能恢复能力？
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.22\linewidth}
+    p{.27\linewidth}
+    X
+}
+\hline
+\textbf{实验层次}
+&
+\textbf{主要控制变量}
+&
+\textbf{核心评价对象}
+\\
+\hline
+
+宏观相态观测
+&
+模型、输入过程、
+宏观状态投影。
+&
+相态可识别性、预测价值、
+观测成本与重复性。
+\\[4pt]
+
+受控扰动恢复
+&
+扰动类型、强度、时序、
+初始状态和资源预算。
+&
+恢复时间、功能退化、
+恢复失败率与资源成本。
+\\[4pt]
+
+局部相态调制
+&
+局部激活、
+传播控制与全局计算策略。
+&
+功能保持程度、
+扰动传播范围与计算效率。
+\\[4pt]
+
+三元机制消融
+&
+记忆恢复与调制学习机制。
+&
+独立贡献、交互效应、
+资源竞争与结构互补。
+\\[4pt]
+
+生命周期成长
+&
+固定模型、
+长期经历及学习权限。
+&
+恢复能力增长、迁移性、
+负迁移与学习净收益。
+\\
+
+\hline
+\end{tabularx}
+\caption{工作记忆相态自适应与恢复原理的分层实验体系。
+实验不仅评价相态形态本身，
+还需要验证相态动力学与现实功能、资源效率、
+记忆学习和认知调制之间的因果关系。}
+\label{tab:cpar-experimental-framework}
+\end{table}
+
+
+% =====================================================================
+\subsection{相态适应能力作为持续主体评价的重要维度}
+
+从本章整体理论出发，
+FWLT 与 AgentOS 的智能评价
+不能仅围绕静态问答、独立任务与最终结果质量展开。
+
+对于持续主体，
+还需要研究其面对现实变化时的认知组织能力。
+
+设固定资源条件为 $\mathcal R_0$，
+主体评价任务族为 $\mathfrak T$，
+扰动评价分布为 $\mathcal D_d$。
+
+可以构建主体适应性评价向量：
+
+\begin{equation}
+\mathbf A_{\mathrm{subject}}
+=
+\left(
+A_{\mathrm{task}},
+A_{\mathrm{robust}},
+A_{\mathrm{rec}},
+A_{\mathrm{learn}},
+A_{\mathrm{continuity}},
+A_{\mathrm{resource}}
+\right).
+\end{equation}
+
+其中：
+
+$A_{\mathrm{task}}$ 描述不同时间尺度上的任务功能表现；
+
+$A_{\mathrm{robust}}$ 描述主体抵抗现实扰动的能力；
+
+$A_{\mathrm{rec}}$ 描述必要功能发生退化后的恢复能力；
+
+$A_{\mathrm{learn}}$ 描述恢复及认知组织能力
+随生命周期经历发生的适应性变化；
+
+$A_{\mathrm{continuity}}$ 描述主体身份、
+因果历史与必要结构连续性的维持能力；
+
+$A_{\mathrm{resource}}$ 描述在上述过程中的
+实际认知资源利用效率。
+
+这些评价维度不必被无条件压缩成单一总分。
+
+在具有主体治理和明确比较要求时，
+可以采用适当的评价聚合形式。
+
+但在理论研究阶段，
+保留不同评价维度的独立结构
+有助于识别系统的真实能力来源与失败原因。
+
+因此，认知相态适应与恢复能力
+可以成为 AgentOS 区别于单次问题求解型系统的
+重要独立研究对象。
+
+这里的区别并不意味着传统 LLM 或其他模型
+不能具有适应和恢复能力。
+
+其真正含义是，
+AgentOS 将持续主体在固定资源条件下
+如何处理现实扰动、
+保持认知组织并改善未来恢复能力
+作为独立的研究目标与评价对象。
+
+这与本章此前关于认知边界探索
+和有限资源适应性智能两条研究路线的区分一致。
+
+
+% =====================================================================
+\subsection{本节结论：认知不是收敛，而是可恢复的持续组织}
+
+通过本节讨论，
+此前工作记忆相态理论、FWLT 微观认知动力学
+以及 AgentOS 三元耦合动力学获得了进一步统一。
+
+FWLT 的循环并不以输出结束或者全局状态收敛
+作为普遍目标。
+
+其基本功能是提供有限认知工作空间中的
+持续状态变换能力。
+
+这些微观状态变换通过关系组织、
+局部活动、结构传播与认知重组，
+形成工作记忆在宏观层面上的不同认知相态。
+
+基态、临界态与湍流态等认知组织形式
+分别具有不同的功能作用。
+
+它们并不构成固定的任务流水线，
+也不存在脱离现实情境的普遍最优相态。
+
+三相记忆通过当前认知组织、历史经历及长期生成结构，
+改变工作记忆相态形成与恢复的历史条件。
+
+认知控制面则通过有限状态观测、
+认知压力调节、演化方式控制、
+资源调度与学习治理，
+改变工作记忆相态演化的实际方向和速度。
+
+因此，工作记忆相态的自适应与恢复能力
+不是 FWLT 单独具有的能力，
+也不是某一个独立认知控制器的局部功能。
+
+它是完整三元耦合动力学共同形成的系统性质。
+
+这一关系可以表示为
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\mathscr D_{\mathrm{FWLT}}
+&:\quad
+\text{Microscopic Cognitive Evolution},
+\\[3pt]
+\mathscr D_{\mathrm{Mem}}
+&:\quad
+\text{Historical and Structural Shaping},
+\\[3pt]
+\mathscr D_{\mathrm{Ctrl}}
+&:\quad
+\text{Adaptive Dynamical Regulation},
+\\[3pt]
+q_h,\mathbf z_h
+&:\quad
+\text{Macroscopic Cognitive Organization},
+\\[3pt]
+\mathrm{CPAR}
+&:\quad
+\text{Phase Adaptation and Functional Recovery},
+\\[3pt]
+\mathrm{BCRO}
+&:\quad
+\text{Resource-Bounded Persistent Effectiveness}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+由此，AgentOS 的持续有效性
+可以在多个理论层次上得到解释。
+
+在微观计算层，
+它体现为有限工作空间内有效的认知状态变换。
+
+在宏观工作记忆层，
+它体现为认知相态的形成、维持、
+转换与功能恢复能力。
+
+在主体控制层，
+它体现为对认知动力学的自适应调制、
+资源治理及必要功能保护。
+
+在生命周期学习层，
+它体现为通过历史经验与结构学习
+改善未来认知组织和恢复能力。
+
+在现实功能层，
+它最终体现为及时、正确、合法并具有实际价值的行为。
+
+因此，持续有效性不是一种静态主体性质，
+而是一种跨时间、跨相态、
+跨记忆结构与现实功能的动力学能力。
+
+可以将本节最终结论凝结为：
+
+\begin{statementbox}
+持续认知主体的智能，
+不在于使全部认知状态趋于静止，
+也不在于永久维持某一种认知相态，
+而在于能够根据现实条件，
+以有限认知资源形成适当的认知组织，
+维持仍然有效的结构，
+解除已经失效的结构，
+在必要时产生认知相态转换，
+并在扰动之后恢复或者重新建立有效认知与现实行为能力。
+
+这种相态自适应与恢复能力
+由 FWLT、三相记忆与 AgentOS 认知控制面的
+三元耦合动力学共同形成，
+并能够通过现实反馈与自指学习获得生命周期适应性增长。
+\end{statementbox}
+
+由此，可以进一步解释
+固定拓扑持续主体理论中的``持续''究竟意味着什么。
+
+持续不是所有认知变量保持不变；
+
+持续不是主体永远处于稳定基态；
+
+持续也不是主体始终以最大认知活动强度运行。
+
+持续意味着主体能够在现实变化中
+维持必要的因果连续性和功能组织能力，
+并在原有认知秩序失效时，
+通过有限资源形成新的有效认知秩序。
+
+因此：
+
+\begin{statementbox}
+Persistent intelligence is not convergence.
+
+Persistent intelligence is
+adaptive and recoverable cognitive organization
+under bounded resources.
+\end{statementbox}
+
+持续智能不是收敛，
+而是有限资源约束下
+具有自适应能力与恢复能力的持续认知组织。
+
+这一结论并不否定局部认知收敛、
+固定点求解或者稳定生成结构的重要性。
+
+这些机制仍然可以作为持续认知动力学中的
+有效局部功能形式。
+
+但其最终价值不再由收敛性质本身决定，
+而由它们对主体整体现实功能、
+认知组织与长期资源收益的实际贡献决定。
+
+至此，有限资源认知最优化原理
+不仅建立了整个 AgentOS 的主体级优化目标，
+还通过工作记忆相态理论建立了
+连接微观认知演化与宏观运行态控制的重要桥梁。
+
+下一步的理论与工程研究，
+需要进一步将这种具有相态适应和恢复能力的认知动力系统
+与 Body Runtime 的现实感知、
+局部预测控制与行为反馈机制相耦合，
+使认知内部的动态组织能力
+能够真正转化为持续主体在现实环境中的有效行动。
+
+% =====================================================================
+% End of Section
+% 工作记忆相态的自适应与恢复原理
+% =====================================================================
+
+% =====================================================================
+
+
+
 \section{有限资源认知最优化的基本原则}
 
 通过上述理论推进，可以将本章进一步归纳为一些基本原则。
@@ -16365,6 +21377,30 @@ AgentOS 调制的对象不是简单的模型调用次数或统一循环次数，
 
 因此，有限资源认知最优化必须以持续主体的整体耦合动力学为评价对象，
 而不能仅以任一局部模型、记忆系统或者控制器的性能为最终目标。
+
+
+\subsection{第十二原则：认知相态自适应与恢复原则}
+
+持续主体不应以全局认知状态收敛
+或者永久维持某一种工作记忆相态作为普遍运行目标。
+
+主体应当能够根据现实输入、目标需求、
+历史经验及有限认知资源条件，
+形成、维持、转换并恢复具有现实功能价值的认知组织。
+
+FWLT、三相记忆与认知控制面之间的三元耦合，
+共同决定工作记忆相态的自适应与恢复能力。
+
+认知恢复不必返回扰动之前的内部状态，
+而应当重新获得适合当前现实条件的功能可行性。
+
+主体可以通过情景经验、结构生成与自指学习，
+在主要认知资源边界保持不变的条件下，
+改善未来相态转换、扰动吸收和功能恢复能力。
+
+相态适应与恢复应当通过现实功能、
+恢复时间、资源成本及主体连续性进行联合评价，
+而不能仅通过内部状态变化率或者相态标签判断。
 
 % =====================================================================
 \section{从 Loop-Transformer 到连续认知计算器官}
