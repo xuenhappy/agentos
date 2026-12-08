@@ -1,18 +1,12 @@
+\PassOptionsToPackage{fontset=fandol}{ctex}
 \documentclass[lang=cn,11pt,scheme=chinese]{elegantbook}
 \geometry{a4paper,top=24mm,bottom=24mm,inner=23mm,outer=20mm}
-\IfFontExistsTF{HYZhengYuan-45W}{%
-  \setCJKmainfont[
-    BoldFont=HYZhengYuan-55W,
-    ItalicFont=HYZhengYuan-35W,
-    ItalicFeatures={FakeSlant=.15}
-  ]{HYZhengYuan-45W}%
-}{%
-  \setCJKmainfont{Source Han Serif SC}%
-}
-\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmainfont[BoldFont=NotoSerifCJKsc-Bold,ItalicFont=FandolKai-Regular.otf]{Noto Serif CJK SC}
+\setCJKsansfont[BoldFont=NotoSansCJKsc-Bold]{Noto Sans CJK SC}
 \setCJKmonofont{Noto Sans Mono CJK SC}
 \setmainfont{TeX Gyre Pagella}
 \setsansfont{TeX Gyre Heros}
+\setmonofont{Noto Sans Mono CJK SC}
 % ElegantBook determines \citshape while loading the class, before the CJK
 % families above are configured. Keep semantic boxes in the Chinese body face
 % instead of falling back to the Latin italic font (which drops CJK glyphs).
@@ -68,7 +62,6 @@
   borderline west={2.2pt}{0pt}{statementrule},
   arc=1.5mm,
   outer arc=1.5mm,
-  drop fuzzy shadow=black!8,
   left=4mm,
   right=4mm,
   top=2.5mm,
@@ -86,7 +79,7 @@
   \small\color{deepblue}%
   \noindent\makebox[\linewidth][c]{%
     \textcolor{warmgold}{\rule[.5ex]{.15\linewidth}{.45pt}\enspace
-      \adftripleflourishleft\enspace
+      \adftripleflourishleft\enspace\textcolor{deepblue}{\sffamily\bfseries 导读}\enspace
       \rule[.5ex]{.15\linewidth}{.45pt}}}\par\nobreak\smallskip
   \setlength{\leftskip}{1.4em}%
   \setlength{\rightskip}{1.4em}%
@@ -107,8 +100,8 @@
   \adjustbox{max width=.96\linewidth}{\(\displaystyle #1\)}}
 \newenvironment{narration}{\begin{quote}\color{cyanink}\itshape}{\end{quote}}
 \newenvironment{thought}{\par\smallskip\noindent\color{warmgold}\textbf{思想实验}\quad}{\par\smallskip}
-\newenvironment{bookproposition}{\par\smallskip\noindent\textbf{命题}\quad}{\par\smallskip}
-\newenvironment{proofidea}{\par\noindent\textit{论证思路}\quad}{\par\smallskip}
+\newenvironment{bookproposition}{\begin{proposition*}}{\end{proposition*}}
+\newenvironment{proofidea}{\begin{custom}{论证思路}\quad}{\end{custom}}
 \newenvironment{readercheck}{\par\smallskip\noindent\color{cyanink}\textbf{读者检验}\quad}{\par\smallskip}
 \newcommand{\partvoice}[1]{\clearpage\thispagestyle{empty}\vspace*{.28\textheight}\begin{center}\begin{minipage}{.72\textwidth}\Large\color{cyanink}\itshape #1\end{minipage}\end{center}\clearpage}
 \title{智能动力学与 AgentOS}

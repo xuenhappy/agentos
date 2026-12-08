@@ -122,7 +122,7 @@ The `build/` directory, the release PDF in the repository root, and intermediate
 ### Requirements
 
 - GNU Make and XeLaTeX. A full TeX Live installation with Chinese language support and commonly used packages is recommended.
-- Chinese body fonts: the Hanyi Zhengyuan family is used when `HYZhengYuan-45W` is detected; it also requires `HYZhengYuan-55W` and `HYZhengYuan-35W`. Otherwise, the configuration falls back to `Source Han Serif SC`.
+- Chinese body text uses `Noto Serif CJK SC`. Chinese emphasis and traditional type styles use Fandol from TeX Live. On Debian/Ubuntu the Noto CJK families are available in `fonts-noto-cjk`.
 - Chinese sans-serif and monospace fonts: `Noto Sans CJK SC` and `Noto Sans Mono CJK SC`.
 - Latin fonts: `TeX Gyre Pagella` and `TeX Gyre Heros`.
 - `make check` also requires `pdfinfo` from Poppler.
@@ -143,7 +143,7 @@ make pdf
 # Run a single compilation pass
 make quick
 
-# Check the log for LaTeX errors, undefined references, and missing files,
+# Check the log for LaTeX errors, undefined references, missing files or glyphs, and overfull boxes,
 # then print PDF metadata
 make check
 

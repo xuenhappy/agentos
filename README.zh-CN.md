@@ -122,7 +122,7 @@ CSO（认知结构对象）为这套动力学提供结构语言：对象、关�
 ### 环境要求
 
 - GNU Make 与 XeLaTeX；建议使用包含中文支持及常用宏包的完整 TeX Live 环境。
-- 中文正文字体：检测到 `HYZhengYuan-45W` 时使用汉仪正圆字体族（另需 `HYZhengYuan-55W`、`HYZhengYuan-35W`）；否则回退到 `Source Han Serif SC`。
+- 中文正文使用 `Noto Serif CJK SC`（思源宋体的 Noto 版本），强调文字用楷体；楷体与仿宋均由 TeX Live 的 Fandol 提供。Debian/Ubuntu 可通过 `fonts-noto-cjk` 安装所需的 Noto 中文字体。
 - 中文无衬线与等宽字体：`Noto Sans CJK SC`、`Noto Sans Mono CJK SC`。
 - 西文字体：`TeX Gyre Pagella`、`TeX Gyre Heros`。
 - `make check` 另需 Poppler 提供的 `pdfinfo`。
@@ -143,7 +143,7 @@ make pdf
 # 单轮快速编译
 make quick
 
-# 检查日志中的 LaTeX 错误、未定义引用及缺失文件，并输出 PDF 信息
+# 检查日志中的 LaTeX 错误、未定义引用、缺失文件、缺字及水平或垂直溢出，并输出 PDF 信息
 make check
 
 # 将 build/main.pdf 复制为根目录发布版 PDF

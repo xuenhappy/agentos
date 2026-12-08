@@ -523,7 +523,7 @@ StructuralChange
 
 与之相对应，慢速系统向高速系统发送的也不是逐动作命令，而是一个约束包络：
 \[
-\resizebox{.96\linewidth}{!}{$\displaystyle
+\fitdisplay{
 \mathcal E_A(t)
 =
 (
@@ -534,7 +534,7 @@ SafetyBounds,
 ReportingConditions,
 ReviewHorizon
 ).
-$}
+}
 \]
 于是跨尺度协作从：
 \[
@@ -609,7 +609,7 @@ EscalateTo(A).
 
 我们现在可以看到，这个看似关于两个科幻文明的协议，实际上已经预演了后来 AgentOS 的大量设计原则：
 \[
-\resizebox{.96\linewidth}{!}{$\displaystyle
+\fitdisplay{
 SPC,\quad
 Boundary,\quad
 Scheduler,\quad
@@ -617,7 +617,7 @@ BPCC,\quad
 ResidualEscalation,\quad
 PredictiveEnvelope,\quad
 SafetyBoundary.
-$}
+}
 \]
 它们本质上都在解决同一个问题：\textbf{不同速度层之间不可能共享全部状态，因此必须建立选择性、结构化、事件驱动的跨尺度接口。}
 
@@ -811,7 +811,7 @@ FastMachineAutonomyWithinBoundaries.
 
 因此，人类真正需要控制的不是 AI 每一个 token、每一次工具调用或者每个毫秒动作，而是更慢层的结构变量，例如：
 \[
-\resizebox{.96\linewidth}{!}{$\displaystyle
+\fitdisplay{
 GoalSpace,
 \quad
 Authority,
@@ -823,7 +823,7 @@ SafetyBoundary,
 SelfModificationEnvelope,
 \quad
 ReviewProtocol.
-$}
+}
 \]
 这些变量应当变化得比 AI 内部普通决策慢得多，但其约束效力必须贯穿所有高速行为。
 

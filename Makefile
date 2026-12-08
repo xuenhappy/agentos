@@ -28,7 +28,7 @@ release: $(PDF)
 	cp $(PDF) $(RELEASE_PDF)
 
 check: $(PDF)
-	@! grep -E "^!|undefined references|File .* not found" $(BUILD_DIR)/$(MAIN).log
+	@! grep -E '^!|undefined references|File .* not found|Overfull \\[hv]box|Missing character:' $(BUILD_DIR)/$(MAIN).log
 	@pdfinfo $(PDF) | grep -E "Pages|Page size|File size"
 
 $(BUILD_DIR):
