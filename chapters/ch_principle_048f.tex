@@ -12558,51 +12558,1586 @@ C_{\mathrm{modulation}}.
 
 
 % =====================================================================
-\section{FWLT 与 AgentOS 的统一动力学表达}
 
-至此，可以将本章全部内容重新放入固定拓扑 AgentOS 的统一状态空间。
+\section{固定拓扑持续主体的三元耦合动力学原理}
+\label{sec:agentos-triadic-coupled-dynamics}
+\label{eq:fwlt-unified-agentos-dynamics}
 
-设持续主体状态为
+此前关于有限资源认知最优化的讨论，已经从认知计算层面重新定义了 FWLT 的基本性质。
+
+FWLT 中的循环计算并不是为了使认知状态收敛到某个预先给定的终端解，也不是为了产生一条具有固定起止边界的输出序列，而是有限认知工作空间在时间上的持续状态演化。语言 token、动作指令、工具调用以及其他模态表达，只是这一持续演化过程在必要时刻向相应功能空间产生的输出事件。
+
+进一步地，任务的时域截取原理说明，任务本身并不构成持续认知动力学的基本存在单位，而是在给定初始主体状态、输入过程、时间窗口、资源边界与目标条件下，对持续认知与行为轨迹进行的局部功能评价。
+
+然而，仅仅建立 FWLT 的持续认知动力学，仍然不足以形成一个完整的持续主体。
+
+FWLT 可以提供有限工作空间中的认知状态变换能力，却不能仅凭这一能力自动获得跨时间的经验连续性、长期生成结构、主体身份、资源治理、自适应调制以及生命周期发展方向。
+
+这些能力分别由此前建立的三相记忆理论与 AgentOS 认知控制理论提供。
+
+因此，从固定拓扑 AgentOS 的整体动力学角度出发，需要进一步将三相记忆、FWLT 与认知控制面理解为同一个持续主体的三个相互耦合的动力学侧面，而不是三个可以彼此独立定义其全部行为的功能模块。
+
+FWLT 提供认知结构的基础演化规律；三相记忆提供认知结构在不同时间尺度上的承载、保存、迁移与生成机制；认知控制面则提供对认知演化方向、局部计算强度、结构激活、资源分配、行为提交以及长期可塑性的动态调制与治理。
+
+三者通过现实反馈形成持续闭环，并共同构成 AgentOS 的整体认知动力学。
+
+本节将这一统一关系称为：
+
+\begin{statementbox}
+固定拓扑持续主体的三元耦合动力学原理。
+
+Triadic Coupled Dynamics of Persistent Agency.
+\end{statementbox}
+
+其基本思想是：
+
+\begin{statementbox}
+固定拓扑 AgentOS 的整体认知动力学，由有限工作界面内的认知状态演化、三相记忆的跨时间结构迁移，以及认知控制面的自适应调制共同构成。
+
+三者不是独立运行之后再进行结果拼接的计算模块，而是通过状态依赖、结构共享、资源约束与现实反馈相互塑造的多时间尺度耦合动力学结构。
+
+其整体目标不是使主体状态收敛到某个最终认知状态，而是在有限认知资源与现实约束下维持持续功能有效性，并通过生命周期学习不断改善未来认知动力学的组织方式。
+\end{statementbox}
+
+这一原理使本书此前关于有限认知界面、三相记忆、多频闭环、自我连续性、认知调制、自指学习调度与有限资源认知最优化的理论，能够被放入同一个统一动力系统之中。
+
+
+% =====================================================================
+\subsection{从功能架构到动力学整体}
+
+在传统认知系统工程中，模型、记忆与控制器经常被描述为三个具有明确接口的功能模块：
 
 \begin{equation}
-\mathcal X(t)
+\text{Model}
++
+\text{Memory}
++
+\text{Controller}.
+\end{equation}
+
+这种划分对于软件工程实现具有重要价值。
+
+它能够建立清晰的模块边界、职责分工、数据接口与运行时管理机制。
+
+但是，从持续主体理论来看，这种功能划分并不足以完整描述智能系统的基本性质。
+
+原因在于，一个持续主体的当前认知状态不仅取决于基础模型的计算能力，也取决于其历史经历、当前内部状态、长期结构、目标方向、资源状况以及自身的调制方式。
+
+设一个基础认知模型具有固定参数 $\vartheta$。
+
+如果主体具有不同的情景记忆 $E$、结构记忆 $\Theta$ 与认知调制策略 $\Phi$，那么即使面对相同的当前输入，也可能形成完全不同的后续认知轨迹：
+
+\begin{equation}
+\begin{aligned}
+\Gamma_1
+&=
+\operatorname{Flow}
+\left(
+F_{\vartheta},
+H_0^{(1)},
+E^{(1)},
+\Theta^{(1)},
+\Phi^{(1)}
+\right),
+\\
+\Gamma_2
+&=
+\operatorname{Flow}
+\left(
+F_{\vartheta},
+H_0^{(2)},
+E^{(2)},
+\Theta^{(2)},
+\Phi^{(2)}
+\right).
+\end{aligned}
+\end{equation}
+
+一般而言，
+
+\begin{equation}
+\Gamma_1\neq\Gamma_2.
+\end{equation}
+
+更进一步，认知轨迹本身又会改变未来的记忆结构与认知调制策略。
+
+因此，记忆不仅是当前计算的输入来源，控制器也不仅是模型外部的计算调用者。
+
+二者共同参与当前认知动力学的形成，并受到当前认知结果的反向影响。
+
+从这一角度出发，应当区分：
+
+\begin{equation}
+\begin{aligned}
+\text{Functional Architecture}
+&:\quad
+\text{Organization of Functional Roles},
+\\
+\text{Coupled Dynamics}
+&:\quad
+\text{Organization of State Evolution}.
+\end{aligned}
+\end{equation}
+
+功能架构描述系统由哪些功能角色构成、各角色之间具有怎样的接口关系。
+
+耦合动力学则描述这些功能角色如何在持续运行过程中相互影响，并共同形成主体状态的时间演化。
+
+固定拓扑 AgentOS 的功能架构可以相对稳定，但其内部状态、结构关系、调制方式与资源流动可以持续变化。
+
+因此，本节的研究对象不是对已有功能模块进行新的分类，而是建立这些功能模块所共同形成的整体动力学。
+
+
+% =====================================================================
+\subsection{三元动力学的基本角色与理论层次}
+
+定义 AgentOS 内部的三类动力学作用为
+
+\begin{equation}
+\mathscr D_{\mathrm{FWLT}},
+\qquad
+\mathscr D_{\mathrm{Mem}},
+\qquad
+\mathscr D_{\mathrm{Ctrl}}.
+\end{equation}
+
+其中
+
+\begin{align}
+\mathscr D_{\mathrm{FWLT}}
+&:\quad
+\text{有限认知空间内的状态演化动力学},
+\\
+\mathscr D_{\mathrm{Mem}}
+&:\quad
+\text{认知结构的跨时间承载与迁移动力学},
+\\
+\mathscr D_{\mathrm{Ctrl}}
+&:\quad
+\text{认知演化的调制与治理动力学}.
+\end{align}
+
+三类动力学分别回答三个基本问题：
+
+\begin{equation}
+\begin{aligned}
+\mathscr D_{\mathrm{FWLT}}
+&:\quad
+\text{How does cognition evolve?}
+\\
+\mathscr D_{\mathrm{Mem}}
+&:\quad
+\text{How does history shape cognition?}
+\\
+\mathscr D_{\mathrm{Ctrl}}
+&:\quad
+\text{How should cognition be regulated?}
+\end{aligned}
+\end{equation}
+
+即：
+
+认知如何演化；
+
+历史如何参与认知演化；
+
+认知演化如何被主体自身组织与调制。
+
+这三类作用具有不同的理论层次。
+
+FWLT 首先是一类状态变换机制及其计算实现。
+
+三相记忆首先是一类状态承载、结构组织与跨时间演化机制。
+
+认知控制面首先是一类反馈控制、资源治理与可塑性调节机制。
+
+因此，不能简单地把三者理解为三个具有完全独立状态的并列计算器官。
+
+特别地，FWLT 的活动状态 $H$ 本身属于工作记忆 $h$ 的计算实现层。
+
+三相记忆中的工作记忆并不是位于 FWLT 外部的另外一个完全独立的记忆容器。
+
+同样，认知控制面的部分长期策略、技能和经验结构也可能由结构记忆 $\Theta$ 承载，而不必在控制面中进行重复保存。
+
+因此，本节所使用的``三元''首先是对动力学作用的分解，而不是对物理存储空间或者软件进程的强制划分。
+
+\begin{statementbox}
+The triadic decomposition is a decomposition of
+dynamical roles, not necessarily a decomposition
+of disjoint physical components.
+\end{statementbox}
+
+三元分解是动力学职责的分解，而不必然是彼此不重叠的物理组件分解。
+
+这一点对于避免将 FWLT 错误理解为第四相记忆，以及避免将 AgentOS 控制面错误理解为主体之外的独立控制者，具有重要意义。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.19\linewidth}
+    p{.24\linewidth}
+    X
+}
+\hline
+\textbf{动力学角色}
+&
+\textbf{主要状态或算子}
+&
+\textbf{在持续主体中的职责}
+\\
+\hline
+
+FWLT 认知演化
+&
+$H,F_{\vartheta}$
+&
+在有限工作界面中进行认知结构传播、重组、预测、
+分化、关系绑定与候选输出形成。
+\\[5pt]
+
+三相记忆
+&
+$h,E,\Theta$
+&
+承载当前认知、组织历史经历、形成长期生成结构，
+并通过召回、迁移、抽象和技能化改变未来认知条件。
+\\[5pt]
+
+认知控制面
+&
+$a,G,\Phi,\Psi,\Omega$
+&
+形成认知调制、目标约束、资源分配、主体治理、
+输出提交条件以及学习可塑性调节。
+\\[5pt]
+
+整体主体动力学
+&
+$\mathcal X_A,\mathscr D_A$
+&
+通过上述三类动力学之间的耦合，
+在现实约束下维持主体连续性、功能有效性与适应性增长。
+\\
+\hline
+\end{tabularx}
+\caption{固定拓扑持续主体中的三元动力学职责。
+表中各状态集合用于说明主要功能归属，
+并不要求其物理实现或者状态载体完全互斥。}
+\label{tab:agentos-triadic-dynamical-roles}
+\end{table}
+
+
+% =====================================================================
+\subsection{统一结构：认知演化、三相记忆与控制面}
+
+三元耦合动力学的整体关系如图
+\ref{fig:agentos-triadic-unified-architecture}
+所示。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    ctrl/.style={
+        draw=blue!65!black,
+        fill=blue!7,
+        rounded corners=3pt,
+        align=center,
+        minimum height=.9cm
+    },
+    mem/.style={
+        draw=teal!70!black,
+        fill=teal!8,
+        rounded corners=3pt,
+        align=center,
+        minimum height=1.15cm
+    },
+    cog/.style={
+        draw=purple!70!black,
+        fill=purple!9,
+        rounded corners=3pt,
+        align=center
+    },
+    ext/.style={
+        draw=orange!80!black,
+        fill=orange!9,
+        rounded corners=3pt,
+        align=center,
+        minimum height=.9cm
+    }
+]
+
+% ---------------------------------------------------------
+% AgentOS 控制面
+% ---------------------------------------------------------
+
+\node[ctrl,minimum width=10.8cm,minimum height=1.85cm]
+    (C) at (0,8.0)
+    {%
+        \textbf{认知控制与调制动力学}
+        $\mathscr D_{\mathrm{Ctrl}}$\\[5pt]
+        SPC / AHC / TCE / CCM / Scheduler / Boundary\\[3pt]
+        目标治理 $G$，自我 $\Psi$，发展方向 $\Omega$，
+        调制策略 $\Phi$
+    };
+
+% ---------------------------------------------------------
+% 工作记忆及 FWLT 实现
+% ---------------------------------------------------------
+
+\node[cog,minimum width=10.8cm,minimum height=2.6cm]
+    (W) at (0,4.8) {};
+
+\node[font=\bfseries]
+    at (0,5.75)
+    {工作记忆 $h$：当前有限认知界面};
+
+\node[cog,fill=purple!13,
+    minimum width=2.7cm,minimum height=.7cm]
+    (I) at (-3.45,4.9)
+    {输入区 $I$};
+
+\node[cog,fill=purple!13,
+    minimum width=2.7cm,minimum height=.7cm]
+    (D) at (0,4.9)
+    {草稿区 $D_F$};
+
+\node[cog,fill=purple!13,
+    minimum width=2.7cm,minimum height=.7cm]
+    (O) at (3.45,4.9)
+    {输出区 $O$};
+
+\draw[<->,thick,purple!70!black] (I)--(D);
+\draw[<->,thick,purple!70!black] (D)--(O);
+
+\node[cog,fill=white,
+    minimum width=9.65cm,minimum height=.65cm]
+    (F) at (0,3.95)
+    {FWLT：共享认知变换、局部更新与持续状态演化};
+
+\draw[<->,purple!70!black,thick]
+    (D.south)--(F.north);
+
+% ---------------------------------------------------------
+% 情景记忆与结构记忆
+% ---------------------------------------------------------
+
+\node[mem,minimum width=4.75cm]
+    (E) at (-2.95,1.7)
+    {\textbf{情景记忆 $E$}\\[3pt]
+    事件、经历、现实证据与时间关系};
+
+\node[mem,minimum width=4.75cm]
+    (Theta) at (2.95,1.7)
+    {\textbf{结构记忆 $\Theta$}\\[3pt]
+    生成结构、知识、策略与技能};
+
+\draw[<->,very thick,teal!70!black]
+    (E)--(Theta);
+
+\draw[<->,very thick,teal!70!black]
+    (E.north)--(E.north|-W.south);
+
+\draw[<->,very thick,teal!70!black]
+    (Theta.north)--(Theta.north|-W.south);
+
+\node[fill=white,inner sep=2pt,
+    font=\scriptsize,text=teal!70!black]
+    at (-2.95,2.85)
+    {事件沉积与情景召回};
+
+\node[fill=white,inner sep=2pt,
+    font=\scriptsize,text=teal!70!black]
+    at (2.95,2.85)
+    {结构生成与内化};
+
+\node[
+    draw=teal!65!black,
+    rounded corners=5pt,
+    dashed,
+    fit=(W)(E)(Theta),
+    inner sep=8pt
+] (M) {};
+
+\node[teal!70!black,font=\bfseries]
+    at (0,.65)
+    {三相记忆动力学 $\mathscr D_{\mathrm{Mem}}$};
+
+% ---------------------------------------------------------
+% 控制与状态反馈
+% ---------------------------------------------------------
+
+\draw[->,very thick,blue!70!black]
+    ([xshift=-2.8cm]C.south)
+    --
+    ([xshift=-2.8cm]W.north);
+
+\draw[->,very thick,blue!70!black]
+    ([xshift=2.8cm]W.north)
+    --
+    ([xshift=2.8cm]C.south);
+
+\node[font=\scriptsize,text=blue!70!black]
+    at (-1.65,6.6)
+    {动力学调制};
+
+\node[font=\scriptsize,text=blue!70!black]
+    at (1.65,6.6)
+    {认知状态反馈};
+
+\draw[->,dashed,blue!70!black,thick]
+    (C.west)--++(-.8,0)
+    |- (E.west);
+
+\draw[->,dashed,teal!70!black,thick]
+    (Theta.east)--++(.8,0)
+    |- (C.east);
+
+\node[rotate=90,text=blue!70!black,font=\scriptsize]
+    at (-6.45,4.7)
+    {学习与记忆治理};
+
+\node[rotate=90,text=teal!70!black,font=\scriptsize]
+    at (6.45,4.7)
+    {经验、技能与策略反馈};
+
+% ---------------------------------------------------------
+% 外部身体和现实
+% ---------------------------------------------------------
+
+\node[ext,minimum width=10.8cm]
+    (B) at (0,-1.35)
+    {Body Runtime / Tool / World：
+    现实感知、行为执行与环境反馈};
+
+\draw[->,very thick,orange!80!black]
+    (B.west)--++(-1.6,0)
+    |- (I.west);
+
+\draw[->,very thick,orange!80!black]
+    (O.east)--++(3.6,0)
+    |- (B.east);
+
+\node[rotate=90,text=orange!80!black,font=\scriptsize]
+    at (-7.25,1.3)
+    {现实输入};
+
+\node[rotate=90,text=orange!80!black,font=\scriptsize]
+    at (7.25,1.3)
+    {必要输出事件};
+
+\end{tikzpicture}
+}
+\caption{固定拓扑 AgentOS 的三元耦合动力学结构。
+FWLT 承担工作记忆中的快速认知状态演化；
+三相记忆使认知结构能够跨时间保存、迁移和生成；
+认知控制面通过反馈、资源与目标治理调制二者的动力学。
+Body Runtime 与现实环境构成主体认知动力学的外部耦合条件。
+图中的划分表示功能关系，不要求全部状态具有独立物理载体。}
+\label{fig:agentos-triadic-unified-architecture}
+\end{figure}
+
+这一结构进一步说明，AgentOS 并不是通过一个外部流程控制器，将三个完全独立的计算过程简单串联起来。
+
+认知活动、记忆活动与认知控制活动可以同时存在，并通过不同频率的闭环相互影响。
+
+当前认知改变记忆，记忆改变未来认知的初始条件与有效演化路径。
+
+当前认知改变控制面的状态估计，控制面改变认知的局部演化速度与方向。
+
+记忆改变控制策略，控制策略决定哪些经历应当获得保存、抽象与结构修改资格。
+
+因此，三种动力学之间形成了一个具有闭环因果关系的整体。
+
+
+% =====================================================================
+\subsection{FWLT：认知状态的基础演化动力学}
+
+沿用本章此前建立的 FWLT 定义，其有限认知工作空间状态为
+
+\begin{equation}
+H(t)
 =
 \left(
-h,E,\Theta,\Psi,\Omega,
-a,G,\Phi,\mathbf r
+I(t),D_F(t),O(t)
 \right).
 \end{equation}
 
-基础认知计算空间为
+其中输入区承载当前获得准入资格的有限认知结构，草稿区承载正在演化的内部关系结构，输出区承载不同模态的候选表达与局部输出状态。
+
+对于离散计算实现，FWLT 的一次状态演化可以写为
 
 \begin{equation}
-H(t)=(I(t),D_F(t),O(t)).
+H_{k+1}
+=
+F_{\vartheta}^{\mathrm{loop}}
+\left(
+H_k,I_k,u_k
+\right).
 \end{equation}
 
-认知调制策略产生
+对于具有适当连续时间实现条件的 FWLT，可以进一步表示为
+
+\begin{equation}
+\frac{\mathrm dH}{\mathrm ds}
+=
+f_{\vartheta}
+\left(
+H,I,u,\xi
+\right),
+\end{equation}
+
+其中 $s$ 表示认知演化时间，$\xi$ 表示认知过程中允许存在的输入扰动与内部探索变化。
+
+由认知时钟速率
+
+\begin{equation}
+\nu(t)
+=
+\frac{\mathrm ds}{\mathrm dt}
+\end{equation}
+
+可以得到相对于现实物理时间的认知动力学：
+
+\begin{equation}
+\dot H(t)
+=
+\nu(t)
+f_{\vartheta}
+\left(
+H(t),I(t),u(t),\xi(t)
+\right).
+\end{equation}
+
+更加一般地，如果认知工作空间具有多个局部区域，可以写为
+
+\begin{equation}
+\dot H_i(t)
+=
+\nu_i(t)g_i(t)
+f_{\vartheta,i}
+\left(
+H(t),I(t),u(t),\xi_i(t)
+\right).
+\end{equation}
+
+其中 $\nu_i$ 与 $g_i$ 分别描述局部演化速率与激活门控。
+
+这里不要求每一个区域以相同频率更新，也不要求每一次更新都产生外部输出。
+
+FWLT 所提供的基本能力，是在有限认知空间内形成有效状态变换，而不是将任意给定输入映射到唯一终端状态。
+
+从这一角度来看，基础模型参数 $\vartheta$ 所承载的是一类可复用的认知演化能力。
+
+不同的输入过程、记忆条件和调制信号，可以使同一基础演化算子形成不同的实际认知轨迹。
+
+因此，可以区分基础认知动力学与有效认知动力学：
+
+\begin{equation}
+\begin{aligned}
+f_{\vartheta}
+&:\quad
+\text{Base Cognitive Dynamics},
+\\
+f_{\mathrm{eff}}
+&:\quad
+\text{Effective Cognitive Dynamics}.
+\end{aligned}
+\end{equation}
+
+基础认知动力学描述认知器官具有怎样的状态变换能力。
+
+有效认知动力学则描述这些能力在具体主体状态、记忆结构、目标条件与资源调制下实际怎样被组织。
+
+可以形式化为
+
+\begin{equation}
+\boxed{
+f_{\mathrm{eff}}(H,t)
+=
+\mathcal M_{u(t)}
+\left[
+f_{\vartheta}
+\left(
+H,
+\mathcal A_M(t),
+I_{\mathrm{env}}(t)
+\right)
+\right],
+}
+\label{eq:agentos-effective-cognitive-dynamics}
+\end{equation}
+
+其中 $\mathcal A_M(t)$ 表示经过有限认知界面准入与记忆访问机制形成的当前有效记忆结构。
+
+$I_{\mathrm{env}}(t)$ 表示来自现实环境的有效输入切面。
+
+$\mathcal M_{u(t)}$ 表示认知控制面作用于基础动力学的调制算子。
+
+这一表达式特别重要。
+
+它说明主体的实际认知行为不应仅仅由基础模型参数决定，而应当由基础模型、当前记忆条件与认知控制状态共同决定。
+
+因此，即使
+
+\begin{equation}
+\dot\vartheta=0,
+\end{equation}
+
+只要记忆结构与控制方式发生变化，仍然可能存在
+
+\begin{equation}
+\partial_t f_{\mathrm{eff}}\neq0.
+\end{equation}
+
+固定基础模型并不意味着固定主体的有效认知动力学。
+
+这正是 AgentOS 在不依赖基础模型持续扩张的情况下实现个体适应性学习的一个重要理论基础。
+
+
+% =====================================================================
+\subsection{三相记忆：认知动力学的历史结构与时间延拓}
+
+如果 FWLT 只保留有限工作空间中的活动状态，那么它可以形成局部持续认知，却仍然受到瞬时信息容量与历史保留能力的限制。
+
+持续主体不仅需要在当前时间发生认知演化，还需要使过去的认知与行为结果参与未来认知。
+
+这正是此前三相记忆理论所解决的问题。
+
+设三相记忆状态为
+
+\begin{equation}
+M(t)
+=
+\left(
+h(t),E(t),\Theta(t)
+\right).
+\end{equation}
+
+其中：
+
+$h$ 表示当前活动认知结构；
+
+$E$ 表示经过选择与组织的情景经历；
+
+$\Theta$ 表示具有长期复用价值的生成结构、语义关系、知识、技能及策略。
+
+三个相位之间通过认知结构的保存、召回、迁移、抽象与生成形成双向关系：
+
+\begin{equation}
+h
+\rightleftarrows
+E
+\rightleftarrows
+\Theta.
+\end{equation}
+
+同时，结构记忆还可以直接生成当前工作记忆结构：
+
+\begin{equation}
+\Theta
+\longrightarrow
+h.
+\end{equation}
+
+某些已经形成可靠功能的认知结构，也可能在适当治理条件下由当前认知直接进入长期结构。
+
+因此，三相记忆不是要求所有认知结构都遵循同一条严格串行迁移路径，而是具有不同时间尺度、不同迁移条件和不同保留机制的记忆状态空间。
+
+对于情景记忆，可以采用连续组织与离散事件写入相结合的形式：
+
+\begin{equation}
+\begin{aligned}
+\dot E
+&=
+F_E^{\mathrm{flow}}(E,h,u),
+\\
+E(t_j^+)
+&=
+\mathcal J_E
+\left(
+E(t_j^-),
+e_j,
+u_j^M
+\right).
+\end{aligned}
+\end{equation}
+
+其中 $e_j$ 表示获得记忆准入资格的认知或现实经历事件，$u_j^M$ 表示相应记忆治理信号。
+
+对于结构记忆，则可以采用
+
+\begin{equation}
+\begin{aligned}
+\dot\Theta
+&=
+F_{\Theta}^{\mathrm{flow}}
+(\Theta,E,h,u),
+\\
+\Theta(t_\ell^+)
+&=
+\mathcal J_{\Theta}
+\left(
+\Theta(t_\ell^-),
+\Delta C_\ell,
+u_\ell^L
+\right).
+\end{aligned}
+\end{equation}
+
+其中 $\Delta C_\ell$ 表示通过结构学习形成的候选修改，$u_\ell^L$ 表示自指学习调度与可塑性治理所允许的学习控制。
+
+这里使用连续形式只是对相应动力学的一般描述。
+
+对于以数据库、超图、事件索引、技能文件或结构化语义对象实现的记忆系统，其实际更新通常具有离散性质，并不要求记忆状态具有全局可微坐标。
+
+三相记忆的理论价值在于，它使过去发生的认知过程能够通过有限、经过选择的结构形式进入未来。
+
+因此，可以把历史对当前认知的作用表示为
+
+\begin{equation}
+\mathcal A_M(t)
+=
+\operatorname{Access}
+\left(
+h(t),E(t),\Theta(t);
+G(t),u(t),\mathbf r(t)
+\right).
+\end{equation}
+
+这一访问过程不意味着将全部历史记忆加载到 FWLT。
+
+相反，只有满足当前相关性、权限、复杂度与资源条件的有限结构才能获得认知准入资格。
+
+于是，
+
+\begin{equation}
+\operatorname{Load}
+\left(
+I_{\mathrm{env}}(t),
+\mathcal A_M(t),
+H(t)
+\right)
+\leq I_{\max}.
+\end{equation}
+
+由此可见，三相记忆不是为了消除认知界面的有限性，而是为了使有限认知界面能够通过时间上的结构迁移获得更加广泛的有效认知能力。
+
+\begin{statementbox}
+Memory does not remove the finite cognitive interface;
+
+memory extends cognition through time.
+\end{statementbox}
+
+记忆并不消除有限认知界面，而是使认知能力能够沿时间得到延拓。
+
+
+% =====================================================================
+\subsection{三相记忆与 FWLT 的状态实现关系}
+
+在统一动力学中，必须避免对工作记忆 $h$ 与 FWLT 活动状态 $H$ 进行重复定义。
+
+完整工作记忆可以包括认知对象引用、语义身份绑定、目标结构、局部关系图、运行态信息以及 FWLT 内部的活动认知状态。
+
+因此，可以将其表示为
+
+\begin{equation}
+h
+=
+\left(
+h_{\mathrm{sem}},
+h_{\mathrm{bind}},
+h_{\mathrm{ref}},
+h_{\mathrm{run}},
+H
+\right).
+\label{eq:agentos-workspace-realization}
+\end{equation}
+
+这里的分解是一种可能的实现结构，而不是要求所有工作记忆系统采用完全相同的数据组织方式。
+
+其中：
+
+\begin{align}
+h_{\mathrm{sem}}
+&:\quad
+\text{当前显式认知与语义结构},
+\\
+h_{\mathrm{bind}}
+&:\quad
+\text{认知对象之间的跨表示绑定},
+\\
+h_{\mathrm{ref}}
+&:\quad
+\text{外部结构与记忆对象引用},
+\\
+h_{\mathrm{run}}
+&:\quad
+\text{必要运行时状态},
+\\
+H
+&:\quad
+\text{FWLT 内部活动计算状态}.
+\end{align}
+
+因此，FWLT 的活动状态可以被理解为工作记忆的一部分计算实现。
+
+对于采用异构黑板的系统，$H$ 与显式认知结构之间可以通过投影与绑定机制形成联系：
+
+\begin{equation}
+\widehat h_{\mathrm{sem}}
+=
+\mathcal P_F(H),
+\end{equation}
+
+以及
+
+\begin{equation}
+H'
+=
+\mathcal J_F
+\left(
+H,
+\mathcal R_F
+(h_{\mathrm{sem}},h_{\mathrm{bind}},h_{\mathrm{ref}})
+\right).
+\end{equation}
+
+但二者不要求构成严格可逆表示。
+
+隐空间中可以存在尚不能被显式语义表达的活动关系，显式工作记忆中也可以存在没有全部加载进 FWLT 的结构对象。
+
+因此，更合理的系统要求是功能一致性，而不是全部表示之间的逐元素一致性。
+
+记这一一致性约束为
+
+\begin{equation}
+\mathcal C_{hH}
+\left(
+h_{\mathrm{sem}},
+h_{\mathrm{bind}},
+h_{\mathrm{ref}},
+H
+\right)
+\leq\epsilon_{hH}.
+\end{equation}
+
+其中 $\mathcal C_{hH}$ 衡量当前任务所需要的跨表示功能失配程度。
+
+这一量需要根据具体实现定义。
+
+它可以包括对象身份不一致、引用失效、关系冲突以及候选表达与当前认知结构之间的不一致。
+
+这一理论与此前异构三相记忆中的局部拓扑结构、全局分布式关系结构及认知对象身份绑定原则直接一致。
+
+因此：
+
+\begin{statementbox}
+FWLT is not the fourth phase of memory.
+
+FWLT is a candidate computational realization
+of active cognition within working memory.
+\end{statementbox}
+
+FWLT 不是第四相记忆，而是工作记忆内部活动认知的一种候选计算实现。
+
+三相记忆描述认知结构如何在不同时间尺度上存在与迁移，FWLT 描述当前活动认知结构如何发生计算演化。
+
+二者不是相互替代的理论，而是在状态承载与状态变换两个层次上相互补充。
+
+
+% =====================================================================
+\subsection{认知控制面：主体对自身动力学的调制}
+
+如果只有 FWLT 与三相记忆，那么系统已经可以形成具有历史依赖的持续认知过程。
+
+但是，这一过程仍然需要面对一个更加基本的问题：
+
+在有限认知资源条件下，主体应当让哪些认知结构获得计算机会，又应该怎样控制其演化方向、演化速率与输出条件？
+
+这正是 AgentOS 认知控制面所承担的职责。
+
+设认知控制面的主要运行状态为
+
+\begin{equation}
+Z_C(t)
+=
+\left(
+a(t),
+G(t),
+\Psi(t),
+\Omega(t),
+\Phi(t),
+z_{\mathrm{gov}}(t)
+\right),
+\end{equation}
+
+其中 $a$ 表示 AHC 的内稳态与情感调制状态，$G$ 表示当前目标结构，$\Psi$ 表示自我及身份连续性结构，$\Omega$ 表示生命周期发展方向，$\Phi$ 表示可学习的调制策略，$z_{\mathrm{gov}}$ 表示必要的资源与治理运行状态。
+
+这里的控制状态可以包含对三相记忆中相关结构的引用，而不要求将这些结构重复物化为独立状态。
+
+SPC 首先形成对当前主体的有限自状态摘要：
+
+\begin{equation}
+s_{\mathrm{SPC}}(t)
+=
+\mathcal P_{\mathrm{SPC}}
+\left(
+h,E,\Theta,Z_C,\mathbf r,
+x_{\mathrm{obs}}
+\right).
+\end{equation}
+
+AHC 根据主体当前状态、现实反馈、资源压力及内部目标形成连续调制状态：
+
+\begin{equation}
+\dot a
+=
+F_{\mathrm{AHC}}
+\left(
+a,
+s_{\mathrm{SPC}},
+\mathbf r,
+G,
+\mathcal F_{\mathrm{env}}
+\right).
+\end{equation}
+
+TCE 则进一步产生候选认知调制信号：
+
+\begin{equation}
+\widetilde u(t)
+=
+\pi_{\Phi}
+\left(
+s_{\mathrm{SPC}},
+a,
+G,
+\Psi,
+\Omega,
+\mathcal A_M
+\right).
+\end{equation}
+
+经过复杂度治理、资源调度、权限与安全边界检查之后，形成实际允许作用于认知动力学的调制：
 
 \begin{equation}
 u(t)
 =
-\mathcal U_{\Phi}
+\mathcal G_{\mathrm{ctrl}}
 \left(
-\mathcal X(t),
-\mathcal S_F(H(t))
+\widetilde u(t);
+\mathbf r(t),
+\mathcal C_{\mathrm{adm}}(t)
 \right).
 \end{equation}
 
-在事件之间，FWLT 进行持续认知演化：
+其中 $\mathcal G_{\mathrm{ctrl}}$ 表示由 CCM、Scheduler、Boundary 与其他必要治理机制共同构成的合法调制映射。
+
+对于 FWLT，实际调制信号可以包含
 
 \begin{equation}
-\dot H
+u
 =
-\mathcal M_u
-\left[
-F_{\vartheta}(H,I,G)
-\right].
+\left(
+u_I,
+u_A,
+u_{\nu},
+u_{\kappa},
+u_{\Sigma},
+u_G,
+u_O,
+u_M,
+u_L
+\right).
 \end{equation}
 
-当必要输出事件发生时，
+其作用分别涉及输入准入、认知区域激活、局部演化速率、结构传播、探索强度、目标方向、输出事件、记忆访问以及学习可塑性。
+
+因此，认知控制面的作用并不是在模型外部决定下一次应该调用哪个函数。
+
+它所承担的是对整个认知动力学的组织与治理。
+
+从更一般的控制理论角度，可以表示为
+
+\begin{equation}
+\boxed{
+\dot H
+=
+\mathcal M_{u}
+\left[
+f_{\vartheta}
+\left(
+H,\mathcal A_M,I_{\mathrm{env}}
+\right)
+\right].
+}
+\end{equation}
+
+其中，$u$ 不仅可以改变内部状态变换的输入条件，还可以改变有效状态变换机制。
+
+例如，通过局部计算门控改变参与演化的认知区域，通过认知时钟改变单位现实时间内的演化量，通过资源调度改变认知过程能够获得的计算机会，通过学习调制改变未来的有效动力学。
+
+与此同时，控制面自身也具有状态演化：
+
+\begin{equation}
+\dot Z_C
+=
+F_C
+\left(
+Z_C,
+h,
+\mathcal A_M,
+\mathcal F_{\mathrm{env}},
+\mathbf r
+\right).
+\end{equation}
+
+因此，控制面不是一个脱离持续主体之外、具有无限认知能力的独立控制者。
+
+它本身就是持续主体动力系统的一部分，并受到与其他认知过程相同的有限性约束。
+
+\begin{statementbox}
+The controller is not outside the subject;
+
+the controller is part of the subject dynamics.
+\end{statementbox}
+
+认知控制器并不位于主体之外，而是主体自身动力学的一部分。
+
+这也是自指学习调度理论在控制层面的直接延伸。
+
+
+% =====================================================================
+\subsection{三元动力学之间的六向耦合关系}
+
+上述三类动力学并不是简单的串行计算结构。
+
+如果只从一次认知事件的处理流程观察，可以将某些操作组织为输入、召回、认知计算、输出与记忆写入的顺序。
+
+但是，这种局部流程并不是整个主体动力学的全局因果结构。
+
+从持续运行角度来看，FWLT、记忆系统与认知控制面之间至少存在六种基本耦合方向。
+
+
+\paragraph{第一，认知控制面对 FWLT 的作用。}
+
+\begin{equation}
+\mathscr D_{\mathrm{Ctrl}}
+\longrightarrow
+\mathscr D_{\mathrm{FWLT}}.
+\end{equation}
+
+控制面改变认知结构的激活范围、演化频率、信息传播、探索强度与资源分配，使有限认知计算围绕当前合法目标进行组织。
+
+
+\paragraph{第二，FWLT 对认知控制面的作用。}
+
+\begin{equation}
+\mathscr D_{\mathrm{FWLT}}
+\longrightarrow
+\mathscr D_{\mathrm{Ctrl}}.
+\end{equation}
+
+当前认知过程产生预测残差、结构冲突、局部就绪状态、资源消耗与认知不确定性等反馈信号。
+
+这些信号参与 SPC 的状态压缩、AHC 的动态调节与 TCE 的认知模式选择。
+
+
+\paragraph{第三，记忆对 FWLT 的作用。}
+
+\begin{equation}
+\mathscr D_{\mathrm{Mem}}
+\longrightarrow
+\mathscr D_{\mathrm{FWLT}}.
+\end{equation}
+
+情景记忆提供过去的经历与现实证据，结构记忆提供能够低成本生成当前认知结构的长期规律、关系与技能。
+
+由此改变认知状态的局部初始条件、有效输入以及认知演化路径。
+
+
+\paragraph{第四，FWLT 对记忆的作用。}
+
+\begin{equation}
+\mathscr D_{\mathrm{FWLT}}
+\longrightarrow
+\mathscr D_{\mathrm{Mem}}.
+\end{equation}
+
+持续认知与现实行为形成新的经历轨迹。
+
+其中具有适当保留价值的部分可以进入情景记忆，并在必要的验证与学习治理之后形成新的结构记忆。
+
+
+\paragraph{第五，认知控制面对记忆的作用。}
+
+\begin{equation}
+\mathscr D_{\mathrm{Ctrl}}
+\longrightarrow
+\mathscr D_{\mathrm{Mem}}.
+\end{equation}
+
+控制面决定当前哪些记忆结构能够获得召回机会，哪些经历应当保存，哪些关系可以发生结构修改，以及哪些长期结构应当保持相对稳定。
+
+这一作用通过记忆治理、复杂度治理与自指学习调度实现。
+
+
+\paragraph{第六，记忆对认知控制面的作用。}
+
+\begin{equation}
+\mathscr D_{\mathrm{Mem}}
+\longrightarrow
+\mathscr D_{\mathrm{Ctrl}}.
+\end{equation}
+
+主体过去的经历与结构学习结果，可以改变未来的调制策略、认知模式选择、目标优先级估计与资源需求预测。
+
+因此，控制器本身也能够通过主体历史获得适应性。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    unit/.style={
+        draw,
+        rounded corners=5pt,
+        align=center,
+        minimum width=4.3cm,
+        minimum height=1.5cm
+    },
+    link/.style={
+        ->,
+        thick,
+        shorten >=2pt,
+        shorten <=2pt
+    },
+    note/.style={
+        font=\scriptsize,
+        align=center,
+        fill=white,
+        inner sep=2pt
+    }
+]
+
+\node[unit,draw=blue!70!black,fill=blue!8]
+    (C) at (0,6.4)
+    {\textbf{认知控制面}\\
+    $\mathscr D_{\mathrm{Ctrl}}$\\
+    调制、资源与可塑性治理};
+
+\node[unit,draw=purple!70!black,fill=purple!8]
+    (F) at (-4.5,0)
+    {\textbf{FWLT / 工作记忆}\\
+    $\mathscr D_{\mathrm{FWLT}}$\\
+    当前认知演化};
+
+\node[unit,draw=teal!70!black,fill=teal!8]
+    (M) at (4.5,0)
+    {\textbf{情景与结构记忆}\\
+    $\mathscr D_{\mathrm{Mem}}$\\
+    历史结构演化};
+
+% 控制面 <-> FWLT
+
+\draw[link,blue!70!black]
+    (C.south west)
+    to[out=230,in=105]
+    node[note,pos=.47,left=3pt]
+    {演化速率\\激活与资源}
+    ([xshift=-.65cm]F.north);
+
+\draw[link,purple!70!black]
+    ([xshift=.7cm]F.north)
+    to[out=70,in=255]
+    node[note,pos=.48,right=2pt]
+    {认知残差\\状态反馈}
+    ([xshift=-.55cm]C.south);
+
+% 控制面 <-> 记忆
+
+\draw[link,blue!70!black]
+    (C.south east)
+    to[out=310,in=75]
+    node[note,pos=.47,right=3pt]
+    {召回治理\\学习与保留}
+    ([xshift=.65cm]M.north);
+
+\draw[link,teal!70!black]
+    ([xshift=-.7cm]M.north)
+    to[out=110,in=285]
+    node[note,pos=.48,left=2pt]
+    {经验反馈\\策略与先验}
+    ([xshift=.55cm]C.south);
+
+% FWLT <-> 记忆
+
+\draw[link,purple!70!black]
+    ([yshift=.3cm]F.east)
+    --
+    node[note,above]
+    {经历组织与结构沉积}
+    ([yshift=.3cm]M.west);
+
+\draw[link,teal!70!black]
+    ([yshift=-.3cm]M.west)
+    --
+    node[note,below]
+    {召回、生成与技能复用}
+    ([yshift=-.3cm]F.east);
+
+% 中心
+
+\node[
+    circle,
+    draw=gray!65,
+    dashed,
+    fill=gray!6,
+    minimum size=2.25cm,
+    align=center,
+    font=\small\bfseries
+]
+    at (0,3.05)
+    {统一主体\\动力学};
+
+\node[align=center,gray!80]
+    at (0,-1.65)
+    {相互耦合、相互约束、相互塑造};
+
+\end{tikzpicture}
+}
+\caption{AgentOS 三元耦合动力学的六向作用关系。
+FWLT、记忆与控制面形成双向反馈，而不是单向串行调用。
+每一种耦合均可以通过连续状态、离散事件、
+有限语义摘要或结构引用实现。}
+\label{fig:agentos-six-directional-couplings}
+\end{figure}
+
+六向耦合意味着，主体的当前认知行为是整体动力学的涌现结果，而不能简单归因于基础模型、记忆内容或者控制策略中的任意单一因素。
+
+但是，这里的涌现并不意味着系统行为原则上不可分析。
+
+相反，明确不同耦合方向及其功能接口，能够为后续控制归因、异常诊断与结构学习提供更加清晰的因果分解基础。
+
+
+% =====================================================================
+\subsection{统一状态空间与兼容性约束}
+
+为了建立三元动力学的统一数学表达，首先需要定义完整主体状态。
+
+沿用本书此前固定拓扑 AgentOS 的基本状态符号，令
+
+\begin{equation}
+\mathcal X_A(t)
+=
+\left(
+h(t),
+E(t),
+\Theta(t),
+Z_C(t),
+\mathbf r(t)
+\right).
+\label{eq:agentos-triadic-state}
+\end{equation}
+
+其中工作记忆 $h$ 已经包含 FWLT 的活动计算状态 $H$ 或对该状态的有效运行时引用。
+
+因此，不需要将 $H$ 与 $h$ 无条件视为两个独立的物理状态集合。
+
+为了便于分析，可以采用三个主要状态坐标：
+
+\begin{equation}
+\begin{aligned}
+X_W
+&=
+(h_{\mathrm{aux}},H),
+\\
+X_M
+&=
+(E,\Theta),
+\\
+X_C
+&=
+Z_C,
+\end{aligned}
+\end{equation}
+
+其中 $h_{\mathrm{aux}}$ 表示除 FWLT 活动状态之外的其他必要工作记忆结构。
+
+于是
+
+\begin{equation}
+\mathcal X_A
+=
+(X_W,X_M,X_C,\mathbf r).
+\end{equation}
+
+但其可行状态空间并不一定等于各局部状态空间的无约束笛卡尔积。
+
+更加严格地，可以定义
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathfrak X_A
+=
+\big\{
+&(X_W,X_M,X_C,\mathbf r)
+\\
+&\in
+\mathfrak X_W
+\times
+\mathfrak X_M
+\times
+\mathfrak X_C
+\times
+\mathfrak R:
+\\
+&
+\mathcal C_{\mathrm{bind}}=0,
+\\
+&
+\mathcal C_{\mathrm{resource}}\leq0,
+\\
+&
+\mathcal C_{\mathrm{gov}}\leq0
+\big\}.
+\end{aligned}
+}
+\label{eq:agentos-compatible-state-space}
+\end{equation}
+
+其中 $\mathcal C_{\mathrm{bind}}$ 表示共享对象、结构引用及跨表示绑定所需要满足的一致性条件。
+
+$\mathcal C_{\mathrm{resource}}$ 表示有限认知界面、资源可达性及实际预算约束。
+
+$\mathcal C_{\mathrm{gov}}$ 表示主体权限、身份连续性、目标治理与其他必要运行边界。
+
+这里的等式约束与不等式约束是对具体状态条件的抽象表示，并不意味着全部认知治理条件都必须具有连续实数函数形式。
+
+对于包含离散事件、语义对象、图结构以及运行模式的系统，可以用逻辑谓词、集合成员关系或类型约束建立等价的可行域表达。
+
+因此，三元动力学的统一首先要求不同状态结构具有一致的对象身份、资源核算与因果接口，而不是将所有数据无条件嵌入同一个稠密张量空间。
+
+这与此前 AgentOS 的异构黑板与 CSO 表示原则直接一致。
+
+
+% =====================================================================
+\subsection{统一的连续--离散混合动力学}
+
+在具备适当局部连续坐标的条件下，可以将三元耦合动力学写为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\dot X_W
+&=
+F_W
+\left(
+X_W,X_M,X_C,x_{\mathrm{obs}},\mathbf r
+\right),
+\\
+\dot X_M
+&=
+F_M
+\left(
+X_M,X_W,X_C,\mathcal F_{\mathrm{env}}
+\right),
+\\
+\dot X_C
+&=
+F_C
+\left(
+X_C,X_W,X_M,\mathcal F_{\mathrm{env}},\mathbf r
+\right).
+\end{aligned}
+}
+\label{eq:agentos-triadic-flow}
+\end{equation}
+
+这里的交叉依赖并不意味着各子系统能够无条件读取其他子系统的全部状态。
+
+各项依赖仍然受到有限认知界面、状态摘要、记忆准入、引用访问和权限治理的约束。
+
+例如，
+
+\begin{equation}
+F_W(X_W,X_M,X_C)
+\end{equation}
+
+在实际实现中应当被理解为
+
+\begin{equation}
+F_W
+\left(
+X_W,
+\mathcal A_{M\rightarrow W}(X_M),
+\mathcal A_{C\rightarrow W}(X_C)
+\right),
+\end{equation}
+
+其中 $\mathcal A_{M\rightarrow W}$ 与
+$\mathcal A_{C\rightarrow W}$ 分别表示具有有限容量与权限边界的跨系统访问映射。
+
+同理，记忆和控制面对其他子系统状态的访问也必须经过相应接口。
+
+这一限制非常重要。
+
+如果直接假定每一个子动力系统均能够无损访问全部其他状态，那么三元耦合动力学将隐含一个无限认知界面，从而与本书此前的有限性原理发生冲突。
+
+因此，统一动力学并不意味着全局无约束状态共享。
+
+它意味着各子动力系统通过受限接口形成持续的因果耦合。
+
+对于离散事件，设事件类型集合为
+
+\begin{equation}
+\mathcal E_A
+=
+\left\{
+\begin{array}{l}
+\text{Input},\ \text{Emit},\ \text{MemoryWrite},\\
+\text{Recall},\ \text{GoalUpdate},\ \text{Learn},\\
+\text{Suspend},\ \text{Resume},\ldots
+\end{array}
+\right\}.
+\end{equation}
+
+当事件 $e_j$ 在时刻 $t_j$ 发生时，
+
+\begin{equation}
+\mathcal X_A(t_j^+)
+=
+\mathcal J_{e_j}
+\left(
+\mathcal X_A(t_j^-),e_j
+\right).
+\end{equation}
+
+可以进一步引入离散运行模式 $q_A$，从而定义完整的混合系统状态
+
+\begin{equation}
+Z_A
+=
+(\mathcal X_A,q_A).
+\end{equation}
+
+其一般混合动力学形式为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\dot{\mathcal X}_A
+&=
+\mathfrak F_A
+\left(
+\mathcal X_A,q_A,x_{\mathrm{obs}},w
+\right),
+\\
+Z_A(t_j^+)
+&=
+\mathcal J_{e_j}
+\left(
+Z_A(t_j^-),e_j
+\right),
+\\
+e_j
+&\in
+\mathcal E_{\mathrm{adm}}
+\left(
+Z_A(t_j^-)
+\right).
+\end{aligned}
+}
+\label{eq:agentos-triadic-hybrid-dynamics}
+\end{equation}
+
+在事件之间，能够采用连续动力学描述的状态持续演化。
+
+对于不能自然表示为连续变量的结构记忆、符号对象与权限状态，则可以主要通过离散事件进行更新。
+
+FWLT 的数字计算实现也可以通过离散状态变换实现上述动力学作用，而无需预先证明存在严格连续极限。
+
+因此，本节统一动力学所要求的是持续状态、时间因果关系、受控变换与事件耦合的一致性，而不是所有子系统都必须采用相同的数值积分方法。
+
+由此，可以形式化地表示三元耦合整体为
+
+\begin{equation}
+\boxed{
+\mathscr D_A
+=
+\mathscr D_{\mathrm{FWLT}}
+\bowtie_{\mathcal A,\mathcal J,\mathcal R}
+\mathscr D_{\mathrm{Mem}}
+\bowtie_{\mathcal A,\mathcal J,\mathcal R}
+\mathscr D_{\mathrm{Ctrl}}.
+}
+\label{eq:agentos-triadic-coupling}
+\end{equation}
+
+其中 $\bowtie$ 表示在有限访问接口 $\mathcal A$、事件更新机制 $\mathcal J$ 与资源治理条件 $\mathcal R$ 下形成的动力学耦合。
+
+这里的 $\bowtie$ 是本节引入的结构性记号，并不预设其满足普通代数乘法的交换律或者结合律。
+
+它所强调的是，AgentOS 的整体动力学并不是三个相互独立的动力学算子的简单加和。
+
+
+% =====================================================================
+\subsection{主体与现实环境之间的开放动力学}
+
+三元耦合结构描述的是 AgentOS 内部的认知动力学。
+
+然而，持续主体不能脱离身体与现实环境独立定义其完整行为。
+
+设身体状态为 $x_B$，外部环境状态为 $x_W$，则主体--环境联合状态为
+
+\begin{equation}
+Z_{\mathrm{joint}}
+=
+(\mathcal X_A,q_A,x_B,x_W).
+\end{equation}
+
+身体动力学可以写为
+
+\begin{equation}
+\dot x_B
+=
+F_B
+\left(
+x_B,x_W,A_B,w_B
+\right),
+\end{equation}
+
+环境动力学可以写为
+
+\begin{equation}
+\dot x_W
+=
+F_{\mathrm{env}}
+\left(
+x_W,x_B,A_B,w_W
+\right).
+\end{equation}
+
+AgentOS 通过有限感知接口获得观测：
+
+\begin{equation}
+x_{\mathrm{obs}}
+=
+\mathcal O_B(x_B,x_W,\zeta).
+\end{equation}
+
+其中 $\zeta$ 表示观测噪声、不完整性以及其他感知限制。
+
+FWLT 内部形成候选表达之后，只有在输出提交条件成立时，才产生实际输出事件：
 
 \begin{equation}
 Y_j
@@ -12610,131 +14145,2127 @@ Y_j
 \mathcal K_{m_j}
 \left(
 \mathcal P_{m_j}(H(t_j^-)),
-\mathcal X(t_j)
+Z_A(t_j^-)
 \right).
 \end{equation}
 
-其中 $\mathcal K_{m_j}$ 为模态相关的提交治理算子。
+其中 $m_j$ 表示输出模态，$\mathcal P_{m_j}$ 表示候选输出解码，$\mathcal K_{m_j}$ 表示相应模态的提交治理机制。
 
-对于具有现实行为效果的输出，外部环境继续演化：
-
-\begin{equation}
-\dot x
-=
-F_{\mathrm{env}}(x,A,w).
-\end{equation}
-
-现实反馈与认知过程经过事件组织进入情景记忆：
+对于具有身体行为意义的输出事件，Body Runtime 进一步将其转换为局部行为目标：
 
 \begin{equation}
-\dot E
+g_B(t_j^+)
 =
-F_E(E,h,\mathcal E_{\mathrm{cog}}).
+\mathcal J_B(g_B(t_j^-),Y_j).
 \end{equation}
 
-自指学习调度形成学习信用：
+身体局部控制器可以在更高频率下持续实现这一目标：
 
 \begin{equation}
-\mathbf c^L
+A_B(t)
 =
-\mathcal S_L
-\left(
-\mathcal X,E,\mathbf s^L,B_L
-\right).
+\pi_B(x_B(t),x_{\mathrm{obs}}^B(t),g_B(t)).
 \end{equation}
 
-并在可塑性治理允许的条件下修改慢结构：
+因此，FWLT 不需要为身体的每一个高速执行周期生成新的高级认知输出。
+
+高级认知可以提供结构化意图、目标变化与异常处理，Body Runtime 则通过自身局部动力学维持预测、控制与安全闭环。
+
+这与后续第三编的 Agent Kernel、Body Runtime、SGC、FCS 与 BPCC 等理论形成直接对应。
+
+在本章中，只需要明确：
+
+\begin{statementbox}
+The internal cognitive dynamics of AgentOS
+is an open subsystem of the subject--world dynamics.
+\end{statementbox}
+
+AgentOS 的内部认知动力学是主体--现实联合动力系统中的开放子系统。
+
+主体可以在内部持续认知，但其功能正确性最终仍然需要由现实约束与现实反馈进行评价。
+
+因此，三元动力学不能仅仅围绕内部一致性进行封闭优化。
+
+内部认知结构的稳定、记忆结构的完整以及控制策略的自洽，都不能替代现实结果对其有效性的检验。
+
+
+% =====================================================================
+\subsection{三元耦合中的多时间尺度与多频嵌套闭环}
+
+本书此前已经指出，持续智能不是单一频率的认知过程，而是不同特征时间尺度上的多个反馈闭环相互嵌套形成的动力学整体。
+
+在三元耦合框架中，这一理论获得了更加具体的计算实现解释。
+
+FWLT 的活动状态通常承担较快速的认知变化。
+
+情景记忆承担事件组织、经历保留与跨时间关联。
+
+结构记忆承担相对稳定的生成结构与技能形成。
+
+认知控制面则跨越多个频段：快速调制可以改变当前认知活动，长期调制策略可以通过经验逐渐形成，而自我与生命周期方向则提供更加缓慢的主体约束。
+
+设相应结构的特征演化时间为
+
+\begin{equation}
+\tau_H,\quad
+\tau_E,\quad
+\tau_{\Theta},\quad
+\tau_a,\quad
+\tau_{\Phi},\quad
+\tau_{\Psi},\quad
+\tau_{\Omega}.
+\end{equation}
+
+在典型条件下，可以存在
+
+\begin{equation}
+\tau_H
+\ll
+\tau_E
+\ll
+\tau_{\Theta}
+\ll
+\tau_{\Psi}
+\ll
+\tau_{\Omega}.
+\end{equation}
+
+但这一关系应当被理解为特征时间尺度上的典型层次，而不是不可改变的固定调度周期。
+
+尤其是 AHC、TCE 与资源控制面本身，可以同时具有快速响应变量与慢速适应变量，因此不能将整个控制面简单归入某一个唯一频段。
+
+在适当归一化的连续状态坐标下，多尺度动力学可以表示为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\tau_H\dot H
+&=
+f_H(H,E,\Theta,u),
+\\
+\tau_E\dot E
+&=
+f_E(E,H,\mathcal F_{\mathrm{env}},u),
+\\
+\tau_{\Theta}\dot\Theta
+&=
+f_{\Theta}(\Theta,E,\mathbf c^L),
+\\
+\tau_a\dot a
+&=
+f_a(a,s_{\mathrm{SPC}},\mathbf r),
+\\
+\tau_{\Phi}\dot\Phi
+&=
+f_{\Phi}(\Phi,E,\mathbf c^L),
+\\
+\tau_{\Psi}\dot\Psi
+&=
+f_{\Psi}(\Psi,E,\Theta,\mathbf c^L),
+\\
+\tau_{\Omega}\dot\Omega
+&=
+f_{\Omega}(\Omega,\Psi,\Theta,\mathbf c^L).
+\end{aligned}
+}
+\label{eq:agentos-multiscale-triadic-dynamics}
+\end{equation}
+
+对于实际采用离散结构更新的记忆与学习过程，上述方程应被理解为平均化或者有效动力学近似，并需要与离散事件更新算子联合使用。
+
+该形式的价值，在于揭示不同时间尺度之间的相互作用。
+
+在较短时间尺度上，$\Theta$、$\Psi$ 与 $\Omega$ 可以近似为相对稳定的慢变量，从而为快速认知提供生成条件、身份边界与目标方向。
+
+在较长时间尺度上，快速认知过程所产生的持续残差、现实反馈和结构性经验，又能够通过学习治理改变这些慢变量。
+
+因此，形成如下双向作用：
 
 \begin{equation}
 \begin{aligned}
-\dot\Theta
-&=
-F_{\Theta}(E,\Theta,\mathbf c^L),
+\text{Slow Structures}
+&\longrightarrow
+\text{Constraints on Fast Dynamics},
 \\
-\dot\Phi
-&=
-F_{\Phi}(E,\Phi,\mathbf c^L),
-\\
-\dot\Psi
-&=
-F_{\Psi}(E,\Theta,\Psi,\mathbf c^L),
-\\
-\dot\Omega
-&=
-F_{\Omega}(E,\Theta,\Psi,\Omega).
+\text{Fast Residuals}
+&\longrightarrow
+\text{Adaptation of Slow Structures}.
 \end{aligned}
 \end{equation}
 
-基础认知模型参数也可以在适当条件下成为可塑结构：
+慢变量塑造快速认知能够发生的有效演化范围，快速认知产生的持续证据则为慢变量的学习提供材料。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+% ---------------------------------------------------------
+% 多尺度轨迹
+% ---------------------------------------------------------
+
+\foreach \y in {7.2,5.7,4.2,2.7,1.2}{
+    \draw[gray!25] (3.4,\y)--(13.7,\y);
+}
+
+\node[anchor=east,align=right]
+    at (3.15,7.2)
+    {FWLT 活动状态\\$H$};
+
+\node[anchor=east,align=right]
+    at (3.15,5.7)
+    {运行态调制\\$a,u$};
+
+\node[anchor=east,align=right]
+    at (3.15,4.2)
+    {情景记忆\\$E$};
+
+\node[anchor=east,align=right]
+    at (3.15,2.7)
+    {结构与策略\\$\Theta,\Phi$};
+
+\node[anchor=east,align=right]
+    at (3.15,1.2)
+    {身份与发展方向\\$\Psi,\Omega$};
+
+% 慢变量形成的有效演化包络
+
+\fill[purple!7]
+    plot[
+        smooth,
+        samples=100,
+        domain=3.4:13.7
+    ] (\x,{7.2+.48+.16*sin(55*\x)})
+    --
+    plot[
+        smooth,
+        samples=100,
+        domain=13.7:3.4
+    ] (\x,{7.2-.48+.16*sin(55*\x)})
+    -- cycle;
+
+\draw[purple!70!black,thick,smooth,
+    samples=220,domain=3.4:13.7]
+    plot (\x,{
+        7.2
+        +.16*sin(55*\x)
+        +.20*sin(430*\x)
+        +.08*sin(860*\x)
+    });
+
+\draw[blue!70!black,very thick,smooth,
+    samples=150,domain=3.4:13.7]
+    plot (\x,{
+        5.7
+        +.26*sin(165*\x)
+        +.08*sin(390*\x)
+    });
+
+% 情景记忆的事件化组织
+
+\draw[teal!70!black,very thick]
+    (3.4,4.02)
+    --(4.3,4.02)
+    --(4.3,4.22)
+    --(5.3,4.22)
+    --(5.3,4.08)
+    --(6.7,4.08)
+    --(6.7,4.42)
+    --(8.0,4.42)
+    --(8.0,4.29)
+    --(9.0,4.29)
+    --(9.0,4.48)
+    --(11.3,4.48)
+    --(11.3,4.19)
+    --(13.7,4.19);
+
+\draw[teal!65!black,very thick,smooth,
+    samples=100,domain=3.4:13.7]
+    plot (\x,{2.7+.36*sin(49*\x)});
+
+\draw[orange!80!black,very thick,smooth,
+    samples=100,domain=3.4:13.7]
+    plot (\x,{1.2+.42*sin(17*\x)});
+
+% 高频残差上升为慢速学习
+
+\foreach \x/\y in {5.3/4.22,9.0/4.29,11.3/4.48}{
+    \draw[->,dashed,teal!70!black,thick]
+        (\x,6.8)--(\x,{\y+.1});
+}
+
+\draw[->,dashed,orange!80!black,thick]
+    (9.0,4.0)--(9.0,2.35);
+
+\node[font=\scriptsize,fill=white,inner sep=2pt,
+    text=orange!80!black]
+    at (9.0,3.35)
+    {结构学习};
+
+% 外侧慢变量调制方向
+
+\draw[->,very thick,blue!70!black]
+    (14.2,1.1)--(14.2,7.5);
+
+\node[rotate=90,text=blue!70!black,
+    font=\scriptsize]
+    at (14.55,4.3)
+    {慢结构对快速认知的约束与调制};
+
+% 时间轴
+
+\draw[->,thick]
+    (3.4,.25)--(14.0,.25)
+    node[right] {$t$};
+
+\end{tikzpicture}
+}
+\caption{AgentOS 三元耦合动力学的多时间尺度示意。
+快速认知状态在相对缓慢变化的生成结构、
+主体边界与认知调制条件下演化；
+认知经历及现实残差通过记忆与自指学习逐渐影响慢结构。
+曲线仅用于表示相对时间尺度与耦合方向，
+并非实际测得的认知频谱，也不意味着不同状态的幅值具有统一物理单位。}
+\label{fig:agentos-triadic-multiscale-dynamics}
+\end{figure}
+
+本图还说明，较低频率的结构变化通常具有更长时间范围的影响，而较高频率的认知变化主要围绕当前现实状态展开。
+
+这里的``影响范围''不应简单等同于不同状态变量在任意坐标系下的数值幅值。
+
+不同状态的量纲、表示空间和功能意义可能完全不同。
+
+在没有统一归一化方式的条件下，不能直接比较一个身份变量的数值变化与一个隐空间向量的数值变化。
+
+此前关于多频智能频谱的讨论，真正需要保留的是不同频段的功能作用范围、持续时间与耦合方向之间的关系。
+
+因此，多频嵌套闭环应被理解为一种多尺度因果组织原则，而不仅仅是对认知状态进行形式上的频谱分解。
+
+
+% =====================================================================
+\subsection{快慢动力学之间的有效演化场}
+
+从理论分析角度，可以将主体状态进一步划分为快速状态 $X_f$ 与相对缓慢状态 $X_s$：
 
 \begin{equation}
-\dot\vartheta
-=
-F_{\vartheta}^{L}(E,\vartheta,\mathbf c^L).
+X_f=(H,h_{\mathrm{aux}},a_f,\ldots),
 \end{equation}
 
-但对于第一代验证系统，可以首先取
+\begin{equation}
+X_s=(\Theta,\Phi,\Psi,\Omega,\ldots).
+\end{equation}
+
+情景记忆 $E$ 可以处于二者之间的中间时间尺度，也可以根据其内部结构分别具有快速写入状态与缓慢组织状态。
+
+在一个局部时间窗口内，如果快慢尺度存在充分分离，可以采用近似形式
+
+\begin{equation}
+\begin{aligned}
+\dot X_f
+&=
+F_f(X_f;X_s,E,u,x_{\mathrm{obs}}),
+\\
+\dot X_s
+&=
+\epsilon
+F_s(X_s,X_f,E,\mathbf c^L),
+\end{aligned}
+\end{equation}
+
+其中
+
+\begin{equation}
+0<\epsilon\ll1.
+\end{equation}
+
+在快速认知时间尺度上，可以近似认为 $X_s$ 保持不变。
+
+于是，慢变量为快速认知定义一个局部有效演化场：
+
+\begin{equation}
+\mathcal V_{X_s}
+:
+X_f
+\longmapsto
+F_f(X_f;X_s,E,u,x_{\mathrm{obs}}).
+\end{equation}
+
+随着长期经验的形成，慢变量发生变化：
+
+\begin{equation}
+X_s
+\longrightarrow
+X_s'.
+\end{equation}
+
+快速认知所处的有效演化场也随之改变：
+
+\begin{equation}
+\mathcal V_{X_s}
+\longrightarrow
+\mathcal V_{X_s'}.
+\end{equation}
+
+这提供了一种解释个体学习的重要方式。
+
+学习并不一定要求基础认知模型发生参数修改。
+
+只要结构记忆、调制策略与其他慢变量能够改变当前有效认知动力学，主体就可以在固定基础模型条件下获得新的认知组织方式。
+
+需要注意，经典快慢系统分析中的奇异摄动、慢流形以及平均化理论，通常需要满足额外的正则性、稳定性与尺度分离条件。
+
+真实 AgentOS 中可能存在异常事件引起的突然结构切换，以及显著跨尺度耦合。
+
+因此，不能仅凭上述形式就断言整个主体具有严格存在的全局慢流形。
+
+本节使用快慢动力学表达的目的，是提供一个可进一步检验的理论分析框架。
+
+
+% =====================================================================
+\subsection{学习作为整体动力学的塑造过程}
+
+在上述统一结构中，学习不再仅仅意味着改变某个基础神经网络的参数。
+
+任何能够持续改变未来有效认知动力学的、经过治理的结构修改，都可以成为持续主体学习过程的一部分。
+
+从功能机制出发，至少可以区分以下几类学习。
+
+
+\paragraph{第一，基础认知动力学学习。}
+
+\begin{equation}
+\vartheta
+\longrightarrow
+\vartheta+\Delta\vartheta.
+\end{equation}
+
+这一过程改变基础认知变换算子本身。
+
+它主要研究模型在不同输入、任务窗口、资源条件与调制信号下形成有效认知轨迹的能力。
+
+在第一代 AgentOS 中，这类学习可以主要由离线模型训练承担，而不必开放全部基础参数的在线修改权限。
+
+
+\paragraph{第二，情景经验学习。}
+
+\begin{equation}
+E
+\longrightarrow
+E+\Delta E.
+\end{equation}
+
+这一过程改变主体未来能够调用的历史证据、事件关系与情境经验。
+
+这里的加法只表示广义状态更新，对于非向量空间的记忆对象，应当采用相应的事件更新或结构修改算子。
+
+
+\paragraph{第三，结构生成学习。}
+
+\begin{equation}
+\Theta
+\longrightarrow
+\Theta+\Delta\Theta.
+\end{equation}
+
+这一过程改变主体生成未来认知结构的能力，使原先需要高成本显式认知的过程能够通过结构生成、规律抽象或者技能形成降低实时计算需求。
+
+
+\paragraph{第四，认知调制学习。}
+
+\begin{equation}
+\Phi
+\longrightarrow
+\Phi+\Delta\Phi.
+\end{equation}
+
+这一过程改变主体未来如何组织有限认知资源，包括信息选择、计算优先级、探索程度、记忆召回、输出时机与认知委派策略。
+
+
+\paragraph{第五，主体慢结构的受治理演化。}
+
+\begin{equation}
+(\Psi,\Omega)
+\longrightarrow
+(\Psi',\Omega').
+\end{equation}
+
+这一过程可能改变长期主体约束、身份结构与发展方向。
+
+但它不应被理解为系统能够为了提高短期任务评分而无条件修改自身身份或生命周期方向。
+
+相应结构必须受到更严格的可塑性权限、主体连续性与长期目标治理。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.19\linewidth}
+    p{.15\linewidth}
+    X
+}
+\hline
+\textbf{学习类型}
+&
+\textbf{主要对象}
+&
+\textbf{对未来动力学的作用}
+\\
+\hline
+
+基础模型学习
+&
+$\vartheta$
+&
+改变基础认知状态变换算子及其可调制能力。
+\\[5pt]
+
+情景经验学习
+&
+$E$
+&
+改变未来认知可调用的历史证据与情境条件。
+\\[5pt]
+
+结构生成学习
+&
+$\Theta$
+&
+改变未来认知结构的生成方式、技能与资源需求。
+\\[5pt]
+
+认知调制学习
+&
+$\Phi$
+&
+改变未来认知资源的组织方式、演化方向与输出节律。
+\\[5pt]
+
+主体慢结构演化
+&
+$\Psi,\Omega$
+&
+在严格治理下改变长期主体约束与生命周期方向。
+\\
+\hline
+\end{tabularx}
+\caption{学习对三元耦合动力学的不同塑造方式。
+这些学习形式可以具有不同的实现机制、
+权限条件与时间尺度，不应全部归约为基础模型参数训练。}
+\label{tab:agentos-learning-dynamics-shaping}
+\end{table}
+
+由此，可以建立关于学习的统一理解：
+
+\begin{statementbox}
+Learning is a governed modification of the structures
+that shape future cognitive dynamics.
+\end{statementbox}
+
+学习是对决定未来认知动力学的结构进行受治理的修改。
+
+这一理解使模型训练、情景记忆更新、结构学习、技能形成与调制策略学习能够进入同一个理论框架。
+
+它们之间的区别，不在于是否都采用梯度下降，而在于分别改变了持续主体动力学中的什么结构，以及这些改变如何影响未来认知过程。
+
+
+% =====================================================================
+\subsection{自指学习调度作为整体动力学的慢尺度反馈}
+
+前一章建立的自指学习调度原理，在三元耦合框架中具有更加明确的系统地位。
+
+持续主体的认知行为受到 FWLT、记忆与控制面共同影响。
+
+因此，当现实结果出现误差、资源浪费或者目标失败时，系统不能无条件将所有误差归因于基础模型参数。
+
+例如，一次不正确的现实行为，可能来自以下不同结构原因：
+
+输入选择遗漏了关键现实信息；
+
+情景记忆召回了不适用的历史经验；
+
+结构记忆形成了错误的生成先验；
+
+FWLT 没有完成必要的关系整合；
+
+Scheduler 没有在关键时间分配足够计算资源；
+
+输出事件发生得过早或者过晚；
+
+Body Runtime 没有正确实现高级认知所给出的行为目标。
+
+这些原因虽然可能产生相近的外部失败结果，但其学习修改对象完全不同。
+
+因此，需要沿用前章定义的多尺度可塑性超图
+
+\begin{equation}
+\mathcal H_L.
+\end{equation}
+
+设系统允许发生修改的结构节点集合为
+
+\begin{equation}
+\mathcal X_L
+=
+\{\xi_1,\xi_2,\ldots,\xi_N\}.
+\end{equation}
+
+这些结构节点可以分布在 FWLT、记忆系统与认知控制面中。
+
+现实交互形成学习信号：
+
+\begin{equation}
+\mathbf s_t^L
+=
+\left(
+\varepsilon_{\mathrm{pred}},
+\varepsilon_{\mathrm{goal}},
+\varepsilon_{\mathrm{emit}},
+\varepsilon_{\mathrm{time}},
+\varepsilon_{\mathrm{resource}},
+\varepsilon_{\mathrm{constraint}},
+R_{\mathrm{env}}
+\right).
+\end{equation}
+
+学习信用分配机制将这些信号路由到相应结构：
+
+\begin{equation}
+\mathbf c_i^L
+=
+g_i
+\mathcal Q_i
+\left(
+\mathbf s_t^L,
+\mathcal X_A,
+\mathcal H_L
+\right).
+\end{equation}
+
+其中 $g_i\in[0,1]$ 表示对应可塑节点获得学习修改资格的程度。
+
+学习控制器进一步生成结构修改控制：
+
+\begin{equation}
+u_i^L
+=
+C_{\Phi_C}
+\left(
+\xi_i,
+\mathbf c_i^L,
+\mathcal X_A
+\right).
+\end{equation}
+
+最终由相应结构更新算子执行学习：
+
+\begin{equation}
+\xi_i(t^+)
+=
+\mathcal J_i^L
+\left(
+\xi_i(t^-),u_i^L
+\right).
+\end{equation}
+
+这一学习过程的最终作用，是改变未来三元耦合动力学。
+
+例如，结构记忆修改可以使未来 FWLT 更快形成有效认知状态；调制策略修改可以使未来资源分配更加有效；记忆治理修改可以减少不适当经验对当前认知的干扰。
+
+因此，自指学习调度可以被理解为三元耦合动力学在慢时间尺度上的结构控制闭环。
+
+它不仅学习当前任务所需要的内容，也学习整个认知系统未来应该怎样组织自身状态演化。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    block/.style={
+        draw,
+        rounded corners=3pt,
+        align=center,
+        minimum height=.95cm
+    }
+]
+
+% 上层：当前主体动力学
+
+\node[block,draw=blue!65!black,fill=blue!8,
+    minimum width=4cm]
+    (C) at (0,7.3)
+    {认知控制面\\$Z_C,u$};
+
+\node[block,draw=purple!65!black,fill=purple!8,
+    minimum width=4cm]
+    (F) at (-3,5.2)
+    {FWLT\\持续认知演化};
+
+\node[block,draw=teal!65!black,fill=teal!8,
+    minimum width=4cm]
+    (M) at (3,5.2)
+    {三相记忆\\$h,E,\Theta$};
+
+\draw[<->,thick] (C.south west)--(F.north);
+\draw[<->,thick] (C.south east)--(M.north);
+\draw[<->,thick] (F)--(M);
+
+\node[
+    draw=gray!60,
+    dashed,
+    rounded corners=5pt,
+    fit=(C)(F)(M),
+    inner sep=7pt
+] (A) {};
+
+\node[font=\bfseries,above=5pt of A]
+    {当前主体动力学};
+
+% 现实反馈层
+
+\node[block,draw=orange!80!black,fill=orange!9,
+    minimum width=10.5cm]
+    (W) at (0,3.05)
+    {Body / World：行为实现、现实反馈与资源消耗};
+
+\draw[->,very thick,orange!80!black]
+    (F.south)--(F.south|-W.north);
+
+\draw[->,very thick,orange!80!black]
+    (M.south|-W.north)--(M.south);
+
+% 多尺度评价
+
+\node[block,draw=gray!65,fill=gray!8,
+    minimum width=10.5cm]
+    (Q) at (0,1.35)
+    {多尺度任务轨迹评价\\
+    $\{J_{\tau_1},J_{\tau_2},\ldots,J_{\tau_n}\}$};
+
+\draw[->,thick] (W)--(Q);
+
+% 自指学习调度
+
+\node[block,draw=blue!65!black,fill=blue!8,
+    minimum width=10.5cm]
+    (L) at (0,-.45)
+    {自指学习调度\\
+    可塑性超图 $\mathcal H_L$、信用路由、学习权限与结构修改};
+
+\draw[->,thick] (Q)--(L);
+
+% 慢尺度结构修改对象
+
+\node[block,draw=purple!65!black,fill=purple!7,
+    minimum width=2.75cm]
+    (P) at (-4,-2.35)
+    {基础动力学\\$\vartheta$};
+
+\node[block,draw=teal!65!black,fill=teal!7,
+    minimum width=2.75cm]
+    (T) at (-1,-2.35)
+    {记忆结构\\$E,\Theta$};
+
+\node[block,draw=blue!65!black,fill=blue!7,
+    minimum width=2.75cm]
+    (S) at (2,-2.35)
+    {调制策略\\$\Phi$};
+
+\node[block,draw=orange!80!black,fill=orange!7,
+    minimum width=2.75cm]
+    (Id) at (5,-2.35)
+    {受治理慢结构\\$\Psi,\Omega$};
+
+\foreach \n in {P,T,S,Id}{
+    \draw[->,thick]
+        (\n.north|-L.south)--(\n.north);
+}
+
+% 外侧学习反馈
+
+\draw[->,dashed,very thick,teal!70!black]
+    (T.south)--++(0,-.55)
+    --++(-5.4,0)
+    |- (F.west);
+
+\draw[->,dashed,very thick,blue!70!black]
+    (S.south)--++(0,-.9)
+    --++(5.2,0)
+    |- (C.east);
+
+\node[rotate=90,text=teal!70!black,
+    font=\scriptsize]
+    at (-6.65,1.15)
+    {改变未来认知条件};
+
+\node[rotate=90,text=blue!70!black,
+    font=\scriptsize]
+    at (7.45,2.7)
+    {改变未来动力学调制};
+
+\end{tikzpicture}
+}
+\caption{自指学习调度作为三元耦合动力学的慢尺度结构反馈。
+当前认知与行为产生现实结果，
+多时间尺度任务评价形成学习信号，
+自指学习调度将信用分配给适当的可塑结构。
+结构修改进一步改变未来认知动力学。
+图中的基础模型参数修改为可选学习路径，
+并不要求第一代 AgentOS 开放全部在线参数更新。}
+\label{fig:agentos-triadic-self-referential-learning}
+\end{figure}
+
+这一闭环具有明显的自指性质。
+
+主体使用自身当前的认知动力学处理现实问题，并通过现实反馈改变参与形成该认知动力学的内部结构。
+
+但是，这种自指并不意味着系统具有无限递归的自我优化能力。
+
+学习控制器本身同样需要受到资源、权限、可观测性、可验证性与稳定性约束。
+
+因此，学习的自指闭环必须是有界的。
+
+其合理目标不是让主体持续进行无限层次的自我分析，而是在有限生命周期资源下，使必要的结构能够通过现实反馈获得具有长期净收益的适应性变化。
+
+
+% =====================================================================
+\subsection{固定基础模型条件下的有效动力学变化}
+
+上述理论使我们能够进一步解释 AgentOS 的个体持续学习与基础模型代际训练之间的区别。
+
+设一个 Agent 在其生命周期中保持基础模型参数固定：
+
+\begin{equation}
+\vartheta(t)=\vartheta_0.
+\end{equation}
+
+同时保持核心功能拓扑与主要资源上限不变：
+
+\begin{equation}
+\mathcal T_{\mathrm{core}}(t)
+=
+\mathcal T_{\mathrm{core}}(0),
+\end{equation}
+
+\begin{equation}
+\mathcal R_{\max}(t)
+=
+\mathcal R_{\max}(0).
+\end{equation}
+
+尽管如此，主体仍然可以通过
+
+\begin{equation}
+E(t),\quad
+\Theta(t),\quad
+\Phi(t)
+\end{equation}
+
+的受治理变化改变其有效认知动力学。
+
+设
+
+\begin{equation}
+f_{\mathrm{eff}}
+=
+\mathfrak F
+\left(
+f_{\vartheta_0},
+H,
+I_{\mathrm{env}},
+E,\Theta,\Phi,Z_C
+\right).
+\end{equation}
+
+在具有适当连续坐标和可微近似的条件下，可以沿主体学习轨迹考察其有效动力学变化率：
+
+\begin{equation}
+\begin{aligned}
+\frac{\mathrm d f_{\mathrm{eff}}}{\mathrm dt}
+=
+&
+D_H\mathfrak F\,\dot H
++
+D_I\mathfrak F\,\dot I_{\mathrm{env}}
+\\
+&
++
+D_E\mathfrak F\,\dot E
++
+D_{\Theta}\mathfrak F\,\dot\Theta
+\\
+&
++
+D_{\Phi}\mathfrak F\,\dot\Phi
++
+D_{Z_C}\mathfrak F\,\dot Z_C.
+\end{aligned}
+\end{equation}
+
+这里为了避免重复计入共享状态，应当选取独立局部坐标；如果 $\Phi$ 已经包含于 $Z_C$，则应将其从剩余控制状态中分离后再进行上述微分。
+
+这一表达式区分了两类有效动力学变化。
+
+第一类来自当前活动状态、现实输入和运行态调制的变化。
+
+第二类来自具有较长期保留性质的记忆结构与调制策略变化。
+
+后者构成个体适应性学习的重要来源。
+
+对于离散记忆或图结构，则可以通过功能等价的有限差分、受控结构修改和对照实验考察相应作用，而不要求直接计算连续导数。
+
+因此，即使
 
 \begin{equation}
 \dot\vartheta=0,
 \end{equation}
 
-研究固定基础模型条件下通过记忆、经验、技能与调制学习获得的适应性增长。
-
-资源状态则持续满足
+主体仍然可能具有
 
 \begin{equation}
-\dot{\mathbf r}
-=
-\mathbf J_{\mathrm{replenish}}
--
-\mathbf J_{\mathrm{cognition}}
--
-\mathbf J_{\mathrm{body}}
--
-\mathbf J_{\mathrm{learning}}
--
-\mathbf J_{\mathrm{external}}.
+\Delta f_{\mathrm{eff}}^{\mathrm{learning}}
+\neq0.
 \end{equation}
 
-由此，可以得到统一的主体动力学形式：
+这一性质可以进一步表述为：
+
+\begin{statementbox}
+Fixed Model Parameters
+\(\not\Rightarrow\)
+Fixed Effective Cognitive Dynamics.
+\end{statementbox}
+
+基础模型参数固定，并不意味着主体的有效认知动力学固定。
+
+当然，有效动力学发生变化并不自动等价于学习成功。
+
+错误经验、过度泛化、结构冲突与调制策略失稳同样能够改变有效动力学，并可能降低主体适应能力。
+
+因此，真正具有意义的学习，需要通过固定资源条件下的现实功能评价进行验证。
+
+
+% =====================================================================
+\subsection{整体动力学的非终态导向性质}
+
+此前已经指出，FWLT 的循环计算并不以全局状态收敛作为普遍目标。
+
+这一结论可以进一步推广到完整的 AgentOS 三元耦合动力学。
+
+因为持续主体不仅具有活动认知状态，还具有持续变化的历史经历、生成结构、目标结构、调制策略以及身体和现实状态。
+
+所以，一般不能要求
+
+\begin{equation}
+\lim_{t\rightarrow\infty}
+\mathcal X_A(t)
+=
+\mathcal X_A^*.
+\end{equation}
+
+某个最终固定主体状态并不是持续智能的普遍优化目标。
+
+如果主体生活在持续变化的现实环境中，那么适应行为通常要求其内部状态继续变化。
+
+同时，主体的历史记忆与结构学习也可能不断改变未来认知条件。
+
+因此，整体动力学的理想形态不一定是固定点。
+
+它可以包括局部稳定结构、周期性活动、动态平衡、受控状态迁移、事件驱动重组织以及更复杂的多尺度非平衡演化。
+
+然而，不追求全局收敛并不意味着不需要稳定性。
+
+从持续主体理论来看，至少需要区分四种不同性质：
+
+\begin{equation}
+\begin{aligned}
+S_{\mathrm{state}}
+&:\quad
+\text{必要内部状态的有界性},
+\\
+S_{\mathrm{structure}}
+&:\quad
+\text{必要功能结构的连续性},
+\\
+S_{\mathrm{control}}
+&:\quad
+\text{扰动下的可调节与恢复能力},
+\\
+S_{\mathrm{function}}
+&:\quad
+\text{现实功能的持续有效性}.
+\end{aligned}
+\end{equation}
+
+这些性质并不要求整个主体状态趋于静止。
+
+相反，持续主体必须能够在保持必要结构连续性的同时，允许大量内部状态发生变化。
+
+因此：
+
+\begin{statementbox}
+Persistent Agency requires
+functional continuity under state evolution,
+
+not the convergence of all internal states.
+\end{statementbox}
+
+持续主体所要求的是状态演化过程中的功能连续性，而不是全部内部状态的收敛。
+
+
+% =====================================================================
+\subsection{从固定点稳定性到主体可持续域}
+
+对于持续智能体，更加合适的理论对象是主体的可持续状态域。
+
+设
+
+\begin{equation}
+\mathcal K_A(t)
+\subseteq
+\mathfrak X_A
+\end{equation}
+
+表示在时刻 $t$ 同时满足必要资源、身体安全、权限、主体连续性与基本功能要求的状态约束集合。
+
+例如，可以写为
+
+\begin{equation}
+\begin{aligned}
+\mathcal K_A(t)
+=
+\big\{
+\mathcal X_A:\;&
+\mathfrak I(h)\leq I_{\max},
+\\
+&
+C_{\mathrm{run}}(h)\leq C_{\max}(W),
+\\
+&
+\mathbf r\in\mathfrak R_{\mathrm{safe}},
+\\
+&
+\mathcal C_{\mathrm{identity}}=1,
+\\
+&
+\mathcal C_{\mathrm{authority}}=1,
+\\
+&
+\mathcal C_{\mathrm{body}}=1
+\big\}.
+\end{aligned}
+\end{equation}
+
+这里的约束集合只描述哪些当前状态是允许的。
+
+但当前状态允许，并不保证从该状态出发能够长期维持所有约束。
+
+因此，还需要区分状态约束集合与真正的可生存核。
+
+对于给定时间窗口 $[t,T]$，可以定义一种受扰动的可生存核：
 
 \begin{equation}
 \boxed{
 \begin{aligned}
-\dot H
-&=
-F_{\vartheta}(H,u,I,G),
+\operatorname{Viab}_{[t,T]}(\mathcal K_A)
+=
+\big\{
+z\in\mathcal K_A(t):\;&
+\exists\pi\in\Pi_{\mathrm{causal,adm}},
 \\
-u
-&=
-\mathcal U_{\Phi}(\mathcal X,\mathcal S_F(H)),
+&
+\forall w\in\mathcal W_{\mathrm{adm}},
 \\
-Y_j
-&=
-\mathcal K_{m_j}(\mathcal P_{m_j}(H(t_j^-))),
+&
+\mathcal X_A^{\pi,w}(s)
+\in\mathcal K_A(s),
 \\
-\mathcal X(t_j^+)
-&=
-\mathcal J_{e_j}(\mathcal X(t_j^-),e_j),
-\\
-\dot E
-&=
-F_E(E,\mathcal E_{\mathrm{cog}}),
-\\
-\dot\Theta,\dot\Phi,\dot\Psi,\dot\Omega
-&=
-F_L(\mathcal X,E,\mathbf c^L).
+&
+\forall s\in[t,T]
+\big\}.
 \end{aligned}
 }
-\label{eq:fwlt-unified-agentos-dynamics}
+\label{eq:agentos-viability-kernel}
 \end{equation}
 
-上述方程省略了部分已定义的治理条件与控制变量，仅用于展示统一动力学关系。
+其中 $\Pi_{\mathrm{causal,adm}}$ 表示满足因果信息边界与治理要求的策略集合，$\mathcal W_{\mathrm{adm}}$ 表示理论所允许的扰动集合。
 
-FWLT 的快速认知演化、AgentOS 的动态调制、现实输出事件、情景经历组织以及慢尺度结构学习，共同构成有限资源约束下的持续主体。
+这一表达给出的是较强的鲁棒可行性定义。
 
-这也使本书此前的多频嵌套闭环理论能够进一步下沉到基础认知计算层。
+对于真实不确定环境，也可以根据具体要求采用概率可行性或者风险约束形式：
+
+\begin{equation}
+\mathbb P^{\pi}
+\left[
+\mathcal X_A(s)\in\mathcal K_A(s),
+\ \forall s\in[t,T]
+\right]
+\geq1-\epsilon.
+\end{equation}
+
+这里必须强调：
+
+可生存核的定义并不意味着这一集合一定非空，也不意味着 AgentOS 已经拥有能够维持该集合的实际控制策略。
+
+其意义是为主体持续性与有限资源治理提供严格的理论评价对象。
+
+持续主体的目标不再是无限接近某个固定状态，而是在允许的状态范围内持续发生有效演化，并在外部扰动与自身学习条件下保持必要功能。
+
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.97\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+% ---------------------------------------------------------
+% 左侧：固定点收敛
+% ---------------------------------------------------------
+
+\begin{scope}
+
+\node[font=\bfseries]
+    at (3.0,6.3)
+    {（a）固定点导向动力学};
+
+\draw[->,gray!75]
+    (0,0)--(6.0,0)
+    node[right] {$z_1$};
+
+\draw[->,gray!75]
+    (0,0)--(0,5.8)
+    node[above] {$z_2$};
+
+\foreach \r in {.65,1.25,1.9,2.4}{
+    \draw[gray!35,dashed]
+        (3,2.9) circle (\r);
+}
+
+\foreach \p in {0,90,180,270}{
+    \draw[->,thick,purple!70!black,smooth,
+        samples=95,domain=0:1]
+        plot ({
+            3+2.4*exp(-3.8*\x)*cos(\p+450*\x)
+        },{
+            2.9+2.4*exp(-3.8*\x)*sin(\p+450*\x)
+        });
+}
+
+\fill[purple!75!black] (3,2.9) circle (3pt);
+
+\node[below right,purple!75!black]
+    at (3,2.9)
+    {$z^*$};
+
+\node[align=center]
+    at (3,-.95)
+    {状态逐渐趋于固定解\\
+    局部问题求解的一种特殊动力学};
+
+\end{scope}
+
+% ---------------------------------------------------------
+% 右侧：持续主体
+% ---------------------------------------------------------
+
+\begin{scope}[xshift=7.8cm]
+
+\node[font=\bfseries]
+    at (3.0,6.3)
+    {（b）持续主体的受控演化};
+
+\draw[->,gray!75]
+    (0,0)--(6.0,0)
+    node[right] {$z_1$};
+
+\draw[->,gray!75]
+    (0,0)--(0,5.8)
+    node[above] {$z_2$};
+
+% 约束可行域
+
+\draw[
+    teal!65!black,
+    fill=teal!6,
+    dashed,
+    thick
+]
+    (3.05,2.9) ellipse (2.55cm and 2.3cm);
+
+\node[teal!70!black]
+    at (3.05,5.45)
+    {$\mathcal K_A$};
+
+% 局部稳定活动区域
+
+\draw[blue!65!black,fill=blue!8]
+    (1.65,3.6) ellipse (.65cm and .7cm);
+
+\draw[purple!65!black,fill=purple!8]
+    (3.95,3.8) ellipse (.8cm and .65cm);
+
+\draw[orange!80!black,fill=orange!8]
+    (3.75,1.65) ellipse (.85cm and .6cm);
+
+% 受控持续轨迹
+
+\draw[->,very thick,teal!80!black]
+    (.8,2.15)
+    .. controls (.85,3.8) and (1.4,4.5) ..
+    (1.85,3.65)
+    .. controls (2.4,2.5) and (2.9,3.15) ..
+    (3.95,4.0)
+    .. controls (5.2,4.8) and (5.2,2.0) ..
+    (4.05,1.55)
+    .. controls (3.0,.9) and (2.5,2.6) ..
+    (3.0,3.05)
+    .. controls (3.5,3.5) and (4.2,2.9) ..
+    (4.95,3.05);
+
+% 输出事件
+
+\foreach \x/\y in {1.85/3.65,3.95/4.0,4.05/1.55,3.0/3.05}{
+    \fill[orange!85!black]
+        (\x,\y) circle (2.6pt);
+}
+
+% 外部扰动及调制
+
+\draw[->,blue!70!black,thick,dashed]
+    (5.55,5.5)--(4.6,4.5);
+
+\node[font=\scriptsize,
+    blue!70!black,align=center]
+    at (5.55,5.7)
+    {输入与\\调制};
+
+\node[font=\scriptsize,teal!70!black]
+    at (3,.25)
+    {橙色标记：局部功能事件};
+
+\node[align=center]
+    at (3,-.95)
+    {状态持续迁移，局部结构可以稳定\\
+    整体不以终端固定点作为统一目标};
+
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{固定点导向动力学与持续主体动力学的概念性相空间对比。
+持续主体可以包含局部收敛过程，
+但整体目标是受控状态演化与持续功能有效性。
+右图中的区域仅表示假设的状态约束集合，
+并非已经证明正向不变的可生存核；
+二维坐标是高维主体状态的示意投影。}
+\label{fig:agentos-triadic-nonterminal-viability}
+\end{figure}
+
+这一理论关系进一步说明，FWLT 的非终态导向训练与 AgentOS 的主体连续性治理并不冲突。
+
+FWLT 需要学习持续有效的认知状态演化。
+
+三相记忆需要维持必要的跨时间结构连续性。
+
+认知控制面需要在有限资源条件下调节相应动力学，使主体能够应对现实变化。
+
+三者共同形成的目标不是认知停止，而是持续演化的可治理性与现实有效性。
+
+
+% =====================================================================
+\subsection{三元耦合动力学中的自我与主体连续性}
+
+此前自我理论已经指出，主体的持续性不能简单等同于工作记忆状态保持不变。
+
+如果要求全部工作记忆状态不发生变化，那么主体反而不可能进行有效认知与现实适应。
+
+因此，自我连续性应当被理解为必要身份结构、经历归属、长期承诺与主体治理关系在状态演化过程中的持续维持。
+
+设主体身份评价函数为
+
+\begin{equation}
+\mathcal S_{\Psi}
+\left(
+\mathcal X_A(t),
+\mathcal X_A(t_0),
+\Gamma_{[t_0,t]}
+\right).
+\end{equation}
+
+这里的身份评价可以依赖当前状态，也可以依赖形成当前状态的因果历史。
+
+因此，两个具有完全相同当前输出的系统，并不一定具有相同的主体连续性。
+
+主体状态之间的瞬时相似性，也不能完全代替经历的真实因果承接关系。
+
+在三元耦合动力学中，主体连续性由多个机制共同维持。
+
+FWLT 维持当前活动认知的因果承接；
+
+三相记忆维持历史经历与长期结构的连续性；
+
+认知控制面通过自我、目标治理与学习权限维持必要的主体约束。
+
+因此，持续主体并不对应某一个唯一不可变化的状态变量。
+
+更加准确地，可以将其理解为一组在状态演化过程中受到持续维持的结构关系与因果条件。
+
+设这些必要关系构成主体连续性约束族
+
+\begin{equation}
+\mathcal C_{\mathrm{continuity}}
+=
+\{
+C_1^{\mathrm{self}},
+C_2^{\mathrm{self}},
+\ldots,
+C_n^{\mathrm{self}}
+\}.
+\end{equation}
+
+则主体的合法演化轨迹应满足相应约束：
+
+\begin{equation}
+\Gamma_A
+\in
+\mathfrak G_{\mathrm{continuity}}.
+\end{equation}
+
+其中 $\mathfrak G_{\mathrm{continuity}}$ 表示满足必要主体因果连续性与身份治理条件的轨迹集合。
+
+因此，自我并不是一个迫使整体动力学保持静止的固定点，而是对允许发生的主体变化施加长期结构约束。
+
+\begin{statementbox}
+Self-continuity is not state immobility;
+
+it is governed continuity across state evolution.
+\end{statementbox}
+
+自我连续性不是状态不动，而是跨状态演化的受治理连续性。
+
+这一点也说明，持续主体可以发生真实学习、经验积累与认知方式改变，而无需因此失去其主体身份。
+
+但允许发生怎样的改变、哪些改变会破坏主体连续性，仍然需要此前建立的自我理论、目标治理及可塑性治理共同确定。
+
+
+% =====================================================================
+\subsection{整体动力学的任务评价与资源最优化}
+
+在任务的时域截取原理中，已经将任务定义为持续主体轨迹上的局部功能评价结构。
+
+在三元耦合框架下，这一评价对象需要进一步扩展为完整主体动力学轨迹。
+
+令
+
+\begin{equation}
+\Gamma_A
+=
+\left(
+Z_A(\cdot),
+x_B(\cdot),
+x_W(\cdot),
+\mathcal Y,
+\mathcal F,
+\mathcal L
+\right).
+\end{equation}
+
+其中 $\mathcal Y$ 为输出事件流，$\mathcal F$ 为现实反馈事件流，$\mathcal L$ 为学习结构修改事件流。
+
+对于任务评价窗口
+
+\begin{equation}
+\mathcal W_i=[a_i,b_i),
+\end{equation}
+
+任务功能评价可以写为
+
+\begin{equation}
+J_i
+=
+\mathcal Q_i
+\left(
+\mathcal P_i
+\left[
+\Gamma_A\big|_{\mathcal W_i}
+\right]
+\right).
+\end{equation}
+
+这里被评价的不再只是 FWLT 的某一个输出结果。
+
+一个任务的最终表现可能来自基础认知动力学、记忆结构与控制策略之间的共同作用。
+
+因此，有限资源认知最优化不能只优化 FWLT 的计算效率，也不能只优化记忆召回率或者某个独立调度器的局部收益。
+
+其优化对象必须是整个主体动力学的实际认知与行为轨迹。
+
+设系统在评价窗口 $[0,T]$ 内的现实收益过程为 $R(t)$，总资源消耗率为 $\mathbf c_A(t)$，则 BCRO 的整体优化形式可以表示为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\sup_{\pi,\pi_L}
+\quad
+J_T(\pi,\pi_L)
+=
+\mathbb E\bigg[
+&
+\int_{[0,T]}
+e^{-\rho t}\,\mathrm dR(t)
+\\
+&
+-
+\int_0^T
+e^{-\rho t}
+\boldsymbol\lambda^{\mathsf T}
+\mathbf c_A(t)\,
+\mathrm dt
+\\
+&
+-
+\sum_{\ell:t_\ell^L\leq T}
+e^{-\rho t_\ell^L}
+C_\ell^L
+\bigg].
+\end{aligned}
+}
+\label{eq:agentos-triadic-bcro}
+\end{equation}
+
+其中 $\pi$ 为运行态认知与行为控制策略，$\pi_L$ 为学习治理策略。
+
+$C_\ell^L$ 只表示尚未纳入连续资源成本的离散学习开销，以避免同一资源成本被重复计算。
+
+相应优化必须满足
+
+\begin{equation}
+\begin{aligned}
+Z_A(t)
+&\in
+\mathfrak Z_{\mathrm{adm}}(t),
+\\
+\Gamma_A
+&\in
+\mathfrak G_{\mathrm{continuity}},
+\\
+u(t)
+&\in
+\mathcal U_{\mathrm{adm}}(t),
+\\
+\mathcal Y
+&\in
+\mathfrak Y_{\mathrm{adm}},
+\\
+\mathcal L
+&\in
+\mathfrak L_{\mathrm{adm}}.
+\end{aligned}
+\end{equation}
+
+上述约束分别描述主体状态可行域、主体连续性、认知控制权限、输出提交权限与学习修改权限。
+
+尤其需要强调，硬治理约束不能仅通过增加或减少效用权重而被任意覆盖。
+
+BCRO 只在合法可行域内部选择更有效的认知与学习组织方式。
+
+因此，整个 AgentOS 的优化目标不是某个独立模型的最高问题求解能力，而是在主体级治理条件下，对不同时间尺度的认知、记忆、控制与现实行为进行联合优化。
+
+这一点可以表示为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\text{BCRO}
+=
+\operatorname{Optimize}\big(
+&
+\mathscr D_{\mathrm{FWLT}},
+\\
+&
+\mathscr D_{\mathrm{Mem}},
+\\
+&
+\mathscr D_{\mathrm{Ctrl}},
+\\
+&
+\mathscr D_{\mathrm{Interaction}}
+\big)
+\quad
+\text{subject to }\mathcal R.
+\end{aligned}
+}
+\end{equation}
+
+其中 $\mathscr D_{\mathrm{Interaction}}$ 表示主体与现实环境之间的耦合过程。
+
+这并不要求在线系统直接求解整个高维联合最优化问题。
+
+实际 AgentOS 可以通过局部控制、经验生成结构、多频调制、分解策略及自指学习对这一规范性目标进行近似。
+
+有限资源约束同样适用于寻找认知最优策略的过程本身。
+
+因此，任何最优化机制都必须将其自身计算开销纳入系统总成本。
+
+
+% =====================================================================
+\subsection{资源约束对整体动力学的共同作用}
+
+有限认知资源不应只被理解为 FWLT 的计算限制。
+
+三相记忆的访问、维护、结构修改，以及认知控制面的状态估计、资源调度与学习归因，同样需要消耗实际资源。
+
+在统一框架下，可以定义主体的总物理资源消耗率：
+
+\begin{equation}
+\begin{aligned}
+b_A(t)
+=
+&
+b_{\mathrm{FWLT}}(t)
++
+b_{\mathrm{Mem}}(t)
+\\
+&
++
+b_{\mathrm{Ctrl}}(t)
++
+b_{\mathrm{Learn}}(t)
+\\
+&
++
+b_{\mathrm{Interface}}(t).
+\end{aligned}
+\label{eq:agentos-triadic-resource-accounting}
+\end{equation}
+
+其中各成本项应当按照实际执行过程进行互斥或者经过分摊的核算。
+
+例如，当一次 FWLT 计算同时承担当前认知与记忆抽象作用时，不应该将其实际物理消耗完整计入两个成本类别。
+
+因此，整个系统必须满足
+
+\begin{equation}
+b_A(t)
+\leq
+B_{\max}^{\mathrm{physical}}(t).
+\end{equation}
+
+在给定资源治理窗口内，还必须满足
+
+\begin{equation}
+\int_t^{t+\Delta t}
+b_A(\tau)\,\mathrm d\tau
+\leq
+Q_{\max}(t,\Delta t).
+\end{equation}
+
+对于具有独立身体资源、存储、通信和能量约束的系统，可以进一步采用多维资源流表示：
+
+\begin{equation}
+\dot{\mathbf r}
+=
+\mathbf J_{\mathrm{in}}
+-
+\mathbf J_{\mathrm{FWLT}}
+-
+\mathbf J_{\mathrm{Mem}}
+-
+\mathbf J_{\mathrm{Ctrl}}
+-
+\mathbf J_{\mathrm{Learn}}
+-
+\mathbf J_{\mathrm{Body}}.
+\end{equation}
+
+其中每一项均应使用相容的资源单位，并按照实际资源类型建立对应的守恒、补充或预算关系。
+
+这里的资源状态不要求一定对应物理能量。
+
+它还可以表示可用计算配额、外部服务预算、可用存储容量、通信机会以及其他运行资源。
+
+这说明三元耦合动力学不仅通过信息与状态发生耦合，还通过有限资源竞争发生耦合。
+
+例如，增加结构学习可能暂时减少当前显式认知的可用计算机会，却可能降低未来认知成本。
+
+增加认知控制复杂度可能改善资源分配效率，也可能因控制器自身开销过大而产生负收益。
+
+增加记忆召回范围可能改善当前认知质量，也可能因为过度占用工作空间而降低有效认知能力。
+
+因此，整个持续主体必须学习在这些动力学过程之间形成合理的资源分布。
+
+成熟主体的特征并不是所有子系统同时以最大强度运行，而是不同动力学过程能够根据现实需要，在不同时间尺度上获得适当资源。
+
+这正是有限资源认知最优化原理在三元耦合整体中的具体含义。
+
+
+% =====================================================================
+\subsection{固定功能拓扑与动态有效拓扑}
+
+三元耦合动力学还需要与第二编关于固定拓扑 AgentOS 的理论前提保持一致。
+
+设核心功能拓扑为
+
+\begin{equation}
+\mathcal T_{\mathrm{core}}
+=
+(V_F,E_F,\mathcal L_F).
+\end{equation}
+
+其中 $V_F$ 表示核心功能角色，$E_F$ 表示稳定功能接口，$\mathcal L_F$ 表示必要反馈闭环。
+
+对于第一代固定拓扑 AgentOS，在所考察的生命周期或者系统版本范围内，假定
+
+\begin{equation}
+\mathcal T_{\mathrm{core}}(t)
+=
+\mathcal T_{\mathrm{core}}(0).
+\end{equation}
+
+然而，在该功能拓扑之上，实际活动的认知关联、记忆访问路径、资源流与局部控制关系可以持续变化。
+
+可以定义有效运行拓扑：
+
+\begin{equation}
+\mathcal T_{\mathrm{eff}}(t)
+=
+\mathcal A_{\mathrm{topo}}
+\left(
+\mathcal T_{\mathrm{core}},
+\mathcal X_A(t),
+u(t),
+\mathbf r(t)
+\right).
+\end{equation}
+
+其中 $\mathcal A_{\mathrm{topo}}$ 表示当前状态与认知调制对有效活动连接关系的选择。
+
+一般而言，
+
+\begin{equation}
+\mathcal T_{\mathrm{eff}}(t+\Delta t)
+\neq
+\mathcal T_{\mathrm{eff}}(t).
+\end{equation}
+
+例如，当前任务可以激活不同的认知区域，可以使用不同的记忆结构，可以选择不同的工具与外部功能载体，也可以通过技能化改变某些计算过程的实际执行位置。
+
+这些变化并不一定意味着核心功能拓扑发生了改变。
+
+固定功能拓扑所固定的是功能角色及其基本因果关系，而不是每一个具体计算路径、记忆对象或者活动关联。
+
+因此，三元耦合动力学属于
+
+\begin{statementbox}
+Dynamics on a Fixed Functional Topology.
+\end{statementbox}
+
+即固定功能拓扑上的丰富持续动力学。
+
+这一结构允许第一代 AgentOS 在不研究核心功能拓扑自主重构的情况下，仍然研究复杂的认知适应、记忆学习、技能形成以及认知调制学习。
+
+同时，也为未来更加开放的功能拓扑演化研究保留理论接口。
+
+但必须指出，能够在固定功能拓扑中获得持续适应能力，是需要通过系统实现与实验验证的研究目标。
+
+固定拓扑假设本身并不能证明主体必然具有任意复杂的适应能力。
+
+
+% =====================================================================
+\subsection{三元耦合动力学的条件性命题}
+
+在上述形式定义基础上，可以提出以下若干条件性命题，用于明确本节的理论边界。
+
+
+\paragraph{命题一：固定基础模型与主体动力学变化的相容性。}
+
+\begin{bookproposition}
+如果主体的有效认知动力学不仅依赖基础认知模型参数，
+还依赖可以通过学习发生变化的记忆结构与认知调制策略，
+并且这些结构变化对有效认知动力学具有非平凡功能作用，
+那么基础认知模型参数保持固定并不要求主体的有效认知动力学保持固定。
+\end{bookproposition}
+
+\begin{proofidea}
+设有效认知动力学为
+$f_{\mathrm{eff}}=\mathfrak F(f_{\vartheta},M,Z_C)$。
+固定基础模型参数 $\vartheta$ 仅固定了其中一个组成条件。
+如果存在两个合法记忆或控制状态
+$(M_1,Z_{C,1})$ 与 $(M_2,Z_{C,2})$，
+使得
+$\mathfrak F(f_{\vartheta},M_1,Z_{C,1})
+\neq
+\mathfrak F(f_{\vartheta},M_2,Z_{C,2})$，
+则有效动力学可以在固定基础模型参数条件下发生变化。
+\end{proofidea}
+
+这一命题只说明有效动力学变化的可能性，并不自动保证这种变化具有正适应收益。
+
+
+\paragraph{命题二：局部认知稳定与整体非收敛的相容性。}
+
+\begin{bookproposition}
+如果持续主体的不同认知结构具有独立或部分独立的演化条件，
+并且局部输出事件不要求整个主体状态进入终端状态，
+那么局部认知结构的收敛或者稳定
+可以与整体主体动力学的持续非收敛演化同时存在。
+\end{bookproposition}
+
+\begin{proofidea}
+对于局部状态分解
+$\mathcal X_A=(X_1,X_2)$，
+即使在某一时间区间内存在
+$\dot X_1=0$，
+只要允许其他活动状态满足 $\dot X_2\neq0$，
+则整体状态仍然发生演化。
+因此，局部稳定不是全局收敛的充分条件。
+实际系统还需要保证局部稳定结构与其他活动结构之间的必要功能依赖成立。
+\end{proofidea}
+
+
+\paragraph{命题三：记忆与控制对主体适应性的联合贡献。}
+
+\begin{bookproposition}
+在基础模型、主要资源边界与评价条件保持可比较的情况下，
+如果记忆结构变化或者认知调制策略变化
+使主体形成了此前不可实现的、更高净收益的合法认知策略，
+并且此前有效策略得到保留，
+则主体的理论最优可行适应收益可以获得严格改善。
+\end{bookproposition}
+
+这一命题沿用了本章关于固定资源适应性增长的条件。
+
+严格改善需要新增策略的收益高于原策略集合的收益上确界，而不仅仅高于某个性能较低的旧策略。
+
+因此，它并不保证任意记忆更新或任意控制策略修改都能够产生适应性增长。
+
+
+\paragraph{命题四：局部最优化与整体最优化的不等价性。}
+
+\begin{bookproposition}
+当 FWLT、记忆系统与认知控制面之间存在共享资源、
+功能互补、时间依赖和非线性耦合时，
+分别优化各子动力系统的局部评价指标，
+一般不足以保证整个主体动力学达到最优可行收益。
+\end{bookproposition}
+
+\begin{proofidea}
+设整体收益为
+$J(x,y)=J_F(x)+J_M(y)+J_{\mathrm{coupling}}(x,y)$，
+并且 $x,y$ 受到共享资源约束。
+独立优化 $J_F$ 与 $J_M$ 时，
+可能忽略耦合项以及其他子系统的资源机会成本。
+因此，局部最优组合不一定属于整体最优解集合。
+只有在满足相应可分性、资源独立性或协调条件时，
+局部最优化才能直接推出整体最优化。
+\end{proofidea}
+
+这一命题说明 BCRO 必须以持续主体整体为主要优化对象。
+
+
+\paragraph{命题五：慢结构对快速认知动力学的塑造。}
+
+\begin{bookproposition}
+在具有有效快慢尺度分离的局部状态范围内，
+如果慢结构参与快速认知状态的生成、调制或边界定义，
+那么慢结构的合法变化可以改变快速认知的有效演化场，
+从而改变未来认知轨迹及其资源需求。
+\end{bookproposition}
+
+这一命题建立了三相记忆、认知调制学习与快速认知演化之间的统一动力学解释。
+
+其严格数学分析需要根据具体模型进一步建立状态空间正则性、时间尺度条件以及慢变量作用方式。
+
+
+\paragraph{命题六：有限资源适应性与学习成本的统一。}
+
+\begin{bookproposition}
+如果某项结构学习能够降低未来认知与控制过程的资源消耗，
+并维持必要功能质量和风险条件，
+且其预期长期折扣收益超过学习、维护与额外治理成本，
+那么该结构学习具有正的生命周期资源价值。
+\end{bookproposition}
+
+这一命题进一步说明，持续学习不能仅依据学习发生次数、记忆数量或者参数变化幅度进行评价。
+
+真正需要测量的是学习对未来有效动力学以及生命周期资源收益产生的实际贡献。
+
+
+% =====================================================================
+\subsection{三元耦合动力学的实验可检验性}
+
+作为一种系统级理论框架，三元耦合动力学需要能够形成明确的实验问题，而不能只停留在结构性解释层面。
+
+对于第一代验证系统，可以首先固定基础 FWLT 参数、工作空间容量、物理计算预算、长期记忆容量与外部工具预算。
+
+在此基础上，分别改变记忆的历史承接能力与认知控制面的调制学习能力。
+
+例如，可以建立以下若干对照条件：
+
+\begin{enumerate}
+    \item 仅具有持续 FWLT 状态演化，不进行长期记忆结构学习；
+    
+    \item FWLT 与三相记忆联合运行，但采用固定认知调制策略；
+    
+    \item FWLT 与可学习认知控制面联合运行，
+    但限制长期记忆结构的适应性变化；
+    
+    \item FWLT、三相记忆与可学习认知控制面完整耦合；
+    
+    \item 在完整耦合结构中限制特定耦合方向，
+    研究相关记忆访问、学习反馈与资源调制机制的功能贡献。
+\end{enumerate}
+
+各实验条件应当具有相同的主要资源边界，并尽可能控制历史信息暴露、外部环境生成机制、训练机会及评价任务分布。
+
+否则，系统性能差异可能来自额外资源或者额外训练材料，而不是三元耦合机制本身。
+
+设记忆学习机制是否启用为
+
+\begin{equation}
+m\in\{0,1\},
+\end{equation}
+
+可学习认知调制是否启用为
+
+\begin{equation}
+c\in\{0,1\}.
+\end{equation}
+
+在相同基础模型及主要资源约束下，可以测量四种组合的主体级评价值
+
+\begin{equation}
+J_{00},\quad
+J_{10},\quad
+J_{01},\quad
+J_{11}.
+\end{equation}
+
+进一步定义在该评价尺度下的交互效应：
+
+\begin{equation}
+\boxed{
+\Delta J_{\mathrm{interaction}}
+=
+J_{11}
+-
+J_{10}
+-
+J_{01}
++
+J_{00}.
+}
+\label{eq:agentos-triadic-interaction-effect}
+\end{equation}
+
+如果
+
+\begin{equation}
+\Delta J_{\mathrm{interaction}}>0,
+\end{equation}
+
+则在相应实验条件与评价尺度下，记忆学习与认知调制可能具有正向互补作用。
+
+如果
+
+\begin{equation}
+\Delta J_{\mathrm{interaction}}<0,
+\end{equation}
+
+则可能表明二者存在资源竞争、功能冲突、重复计算或者其他负向交互。
+
+这一量不能单独证明全部三元动力学理论成立。
+
+它只提供一种检验记忆与调制机制在固定基础认知器官条件下是否具有额外交互贡献的方法。
+
+同时，还需要结合真实资源核算、长期适应性变化、输出时机、环境变化后的恢复能力以及主体连续性评价。
+
+对于 FWLT 的基础动力学贡献，则可以进一步比较持续状态实现与请求响应式模型实现，但必须尽可能匹配基础模型规模、训练计算量、实际推理预算及输入信息条件。
+
+整个实验体系的核心问题是：
+
+\begin{statementbox}
+在不扩大主要认知资源边界的条件下，
+三元耦合结构能否使持续主体通过历史经验与认知调制，
+获得无法由孤立基础模型或者固定调度机制充分解释的适应性增长？
+\end{statementbox}
+
+只有当这一问题通过实际生命周期实验得到支持时，才能进一步评价三元耦合动力学的工程价值与理论解释能力。
+
+
+% =====================================================================
+\subsection{AgentOS 原理论在统一动力学中的位置}
+
+至此，可以回顾本书第二编所建立的各项理论，并明确其在统一主体动力学中的功能位置。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.35\linewidth}
+    X
+}
+\hline
+\textbf{理论组成}
+&
+\textbf{在统一动力学中的作用}
+\\
+\hline
+
+有限认知界面三重约束
+&
+规定瞬时认知容量、有效关系复杂度与认知带宽边界。
+\\[4pt]
+
+CSO / Agent-CSO
+&
+定义认知结构、对象关系、表示迁移与功能身份绑定。
+\\[4pt]
+
+FWLT
+&
+定义有限工作空间中的基础认知状态演化机制。
+\\[4pt]
+
+三相记忆
+&
+定义认知结构的跨时间承载、迁移、生成与经验内化。
+\\[4pt]
+
+多频嵌套闭环
+&
+定义不同认知、记忆与控制过程之间的时间尺度关系。
+\\[4pt]
+
+SPC / AHC / TCE
+&
+形成有限自状态、内稳态调节与认知动力学调制。
+\\[4pt]
+
+CCM / Scheduler
+&
+治理认知复杂度、计算机会与有限资源分布。
+\\[4pt]
+
+自我 $\Psi$ 与 DGA $\Omega$
+&
+形成主体身份连续性及生命周期发展方向。
+\\[4pt]
+
+Boundary / Offloading
+&
+定义主体开放边界、权限条件与外延认知承载机制。
+\\[4pt]
+
+任务时域截取原理
+&
+定义持续主体轨迹上的局部功能评价与相对认知复杂度。
+\\[4pt]
+
+非终态导向认知演化原理
+&
+规定基础认知动力学的学习目标不以全局状态收敛为前提。
+\\[4pt]
+
+自指学习调度
+&
+决定不同动力学结构的学习信用、修改权限与长期可塑性。
+\\[4pt]
+
+BCRO
+&
+定义整个耦合动力系统在有限资源下的主体级优化目标。
+\\[4pt]
+
+Body Runtime
+&
+建立主体认知动力学与现实身体动力学之间的工程耦合。
+\\
+\hline
+\end{tabularx}
+\caption{AgentOS 原理论在三元耦合动力学中的统一位置。
+各理论分别规定状态承载、认知变换、时间尺度、
+调制治理、学习修改、评价目标与现实耦合等不同方面。}
+\label{tab:agentos-unified-theory-dynamics}
+\end{table}
+
+这一统一关系说明，AgentOS 原理论中的各项机制并不是为了构造一个不断增加功能模块的复杂软件框架。
+
+它们所共同描述的是一个有限认知主体如何形成持续的内部状态、如何通过历史保持因果连续、如何利用有限资源调制自身认知过程，以及如何通过现实反馈改变未来的认知动力学。
+
+因此，固定拓扑 AgentOS 可以被理解为：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\text{AgentOS}
+={}&
+\text{Fixed Functional Topology}
+\\
+&+
+\text{Coupled Cognitive Dynamics}
+\\
+&+
+\text{Bounded Resource Governance}
+\\
+&+
+\text{Multiscale Structural Plasticity}
+\\
+&+
+\text{Open Reality Interaction}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+这里的加号仅表示理论组成关系，不表示这些结构在动力学意义上彼此独立或者可以进行线性叠加。
+
+其中，
+
+\begin{equation}
+\begin{aligned}
+\text{Coupled Cognitive Dynamics}
+=
+\mathscr D_{\mathrm{FWLT}}
+\bowtie
+\mathscr D_{\mathrm{Mem}}
+\bowtie
+\mathscr D_{\mathrm{Ctrl}}.
+\end{aligned}
+\end{equation}
+
+有限资源治理规定整体动力学的可行边界，多尺度结构可塑性规定整体动力学如何发生长期适应，而现实交互则为持续主体提供功能目标与验证来源。
+
+
+% =====================================================================
+\subsection{本节结论：AgentOS 是能够调制自身演化的持续认知动力系统}
+
+通过上述理论推进，可以进一步明确 AgentOS 作为持续主体的基本动力学性质。
+
+首先，FWLT 提供有限工作空间中的基础认知演化能力。
+
+其循环次数描述内部状态演化的离散时间，而不是一次任务的必然计算长度。
+
+其输出事件只是持续认知过程在必要时刻向相应功能空间产生的表达，而不是整个认知过程的终点。
+
+其次，三相记忆提供认知结构的跨时间连续性。
+
+工作记忆承载当前活动认知，情景记忆使过去的真实经历能够参与未来认知，结构记忆则通过生成结构、知识、技能与策略改变未来认知过程的有效演化条件。
+
+再次，AgentOS 控制面提供对整体认知动力学的自适应调制与治理。
+
+它根据主体状态、目标、现实需求和有限资源条件，调节认知结构的激活、演化速度、信息传播、记忆访问、输出节律及学习可塑性。
+
+这三种动力学之间具有持续双向耦合关系。
+
+FWLT 改变记忆，记忆改变未来 FWLT 的认知条件；
+
+FWLT 改变控制面的状态反馈，控制面改变未来 FWLT 的有效演化方式；
+
+控制面改变记忆访问与学习治理，记忆又通过长期经验改变未来控制策略。
+
+因此，整个 AgentOS 不是一个孤立认知模型加上外部记忆和任务调度器的简单组合。
+
+它是一个能够通过自身历史、当前状态与现实反馈持续改变有效认知动力学的开放系统。
+
+可以将本节的核心关系凝结为
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\text{FWLT}
+&:\quad
+\text{Cognitive Evolution},
+\\[4pt]
+\text{Three-Phase Memory}
+&:\quad
+\text{Historical and Structural Continuity},
+\\[4pt]
+\text{AgentOS Control}
+&:\quad
+\text{Adaptive Dynamical Regulation},
+\\[4pt]
+\text{Coupled Whole}
+&:\quad
+\text{Persistent Adaptive Agency}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+FWLT 决定认知能够怎样演化；
+
+三相记忆决定历史怎样参与认知演化；
+
+认知控制面决定认知演化怎样被主体自身组织。
+
+三者共同构成 AgentOS 的整体认知动力学。
+
+进一步地，可以将这一整体表示为
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\boxed{
+\mathscr D_{\mathrm{AgentOS}}
+=
+\mathscr D_{\mathrm{FWLT}}
+\bowtie
+\mathscr D_{\mathrm{Mem}}
+\bowtie
+\mathscr D_{\mathrm{Ctrl}}
+}
+\)}
+\end{statementbox}
+
+其外部通过身体与现实发生持续耦合，其内部通过记忆、自指学习与认知调制形成多尺度反馈。
+
+在固定功能拓扑与有限认知资源边界内，主体可以通过学习改变未来有效动力学，而不必将所有适应性增长归结为基础模型参数规模的增加。
+
+因此，整体 AgentOS 的研究目标不是：
+
+\begin{equation}
+\text{Convergence to a Final Cognitive State}.
+\end{equation}
+
+而是：
+
+\begin{equation}
+\text{Sustained and Adaptive Effectiveness
+of Cognitive Dynamics}.
+\end{equation}
+
+即认知动力学在持续演化过程中的功能有效性与适应性增长。
+
+任务是对这一过程的局部评价，输出是这一过程产生的功能事件，学习是对未来演化规律与组织条件的受治理修改，主体则是承载上述全部过程的持续因果整体。
+
+由此，本节最终将固定拓扑 AgentOS 的理论目标概括为：
+
+\begin{statementbox}
+在有限认知界面、有限认知带宽、有限现实行动时间与固定功能拓扑的约束下，构建一个具有持续认知状态、跨时间记忆结构与自适应认知控制能力的动力系统，使其能够在现实反馈作用下持续演化、调制自身演化，并通过生命周期学习不断改善未来演化的功能有效性与资源利用效率。
+\end{statementbox}
+
+从这一角度来看，有限资源认知最优化不是孤立的计算效率优化理论，而是关于持续主体如何组织自身整体动力学的统一原理。
+
+它将认知计算、历史结构、主体控制、现实行为以及长期学习放入同一个受资源约束的动态因果框架。
+
+至此，第二编关于固定拓扑持续主体的内部认知动力学获得了统一表达。
+
+下一步需要进一步研究的是，当这一持续认知动力系统具有真实或者数字身体之后，它如何通过 Body Runtime 与现实动力学形成跨频率、跨模态的有效耦合，如何使高级认知与低层预测控制形成合理分工，以及如何在现实交互中验证上述认知与学习机制。
+
+这将构成后续具身工程理论的重要基础。
+
+% =====================================================================
+% End of Section:
+% 固定拓扑持续主体的三元耦合动力学原理
+% =====================================================================
 
 
 % =====================================================================
@@ -12819,10 +16350,21 @@ AgentOS 调制的对象不是简单的模型调用次数或统一循环次数，
 
 但这一学习过程必须保持有界，并受到主体连续性、可塑性权限与资源预算的治理。
 
-\subsection{第十一原则：主体级最优化原则}
 
-认知最优化的最终评价对象不是一次 token 生成、一次模型调用或者单个孤立任务，而是持续主体在生命周期中的有效目标收益、资源利用效率、适应能力与身份连续性。
+\subsection{第十一原则：三元耦合动力学原则}
 
+持续主体的整体认知动力学，由 FWLT 的有限空间认知状态演化、
+三相记忆的跨时间结构承载与迁移，以及认知控制面的自适应调制共同构成。
+
+三者通过有限状态访问、资源约束、现实反馈与自指学习形成双向耦合，
+而不是彼此独立的计算、存储与控制过程。
+
+主体的适应性学习可以通过改变基础认知动力学、
+记忆生成结构或认知调制策略中的任意合法可塑结构，
+改变未来整体认知动力学的组织方式。
+
+因此，有限资源认知最优化必须以持续主体的整体耦合动力学为评价对象，
+而不能仅以任一局部模型、记忆系统或者控制器的性能为最终目标。
 
 % =====================================================================
 \section{从 Loop-Transformer 到连续认知计算器官}
