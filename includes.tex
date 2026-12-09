@@ -156,16 +156,30 @@ Trajectory
 Generator\)}
 \end{statementbox}
 
-的三相记忆循环。
+的三相记忆循环。此外，在讨论个体生命周期学习时，本书主要采用狭义三相记忆模型
+
+\[
+\mathcal M=(h,E,\Theta).
+\]
+
+在讨论主体完整认知生成能力与代际继承时，则进一步引入广义结构记忆
+
+\[
+\overline{\Theta}
+=
+\vartheta\bowtie\Theta,
+\]
+
+其中 $\vartheta$ 是代际公共参数记忆，
+$\Theta$ 是个体私有生成结构。因此，持续主体既能够继承公共认知能力，又能够通过独立生命周期形成个体认知结构。两者共同塑造主体的有效认知动力学，并使固定公共认知内核上的个体适应性增长成为可能。
+
 
 随着理论发展，三相记忆被放入整个生命周期。现在是不断推进的工作记忆切面，过去逐渐成为经历结构，而长期结构不仅总结过去，还决定系统如何生成、理解和预测可能的未来。因此，记忆开始获得内部时间结构。
 
 但只有记忆仍然没有真正的主体。于是引入慢变量：
-
 $$
 \Psi
 $$
-
 表示自我、身份和长期价值约束。它不是一个简单 persona 字段，而是持续影响 h、E 和 Θ 的跨尺度背景结构。进一步又引入：
 
 $$
@@ -293,6 +307,7 @@ $$
 \input{chapters/ch_principle_048d}
 \input{chapters/ch_principle_048e}
 \input{chapters/ch_principle_048f}
+\input{chapters/ch_principle_048g}
 
 \part{第三编　工程设计论：让 AgentOS 拥有身体并运行在现实中}
 如果 AgentOS 只有认知 Kernel，它仍然只是一个封闭内部世界。真正的 Agent 必须回答另外一个问题：

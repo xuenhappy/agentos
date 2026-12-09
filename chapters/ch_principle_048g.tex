@@ -1,0 +1,5157 @@
+
+% =====================================================================
+% AgentOS 原理论
+% File: chapters/ch_principle_048g.tex
+%
+% 结构记忆动力学：
+% 从公共认知内核到个体生成结构的持续演化
+%
+% Structural Memory Dynamics:
+% From Shared Cognitive Kernels to Individual Generative Structures
+%
+% 理论依赖：
+% 1. CSO 与 Agent-CSO
+% 2. 三相记忆最小模型
+% 3. 三相记忆的信息相态
+% 4. 认知结构持续化动力学
+% 5. 三相记忆的三重有限性与选择性进化
+% 6. 液态情景记忆
+% 7. 基于局部信息语义结构的三相记忆设计
+% 8. 自指学习调度原理
+% 9. FWLT 与有限资源认知最优化原理
+%
+% 沿用原书环境：
+% chapterlead, statementbox, bookproposition, proofidea
+%
+% TikZ libraries:
+% arrows.meta, positioning, calc, fit, shapes.geometric
+%
+% 本章中的动力学方程、相态示意与资源评价模型
+% 属于待验证的理论构造，不代表已经建立的普适自然定律。
+% =====================================================================
+
+
+\chapter{结构记忆动力学：从公共认知内核到个体生成结构的持续演化}
+\label{chap:structural-memory-dynamics}
+
+
+\begin{chapterlead}
+
+此前关于三相记忆的讨论已经建立了持续主体认知动力学的
+三个基本状态空间：
+
+\[
+h=\mathrm{State},
+\qquad
+E=\mathrm{Trajectory},
+\qquad
+\Theta=\mathrm{Generator}.
+\]
+
+其中，工作记忆 $h$ 承担当前活动认知结构的组织与演化，
+情景记忆 $E$ 承担经历轨迹的历史身份保持与跨时间组织，
+结构记忆 $\Theta$ 则承担长期认知生成条件的形成与维持。
+
+在第二编后续理论的发展中，
+我们已经分别对工作记忆与情景记忆建立了较为完整的动力学模型。
+
+液态情景记忆理论将 $E$ 表示为具有质量分布、
+关系结构、凝聚、碎裂与蒸发机制的历史动力系统；
+
+异构三相记忆理论进一步建立了局部拓扑结构 $L$、
+全局分布式关系结构 $D$ 及其语义绑定关系；
+
+自指学习调度原理则回答了现实经验如何获得改变内部结构的权力；
+
+前一章提出的 FWLT 与有限资源认知最优化原理，
+进一步为工作记忆建立了持续微观演化机制，
+并将其宏观有效性解释为认知相态的自适应形成、
+动态维持、转换与恢复能力。
+
+但是，相对于工作记忆和情景记忆，
+结构记忆自身仍然缺少一个独立而完整的动力学描述。
+
+此前我们已经知道，
+$\Theta$ 不是普通的知识数据库，
+而是由历史形成、能够塑造未来认知的长期生成结构。
+
+现在需要进一步追问：
+
+\textbf{这一生成结构究竟以什么形式存在，
+如何与基础认知模型发生耦合，
+如何在有限规模条件下持续学习，
+以及为什么不同主体能够在继承相同公共认知能力的条件下，
+形成不同的个体适应性智能？}
+
+为回答这一问题，
+本章首先区分公共参数记忆与个体结构记忆，
+将二者统一为广义结构记忆：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\overline{\Theta}_i^{(g)}
+=
+\vartheta_f^{(g)}
+\bowtie
+\Theta_i
+\)}
+\end{statementbox}
+
+其中 $\vartheta_f^{(g)}$ 表示第 $g$ 代、第 $f$ 族智能体
+共同继承的公共认知生成内核，
+$\Theta_i$ 表示第 $i$ 个主体在生命周期中形成的
+个体生成结构。
+
+这一组织关系可以借助当前机器学习中的
+Base Model 与 Adapter 关系获得直观理解，
+但本章并不将结构记忆局限于 LoRA 或其他参数高效微调技术。
+
+本章进一步从神经生成结构、局部拓扑结构、
+分布式关系结构、语义绑定及程序性技能等方面
+建立结构记忆的异构数学表示，
+研究其形成、强化、晶化、重组、结构冲突、
+选择性遗忘与知识外化机制，
+并将其纳入此前建立的有限资源认知最优化
+及自指学习调度体系。
+
+最终，本章试图建立如下认识：
+
+\begin{statementbox}
+结构记忆不是对历史信息的长期保存，
+而是历史经过选择、抽象与内化之后，
+对未来认知生成空间所形成的持久塑造。
+\end{statementbox}
+
+至此，工作记忆的持续活动动力学、
+情景记忆的液态历史动力学与结构记忆的晶态生成动力学，
+将共同构成三相记忆的完整内部理论。
+
+\end{chapterlead}
+
+
+% =====================================================================
+\section{从长期知识存储转向长期生成结构}
+
+在此前关于记忆概念边界的讨论中，
+本书已经区分了广义记忆与狭义主体记忆，
+并明确指出：
+
+\[
+\text{Accessible Information}
+\not\equiv
+\text{Subject Memory}.
+\]
+
+这一认识对于结构记忆尤其重要。
+
+一个智能体可以访问大量外部文档、
+知识图谱、数据库和程序，
+但这些外部结构并不因此自动成为
+该智能体自身的长期生成结构。
+
+结构记忆的关键不在于系统保存了多少知识，
+而在于这些知识是否已经获得改变未来认知生成方式的功能。
+
+例如，一个主体第一次面对某种陌生问题时，
+可能需要在工作记忆中建立大量临时关系，
+反复检索外部资料，
+比较不同候选解释并进行多轮认知验证。
+
+当类似问题反复出现之后，
+主体逐渐获得一种稳定的处理方式。
+
+这一处理方式可能表现为：
+
+一个经过学习形成的概念结构；
+
+一种可重复使用的推理模式；
+
+一种能够根据条件产生适当行动的技能；
+
+一种能够快速识别关键关系的预测模型；
+
+或者一种能够减少未来认知搜索范围的先验约束。
+
+上述结构的共同点是，
+它们不需要完整恢复此前所有经历，
+就可以使历史学习结果继续参与新的认知过程。
+
+因此，结构记忆与情景记忆之间
+存在一种重要的本体区别：
+
+\[
+E:
+\quad
+\text{Re-identifiable Historical Trajectory},
+\]
+
+\[
+\Theta:
+\quad
+\text{Persistent Generative Structure}.
+\]
+
+情景记忆使过去能够被重新识别；
+
+结构记忆则使过去不必以原有经历形式被重新识别，
+便能够继续影响未来。
+
+这也意味着，结构记忆的形成
+不只是原始信息规模的增加，
+而是认知生成机制发生了持续变化。
+
+设在学习之前，
+主体对于当前输入 $x$ 的认知生成过程为
+
+\[
+h'
+=
+\mathcal G_{\Theta_0}(h,x).
+\]
+
+经过相关经历与结构学习之后，
+主体形成新的生成结构 $\Theta_1$：
+
+\[
+h'
+=
+\mathcal G_{\Theta_1}(h,x).
+\]
+
+如果在可比较的输入与主体条件下，
+
+\[
+\mathcal G_{\Theta_1}
+\not\equiv
+\mathcal G_{\Theta_0},
+\]
+
+则表明主体未来认知状态的生成方式已经发生变化。
+
+这种变化可以表现为正确性提高、
+认知路径缩短、功能泛化、
+不确定性降低或者资源需求变化。
+
+当然，生成机制发生变化本身
+并不能保证学习一定有效。
+
+错误经验同样可能形成错误生成规律，
+过度泛化也可能使主体在新环境下发生系统性失配。
+
+因此，本章需要同时研究：
+
+\begin{equation}
+\begin{aligned}
+&\text{Formation of Generative Structure},\\
+&\text{Maintenance of Generative Structure},\\
+&\text{Reorganization of Generative Structure},\\
+&\text{Evaluation of Generative Structure}.
+\end{aligned}
+\end{equation}
+
+即生成结构的形成、维持、重组与功能评价。
+
+由此，结构记忆理论不再只是一个存储理论，
+而成为一个关于未来认知生成机制
+如何被历史持续塑造的动力学理论。
+
+
+% =====================================================================
+\section{广义结构记忆与狭义结构记忆}
+
+此前本书在三相记忆最小模型中，
+主要将 $\Theta$ 理解为个体生命周期内形成的
+长期认知生成结构。
+
+这一限定有利于研究持续主体的个体学习。
+
+但是，如果从更加完整的认知生成能力出发，
+我们会发现，
+一个 AgentOS 的长期生成结构
+并不全部来自自身生命周期。
+
+在主体开始运行之前，
+其基础认知模型通常已经通过公共训练获得了
+大量语言、知识、技能、关系模式与生成能力。
+
+这些结构可能被多个主体共同继承，
+并在不同个体中承担相似的基础认知职责。
+
+因此，主体的完整长期生成结构
+至少可以区分为两个部分：
+
+\begin{equation}
+\begin{aligned}
+\vartheta_f^{(g)}
+&:\quad
+\text{Inherited Shared Generative Kernel},
+\\
+\Theta_i(t)
+&:\quad
+\text{Individual Acquired Generative Structure}.
+\end{aligned}
+\end{equation}
+
+前者表示代际公共生成内核，
+后者表示个体私有生成结构。
+
+本书将前者称为公共参数记忆，
+将后者称为狭义结构记忆，
+并将二者的功能耦合定义为广义结构记忆。
+
+\begin{statementbox}
+广义结构记忆（Generalized Structural Memory），
+是一个持续主体所具有的全部核心长期认知生成结构，
+由继承的公共参数记忆与个体生命周期中形成的
+狭义结构记忆共同构成。
+\end{statementbox}
+
+形式化地，
+
+\begin{equation}
+\boxed{
+\overline{\Theta}_i^{(g)}(t)
+=
+\mathcal C_{\mathrm{gen}}
+\left(
+\vartheta_f^{(g)},
+\Theta_i(t)
+\right)
+=
+\vartheta_f^{(g)}\bowtie\Theta_i(t).
+}
+\label{eq:sm-generalized-structural-memory}
+\end{equation}
+
+其中 $\mathcal C_{\mathrm{gen}}$
+表示生成结构耦合机制。
+
+符号 $\bowtie$ 强调功能耦合关系，
+不预设相应结构必须处于同一线性参数空间，
+也不预设二者可以通过简单数值相加得到。
+
+这里所谓公共与私有，
+首先是指结构的继承范围、学习归属与功能来源。
+
+公共参数记忆可以属于某一模型族、
+AgentOS 类型或者具有相同认知内核的一组主体。
+
+个体结构记忆则与具体主体的生命周期经历、
+环境关系、技能形成及适应性学习具有持续关联。
+
+公共并不必然意味着向所有系统开放访问，
+私有也不必然意味着物理上只能存放于主体内部。
+
+知识归属与访问权限仍然需要分别治理。
+
+
+% ---------------------------------------------------------------------
+% 图一：公共与私有生成结构
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    pub/.style={
+        draw=blue!70!black,
+        fill=blue!8,
+        rounded corners=4pt,
+        align=center
+    },
+    priv/.style={
+        draw=teal!70!black,
+        fill=teal!8,
+        rounded corners=4pt,
+        align=center
+    }
+]
+
+\node[
+    pub,
+    minimum width=12cm,
+    minimum height=1.7cm
+] (K) at (0,5.8)
+    {\textbf{第 $g$ 代、第 $f$ 族公共参数记忆
+    $\vartheta_f^{(g)}$}\\[5pt]
+    公共知识、公共技能、公共经验规律与基础认知动力学};
+
+\foreach \x/\i in {-4/1,0/2,4/3}{
+
+    \node[
+        pub,
+        minimum width=3.35cm,
+        minimum height=1.15cm
+    ] (P\i) at (\x,3.4)
+        {公共生成内核\\
+        $\vartheta_f^{(g)}$};
+
+    \node[
+        priv,
+        minimum width=3.35cm,
+        minimum height=1.15cm
+    ] (S\i) at (\x,1.8)
+        {个体生成结构\\
+        $\Theta_{\i}(t)$};
+
+    \node[
+        draw=gray!65,
+        fill=gray!5,
+        rounded corners=3pt,
+        minimum width=3.35cm,
+        minimum height=1.05cm,
+        align=center
+    ] (A\i) at (\x,-.05)
+        {Agent $\i$\\
+        $h_{\i}(t),E_{\i}(t)$};
+
+    \draw[->,blue!70!black,thick]
+        (K.south-|P\i.north)--(P\i.north);
+
+    \draw[<->,thick]
+        (P\i)--(S\i);
+
+    \draw[<->,teal!70!black,thick]
+        (S\i)--(A\i);
+
+    \node[
+        draw=gray!65,
+        dashed,
+        rounded corners=5pt,
+        fit=(P\i)(S\i)(A\i),
+        inner sep=6pt
+    ] {};
+}
+
+\node[blue!70!black,font=\scriptsize]
+    at (0,4.55)
+    {跨主体继承与复用};
+
+\node[teal!70!black,align=center,font=\scriptsize]
+    at (0,-1.35)
+    {相同公共内核可以支持不同个体生命周期，\\
+    个体差异由各自状态、经历与生成结构持续形成。};
+
+\end{tikzpicture}
+}
+\caption{AgentOS 广义结构记忆的公共--私有双层组织。
+公共参数记忆提供可跨主体继承的生成能力，
+狭义结构记忆提供个体生命周期形成的生成条件。
+两者共同作用于主体当前认知与历史学习过程。}
+\label{fig:sm-public-private-memory}
+\end{figure}
+
+
+% =====================================================================
+\section{参数记忆是代际公共经验的生成性内核}
+
+从代际演化的视角观察，
+公共参数记忆可以被理解为
+经过公共训练与跨主体经验沉淀之后形成的生成性结构。
+
+设某一族 AgentOS 在第 $g$ 代中获得的
+公共训练材料为
+
+\[
+\mathcal D_f^{(g)}.
+\]
+
+其中可以包含外部知识、
+经过验证的任务轨迹、人工构造的训练材料、
+仿真经验以及获得合法共享资格的个体学习结果。
+
+通过公共训练机制，
+
+\begin{equation}
+\vartheta_f^{(g+1)}
+=
+\mathcal L_{\mathrm{gen}}
+\left(
+\vartheta_f^{(g)},
+\mathcal D_f^{(g)}
+\right),
+\end{equation}
+
+得到下一代公共生成内核。
+
+因此，公共参数记忆可以具有以下功能：
+
+\begin{itemize}
+    \item 承载跨主体可复用的基础认知变换能力；
+
+    \item 承载公共知识及其结构关系；
+
+    \item 承载经过训练形成的公共技能；
+
+    \item 提供对未知问题的生成先验；
+
+    \item 提供一定范围内的认知泛化能力；
+
+    \item 为个体进一步学习提供初始结构条件。
+\end{itemize}
+
+需要注意，
+这里的公共参数记忆并不一定来源于
+真实存在的上一代 AgentOS 主体。
+
+第一代公共内核可以直接来自人类知识、
+现有大模型、人工训练环境或者其他认知技术。
+
+所谓代际公共性，
+强调的是其具有跨个体继承的功能地位，
+而不是要求其历史来源必须属于某一种固定演化过程。
+
+同时，模型参数通常并不保留全部训练经历的
+独立事件身份。
+
+参数所主要承载的是训练经历经过压缩、
+统计抽象与生成学习之后形成的结构规律。
+
+因此，公共参数记忆主要对应的是
+
+\[
+\text{Generative Result of Shared Experience},
+\]
+
+而不是
+
+\[
+\text{Complete Archive of Shared Experience}.
+\]
+
+这一点与此前情景记忆向结构记忆沉降的理论具有
+一定的动力学同构性。
+
+在个体尺度上，
+
+\[
+E_i
+\longrightarrow
+\Theta_i.
+\]
+
+在族群与代际尺度上，
+
+\[
+\mathcal D_f^{(g)}
+\longrightarrow
+\vartheta_f^{(g+1)}.
+\]
+
+二者都可以表现为从经验材料到生成结构的学习转换，
+但对应不同的学习主体、资源边界、
+状态空间及功能评价条件。
+
+这一关系再次体现了第一编的基本认识：
+
+\begin{statementbox}
+Same Dynamic Form,
+
+Different State Space, Different Timescale.
+\end{statementbox}
+
+相似的学习动力形式，
+可以分别存在于个体、组织与代际尺度之上。
+
+
+% =====================================================================
+\section{LoRA：公共内核与个体生成结构分离的实现参照}
+
+为了获得上述公共--私有结构的一种直观工程参照，
+我们可以借助参数高效微调中的 LoRA 方法。
+
+设某个神经网络层的基础参数矩阵为
+
+\[
+W_0\in\mathbb R^{d_{\mathrm{out}}\times d_{\mathrm{in}}}.
+\]
+
+LoRA 保持基础权重 $W_0$ 不变，
+并引入低秩增量：
+
+\begin{equation}
+W_{\mathrm{eff}}
+=
+W_0+\frac{\alpha}{r}BA,
+\end{equation}
+
+其中
+
+\[
+A\in\mathbb R^{r\times d_{\mathrm{in}}},
+\qquad
+B\in\mathbb R^{d_{\mathrm{out}}\times r}.
+\]
+
+在通常的低秩条件下，
+
+\[
+r\ll\min(d_{\mathrm{in}},d_{\mathrm{out}}).
+\]
+
+对应的前向变换为
+
+\begin{equation}
+y
+=
+W_0x+\frac{\alpha}{r}BAx.
+\end{equation}
+
+对于多个不同个体，
+可以共享相同的基础模型 $W_0$，
+而分别维护各自的低秩增量
+
+\[
+\Delta W_i
+=
+\frac{\alpha_i}{r_i}B_iA_i.
+\]
+
+于是，
+
+\begin{equation}
+W_{\mathrm{eff},i}
+=
+W_0+\Delta W_i.
+\end{equation}
+
+这一组织方式为 AgentOS 提供了一个重要启发：
+
+基础认知能力可以在多个主体之间共享，
+而个体学习结果则可以通过相对独立的
+增量生成结构持续改变实际认知动力学。
+
+因此，在一种特定神经参数实现中，
+可以建立近似对应：
+
+\begin{equation}
+\begin{aligned}
+W_0
+&\longleftrightarrow
+\vartheta,
+\\
+\{A_i,B_i\}
+&\longleftrightarrow
+\Theta_i^{N},
+\\
+W_{\mathrm{eff},i}
+&\longleftrightarrow
+\overline{\Theta}_i^{N}.
+\end{aligned}
+\end{equation}
+
+其中上标 $N$ 表示神经参数化部分。
+
+但是，不能因此将狭义结构记忆完整地定义为 LoRA Adapter。
+
+LoRA 主要回答的是：
+
+\[
+\text{How can a parameterized transformation be modified?}
+\]
+
+而结构记忆理论还需要回答：
+
+\[
+\text{What should be learned, retained, or reorganized?}
+\]
+
+以及：
+
+学习结果如何保持主体归属；
+
+何时允许修改长期结构；
+
+如何验证新的生成结构；
+
+如何防止既有能力退化；
+
+如何治理长期可塑性；
+
+如何使神经结构与符号、关系及技能结构共同演化。
+
+因此，LoRA 是结构记忆的一种潜在实现手段，
+而不是完整的结构记忆动力学理论。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.22\linewidth}
+    X
+    X
+}
+\hline
+\textbf{比较维度}
+&
+\textbf{LoRA 的典型组织}
+&
+\textbf{AgentOS 结构记忆}
+\\
+\hline
+
+公共结构
+&
+基础模型权重
+&
+代际公共生成内核 $\vartheta$
+\\[5pt]
+
+个体结构
+&
+低秩增量参数
+&
+异构个体生成结构 $\Theta$
+\\[5pt]
+
+耦合方式
+&
+指定网络层的权重增量
+&
+参数调制、知识条件化、关系生成、
+技能调用及其他功能耦合
+\\[5pt]
+
+学习材料
+&
+给定训练数据
+&
+经情景组织、信用分配与治理的
+生命周期经历
+\\[5pt]
+
+更新机制
+&
+参数优化算法
+&
+多时间尺度学习调度、
+结构修改与现实验证
+\\[5pt]
+
+评价目标
+&
+模型任务表现
+&
+主体长期适应能力、
+功能稳定性及有限资源收益
+\\
+
+\hline
+\end{tabularx}
+\caption{LoRA 与 AgentOS 结构记忆理论之间的关系。
+LoRA 提供公共基础结构与个体增量结构分离的一种工程参照，
+但不穷尽结构记忆的表示与学习机制。}
+\label{tab:sm-lora-analogy}
+\end{table}
+
+
+% =====================================================================
+\section{广义三相记忆与狭义三相记忆的统一}
+
+在明确广义结构记忆之后，
+此前三相记忆理论可以具有两种不同的观察表达。
+
+第一种表达为狭义三相记忆：
+
+\begin{equation}
+\mathcal M_i(t)
+=
+\left(
+h_i(t),E_i(t),\Theta_i(t)
+\right).
+\label{eq:sm-narrow-three-phase-memory}
+\end{equation}
+
+这一表达将公共认知内核
+作为相对稳定的基础生成条件，
+主要研究具体主体内部的生命周期学习。
+
+第二种表达为广义三相记忆：
+
+\begin{equation}
+\boxed{
+\overline{\mathcal M}_i^{(g)}(t)
+=
+\left(
+h_i(t),
+E_i(t),
+\overline{\Theta}_i^{(g)}(t)
+\right).
+}
+\label{eq:sm-generalized-three-phase-memory}
+\end{equation}
+
+其中
+
+\[
+\overline{\Theta}_i^{(g)}(t)
+=
+\vartheta_f^{(g)}\bowtie\Theta_i(t).
+\]
+
+广义三相记忆描述主体当前活动状态、
+个体历史轨迹与完整长期生成条件。
+
+由此可以看出，
+引入公共参数记忆并不需要在三相记忆之外
+增加第四种记忆相。
+
+因为公共参数记忆与狭义结构记忆
+在三相记忆的功能分类中
+都主要承担长期生成结构的职责。
+
+两者的差异不在于
+一个属于生成器而另一个不属于生成器，
+而在于它们具有不同的形成来源、
+知识归属、继承范围与更新尺度。
+
+因此，三相记忆的相位分类
+与公共--私有生成结构的归属分类
+属于两个不同的理论维度。
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\text{Memory Phase}
+&:\quad
+\text{Temporal and Dynamical Role},
+\\
+\text{Memory Ownership}
+&:\quad
+\text{Origin and Functional Attribution},
+\\
+\text{Memory Representation}
+&:\quad
+\text{Implementation and Information Geometry}.
+\end{aligned}
+}
+\end{equation}
+
+记忆相位回答认知结构以怎样的动力学方式存在；
+
+记忆归属回答认知结构来自何处、由谁继承或学习；
+
+记忆表示回答认知结构以怎样的形式得到承载。
+
+三者不能相互替代。
+
+
+% ---------------------------------------------------------------------
+% 图二：广义三相记忆
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\node[
+    draw=purple!70!black,
+    fill=purple!8,
+    rounded corners=4pt,
+    minimum width=11cm,
+    minimum height=1.35cm,
+    align=center
+] (H) at (0,6.4)
+    {\textbf{工作记忆 $h$}\\
+    State：当前活动认知结构};
+
+\node[
+    draw=orange!80!black,
+    fill=orange!8,
+    rounded corners=4pt,
+    minimum width=11cm,
+    minimum height=1.35cm,
+    align=center
+] (E) at (0,3.9)
+    {\textbf{情景记忆 $E$}\\
+    Trajectory：可重新识别的历史经历结构};
+
+\node[
+    draw=blue!70!black,
+    fill=blue!8,
+    rounded corners=4pt,
+    minimum width=4.8cm,
+    minimum height=1.35cm,
+    align=center
+] (P) at (-2.75,.25)
+    {\textbf{公共参数记忆 $\vartheta$}\\
+    代际公共生成结构};
+
+\node[
+    draw=teal!70!black,
+    fill=teal!8,
+    rounded corners=4pt,
+    minimum width=4.8cm,
+    minimum height=1.35cm,
+    align=center
+] (S) at (2.75,.25)
+    {\textbf{狭义结构记忆 $\Theta$}\\
+    个体生成结构};
+
+\node[
+    draw=gray!70,
+    dashed,
+    rounded corners=5pt,
+    fit=(P)(S),
+    inner xsep=8pt,
+    inner ysep=14pt
+] (G) {};
+
+\node[font=\bfseries,teal!70!black]
+    at (0,1.55)
+    {广义结构记忆
+    $\overline{\Theta}=\vartheta\bowtie\Theta$};
+
+\draw[<->,very thick]
+    (H)--(E)
+    node[midway,right,font=\scriptsize]
+    {事件形成与召回};
+
+\draw[->,teal!70!black,very thick]
+    ([xshift=2.75cm]E.south)
+    --
+    (S.north)
+    node[midway,right,font=\scriptsize]
+    {经验内化};
+
+\draw[->,teal!70!black,thick]
+    (S.east)--++(.9,0)
+    |- ([yshift=-.25cm]H.east);
+
+\draw[->,blue!70!black,thick]
+    (P.west)--++(-.9,0)
+    |- ([yshift=.25cm]H.west);
+
+\draw[<->,thick]
+    (P)--(S);
+
+\node[rotate=90,font=\scriptsize,blue!70!black]
+    at (-6.65,3.5)
+    {公共认知生成};
+
+\node[rotate=90,font=\scriptsize,teal!70!black]
+    at (6.65,3.5)
+    {个体生成与条件化};
+
+\node[align=center,font=\scriptsize,gray!80]
+    at (0,-1.35)
+    {公共参数记忆属于广义生成相，\\
+    并不构成三相记忆之外的第四相。};
+
+\end{tikzpicture}
+}
+\caption{广义三相记忆的统一组织。
+三相仍然分别承担活动状态、历史轨迹与长期生成结构职责，
+只是生成相进一步包含公共继承与个体学习两个来源。}
+\label{fig:sm-generalized-three-phase-memory}
+\end{figure}
+
+
+% =====================================================================
+\section{结构记忆的最小功能数学对象}
+
+结构记忆不应仅被表示为一个没有内部结构的参数向量。
+
+此前关于 CSO 与 Agent-CSO 的研究已经说明，
+认知结构可以包含对象、关系、规则、
+目标条件、预测模型、行动程序及其他功能结构。
+
+因此，在实现无关的层面，
+可以将狭义结构记忆表示为
+
+\begin{equation}
+\boxed{
+\Theta_i(t)
+=
+\left(
+\mathcal S_i(t),
+\mathcal G_i^{\Theta}(t),
+\mathcal P_i^{\Theta}(t)
+\right).
+}
+\label{eq:sm-minimal-mathematical-object}
+\end{equation}
+
+其中：
+
+$\mathcal S_i(t)$ 表示已经形成的个体生成结构集合；
+
+$\mathcal G_i^\Theta(t)$ 表示结构之间的依赖、
+兼容、条件、继承与组合关系；
+
+$\mathcal P_i^\Theta(t)$ 表示这些结构的可塑性、
+稳定程度、更新权限与生命周期管理状态。
+
+对于单个生成结构 $\sigma_j$，
+可以采用如下候选逻辑表示：
+
+\begin{equation}
+\boxed{
+\sigma_j
+=
+\left(
+\iota_j,
+\kappa_j,
+\mathcal F_j,
+\mathcal D_j,
+\mathcal V_j,
+\omega_j,
+\eta_j,
+\mathcal R_j
+\right).
+}
+\label{eq:sm-generative-structure-unit}
+\end{equation}
+
+其中：
+
+\begin{itemize}
+    \item $\iota_j$ 表示生成结构的功能身份；
+
+    \item $\kappa_j$ 表示适用条件及情境约束；
+
+    \item $\mathcal F_j$ 表示能够实现的生成或变换功能；
+
+    \item $\mathcal D_j$ 表示其依赖的其他认知结构；
+
+    \item $\mathcal V_j$ 表示验证历史与证据关系；
+
+    \item $\omega_j$ 表示当前稳定程度或结构置信状态；
+
+    \item $\eta_j$ 表示其局部可塑性；
+
+    \item $\mathcal R_j$ 表示维持、调用及更新所需资源。
+\end{itemize}
+
+这一表示不是要求所有神经参数、
+知识节点或技能程序
+都必须具有完全显式的对应字段。
+
+对于分布式神经结构，
+$\iota_j$ 可能对应某个功能子空间、
+适配器模块或者经过实验识别的结构单元。
+
+相应适用条件与验证证据
+也可能由外部治理记录进行维护。
+
+本节定义的是逻辑上的生成结构对象，
+而不是唯一的物理数据结构。
+
+其根本目的在于，
+使结构记忆可以作为独立学习、
+验证、调度和资源治理的对象。
+
+与情景记忆的数学对象相比，
+
+\[
+\mathcal E(t)
+=
+\left(
+\mu_E(t),\mathcal G_E(t)
+\right)
+\]
+
+主要描述历史经历的组织与液态动力。
+
+而
+
+\[
+\Theta_i(t)
+=
+\left(
+\mathcal S_i(t),
+\mathcal G_i^\Theta(t),
+\mathcal P_i^\Theta(t)
+\right)
+\]
+
+主要描述生成结构的组织与可塑性动力。
+
+前者的基本单位是可重新识别的历史关系实例，
+后者的基本单位则是可以跨情境产生功能作用的生成结构。
+
+
+% =====================================================================
+\section{结构记忆的信息几何与异构生成方式}
+
+第 \ref{chap:heterogeneous-three-phase-memory} 章
+已经建立局部拓扑结构 $L$
+与全局分布式关系结构 $D$ 的异构表示理论。
+
+这一理论不能在结构记忆层被丢弃。
+
+因为长期学习的结果并不必然形成自然语言知识，
+也不必然形成单一向量表示。
+
+例如，空间预测能力可能具有强烈的局部拓扑性质；
+
+概念、因果、社会关系与规则知识
+可能主要表现为分布式关系结构；
+
+运动技能可能表现为状态到动作的条件化变换；
+
+跨模态识别能力则可能依赖
+局部结构与全局语义之间的稳定绑定。
+
+因此，沿用此前的异构记忆结构，
+可以首先表示为
+
+\begin{equation}
+\Theta_i
+=
+\left(
+\Theta_i^L,
+\Theta_i^D,
+\Theta_i^{LD}
+\right).
+\end{equation}
+
+其中 $\Theta_i^L$ 表示局部拓扑生成结构，
+$\Theta_i^D$ 表示全局分布式关系生成结构，
+$\Theta_i^{LD}$ 表示两类结构之间的长期绑定机制。
+
+在此基础上，
+还可以从功能作用与实现方式出发，
+引入如下非互斥分类：
+
+\begin{equation}
+\Theta_i
+\simeq
+\operatorname{Couple}
+\left(
+\Theta_i^N,
+\Theta_i^K,
+\Theta_i^P,
+\Theta_i^R
+\right).
+\label{eq:sm-heterogeneous-generators}
+\end{equation}
+
+其中：
+
+$\Theta_i^N$ 表示神经生成结构；
+
+$\Theta_i^K$ 表示知识与解释生成结构；
+
+$\Theta_i^P$ 表示程序性与技能生成结构；
+
+$\Theta_i^R$ 表示长期关系与约束生成结构。
+
+必须注意，
+这里的 $N/K/P/R$ 并不是与 $L/D/LD$
+相互竞争的另一套信息几何分类。
+
+$L/D/LD$ 主要描述结构如何表示与绑定；
+
+$N/K/P/R$ 则描述结构的典型生成职责
+及其可能的实现形式。
+
+同一个生成结构可以同时具有多个属性。
+
+例如，一项通过神经网络实现的视觉运动技能，
+可以同时具有神经生成性、程序性与局部拓扑性质。
+
+因此，不应该通过简单的集合加和
+重复计算其资源占用。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.18\linewidth}
+    p{.29\linewidth}
+    X
+}
+\hline
+\textbf{生成结构}
+&
+\textbf{可能的表示方式}
+&
+\textbf{主要功能}
+\\
+\hline
+
+神经生成结构
+&
+Adapter、LoRA、局部可塑网络
+&
+改变隐式状态变换、识别与生成倾向。
+\\[5pt]
+
+知识生成结构
+&
+语义图、超图、规则及条件模型
+&
+生成解释、预测、概念关系及反事实候选。
+\\[5pt]
+
+程序性生成结构
+&
+Skill、程序、动作策略
+&
+生成可复用的行动与计算过程。
+\\[5pt]
+
+关系生成结构
+&
+Agent-CSO 关系网络、约束模型
+&
+维持跨对象、跨情境的长期结构关系。
+\\[5pt]
+
+跨结构绑定
+&
+语义身份索引、投影与局部映射
+&
+在不同信息几何之间保持功能身份与关系一致性。
+\\
+
+\hline
+\end{tabularx}
+\caption{结构记忆的异构生成方式。
+各类别可以重叠，其分类目的是描述功能职责，
+而不是划分互不相容的物理存储容器。}
+\label{tab:sm-heterogeneous-representation}
+\end{table}
+
+
+% =====================================================================
+\section{结构记忆是生成条件，而不是被动查询结果}
+
+在传统检索增强系统中，
+长期知识通常通过如下过程参与认知：
+
+\[
+q
+\xrightarrow{\mathrm{Retrieve}}
+c
+\xrightarrow{\mathrm{Inject}}
+h.
+\]
+
+其中 $q$ 是查询条件，
+$c$ 是检索得到的知识片段。
+
+这种方式可以为主体提供有效认知材料，
+但结构记忆还具有更加一般的作用形式。
+
+它可以在不显式恢复全部知识文本的条件下，
+直接改变认知状态生成的条件、约束与方向。
+
+例如，某项已经习得的技能
+可以直接生成动作候选；
+
+某种长期结构关系
+可以直接限制不合理解释的出现；
+
+某个学习得到的 Adapter
+可以直接改变 FWLT 内部状态变换；
+
+某个局部预测器
+可以在不调用全局工作记忆的条件下
+承担持续环境预测。
+
+因此，设结构记忆对当前认知的有效作用为
+
+\begin{equation}
+\mathcal A_\Theta(t)
+=
+\operatorname{Activate}
+\left(
+\Theta_i(t),
+h(t),
+G(t),
+u(t),
+\mathbf r(t)
+\right).
+\end{equation}
+
+则其作用不必全部表现为自然语言内容。
+
+可以包括：
+
+\begin{equation}
+\mathcal A_\Theta(t)
+=
+\left(
+c_\Theta,
+\Delta F_\Theta,
+\mathcal K_\Theta,
+\pi_\Theta,
+\mathcal P_\Theta
+\right).
+\end{equation}
+
+其中：
+
+$c_\Theta$ 表示被激活的认知材料；
+
+$\Delta F_\Theta$ 表示基础认知变换的有效修改；
+
+$\mathcal K_\Theta$ 表示当前生成过程的结构约束；
+
+$\pi_\Theta$ 表示可调用的功能策略；
+
+$\mathcal P_\Theta$ 表示预测与解释先验。
+
+这里各项是可能的作用通道，
+不要求每种实现都同时具有全部通道。
+
+由此，结构记忆的作用可以分为两类典型形式：
+
+\begin{equation}
+\begin{aligned}
+\text{Explicit Generative Conditioning}
+&:\quad
+\text{显式生成条件化},
+\\
+\text{Implicit Dynamical Shaping}
+&:\quad
+\text{隐式动力学塑造}.
+\end{aligned}
+\end{equation}
+
+第一种通过认知材料、
+知识结构与关系约束进入当前工作界面；
+
+第二种通过修改、选择或调制已有生成机制，
+改变未来状态的实际变换规律。
+
+前者与知识检索和结构化上下文相关，
+后者则与参数适配、局部技能及长期生成器相关。
+
+两者都可以构成有效结构记忆，
+但都需要接受有限资源与主体功能治理。
+
+
+% =====================================================================
+\section{结构记忆与 FWLT 的耦合动力学}
+
+第 \ref{chap:fwlt-bounded-cognitive-resource-optimization} 章
+已经建立 FWLT 的有限工作空间持续演化模型。
+
+设 FWLT 的内部活动状态为
+
+\[
+H(t)=(I(t),D_F(t),O(t)).
+\]
+
+在原有表达中，
+基础认知动力学由参数 $\vartheta$ 给出，
+个体长期结构与情景记忆
+则通过条件化与调制参与认知演化：
+
+\[
+\dot H
+=
+F_\vartheta(H,I,E,\Theta,u).
+\]
+
+现在，利用广义结构记忆定义，
+可以将这一过程进一步统一为
+
+\begin{equation}
+\overline{\Theta}_i^{(g)}
+=
+\vartheta_f^{(g)}\bowtie\Theta_i.
+\end{equation}
+
+有效认知动力学为
+
+\begin{equation}
+\boxed{
+\dot H_i
+=
+\mathcal M_{u_i}
+\left[
+F_{\overline{\Theta}_i^{(g)}}
+\left(
+H_i,
+\widehat E_i,
+I_{\mathrm{env},i}
+\right)
+\right].
+}
+\label{eq:sm-fwlt-coupled-dynamics}
+\end{equation}
+
+其中 $\widehat E_i$ 是经过有限选择的情景记忆摘要，
+$\mathcal M_{u_i}$ 表示 AgentOS 控制面
+对认知演化过程实施的实际调制。
+
+上述连续形式成立需要相应模型具有适当的连续近似。
+
+对于当前离散循环 Transformer，
+可采用
+
+\begin{equation}
+H_{i,k+1}
+=
+\mathcal F_{\vartheta_f^{(g)}}
+\left(
+H_{i,k},
+\mathcal A_{\Theta_i,k},
+\widehat E_{i,k},
+I_{i,k},
+u_{i,k}
+\right).
+\end{equation}
+
+需要强调，
+广义结构记忆并不要求将全部长期结构
+直接展开到 FWLT 的有限工作空间之中。
+
+实际参与当前认知的只能是
+与当前情境相关的有限生成条件。
+
+设有效结构激活算子为
+
+\begin{equation}
+\mathcal A_{\Theta_i,k}
+=
+\Pi_{\Theta}
+\left(
+\Theta_i,
+h_{i,k},
+G_{i,k},
+u_{i,k}
+\right).
+\end{equation}
+
+则必须满足相应认知资源约束：
+
+\begin{equation}
+\begin{aligned}
+I_{\mathrm{eff}}
+(\mathcal A_{\Theta_i,k})
+&\leq I_{\max},
+\\
+C_{\mathrm{eff}}
+(H_{i,k},\mathcal A_{\Theta_i,k})
+&\leq C_{\max},
+\\
+b_{\mathrm{FWLT}}+b_{\Theta}+b_{\mathrm{ctrl}}
+&\leq B_{\max}^{\mathrm{physical}}.
+\end{aligned}
+\end{equation}
+
+因此，增加长期生成结构
+并不意味着所有结构都会同时参与当前计算。
+
+结构记忆的成熟程度
+不仅取决于已经形成多少生成结构，
+还取决于主体能否在正确的时间、
+正确的认知区域和适当的资源成本下
+激活具有实际功能意义的结构。
+
+由此进一步得到：
+
+\begin{statementbox}
+Structural memory shapes cognitive dynamics,
+but does not replace the dynamics of cognition.
+\end{statementbox}
+
+结构记忆塑造认知动力学，
+但不替代认知动力学本身。
+
+FWLT 仍然需要根据当前现实输入进行活动结构演化，
+情景记忆仍然需要提供具体历史证据，
+控制面仍然需要根据现实需求分配有限资源。
+
+结构记忆所提供的是
+使认知演化更加有效的长期生成条件。
+
+
+% ---------------------------------------------------------------------
+% 图三：结构记忆对 FWLT 的不同作用通道
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    gen/.style={
+        draw=teal!70!black,
+        fill=teal!8,
+        rounded corners=3pt,
+        minimum width=2.85cm,
+        minimum height=1.2cm,
+        align=center
+    }
+]
+
+\node[
+    draw=blue!70!black,
+    fill=blue!7,
+    rounded corners=5pt,
+    minimum width=12cm,
+    minimum height=1.0cm,
+    align=center
+] (P) at (0,6.6)
+    {\textbf{公共参数记忆 $\vartheta$}
+    ：基础认知生成内核};
+
+\node[gen] (N) at (-4.5,4.6)
+    {神经生成结构\\
+    $\Theta^N$};
+
+\node[gen] (K) at (-1.5,4.6)
+    {知识生成结构\\
+    $\Theta^K$};
+
+\node[gen] (R) at (1.5,4.6)
+    {关系生成结构\\
+    $\Theta^R$};
+
+\node[gen] (S) at (4.5,4.6)
+    {程序性结构\\
+    $\Theta^P$};
+
+\node[
+    draw=orange!80!black,
+    fill=orange!8,
+    rounded corners=3pt,
+    minimum width=12cm,
+    minimum height=.85cm,
+    align=center
+] (A) at (0,2.8)
+    {选择性激活、功能绑定与认知资源治理};
+
+\node[
+    draw=purple!70!black,
+    fill=purple!7,
+    rounded corners=5pt,
+    minimum width=12cm,
+    minimum height=1.65cm,
+    align=center
+] (H) at (0,.4)
+    {\textbf{FWLT 有限工作空间}\\[4pt]
+    $H=(I,D_F,O)$\\
+    持续认知状态演化与必要输出事件};
+
+\foreach \n in {N,K,R,S}{
+    \draw[->,teal!70!black,thick]
+        (\n.south)--(\n.south|-A.north);
+}
+
+\draw[->,purple!70!black,very thick]
+    (A)--(H)
+    node[midway,right,font=\scriptsize]
+    {认知条件化与动力学调制};
+
+\draw[->,blue!70!black,very thick]
+    (P.west)--++(-.9,0)
+    |- (H.west);
+
+\node[rotate=90,font=\scriptsize,blue!70!black]
+    at (-7.3,3.4)
+    {基础状态变换能力};
+
+\node[
+    draw=gray!70,
+    fill=gray!5,
+    rounded corners=3pt,
+    minimum width=4.8cm,
+    minimum height=.85cm,
+    align=center
+] (E) at (-3.4,-1.7)
+    {情景记忆 $E$：历史证据};
+
+\node[
+    draw=gray!70,
+    fill=gray!5,
+    rounded corners=3pt,
+    minimum width=4.8cm,
+    minimum height=.85cm,
+    align=center
+] (C) at (3.4,-1.7)
+    {AgentOS：控制与学习治理};
+
+\draw[<->,thick]
+    (E.north)--(E.north|-H.south);
+
+\draw[<->,thick]
+    (C.north)--(C.north|-H.south);
+
+\end{tikzpicture}
+}
+\caption{异构结构记忆对 FWLT 微观动力学的多种生成作用。
+公共参数记忆提供基础变换能力，
+个体生成结构通过选择性激活、条件化、参数调制、
+关系约束与技能调用改变实际认知演化。
+图中的通道为功能示意，
+不要求具体实现采用严格串行流程。}
+\label{fig:sm-fwlt-generative-coupling}
+\end{figure}
+
+
+% =====================================================================
+\section{从经历轨迹到生成器：结构形成的基本动力学}
+
+情景记忆理论已经建立了从经历轨迹、
+历史组织到稳定统计的学习通道。
+
+本节进一步从结构记忆一侧
+考察生成结构本身如何形成。
+
+设主体在生命周期中获得的经历集合为
+
+\[
+E_i=\{e_1,e_2,\ldots,e_n\}.
+\]
+
+对于其中具有潜在结构价值的经历，
+可以提取相应候选学习材料：
+
+\begin{equation}
+\mathcal D_{\Theta,k}
+=
+\mathcal S_{\mathrm{evidence}}
+\left(
+E_i,
+\Theta_i,
+G_i,
+\mathbf c_k^L
+\right).
+\end{equation}
+
+其中 $\mathbf c_k^L$ 表示
+此前自指学习调度原理建立的结构学习信用。
+
+这里的学习材料并不要求保存为传统监督样本。
+
+它可以包含：
+
+具有可比较条件的成功与失败轨迹；
+
+同一结构规律在不同情境中的重复表现；
+
+预测模型与现实反馈之间的稳定残差；
+
+具有反事实比较价值的行动结果；
+
+当前知识结构无法解释的关系；
+
+以及能够降低未来认知成本的技能候选。
+
+对相应材料进行结构抽象，
+可以得到生成结构候选：
+
+\begin{equation}
+\widehat\sigma_j
+=
+\mathcal A_{\mathrm{struct}}
+\left(
+\mathcal D_{\Theta,k},
+\overline{\Theta}_i
+\right).
+\end{equation}
+
+其中公共生成内核与既有个体结构
+共同为新的结构形成提供先验条件。
+
+但是，候选结构的形成
+并不意味着其已经获得长期结构记忆资格。
+
+系统需要进一步评价其适用范围、
+现实证据、功能价值、结构兼容性与维护成本。
+
+定义候选结构的准入条件：
+
+\begin{equation}
+\Gamma_\Theta(\widehat\sigma_j)
+=
+\mathcal G_{\mathrm{admit}}
+\left(
+\widehat\sigma_j,
+\mathcal V_j,
+\mathbf c_j^L,
+\mathbf r,
+\mathcal C_{\mathrm{hard}}
+\right).
+\end{equation}
+
+只有在相应治理条件得到满足时，
+候选结构才可以进入长期生成结构空间。
+
+在离散事件形式下，
+
+\begin{equation}
+\Theta_i(t_k^+)
+=
+\mathcal J_{\Theta}
+\left(
+\Theta_i(t_k^-),
+\widehat\sigma_j,
+u_j^L
+\right).
+\end{equation}
+
+这里的 $\mathcal J_\Theta$
+可以表示参数更新、结构合并、
+规则修正、新技能注册或其他合法结构变化。
+
+因此，结构形成不是简单的经历复制。
+
+它可以概括为：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathrm{Experience}
+&\longrightarrow
+\mathrm{Evidence},
+\\
+\mathrm{Evidence}
+&\longrightarrow
+\mathrm{Candidate\ Generator},
+\\
+\mathrm{Candidate\ Generator}
+&\longrightarrow
+\mathrm{Verified\ Structure}.
+\end{aligned}
+}
+\end{equation}
+
+对于直接导入的知识、初始种子与公共技能，
+也可以通过具有相应来源证据的结构准入过程
+进入狭义结构记忆，
+不要求所有生成结构必须由大量个体情景重复产生。
+
+这与三相记忆中
+$h\rightarrow\Theta$ 的受约束直接转换关系一致。
+
+但无论结构来自自身经历还是外部导入，
+都不应仅凭结构已经出现
+就无条件认为它具有可靠长期功能。
+
+
+% =====================================================================
+\section{晶态结构不是静态结构：稳定性与局部可塑性}
+
+此前三相记忆信息相态理论
+将结构记忆描述为晶态信息结构。
+
+这里的晶态主要强调相对于工作记忆与情景记忆，
+结构记忆具有较高关系稳定性、
+较长时间持续性与较强生成约束作用。
+
+但是，晶态不意味着绝对冻结。
+
+一个持续学习的主体
+必须允许长期生成结构在适当条件下发生变化。
+
+否则，结构记忆将逐渐成为
+无法适应环境变化的固定先验。
+
+因此，需要区分两个相互补充的结构性质：
+
+\[
+\text{Persistence}
+\qquad\text{and}\qquad
+\text{Plasticity}.
+\]
+
+即结构持续性与结构可塑性。
+
+设单个生成结构 $\sigma_j$ 的稳定状态为
+
+\[
+\omega_j(t)\in[0,1],
+\]
+
+其局部可塑性为
+
+\[
+\eta_j(t)\in[0,1].
+\]
+
+对于具有适当连续状态表示的结构，
+可以考虑如下候选动力学：
+
+\begin{equation}
+\begin{aligned}
+\dot\omega_j
+&=
+\alpha_j v_j(t)(1-\omega_j)
+-
+\beta_j d_j(t)\omega_j,
+\\
+\dot\eta_j
+&=
+F_{\eta,j}
+\left(
+\eta_j,
+\omega_j,
+\mathbf c_j^L,
+\varepsilon_j,
+u_j^L
+\right).
+\end{aligned}
+\label{eq:sm-stability-plasticity-dynamics}
+\end{equation}
+
+其中 $v_j(t)$ 表示经验证的结构支持信号，
+$d_j(t)$ 表示结构失效证据或持续冲突信号，
+$\varepsilon_j$ 表示与该结构相关的功能残差。
+
+该形式只是一种低维候选调节模型。
+
+在实际实现中，
+结构稳定度可以由验证统计、
+置信区间、版本状态或其他治理信息表示。
+
+同时，稳定度与可塑性不必是简单的互补关系：
+
+\[
+\eta_j\not\equiv1-\omega_j.
+\]
+
+一个长期可靠的结构
+可以因为现实环境发生重要变化
+而获得临时的局部修改资格。
+
+反过来，一个尚未得到充分验证的结构
+也不应该仅仅因为稳定度较低
+就获得无条件修改其他结构的权力。
+
+因此，局部可塑性还必须受到学习权限、
+信用分配与实际资源条件的限制。
+
+对于具有连续参数表示的局部生成结构 $\xi_j$，
+可以写为
+
+\begin{equation}
+\dot\xi_j
+=
+g_j^L(t)\eta_j(t)
+F_j^L
+\left(
+\xi_j,
+\mathbf c_j^L,
+\mathcal D_{\Theta,j}
+\right).
+\end{equation}
+
+其中
+
+\[
+g_j^L(t)\in[0,1]
+\]
+
+表示学习准入与调度门控。
+
+即使结构具有物理可塑性，
+也不意味着它在任意时刻都可以被修改。
+
+这正是自指学习调度原理中
+可塑性治理对结构记忆的具体作用。
+
+
+% =====================================================================
+\section{晶化、局部重组与结构再学习}
+
+为了更加直观地描述结构记忆的形成与演化，
+本书可以借用晶体组织中的若干概念作为动力学隐喻。
+
+这些概念包括晶核形成、晶体生长、
+晶格缺陷、局部重组以及再结晶。
+
+但必须明确，
+这些概念并不意味着认知结构
+具有与真实物理晶体相同的微观动力学。
+
+其意义在于提供一种描述
+稳定生成结构形成、局部失配与重组的理论语言。
+
+\subsection{生成结构的晶核形成}
+
+当一组经历开始表现出具有重复功能意义的关系时，
+系统可以形成一个初始生成结构候选：
+
+\[
+\{e_{i_1},e_{i_2},\ldots\}
+\longrightarrow
+\widehat\sigma_j.
+\]
+
+这一阶段的生成结构
+可能具有较小适用范围与较低验证程度。
+
+它还不足以成为广泛的认知先验，
+但已经具有进一步学习价值。
+
+本书将这一过程称为生成结构的晶核形成。
+
+\subsection{生成结构的晶化与扩展}
+
+如果后续经验持续支持该候选结构，
+并且其在不同条件下表现出稳定功能，
+则相应结构可以逐渐获得更广的适用范围
+与更高的长期稳定性。
+
+设候选结构的适用域为
+
+\[
+\mathcal D_j^{\mathrm{valid}}.
+\]
+
+新的证据可以使系统更新
+对该结构适用边界的估计：
+
+\[
+\mathcal D_j^{(k)}
+\longrightarrow
+\mathcal D_j^{(k+1)}.
+\]
+
+但适用域的变化不一定是扩大。
+
+新的经验也可能揭示原有生成结构
+只能在更加受限的条件下成立。
+
+因此，成熟结构并不等于无限泛化结构。
+
+其重要性质是具有更加准确的适用条件。
+
+\subsection{结构缺陷与局部失配}
+
+当某个生成结构在新的现实条件下
+产生持续预测误差或者功能退化时，
+可以形成结构失配信号：
+
+\begin{equation}
+\varepsilon_j(t)
+=
+\mathcal D_j
+\left(
+\widehat y_j(t),y_{\mathrm{obs}}(t)
+\right).
+\end{equation}
+
+单次误差不足以直接证明生成结构失效。
+
+误差可能来自观测噪声、
+工具执行问题、不适当的结构激活、
+情景匹配错误或者其他认知环节。
+
+因此，需要通过结构信用分配
+判断相关残差是否应归因于 $\sigma_j$。
+
+只有当具有足够证据的失配持续出现时，
+才需要考虑生成结构的局部修改。
+
+\subsection{局部重组与再结晶}
+
+当原有结构的适用条件发生变化，
+主体可以通过关系修正、
+局部参数学习、条件分裂或结构合并
+形成新的生成结构。
+
+例如，
+
+\[
+\sigma_j
+\longrightarrow
+\{\sigma_{j,1},\sigma_{j,2}\}
+\]
+
+表示将一个过度泛化的生成规律
+分裂为多个具有不同适用条件的生成规律。
+
+相反，
+
+\[
+\{\sigma_a,\sigma_b\}
+\longrightarrow
+\sigma_c
+\]
+
+可以表示将具有共同功能机制的多个结构
+重新抽象为更一般的生成器。
+
+结构重组的目标并非减少所有结构数量，
+也不是无条件扩大结构复杂度。
+
+它需要在功能质量、适用范围、
+稳定性及资源维护成本之间取得合理关系。
+
+
+% ---------------------------------------------------------------------
+% 图四：结构记忆的形成与重组
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\foreach \x/\n in {0/1,3.5/2,7/3,10.5/4}{
+    \draw[
+        gray!55,
+        rounded corners=4pt,
+        fill=gray!3
+    ] (\x,0) rectangle ++(3.1,3.5);
+}
+
+% 第一阶段：经历材料
+
+\foreach \x/\y in {
+    .5/.7,.85/2.2,1.4/1.4,2.4/.8,2.5/2.6,1.85/2.1
+}{
+    \fill[orange!75!black,opacity=.75]
+        (\x,\y) circle (3pt);
+}
+
+\node[font=\bfseries] at (1.55,3.95)
+    {经历材料};
+
+% 第二阶段：晶核
+
+\foreach \x/\y in {
+    4.5/1.2,5.0/1.95,5.5/1.2
+}{
+    \fill[teal!75!black] (\x,\y) circle (3.5pt);
+}
+
+\draw[teal!70!black,thick]
+    (4.5,1.2)--(5.0,1.95)--(5.5,1.2)--cycle;
+
+\foreach \x/\y in {4.0/.5,6.0/2.6,4.4/2.8,6.1/.8}{
+    \fill[orange!70!black,opacity=.65]
+        (\x,\y) circle (2.8pt);
+}
+
+\node[font=\bfseries] at (5.05,3.95)
+    {候选生成结构};
+
+% 第三阶段：稳定组织
+
+\foreach \i in {0,...,2}{
+    \foreach \j in {0,...,2}{
+        \fill[teal!75!black]
+            ({7.55+\i*.95},{.75+\j*.95})
+            circle (3.3pt);
+    }
+}
+
+\foreach \i in {0,1}{
+    \foreach \j in {0,...,2}{
+        \draw[teal!65!black]
+            ({7.55+\i*.95},{.75+\j*.95})
+            --
+            ({7.55+(\i+1)*.95},{.75+\j*.95});
+
+        \draw[teal!65!black]
+            ({7.55+\j*.95},{.75+\i*.95})
+            --
+            ({7.55+\j*.95},{.75+(\i+1)*.95});
+    }
+}
+
+\node[font=\bfseries] at (8.55,3.95)
+    {稳定生成结构};
+
+% 第四阶段：局部重组
+
+\foreach \x/\y in {
+    11.1/.8,11.9/.8,12.75/.8,
+    11.1/1.75,11.9/2.1,12.75/1.75,
+    11.1/2.7,11.9/2.95,12.75/2.7
+}{
+    \fill[teal!75!black] (\x,\y) circle (3.3pt);
+}
+
+\draw[teal!65!black,thick]
+    (11.1,.8)--(11.9,.8)--(12.75,.8)
+    --(12.75,1.75)--(12.75,2.7)
+    --(11.9,2.95)--(11.1,2.7)
+    --(11.1,1.75)--(11.1,.8);
+
+\draw[teal!65!black]
+    (11.1,1.75)--(11.9,2.1)--(12.75,1.75);
+
+\draw[teal!65!black]
+    (11.9,.8)--(11.9,2.1)--(11.9,2.95);
+
+\draw[orange!85!black,dashed,thick]
+    (11.9,2.1) circle (.45cm);
+
+\node[font=\bfseries] at (12.05,3.95)
+    {局部重组};
+
+\foreach \x in {3.1,6.6,10.1}{
+    \draw[->,very thick,gray!75]
+        (\x,1.75)--++(.4,0);
+}
+
+\node[align=center,font=\scriptsize]
+    at (1.55,-.7)
+    {历史实例\\及其证据};
+
+\node[align=center,font=\scriptsize]
+    at (5.05,-.7)
+    {抽象、验证\\与准入};
+
+\node[align=center,font=\scriptsize]
+    at (8.55,-.7)
+    {跨情境生成\\与功能稳定};
+
+\node[align=center,font=\scriptsize]
+    at (12.05,-.7)
+    {保留有效结构\\修正局部失配};
+
+\end{tikzpicture}
+}
+\caption{结构记忆形成、晶化与局部重组的概念性示意。
+晶态结构的含义是具有长期稳定的生成约束，
+而不是永久冻结。
+新的现实证据可以在受治理条件下改变局部结构，
+并保留仍然有效的历史学习结果。}
+\label{fig:sm-crystallization-reorganization}
+\end{figure}
+
+
+% =====================================================================
+\section{结构记忆的超图组织与依赖传播}
+
+结构记忆中的各生成单元并非彼此独立。
+
+一个概念可能依赖多个基础概念；
+
+一项技能可能依赖多个预测模型与行动条件；
+
+一个解释结构可能同时依赖知识、
+历史经验与现实观测的绑定关系。
+
+因此，结构记忆可以采用有向关系图
+或者更加一般的超图进行组织。
+
+设结构记忆超图为
+
+\begin{equation}
+\mathcal H_\Theta
+=
+\left(
+V_\Theta,
+\mathcal E_\Theta,
+W_\Theta,
+T_\Theta
+\right).
+\end{equation}
+
+其中 $V_\Theta$ 表示生成结构节点，
+$\mathcal E_\Theta$ 表示多结构依赖关系，
+$W_\Theta$ 表示关系强度或优先程度，
+$T_\Theta$ 表示关系类型与适用条件。
+
+例如，某个生成结构可能要求
+多个前置结构同时成立：
+
+\[
+\{\sigma_a,\sigma_b,\sigma_c\}
+\xrightarrow{\kappa}
+\sigma_d.
+\]
+
+这一关系不一定能够被若干
+相互独立的二元关系完整表达。
+
+因此，超图可以作为部分显式结构记忆的
+一种合适数学载体。
+
+但需要注意，
+$\mathcal H_\Theta$ 与此前自指学习调度原理中的
+可塑性超图 $\mathcal H_L$ 不是同一个理论对象。
+
+\[
+\mathcal H_\Theta
+\neq
+\mathcal H_L.
+\]
+
+前者描述生成结构之间的知识、
+条件、功能与依赖关系；
+
+后者描述可塑性节点之间的学习依赖、
+信用传播与结构修改关系。
+
+二者可以存在映射关系：
+
+\begin{equation}
+\mathcal B_{\Theta L}:
+\mathcal H_\Theta
+\longrightarrow
+\mathcal H_L,
+\end{equation}
+
+但这一映射不要求一一对应。
+
+例如，一个显式知识节点可以对应多个学习控制节点；
+
+多个分布式神经结构也可能共同对应
+一个具有独立治理权限的学习模块。
+
+这一区分使系统能够明确回答两个不同问题：
+
+某个生成结构依赖什么；
+
+以及某个生成结构应当由怎样的学习信用进行修改。
+
+对于结构更新事件，
+
+\[
+\sigma_j^-
+\longrightarrow
+\sigma_j^+,
+\]
+
+需要进一步识别其可能影响的依赖区域：
+
+\begin{equation}
+\mathcal N_{\mathrm{dep}}(\sigma_j)
+=
+\left\{
+\sigma_k:
+\sigma_k\text{ depends on }\sigma_j
+\right\}.
+\end{equation}
+
+必要时，还需要沿依赖关系
+进行有限范围的验证传播。
+
+但在有限资源条件下，
+系统通常无法在每次局部更新之后
+重新验证全部生成结构。
+
+因此，结构记忆需要根据依赖强度、
+现实风险及资源边界
+选择合理的验证传播范围。
+
+
+% =====================================================================
+\section{结构冲突、条件分裂与知识修正}
+
+随着生命周期经历不断增加，
+主体可能获得彼此不完全兼容的生成结构。
+
+设两个生成规律分别为
+
+\[
+\sigma_a:
+\quad
+\kappa_a(x)\Rightarrow y_a,
+\]
+
+\[
+\sigma_b:
+\quad
+\kappa_b(x)\Rightarrow y_b.
+\]
+
+如果在某个共同适用条件下，
+
+\[
+\kappa_a(x)\land\kappa_b(x)=1,
+\]
+
+并且二者生成的结论在相应功能规范下不兼容，
+则可能形成结构冲突。
+
+但是，表面结构冲突并不必然意味着
+其中一个生成结构应该被直接删除。
+
+例如，两种不同规律可能分别适用于
+不同环境、不同身体状态、
+不同时间阶段或者不同目标约束。
+
+因此，首先需要判断冲突是否来自
+适用条件缺失。
+
+可以将原有结构进一步条件化：
+
+\begin{equation}
+\sigma_a':
+\quad
+\kappa_a(x)\land c_a(x)
+\Rightarrow y_a,
+\end{equation}
+
+\begin{equation}
+\sigma_b':
+\quad
+\kappa_b(x)\land c_b(x)
+\Rightarrow y_b.
+\end{equation}
+
+如果附加条件能够解释原有冲突，
+则系统可以保留两个结构，
+并通过更加精确的适用域进行组织。
+
+如果冲突无法通过条件区分解释，
+则需要根据证据质量、现实验证、
+结构依赖与长期功能收益
+决定修正、降权、替换或者撤销相应生成结构。
+
+因此，结构学习不仅包括增加知识，
+还包括对知识适用条件的不断精细化。
+
+一个成熟的结构记忆系统
+不应仅追求知识数量最大化，
+还应追求：
+
+\begin{equation}
+\begin{aligned}
+&\text{Conditional Validity},\\
+&\text{Functional Compatibility},\\
+&\text{Reality Calibration},\\
+&\text{Efficient Generative Organization}.
+\end{aligned}
+\end{equation}
+
+即条件有效性、功能兼容性、
+现实校准与高效生成组织。
+
+同时，现实验证的优先地位必须得到保持。
+
+结构记忆具有较高稳定程度，
+并不意味着它拥有高于现实观测的真实性权力。
+
+既有长期知识可以参与解释观测，
+但不能无条件覆盖可靠的新现实证据。
+
+
+% =====================================================================
+\section{结构记忆的有限性与选择性遗忘}
+
+第 \ref{chap:three-phase-finitude} 章
+已经提出结构记忆的主导有限性
+是可维持生成结构的规模有限性。
+
+本节进一步讨论这一有限性
+如何作用于结构记忆自身的动力学。
+
+设个体结构记忆的资源成本为
+
+\begin{equation}
+\mathbf C_\Theta
+=
+\left(
+C_{\mathrm{store}},
+C_{\mathrm{maintain}},
+C_{\mathrm{activate}},
+C_{\mathrm{verify}},
+C_{\mathrm{update}}
+\right).
+\end{equation}
+
+其中分别对应存储、维护、
+激活、验证与学习更新成本。
+
+随着生成结构数量增加，
+系统不仅需要更多物理存储，
+还可能面临更加复杂的依赖组织、
+关系冲突及验证传播成本。
+
+因此，即使某些生成结构在存储层几乎不占资源，
+也可能由于维护与耦合开销过大
+而降低主体整体有效性。
+
+对于候选结构 $\sigma_j$，
+可以定义其有限评价窗口内的边际价值：
+
+\begin{equation}
+\Delta V_j
+=
+\mathbb E
+\left[
+J(\Theta\oplus\sigma_j)
+-
+J(\Theta)
+\right].
+\end{equation}
+
+其中 $\oplus$ 表示将候选结构纳入
+现有生成结构组织的一种合法操作。
+
+定义其增量资源成本为
+
+\[
+\Delta\mathbf C_j.
+\]
+
+在能够进行资源价值聚合的条件下，
+可以考虑其净边际价值：
+
+\begin{equation}
+U_j
+=
+\Delta V_j
+-
+\boldsymbol\lambda^{\mathsf T}
+\Delta\mathbf C_j.
+\end{equation}
+
+这里的资源价格 $\boldsymbol\lambda$
+取决于当前主体资源条件和长期治理目标。
+
+如果某个生成结构长期不能产生足够的功能收益，
+或者其功能已经被其他更加高效的结构替代，
+系统可以考虑对其实施选择性处理。
+
+这一处理不必等同于永久删除。
+
+可能包括：
+
+\begin{itemize}
+    \item 降低默认激活优先级；
+
+    \item 缩小其适用范围；
+
+    \item 将其合并到更一般的生成结构；
+
+    \item 将其外化为低频调用的知识或技能资源；
+
+    \item 保留历史证据，但撤销其当前生成权；
+
+    \item 在满足治理条件后进行结构删除。
+\end{itemize}
+
+因此，结构遗忘与情景蒸发具有不同含义。
+
+情景蒸发主要涉及历史经历身份、
+细节保真度与留存价值的变化。
+
+结构遗忘则主要涉及生成结构
+对未来认知的约束与作用能力发生变化。
+
+可以表示为
+
+\[
+E:\quad
+\text{Loss of Historical Accessibility},
+\]
+
+\[
+\Theta:\quad
+\text{Loss or Migration of Generative Influence}.
+\]
+
+当某个生成结构被外化为 Skill、Tool 或 File 时，
+它未必完全失去未来功能作用。
+
+但它与当前主体内部生成机制之间的耦合方式、
+激活成本与资源归属可能发生改变。
+
+因此，结构记忆的规模治理
+应当与此前认知结构迁移及 Offloading 理论联合考虑。
+
+
+% =====================================================================
+\section{情景记忆向结构记忆沉降的非对称性}
+
+三相记忆理论中的
+
+\[
+E\longrightarrow\Theta
+\]
+
+并不是一个可逆的无损信息变换。
+
+多个具体经历可以形成一个稳定生成规律。
+
+但是，仅凭这一生成规律，
+通常不能唯一恢复形成它的全部具体经历。
+
+设结构抽象过程为
+
+\[
+\sigma=\mathcal A(e_1,\ldots,e_n).
+\]
+
+如果不同经历集合可以形成相同生成结构，
+
+\begin{equation}
+\mathcal A(E_a)
+=
+\mathcal A(E_b),
+\qquad
+E_a\neq E_b,
+\end{equation}
+
+则 $\mathcal A$ 不是单射。
+
+此时，不存在能够对所有经历集合成立的
+唯一无损逆变换。
+
+因此，结构记忆可以生成关于过去的解释、
+候选预测与典型情景，
+但不能仅凭生成能力将这些内容视为真实历史。
+
+这一点可以概括为
+
+\begin{statementbox}
+Generative Reconstruction
+does not imply Historical Recovery.
+\end{statementbox}
+
+生成性重构不等同于历史事实恢复。
+
+这也是为什么即使大量经历已经沉降为结构记忆，
+系统仍然需要保留部分具有独立功能价值的情景记忆。
+
+情景记忆可以承担：
+
+具体历史事件的重新识别；
+
+生成结构的证据追踪；
+
+例外条件与失败路径的恢复；
+
+结构学习归因；
+
+以及未来认知重构中的现实历史校准。
+
+因此，结构学习不能被定义为
+对情景记忆的完全替代。
+
+更准确的关系是：
+
+\begin{equation}
+E
+\xrightarrow{\mathrm{Abstraction}}
+\Theta,
+\end{equation}
+
+\begin{equation}
+\Theta
+\xrightarrow{\mathrm{Interpretation}}
+E'.
+\end{equation}
+
+其中 $E'$ 可以表示
+对既有经历的重新解释或组织结果。
+
+对于由结构记忆生成的想象轨迹、
+预测轨迹或反事实情景，
+必须保留相应来源标记，
+避免与实际发生的历史经历混淆。
+
+
+% =====================================================================
+\section{结构学习是对未来生成空间的塑造}
+
+为了进一步理解结构记忆的本体，
+可以从状态可达空间的角度考察结构学习。
+
+设给定公共参数记忆 $\vartheta$
+与个体结构记忆 $\Theta$ 时，
+主体在初始条件 $h_0$、
+输入过程 $\mathcal I$ 和资源条件 $\mathcal R$ 下
+能够形成的合法认知轨迹集合为
+
+\begin{equation}
+\mathfrak T
+\left(
+\vartheta,\Theta;
+h_0,\mathcal I,\mathcal R
+\right).
+\end{equation}
+
+结构记忆的变化可以改变这一轨迹集合：
+
+\begin{equation}
+\Theta_0\longrightarrow\Theta_1.
+\end{equation}
+
+因此，可能存在
+
+\[
+\mathfrak T(\vartheta,\Theta_0)
+\neq
+\mathfrak T(\vartheta,\Theta_1).
+\]
+
+这里省略了相同的初始条件、
+输入规范及资源条件。
+
+结构学习可以通过多种方式改变未来认知轨迹：
+
+\begin{itemize}
+    \item 使此前不可达的功能状态获得可达路径；
+
+    \item 缩短形成必要认知结构的时间；
+
+    \item 减少需要进行显式探索的结构范围；
+
+    \item 降低无效认知轨迹出现的概率；
+
+    \item 增强现实扰动后的功能恢复能力；
+
+    \item 为新情境中的组合生成提供新的结构材料。
+\end{itemize}
+
+因此，结构记忆不只是保存
+已经发生的认知内容。
+
+它还可以改变主体未来可能形成的认知结构集合。
+
+这一含义与此前生命周期记忆体理论中
+关于未来生成空间的描述直接一致。
+
+但是，改变未来生成空间
+并不必然意味着使该空间在集合意义上扩大。
+
+例如，学习一个可靠约束之后，
+主体可能主动排除大量无效或危险的认知路径。
+
+虽然轨迹集合在某些维度上变小，
+但功能有效性反而获得提高。
+
+所以，结构记忆的成长不应简单地等同于：
+
+\[
+\text{More Reachable States}.
+\]
+
+更加准确的目标是：
+
+\[
+\text{More Effective Reachable Structures
+under Bounded Resources}.
+\]
+
+即在有限资源下，
+获得更加有效的可达认知结构。
+
+
+% =====================================================================
+\section{结构记忆与工作记忆相态恢复}
+
+前一章已经提出工作记忆相态的自适应与恢复原理。
+
+其中，主体的持续有效性
+不要求认知状态永久停留在某个固定点，
+而要求工作记忆能够在现实变化下
+形成、维持、转换并恢复有效认知组织。
+
+结构记忆正是影响这一能力的重要慢变量。
+
+设工作记忆的宏观状态为
+
+\[
+\mathbf z_h(t)
+=
+\mathcal P_h(h(t),H(t)).
+\]
+
+在给定广义结构记忆条件下，
+其有效宏观动力学可以近似表示为
+
+\begin{equation}
+\dot{\mathbf z}_h
+\approx
+F_{\mathrm{phase}}
+\left(
+\mathbf z_h,
+\widehat E,
+\overline{\Theta},
+Z_C,
+x_{\mathrm{obs}},
+\mathbf r
+\right).
+\end{equation}
+
+其中 $Z_C$ 表示主体认知控制状态。
+
+当 $\Theta$ 发生长期学习之后，
+上述宏观动力学也可能发生变化。
+
+例如，原先需要经历较长高活动认知重组过程
+才能处理的环境扰动，
+在形成相关知识或技能结构之后，
+可能通过低成本局部认知变换得到处理。
+
+从相态角度看，
+这种学习可以表现为：
+
+扰动传播范围缩小；
+
+有效认知结构形成时间缩短；
+
+不必要的相态转换减少；
+
+认知功能恢复速度提高；
+
+以及在必要时更有效地进入结构探索状态。
+
+这里并不要求主体永远停留在基态。
+
+对于需要发现新关系或形成新解释的情境，
+高活动重组仍然可能是合理的认知方式。
+
+结构学习的价值在于，
+使主体能够根据现实需求
+以更适当的方式组织不同认知相态。
+
+因此，结构记忆与 CPAR 之间可以建立如下关系：
+
+\begin{equation}
+\Theta_0
+\longrightarrow
+\Theta_1
+\longrightarrow
+F_{\mathrm{phase}}^{(1)}
+\longrightarrow
+\mathcal M_{\mathrm{rec}}^{(1)}.
+\end{equation}
+
+其中 $\mathcal M_{\mathrm{rec}}$
+表示认知恢复的多维评价对象。
+
+在可比较的功能质量、风险、
+初始状态与资源条件下，
+学习可能使
+
+\[
+T_{\mathrm{rec}}^{(1)}
+<
+T_{\mathrm{rec}}^{(0)},
+\]
+
+或者使
+
+\[
+L_{\mathrm{disruption}}^{(1)}
+<
+L_{\mathrm{disruption}}^{(0)}.
+\]
+
+但这些改善并非结构更新的自动结果。
+
+系统仍然需要通过现实任务评价与受控扰动实验
+验证相应生成结构是否具有真正的适应价值。
+
+由此，结构记忆可以被理解为
+工作记忆相态适应与恢复能力的
+长期生成性塑造机制之一。
+
+
+% =====================================================================
+\section{结构记忆的有限资源优化与认知成本摊销}
+
+结构学习的一个重要作用，
+是将原本需要反复进行的昂贵认知计算
+迁移为长期可以复用的生成结构。
+
+例如，一个问题在首次处理时，
+可能需要进行大量显式推理、
+外部检索、候选比较与现实验证。
+
+当主体从这一经历中形成有效结构之后，
+后续相似问题可以通过更短的认知路径得到处理。
+
+这与此前 BCRO 中的认知成本时间迁移理论一致。
+
+设首次形成某项生成结构的学习成本为
+
+\[
+C_{\mathrm{learn}}.
+\]
+
+在评价时间范围内，
+其维护成本为
+
+\[
+C_{\mathrm{maintain}}.
+\]
+
+不使用该结构时，
+完成一次可比较功能任务的成本为 $c_0$；
+
+使用该结构时，
+完成相同功能质量与风险要求的成本为 $c_1$。
+
+如果该结构在未来被有效复用 $N$ 次，
+则相应净资源节约可以表示为
+
+\begin{equation}
+S_\Theta(N)
+=
+N(c_0-c_1)
+-
+C_{\mathrm{learn}}
+-
+C_{\mathrm{maintain}}.
+\end{equation}
+
+在满足
+
+\[
+c_0>c_1
+\]
+
+的条件下，
+结构学习具有正向净资源收益的一个充分条件是
+
+\begin{equation}
+\boxed{
+N>
+\frac{
+C_{\mathrm{learn}}+C_{\mathrm{maintain}}
+}{
+c_0-c_1
+}.
+}
+\label{eq:sm-amortization-threshold}
+\end{equation}
+
+这一表达只适用于成本可比较、
+复用质量相当、
+且学习与维护成本定义明确的简化条件。
+
+在实际生命周期中，
+结构复用频率、任务分布、
+错误风险与环境变化都可能具有不确定性。
+
+因此，更一般地，
+需要通过折现后的未来净功能价值
+评价结构形成的必要性。
+
+例如，
+
+\begin{equation}
+\begin{aligned}
+V_{\mathrm{learn}}(\sigma_j)
+=
+\mathbb E\bigg[
+&
+\sum_{\ell}
+e^{-\rho(t_\ell-t_0)}
+\Delta R_{j,\ell}
+\\
+&-
+\int_{t_0}^{T}
+e^{-\rho(t-t_0)}
+\boldsymbol\lambda^{\mathsf T}
+\Delta\mathbf c_j(t)\,\mathrm dt
+\\
+&-
+C_{\mathrm{learn},j}
+\bigg].
+\end{aligned}
+\end{equation}
+
+其中 $\Delta R_{j,\ell}$ 表示生成结构带来的增量功能收益，
+$\Delta\mathbf c_j$ 表示后续使用与维护的增量资源成本。
+
+各项成本应当按照实际计量方式避免重复核算。
+
+这进一步说明，
+结构学习的目标并不是把所有经验转化为长期结构。
+
+如果某种问题只出现一次，
+而形成相应结构需要付出较高维护成本，
+那么保留情景经历或者临时解决该问题
+可能是更加合理的资源组织方式。
+
+反过来，如果某种认知结构具有高复用价值、
+较强泛化能力或重要的现实安全意义，
+则其长期形成与维护可能值得较大初始学习投入。
+
+因此，结构记忆的形成应当服从
+有限资源主体的长期功能价值，
+而不是无条件追求知识内化数量。
+
+
+% ---------------------------------------------------------------------
+% 图五：学习成本摊销
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.93\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\draw[->,thick]
+    (0,0)--(10.8,0)
+    node[below left]{有效复用次数 $N$};
+
+\draw[->,thick]
+    (0,0)--(0,7)
+    node[above right]{累计认知资源成本};
+
+\draw[
+    blue!75!black,
+    very thick
+] (0,0)--(10,6);
+
+\draw[
+    teal!80!black,
+    very thick
+] (0,2)--(10,3.5);
+
+\draw[dashed,gray!70]
+    (0,2)--(4.44,2);
+
+\draw[dashed,orange!80!black]
+    (4.44,0)--(4.44,2.665);
+
+\fill[orange!85!black]
+    (4.44,2.665) circle (3pt);
+
+\node[blue!75!black,align=center]
+    at (7.8,5.8)
+    {持续重复显式认知\\$Nc_0$};
+
+\node[teal!80!black,align=center]
+    at (8.0,2.5)
+    {结构学习后复用\\
+    $C_{\mathrm{learn}}+C_{\mathrm{maintain}}+Nc_1$};
+
+\node[orange!85!black,below]
+    at (4.44,0)
+    {$N^*$};
+
+\node[orange!85!black,align=center,font=\scriptsize]
+    at (4.44,4.25)
+    {学习成本的\\理论摊销边界};
+
+\draw[->,orange!85!black,thick]
+    (4.44,3.75)--(4.44,2.85);
+
+\node[align=center,font=\scriptsize,gray!80]
+    at (2.0,.65)
+    {低复用阶段\\显式求解可能更经济};
+
+\end{tikzpicture}
+}
+\caption{结构学习的成本摊销示意。
+在功能质量与风险要求可比较的情况下，
+结构学习通过初始投入换取未来复用成本的下降。
+实际资源需求、维护成本与复用频率
+未必具有图中线性形式。}
+\label{fig:sm-amortization}
+\end{figure}
+
+
+% =====================================================================
+\section{个体学习、族群学习与代际学习}
+
+公共参数记忆与狭义结构记忆的区分，
+使 AgentOS 可以进一步建立三个不同的学习尺度。
+
+\subsection{个体学习}
+
+个体学习主要改变具体主体自身的
+活动状态、历史经历、长期生成结构及认知控制方式。
+
+在固定公共内核假设下，
+
+\begin{equation}
+\vartheta_f^{(g)}=\mathrm{const}.
+\end{equation}
+
+而主体内部可以发生
+
+\begin{equation}
+(E_i,\Theta_i,\Phi_i)
+\longrightarrow
+(E_i',\Theta_i',\Phi_i').
+\end{equation}
+
+这一过程的主要目标是
+改善具体主体在自身环境中的适应能力。
+
+\subsection{族群学习}
+
+对于具有协作关系的多个主体，
+个体学习结果可以在合法条件下
+形成共享知识、公共技能与组织策略。
+
+设经过共享治理后的族群知识状态为
+
+\[
+\mathcal K_f^{\mathrm{shared}}.
+\]
+
+则可以抽象表示为
+
+\begin{equation}
+\mathcal K_f^{\mathrm{shared}}(t^+)
+=
+\mathcal J_f
+\left(
+\mathcal K_f^{\mathrm{shared}}(t^-),
+\mathcal D_f^{\mathrm{share}}
+\right).
+\end{equation}
+
+族群学习不必立即修改所有主体的公共基础模型。
+
+它可以通过外部知识系统、
+技能共享、协作协议和其他功能结构实现。
+
+因此，共享知识不必等于共享参数。
+
+\subsection{代际学习}
+
+代际学习主要研究公共认知生成内核的版本演化。
+
+设第 $g$ 代族群中，
+各主体已经获得合法共享资格的经验材料为
+
+\[
+\mathcal D_{i}^{\mathrm{share}}.
+\]
+
+则公共经验提取过程可以表示为
+
+\begin{equation}
+\mathcal D_f^{(g)}
+=
+\mathcal G_{\mathrm{public}}
+\left(
+\{\mathcal D_i^{\mathrm{share}}\}_{i=1}^{N_f},
+\mathcal K_f^{\mathrm{shared}},
+\mathcal D_{\mathrm{ext}}
+\right).
+\end{equation}
+
+进一步通过公共训练过程形成
+
+\begin{equation}
+\vartheta_f^{(g+1)}
+=
+\mathcal L_{\mathrm{gen}}
+\left(
+\vartheta_f^{(g)},
+\mathcal D_f^{(g)}
+\right).
+\end{equation}
+
+这里的 $\mathcal G_{\mathrm{public}}$
+必须负责经验筛选、来源追踪、
+隐私治理、冲突消解、代表性评价与知识验证。
+
+不能因为某项个体经验
+对于某个主体具有较高适应价值，
+就直接推出它对于整个族群都具有公共价值。
+
+同样，个体私有结构的参数增量
+也不能在缺少兼容性与功能验证的条件下
+无条件合并进入公共基础模型。
+
+代际公共学习需要研究
+跨主体的生成规律与公共泛化能力，
+而不是简单汇总所有个体学习结果。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.18\linewidth}
+    X
+    X
+}
+\hline
+\textbf{学习尺度}
+&
+\textbf{主要演化对象}
+&
+\textbf{主要功能目标}
+\\
+\hline
+
+个体学习
+&
+$E_i,\Theta_i,\Phi_i$
+及其他受治理可塑结构
+&
+具体主体的持续适应、经验内化及资源效率改善。
+\\[5pt]
+
+族群学习
+&
+共享知识、公共技能、
+组织结构与协作协议
+&
+跨主体经验复用与组织整体功能改善。
+\\[5pt]
+
+代际学习
+&
+$\vartheta_f^{(g)}$、
+基础认知架构与公共训练机制
+&
+公共生成内核更新及族群认知能力增长。
+\\
+
+\hline
+\end{tabularx}
+\caption{个体、族群与代际学习的区分。
+三个尺度可以形成经验与知识的迁移关系，
+但具有不同的优化对象、治理边界与更新机制。}
+\label{tab:sm-learning-scales}
+\end{table}
+
+
+% ---------------------------------------------------------------------
+% 图六：公共知识下行与个体经验上行
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.97\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    pub/.style={
+        draw=blue!70!black,
+        fill=blue!8,
+        rounded corners=4pt,
+        align=center
+    },
+    ind/.style={
+        draw=teal!70!black,
+        fill=teal!8,
+        rounded corners=4pt,
+        align=center
+    }
+]
+
+\node[
+    pub,
+    minimum width=5.2cm,
+    minimum height=1.3cm
+] (G0) at (-3.6,6.0)
+    {第 $g$ 代公共内核\\
+    $\vartheta_f^{(g)}$};
+
+\node[
+    pub,
+    minimum width=5.2cm,
+    minimum height=1.3cm
+] (G1) at (3.6,6.0)
+    {第 $g+1$ 代公共内核\\
+    $\vartheta_f^{(g+1)}$};
+
+\draw[->,blue!75!black,very thick]
+    (G0)--(G1)
+    node[midway,above,font=\scriptsize]
+    {代际演化};
+
+\foreach \x/\i in {-4/1,0/2,4/3}{
+
+    \node[
+        ind,
+        minimum width=3.35cm,
+        minimum height=1.45cm
+    ] (A\i) at (\x,1.9)
+        {Agent $\i$\\
+        $E_{\i}\rightleftarrows\Theta_{\i}$\\
+        个体学习};
+
+    \draw[->,blue!70!black,thick]
+        (\x,3.95)--(A\i.north);
+
+    \draw[->,teal!70!black,thick]
+        (A\i.south)--(\x,.15);
+}
+
+\node[
+    draw=gray!65,
+    fill=gray!5,
+    rounded corners=3pt,
+    minimum width=11.5cm,
+    minimum height=.75cm,
+    align=center
+] (SH) at (0,4.15)
+    {公共知识与能力分发};
+
+\draw[->,blue!70!black,very thick]
+    (G0.south)--(G0.south|-SH.north);
+
+\node[
+    draw=orange!80!black,
+    fill=orange!8,
+    rounded corners=3pt,
+    minimum width=11.5cm,
+    minimum height=1.0cm,
+    align=center
+] (EV) at (0,-.2)
+    {合法经验共享、证据验证、公共价值提取与训练材料形成};
+
+\draw[->,orange!80!black,very thick]
+    (EV.east)--++(1.05,0)
+    |- (G1.east);
+
+\node[
+    rotate=90,
+    orange!80!black,
+    font=\scriptsize
+] at (7.2,2.7)
+    {经过治理的经验上行};
+
+\node[font=\scriptsize,gray!80]
+    at (0,-1.15)
+    {个体私有记忆不因参与族群学习而自动失去其归属。};
+
+\end{tikzpicture}
+}
+\caption{公共知识下行与个体经验上行形成的跨尺度学习循环。
+公共内核使多个主体不必重复形成全部基础认知能力；
+个体实践则可以在授权与验证条件下
+为未来公共生成结构的改进提供材料。}
+\label{fig:sm-cross-generational-learning}
+\end{figure}
+
+
+% =====================================================================
+\section{公共内核更新与个体结构记忆的连续性}
+
+公共参数记忆与个体结构记忆的分离
+还带来一个重要工程问题：
+
+如果基础认知模型升级，
+此前形成的个体结构记忆是否仍然能够被有效使用？
+
+设主体原有核心记忆为
+
+\begin{equation}
+\overline{\Theta}_i^{(g)}
+=
+\vartheta_f^{(g)}\bowtie\Theta_i^{(g)}.
+\end{equation}
+
+公共内核更新之后，
+
+\[
+\vartheta_f^{(g)}
+\longrightarrow
+\vartheta_f^{(g+1)}.
+\]
+
+不能直接假设
+
+\begin{equation}
+\vartheta_f^{(g+1)}
+\bowtie
+\Theta_i^{(g)}
+\end{equation}
+
+一定能够保持此前个体结构的功能。
+
+特别是在神经 Adapter 实现中，
+基础模型的内部表示空间、
+网络拓扑、隐藏层语义与参数组织方式
+都可能发生变化。
+
+即使个体参数在物理上可以被加载，
+也未必能够继续实现原有功能。
+
+因此，需要引入广义结构记忆的迁移映射：
+
+\begin{equation}
+\Theta_i^{(g+1)}
+=
+\mathcal T_{g\rightarrow g+1}
+\left(
+\Theta_i^{(g)};
+\vartheta_f^{(g)},
+\vartheta_f^{(g+1)}
+\right).
+\end{equation}
+
+这一迁移过程的主要评价目标
+不应该是旧参数与新参数数值相似，
+而应该是关键生成结构的功能保持。
+
+设需要保持的功能规范集合为
+
+\[
+\mathfrak F_i^{\mathrm{keep}}.
+\]
+
+则可以定义迁移后的功能误差：
+
+\begin{equation}
+D_{\mathrm{migration}}
+=
+\mathbb E_{\sigma\sim\mathcal D_{\mathrm{keep}}}
+\left[
+d_{\sigma}
+\left(
+F_{\overline{\Theta}_i^{(g)}}(\sigma),
+F_{\overline{\Theta}_i^{(g+1)}}(\sigma)
+\right)
+\right].
+\end{equation}
+
+其中 $d_\sigma$ 根据具体功能保持要求定义。
+
+对于需要纠正的旧结构，
+不应要求迁移后继续复制原有错误行为。
+
+因此，功能迁移需要区分：
+
+应当保持的有效个体结构；
+
+应当随着公共能力升级而改进的结构；
+
+已经失效或受到新证据否定的结构；
+
+以及需要重新验证的结构。
+
+这一认识与后文关于跨身体迁移、
+功能对齐及主体连续性的理论具有直接关系。
+
+因此，公共内核升级不是单纯的模型替换，
+而可能是一次具有主体连续性要求的
+认知结构迁移事件。
+
+
+% =====================================================================
+\section{固定核心功能拓扑上的结构可塑性}
+
+第二编的主要理论前提是
+保持核心功能拓扑相对固定。
+
+但是，固定核心功能拓扑
+并不意味着结构记忆内部的全部关系
+必须永远保持不变。
+
+这里必须区分两个不同层次的拓扑。
+
+第一，AgentOS 核心功能组织拓扑：
+
+\[
+\mathcal T_{\mathrm{core}}.
+\]
+
+第二，结构记忆所承载的内部认知关系图：
+
+\[
+\mathcal H_\Theta(t).
+\]
+
+在第一代 AgentOS 的研究范围内，
+
+\begin{equation}
+\mathcal T_{\mathrm{core}}(t)
+=
+\mathcal T_{\mathrm{core}}(0).
+\end{equation}
+
+但允许
+
+\begin{equation}
+\mathcal H_\Theta(t_1)
+\neq
+\mathcal H_\Theta(t_0).
+\end{equation}
+
+例如，新知识可以形成新的语义关系；
+
+新技能可以在预先允许的技能注册空间中
+获得稳定功能身份；
+
+已有生成结构可以进行局部参数学习；
+
+长期关系可以经过验证发生重组。
+
+这些变化属于固定核心功能组织所允许的
+内部结构可塑性。
+
+然而，如果某种学习操作
+进一步改变了核心控制权分布、
+稳定闭环之间的职责关系、
+模块之间的基本承载位置
+或者主体的核心学习规则，
+则其变化可能已经进入功能拓扑演化层面。
+
+这需要更加一般的拓扑学习理论。
+
+因此，第一代 AgentOS 所研究的结构记忆动力学，
+主要是
+
+\[
+\boxed{
+\text{Adaptive Generative Structures}
+\quad\text{on}\quad
+\text{Fixed Core Functional Topology}.
+}
+\]
+
+即固定核心功能拓扑上的自适应生成结构。
+
+结构记忆可以持续学习，
+但其学习方式仍然受到核心功能拓扑、
+资源约束及可塑性治理的共同限定。
+
+
+% =====================================================================
+\section{自指学习调度对结构记忆的治理}
+
+此前自指学习调度原理已经建立：
+
+学习信号并不直接等同于结构修改命令。
+
+同一个现实误差可能来自工作记忆、
+情景记忆、结构记忆、
+认知控制面或者身体执行过程。
+
+因此，结构记忆的学习必须建立在
+合理的结构信用分配之上。
+
+设当前学习信号为
+
+\[
+\mathbf s_t^L.
+\]
+
+对于结构记忆中的候选可塑节点 $\xi_j$，
+定义其结构信用：
+
+\begin{equation}
+\mathbf c_j^L
+=
+g_j^L
+\mathcal Q_j
+\left(
+\mathbf s_t^L,
+\mathcal X_t,
+\mathcal H_L
+\right).
+\end{equation}
+
+其中 $g_j^L$ 表示相应学习节点的调度资格。
+
+实际结构修改控制为
+
+\begin{equation}
+u_j^L
+=
+C_{\Phi_C}
+\left(
+\xi_j,
+\mathbf c_j^L,
+\mathcal X_t
+\right).
+\end{equation}
+
+进一步形成候选修改：
+
+\begin{equation}
+\widehat\xi_j^+
+=
+\mathcal A_j^L
+\left(
+\xi_j^-,
+u_j^L,
+\mathcal D_j^L
+\right).
+\end{equation}
+
+候选修改还需要接受必要功能验证、
+结构冲突检查及资源治理。
+
+定义更新提交条件
+
+\begin{equation}
+\Gamma_j^{\mathrm{commit}}
+=
+\mathcal G_j
+\left(
+\widehat\xi_j^+,
+\xi_j^-,
+\mathcal V_j,
+\mathcal C_{\mathrm{hard}}
+\right).
+\end{equation}
+
+则离散更新可以写为
+
+\begin{equation}
+\xi_j^+
+=
+\begin{cases}
+\widehat\xi_j^+,
+&
+\Gamma_j^{\mathrm{commit}}=1,
+\\[4pt]
+\xi_j^-,
+&
+\Gamma_j^{\mathrm{commit}}=0.
+\end{cases}
+\end{equation}
+
+这种候选形成与正式提交分离的结构，
+对于慢生成结构尤其重要。
+
+因为一个未经充分验证的长期结构修改
+可能在未来大量认知过程中产生持续影响。
+
+因此，结构记忆更新的风险
+不仅取决于当前修改幅度，
+也取决于相关结构的依赖范围、
+调用频率及其所处的动力学尺度。
+
+例如，一个低频使用的局部技能结构
+与一个参与大量认知生成的基础关系结构，
+即使参数修改幅度相同，
+也可能产生完全不同的长期功能影响。
+
+因此，结构记忆的可塑性治理
+需要考虑结构中心性、功能依赖、
+更新范围及长期风险。
+
+这也意味着，
+长期学习不仅需要优化学习结果，
+还需要优化结构学习发生的位置。
+
+
+% =====================================================================
+\section{结构记忆的稳定性与灾难性遗忘治理}
+
+对于具有持续可塑性的结构记忆，
+必须防止新的学习结果
+破坏此前已经形成且仍然有效的功能结构。
+
+设旧功能规范集合为
+
+\[
+\mathfrak P_{\mathrm{old}},
+\]
+
+新功能规范集合为
+
+\[
+\mathfrak P_{\mathrm{new}}.
+\]
+
+对于候选结构修改
+
+\[
+\Theta^-\longrightarrow\Theta^+,
+\]
+
+可以定义新功能收益
+
+\begin{equation}
+\Delta J_{\mathrm{new}}
+=
+J_{\mathrm{new}}(\Theta^+)
+-
+J_{\mathrm{new}}(\Theta^-).
+\end{equation}
+
+同时定义仍然有效的旧功能退化：
+
+\begin{equation}
+L_{\mathrm{old}}
+=
+\mathbb E_{\sigma\sim\mathcal D_{\mathrm{old}}}
+\left[
+Q_\sigma(\Theta^-)
+-
+Q_\sigma(\Theta^+)
+\right]_+.
+\end{equation}
+
+结构学习不能仅通过
+
+\[
+\Delta J_{\mathrm{new}}>0
+\]
+
+得到无条件接受。
+
+还需要结合旧功能退化、
+主体关键约束与相应学习资源成本
+进行联合评价。
+
+可以构造候选学习优化问题：
+
+\begin{equation}
+\begin{aligned}
+\max_{\Delta\Theta}\quad
+&
+\Delta J_{\mathrm{new}}
+-
+\lambda_{\mathrm{old}}L_{\mathrm{old}}
+-
+\lambda_C C_{\mathrm{learn}},
+\\
+\mathrm{s.t.}\quad
+&
+\Theta^+
+\in
+\mathcal K_{\Theta}^{\mathrm{adm}},
+\\
+&
+L_{\mathrm{essential}}
+\leq
+\epsilon_{\mathrm{essential}},
+\\
+&
+C_{\mathrm{learn}}
+\leq
+C_{\mathrm{budget}}.
+\end{aligned}
+\end{equation}
+
+其中 $\mathcal K_\Theta^{\mathrm{adm}}$
+表示经过治理的结构修改可接受域。
+
+需要注意，
+并非所有旧功能都需要永久保持。
+
+如果某个旧生成结构已经被可靠证据证明失效，
+则其退化甚至撤销可以是正确的学习结果。
+
+因此，灾难性遗忘治理不能被实现为
+对全部旧参数或者全部旧行为的无条件保持。
+
+它应当区分：
+
+\[
+\text{Valid Knowledge Preservation}
+\]
+
+与
+
+\[
+\text{Obsolete Structure Removal}.
+\]
+
+即有效知识保持与失效结构解除。
+
+这与此前工作记忆恢复理论中的
+选择性结构保留原则具有一致性。
+
+对于结构记忆，
+真正的稳定性不是所有生成结构保持不变，
+而是在允许新学习发生的同时，
+维持必要功能与主体连续性。
+
+
+% =====================================================================
+\section{结构记忆的统一混合动力学}
+
+结合上述讨论，
+可以将个体结构记忆统一为
+同时包含连续参数变化与离散结构更新的混合动力系统。
+
+设结构记忆状态为
+
+\begin{equation}
+Z_\Theta(t)
+=
+\left(
+\xi_\Theta(t),
+\mathcal H_\Theta(t),
+\boldsymbol\omega(t),
+\boldsymbol\eta(t),
+q_\Theta(t)
+\right).
+\end{equation}
+
+其中 $\xi_\Theta$ 表示连续或参数化生成结构，
+$\mathcal H_\Theta$ 表示显式结构关系，
+$\boldsymbol\omega$ 表示结构稳定状态，
+$\boldsymbol\eta$ 表示可塑性状态，
+$q_\Theta$ 表示结构更新及治理模式。
+
+在连续学习近似成立的区域内，
+
+\begin{equation}
+\dot\xi_\Theta
+=
+F_\Theta
+\left(
+\xi_\Theta,
+\widehat E,
+\mathbf c^L,
+\boldsymbol\eta,
+u^L
+\right).
+\end{equation}
+
+对于离散结构事件，
+
+\begin{equation}
+Z_\Theta(t_k^+)
+=
+\mathcal J_{\Theta,e_k}
+\left(
+Z_\Theta(t_k^-),
+e_k^\Theta,
+u_k^L
+\right).
+\end{equation}
+
+其中结构事件类型可以包括
+
+\begin{equation}
+\begin{aligned}
+e_k^\Theta\in\{
+&
+\mathrm{Create},
+\mathrm{Reinforce},
+\mathrm{Revise},
+\\
+&
+\mathrm{Merge},
+\mathrm{Split},
+\mathrm{Deactivate},
+\\
+&
+\mathrm{Archive},
+\mathrm{Offload},
+\mathrm{Delete},
+\mathrm{Restore}
+\}.
+\end{aligned}
+\end{equation}
+
+各类事件并非必然由同一个算法执行。
+
+例如，神经生成结构可以使用梯度优化，
+显式关系结构可以使用图更新，
+程序性结构可以使用程序合成、
+技能验证及版本替换机制。
+
+因此，完整结构记忆系统不需要全部端到端可微。
+
+这与此前液态情景记忆理论中
+可微过程与不可微记忆动力过程分离的原则一致。
+
+在固定代际公共参数条件下，
+三相记忆的整体动力学可以写为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\dot h
+&=
+F_h(h,E,\overline{\Theta},u,x),
+\\
+\dot E
+&=
+F_E(E,h,\overline{\Theta},u,\mathcal F),
+\\
+\dot\Theta
+&=
+F_\Theta(\Theta,E,h,\mathbf c^L,u^L),
+\\
+\overline{\Theta}
+&=
+\vartheta\bowtie\Theta,
+\\
+\dot\vartheta
+&=
+0.
+\end{aligned}
+}
+\label{eq:sm-unified-three-phase-dynamics}
+\end{equation}
+
+这里的连续形式用于表达统一动力学关系，
+并不意味着所有记忆结构都必须使用连续微分方程实现。
+
+对于图结构、事件记忆、离散技能
+及版本化模型参数，
+应当使用对应的混合系统更新算子。
+
+当研究范围扩展至代际学习时，
+公共参数记忆可以在合法代际更新事件中变化：
+
+\begin{equation}
+\vartheta^{(g+1)}
+=
+\mathcal L_{\mathrm{gen}}
+\left(
+\vartheta^{(g)},\mathcal D_{\mathrm{public}}^{(g)}
+\right).
+\end{equation}
+
+由此，个体尺度与代际尺度的学习动力学
+能够在同一个结构记忆理论中得到表达，
+但不需要将其强制放在同一时间坐标
+或同一学习更新机制之中。
+
+
+% =====================================================================
+\section{结构记忆的多时间尺度演化}
+
+此前三相记忆理论已经建立典型时间尺度关系：
+
+\[
+\tau_h\ll\tau_E\ll\tau_\Theta.
+\]
+
+在引入公共参数记忆之后，
+还可以从代际观察尺度建立
+
+\begin{equation}
+\tau_\Theta
+\ll
+\tau_\vartheta.
+\end{equation}
+
+但是，这一关系应当被理解为
+第一代固定公共内核架构下的典型时间尺度组织，
+而不是所有认知系统必须满足的普遍严格排序。
+
+例如，某些结构记忆可以在可靠证据出现后
+通过离散更新事件快速完成修改。
+
+某些情景记忆则可能长期保持稳定历史身份。
+
+公共内核的实际版本更新时间
+也可能因训练与部署方式而异。
+
+因此，时间尺度分类描述的是
+结构的主导演化方式，
+而不是任意两个具体事件之间的绝对时间顺序。
+
+更一般地，
+结构记忆内部也具有自己的多时间尺度谱：
+
+\begin{equation}
+\Theta
+=
+\operatorname{Couple}
+\left(
+\Theta_{\tau_1},
+\Theta_{\tau_2},
+\ldots,
+\Theta_{\tau_m}
+\right).
+\end{equation}
+
+某些局部技能具有较快适应速度；
+
+某些长期知识关系具有更慢更新周期；
+
+某些生成结构则具有较强稳定性，
+只在重要现实证据作用下获得修改资格。
+
+因此，结构记忆不是唯一频率上的慢变量。
+
+它本身也是由多个具有不同特征时间、
+可塑性与功能作用范围的生成结构组成的
+多尺度动力系统。
+
+由此，三相记忆的三个主要记忆相
+可以进一步理解为时间尺度谱中的三个
+具有不同主导功能的组织区域，
+而不是三个具有固定时间常数的静态层级。
+
+
+% ---------------------------------------------------------------------
+% 图七：公共与私有结构的多尺度变化
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\foreach \y in {1,3,5,7}{
+    \draw[gray!40,dashed]
+        (0,\y)--(11.5,\y);
+}
+
+\node[anchor=east,align=right]
+    at (-.15,7)
+    {工作记忆 $h$\\快速活动};
+
+\node[anchor=east,align=right]
+    at (-.15,5)
+    {情景记忆 $E$\\历史组织};
+
+\node[anchor=east,align=right]
+    at (-.15,3)
+    {狭义结构记忆 $\Theta$\\个体生成结构};
+
+\node[anchor=east,align=right]
+    at (-.15,1)
+    {公共参数记忆 $\vartheta$\\代际更新};
+
+\draw[purple!75!black,thick,
+    domain=0:11.5,samples=250,smooth]
+    plot (\x,{7+.40*sin(560*\x)+.15*sin(175*\x)});
+
+\draw[orange!80!black,very thick]
+    (0,5)--(1.3,5)--(1.3,5.3)
+    --(2.8,5.3)--(2.8,4.8)
+    --(4.1,4.8)--(4.1,5.45)
+    --(5.8,5.45)--(5.8,5.15)
+    --(7.2,5.15)--(7.2,5.5)
+    --(8.9,5.5)--(8.9,4.85)
+    --(11.5,4.85);
+
+\draw[teal!80!black,very thick]
+    (0,3)--(1.6,3)
+    .. controls (2.2,3.0) and (2.4,3.3) ..
+    (3.0,3.3)--(5.0,3.3)
+    .. controls (5.7,3.3) and (6.1,2.7) ..
+    (6.8,2.7)--(8.5,2.7)
+    .. controls (9.1,2.7) and (9.6,3.4) ..
+    (10.2,3.4)--(11.5,3.4);
+
+\draw[blue!75!black,very thick]
+    (0,1)--(7.6,1)
+    --(7.6,1.65)--(11.5,1.65);
+
+\draw[gray!65,dashed]
+    (7.6,.2)--(7.6,7.7);
+
+\node[blue!75!black,font=\scriptsize]
+    at (7.6,.0)
+    {公共版本更新};
+
+\draw[->,thick]
+    (0,-.55)--(12,-.55)
+    node[right] {$t$};
+
+\node[font=\scriptsize,gray!80,align=center]
+    at (5.5,-1.3)
+    {曲线仅表示不同结构的典型变化方式与时间尺度，\\
+    纵向变化幅度不具有统一物理量纲。};
+
+\end{tikzpicture}
+}
+\caption{三相记忆与代际公共参数记忆的多时间尺度变化示意。
+工作记忆具有快速活动变化，
+情景记忆具有事件驱动的历史组织变化，
+个体结构记忆在受治理条件下逐渐形成和重组，
+公共参数记忆则可以通过相对独立的代际版本事件更新。}
+\label{fig:sm-multiscale-evolution}
+\end{figure}
+
+
+% =====================================================================
+\section{结构记忆的工程实现参考架构}
+
+上述结构记忆理论可以采用逐步扩展的方式实现。
+
+第一阶段不必要求完整的神经结构在线学习。
+
+可以首先在固定公共基础模型条件下，
+实现具有明确功能身份、
+版本状态与依赖关系的个体生成结构管理系统。
+
+随后逐渐引入参数化生成结构、
+异构知识结构与技能学习模块。
+
+一个候选工程架构可以包含如下功能组件：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.27\linewidth}
+    X
+}
+\hline
+\textbf{功能组件}
+&
+\textbf{主要职责}
+\\
+\hline
+
+Shared Kernel
+&
+提供版本化、可共享的基础认知生成内核。
+\\[5pt]
+
+Structural Memory Store
+&
+维护个体生成结构、功能身份、版本及证据关联。
+\\[5pt]
+
+Generator Registry
+&
+管理神经 Adapter、知识生成器、
+关系约束及技能执行器的可调用接口。
+\\[5pt]
+
+Structure Graph
+&
+维护生成结构之间的依赖、
+条件、冲突与组合关系。
+\\[5pt]
+
+Evidence Builder
+&
+从情景记忆及现实反馈中构造
+具有学习意义的证据材料。
+\\[5pt]
+
+Structural Learner
+&
+在合法学习控制下形成候选结构修改。
+\\[5pt]
+
+Validation Engine
+&
+验证候选生成结构的功能质量、
+适用条件及旧能力保持情况。
+\\[5pt]
+
+Plasticity Governance
+&
+连接自指学习调度、资源治理与结构写入权限。
+\\[5pt]
+
+Activation Interface
+&
+根据当前认知需求选择有限生成结构，
+并将其作用绑定到 FWLT 或其他功能载体。
+\\[5pt]
+
+Version Manager
+&
+负责结构提交、回滚、
+公共内核兼容性及迁移记录。
+\\
+
+\hline
+\end{tabularx}
+\caption{结构记忆的一种工程功能架构。
+这些组件描述的是逻辑职责，
+不要求在物理实现中分别对应独立进程或服务。}
+\label{tab:sm-engineering-architecture}
+\end{table}
+
+对于实现无关的结构接口，
+可以使用如下抽象数据模型。
+
+\begin{verbatim}
+StructuralMemory:
+    owner_id
+    family_id
+    base_kernel_version
+
+    generators:
+        generator_id
+        generator_type
+        realization_ref
+        applicability
+        dependencies
+        evidence_refs
+        stability_state
+        plasticity_state
+        validation_state
+        resource_profile
+        version
+
+    relations:
+        conditional_dependency
+        compatibility
+        conflict
+        composition
+        semantic_binding
+\end{verbatim}
+
+其中 realization\_ref 可以指向神经参数文件、
+关系图结构、程序技能或者外部功能承载体。
+
+数据模型不需要保存所有底层表示的完整副本。
+
+它主要负责保持生成结构的功能身份、
+访问关系及治理状态。
+
+这一点与此前异构黑板中
+引用而非全量复制的原则一致。
+
+
+% =====================================================================
+\section{神经结构记忆的最小实现：可塑 Adapter}
+
+对于具有固定公共基础模型的工程系统，
+可以将部分狭义结构记忆实现为
+受治理的个体 Adapter。
+
+设公共认知模型中的某个线性变换为
+
+\[
+y_0=W_0x.
+\]
+
+个体生成增量为
+
+\[
+y_i=W_0x+s_iB_iA_ix,
+\qquad
+s_i=\frac{\alpha_i}{r_i}.
+\]
+
+一个最小 PyTorch 示意模块可以写为：
+
+\begin{verbatim}
+import torch
+import torch.nn as nn
+
+
+class IndividualAdapter(nn.Module):
+    def __init__(self, d_in, d_out, rank, alpha):
+        super().__init__()
+
+        self.A = nn.Linear(
+            d_in, rank, bias=False
+        )
+        self.B = nn.Linear(
+            rank, d_out, bias=False
+        )
+
+        self.scale = alpha / rank
+
+        nn.init.normal_(self.A.weight, std=0.02)
+        nn.init.zeros_(self.B.weight)
+
+    def forward(self, x):
+        return self.scale * self.B(self.A(x))
+
+
+class SharedPrivateLinear(nn.Module):
+    def __init__(self, base_layer, adapter):
+        super().__init__()
+
+        self.base = base_layer
+        self.adapter = adapter
+
+        self.base.requires_grad_(False)
+
+    def forward(self, x, gate=1.0):
+        shared = self.base(x)
+        private = self.adapter(x)
+
+        return shared + gate * private
+\end{verbatim}
+
+这里的 gate 可以表示
+某个个体生成结构在当前认知区域中的激活程度。
+
+但需要注意，
+这一示意代码即使将 gate 设置为零，
+仍然执行了 Adapter 的实际前向计算。
+
+因此，它只是表示层的调制示例，
+并未自动实现物理计算成本节约。
+
+如果需要通过局部门控降低真实计算成本，
+必须在执行层实现相应的条件计算、
+模块跳过、稀疏调度或者其他优化机制。
+
+同时，该代码只表示结构记忆的一种参数化承载方式，
+并不包含持续学习调度、经验组织、
+候选更新验证以及主体连续性治理。
+
+一个完整 AgentOS 不应允许
+每次认知残差直接触发 Adapter 梯度更新。
+
+更加合理的工程方式是：
+
+首先由情景记忆组织相关经历；
+
+然后由学习调度器分配结构信用；
+
+进一步构造适当学习材料；
+
+在候选版本上执行有限学习；
+
+通过功能验证及旧能力检查；
+
+最后提交经过治理的个体生成结构。
+
+因此，Adapter 训练只是结构学习闭环中的
+实际修改环节之一。
+
+
+% =====================================================================
+\section{结构学习的离散事务与运行态隔离}
+
+持续主体的认知演化
+不应因慢结构学习而被无条件中断。
+
+因此，工程上可以区分：
+
+\[
+\Theta_{\mathrm{active}}
+\]
+
+与
+
+\[
+\Theta_{\mathrm{candidate}}.
+\]
+
+前者表示当前运行态正在使用的有效结构版本，
+后者表示尚未获得正式提交资格的候选结构。
+
+在一次学习事件中，
+可以首先由当前有效结构生成候选版本：
+
+\begin{equation}
+\Theta_{\mathrm{candidate}}
+=
+\mathcal A_\Theta
+\left(
+\Theta_{\mathrm{active}},
+\mathcal D_\Theta,
+u^L
+\right).
+\end{equation}
+
+然后进行功能验证：
+
+\begin{equation}
+v
+=
+\operatorname{Validate}
+\left(
+\Theta_{\mathrm{candidate}},
+\Theta_{\mathrm{active}},
+\mathcal D_{\mathrm{eval}}
+\right).
+\end{equation}
+
+只有当验证满足治理条件时，
+系统才执行结构提交：
+
+\begin{equation}
+\Theta_{\mathrm{active}}^+
+=
+\Theta_{\mathrm{candidate}}.
+\end{equation}
+
+在此过程中，
+主体可以继续使用原有结构版本进行认知与行动。
+
+对于不允许长期停留于旧版本的实时安全修正，
+可以采用专门的临时抑制或快速保护机制，
+而不必等待完整慢结构训练结束。
+
+一个抽象工程流程可以表示为：
+
+\begin{verbatim}
+def structural_learning_cycle(subject):
+    signals = subject.collect_learning_signals()
+
+    credits = subject.learning_scheduler.route(
+        signals
+    )
+
+    proposals = subject.learning_controller.plan(
+        credits
+    )
+
+    for proposal in proposals:
+        if not subject.boundary.allow_learning(
+            proposal
+        ):
+            continue
+
+        evidence = subject.episode_memory.build_evidence(
+            proposal
+        )
+
+        candidate = subject.structural_memory.stage(
+            proposal, evidence
+        )
+
+        report = subject.validator.evaluate(
+            candidate
+        )
+
+        if subject.governance.accept(report):
+            subject.structural_memory.commit(
+                candidate
+            )
+        else:
+            subject.structural_memory.reject(
+                candidate
+            )
+\end{verbatim}
+
+上述代码只表示逻辑接口和事务组织方式，
+实际系统仍然需要处理异步执行、
+并发版本冲突、资源预算、取消机制、
+学习状态恢复及原子提交。
+
+其中一个重要要求是：
+
+候选结构基于某个基础版本形成时，
+正式提交前必须检查当前活动版本
+是否已经发生不兼容变化。
+
+否则，多个并发结构学习过程
+可能覆盖彼此的修改，
+形成新的结构冲突。
+
+这一工程机制说明，
+慢结构可塑性并不要求
+每一次学习都直接作用于正在运行的全部认知状态。
+
+通过适当的候选、验证及提交机制，
+可以在保持持续认知演化的同时
+对长期生成结构实施受治理的更新。
+
+
+% =====================================================================
+\section{结构记忆动力学的条件性命题}
+
+基于此前定义，可以提出以下条件性命题。
+
+\subsection{命题一：公共内核相同不意味着个体生成能力相同}
+
+\begin{bookproposition}
+如果两个持续主体继承相同公共参数记忆，
+但其狭义结构记忆具有不同的有效生成作用，
+则在适当的共同输入与资源条件下，
+二者可以形成不同认知轨迹与适应性功能。
+\end{bookproposition}
+
+\begin{proofidea}
+
+设
+
+\[
+\vartheta_A=\vartheta_B=\vartheta,
+\]
+
+但存在某个具有实际功能意义的输入区域 $\mathcal D$，
+使得
+
+\[
+F_{\vartheta\bowtie\Theta_A}
+\not\equiv
+F_{\vartheta\bowtie\Theta_B}
+\]
+
+在 $\mathcal D$ 上成立。
+
+则在相应初始条件和输入过程下，
+两个主体的状态演化可以出现差异。
+
+如果这些差异能够进一步影响现实功能评价，
+则主体表现可以不同。
+
+该命题要求个体结构差异具有实际生成作用，
+并不意味着任意参数差异都必然产生可观测功能差异。
+
+\end{proofidea}
+
+
+\subsection{命题二：固定基础参数与个体学习的相容性}
+
+\begin{bookproposition}
+如果狭义结构记忆能够独立发生合法生成结构修改，
+并且这些修改能够改变主体的有效认知动力学，
+那么基础认知模型参数固定
+并不构成个体适应性学习的原则性障碍。
+\end{bookproposition}
+
+\begin{proofidea}
+
+当
+
+\[
+\dot\vartheta=0
+\]
+
+时，广义结构记忆仍然可以通过
+
+\[
+\Theta_0\longrightarrow\Theta_1
+\]
+
+发生变化。
+
+如果耦合映射对于这一变化具有非零功能响应，
+则相应有效认知动力学可以发生改变。
+
+进一步，如果新的生成结构能够改善
+现实功能或者资源效率，
+则个体适应性学习可以在公共参数固定条件下发生。
+
+该命题只说明这种增长具有可能性，
+不保证任意结构修改都会产生正向学习结果。
+
+\end{proofidea}
+
+
+\subsection{命题三：结构抽象不能普遍保持完整历史}
+
+\begin{bookproposition}
+如果从情景记忆到结构记忆的抽象映射是非单射的，
+则一般不能仅凭其生成结构结果
+唯一恢复全部原始历史经历。
+\end{bookproposition}
+
+\begin{proofidea}
+
+设存在 $E_a\neq E_b$，但
+
+\[
+\mathcal A(E_a)=\mathcal A(E_b).
+\]
+
+如果存在统一无损逆映射 $\mathcal A^{-1}$，
+则同一个生成结构需要同时被唯一映射到
+两个不同经历集合，
+这与单值逆映射定义矛盾。
+
+因此，生成性知识不能无条件替代
+具有独立历史身份的情景记忆。
+
+\end{proofidea}
+
+
+\subsection{命题四：结构学习的资源收益具有条件性}
+
+\begin{bookproposition}
+在功能质量及风险要求可比较的条件下，
+如果生成结构所带来的未来累计资源节约
+大于其学习、维护、验证与迁移成本，
+则该结构学习可以产生正向生命周期资源收益。
+\end{bookproposition}
+
+该命题对应本章关于结构复用与成本摊销的分析。
+
+需要注意，
+生成结构存在本身不意味着具有正向净收益。
+
+低复用频率、过高维护成本、
+环境变化以及错误泛化
+都可能使结构学习的净价值降低。
+
+
+\subsection{命题五：结构规模增长不是适应性增长的必要条件}
+
+\begin{bookproposition}
+如果已有生成结构可以通过合并、重组、
+参数修正或适用条件精细化提高功能效率，
+那么主体适应性能力的增长
+不必伴随结构记忆物理规模的增加。
+\end{bookproposition}
+
+这表明结构学习可以表现为结构质量增长、
+生成效率提高与资源组织改善，
+而不只是新增结构数量。
+
+在固定资源 AgentOS 的研究中，
+这一性质具有重要理论意义。
+
+
+\subsection{命题六：公共内核继承不自动保证结构迁移有效}
+
+\begin{bookproposition}
+如果代际公共内核更新改变了
+个体生成结构依赖的表示或变换接口，
+则旧个体结构在新内核上的物理可加载性，
+一般不能作为其原有功能保持的充分条件。
+\end{bookproposition}
+
+因此，公共内核的版本升级
+需要相应功能迁移与重新验证机制。
+
+
+% =====================================================================
+\section{结构记忆理论的实验验证体系}
+
+本章提出的结构记忆动力学
+仍然需要通过系统性实验获得验证。
+
+实验不应仅仅评价
+结构记忆中存储了多少知识或者 Adapter 参数，
+而应评价其实际生成作用、
+持续学习能力及资源收益。
+
+\subsection{固定公共内核下的个体差异实验}
+
+设多个 AgentOS 主体共享相同公共内核：
+
+\[
+\vartheta_1
+=
+\vartheta_2
+=
+\cdots
+=
+\vartheta_N.
+\]
+
+同时保持主要资源边界可比较，
+使不同主体获得不同的生命周期经历。
+
+随后评价其结构记忆形成、
+个体化功能、迁移能力及恢复能力。
+
+该实验主要研究：
+
+个体经历是否能够在不修改公共基础模型的情况下，
+产生具有可重复功能意义的生成结构差异。
+
+
+\subsection{三相记忆机制消融实验}
+
+可以比较以下不同结构：
+
+\begin{equation}
+\begin{aligned}
+A_0&=(h;\vartheta),\\
+A_1&=(h,E;\vartheta),\\
+A_2&=(h,\Theta;\vartheta),\\
+A_3&=(h,E,\Theta;\vartheta).
+\end{aligned}
+\end{equation}
+
+所有主体应在适当的共同任务规范、
+模型版本与资源边界下进行评价。
+
+需要特别控制不同记忆配置带来的
+训练信息暴露和实际计算成本差异。
+
+这一实验可以分别研究：
+
+情景历史承载的价值；
+
+长期生成结构的价值；
+
+以及情景记忆与结构记忆之间的互补作用。
+
+
+\subsection{结构内化与资源成本实验}
+
+选择能够反复出现并具有适当结构变化的任务族，
+记录主体在不同学习阶段的
+
+\[
+Q_{\mathrm{functional}},
+\quad
+T_{\mathrm{response}},
+\quad
+C_{\mathrm{online}},
+\quad
+C_{\mathrm{learn}}.
+\]
+
+重点研究在相同功能质量与风险条件下，
+结构学习能否降低未来认知成本。
+
+同时需要将初始学习成本、
+持续维护成本及结构调用成本纳入核算，
+以避免将历史资源投入隐藏在评价窗口之外。
+
+
+\subsection{结构更新与旧能力保持实验}
+
+对主体引入新的知识或技能学习条件，
+同时保留一组仍然有效的旧功能评价任务。
+
+研究结构更新过程中的
+
+\[
+\Delta J_{\mathrm{new}},
+\qquad
+L_{\mathrm{old}},
+\qquad
+P_{\mathrm{conflict}}.
+\]
+
+进一步比较：
+
+直接参数更新；
+
+情景证据巩固；
+
+受治理 Adapter 更新；
+
+显式关系结构重组；
+
+以及多种生成结构的联合学习。
+
+该实验用于研究不同结构实现方式
+在持续学习中的稳定性与可塑性权衡。
+
+
+\subsection{结构记忆与认知相态恢复实验}
+
+固定公共认知模型、
+FWLT 工作空间及主要运行资源边界。
+
+对主体重复施加具有可比条件的现实扰动，
+研究狭义结构记忆学习前后的
+
+\[
+T_{\mathrm{rec}},
+\quad
+L_{\mathrm{disruption}},
+\quad
+C_{\mathrm{rec}},
+\quad
+P_{\mathrm{fail}}.
+\]
+
+其中无恢复样本需要按照相应评价规范
+记录为失败或者删失数据。
+
+通过熟悉扰动与未见扰动的独立测试，
+可以研究主体是否获得了真正的结构泛化，
+而不是仅仅记住某一次恢复轨迹。
+
+
+\subsection{公共内核迁移实验}
+
+为同一个具有成熟个体结构记忆的主体
+提供新版本公共认知内核。
+
+分别评价：
+
+直接加载旧结构；
+
+经过参数或表示适配的结构迁移；
+
+经过功能重新验证的结构重建。
+
+主要研究旧结构功能保持率、
+个体连续性、新公共能力利用率
+与迁移资源成本。
+
+由此检验公共参数记忆与私有结构记忆分离
+是否能够支持具有实际功能意义的代际升级。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{
+    p{.24\linewidth}
+    p{.28\linewidth}
+    X
+}
+\hline
+\textbf{实验类别}
+&
+\textbf{主要控制变量}
+&
+\textbf{核心评价对象}
+\\
+\hline
+
+个体差异
+&
+公共模型、资源边界、
+经历分布
+&
+个体化生成能力与持续适应性。
+\\[4pt]
+
+三相消融
+&
+不同记忆机制及实际成本
+&
+各记忆相的功能贡献及互补关系。
+\\[4pt]
+
+结构内化
+&
+任务复用条件、质量要求
+&
+认知成本下降与学习净收益。
+\\[4pt]
+
+稳定性
+&
+结构修改范围、学习方式
+&
+新能力收益、旧功能保持与冲突。
+\\[4pt]
+
+相态恢复
+&
+扰动条件、初始状态、
+现实时间限制
+&
+恢复时间、恢复损失、
+失败率及迁移能力。
+\\[4pt]
+
+代际迁移
+&
+公共内核版本、
+结构迁移策略
+&
+个体功能保持、
+新能力利用与迁移成本。
+\\
+
+\hline
+\end{tabularx}
+\caption{结构记忆动力学的实验验证体系。
+所有实验都应将具体主体边界、评价任务、
+训练信息来源及实际资源条件明确记录。}
+\label{tab:sm-experiment-framework}
+\end{table}
+
+
+% =====================================================================
+\section{三相记忆的三种动力学形态}
+
+通过本章讨论，
+此前三相记忆理论中的三个基本对象
+已经分别获得更加具体的动力学解释。
+
+工作记忆 $h$ 主要承担当前认知组织的活动动力学。
+
+在 FWLT 中，
+这一动力学表现为有限工作空间内
+持续进行的状态演化、关系传播、
+结构竞争、候选融合与必要输出事件。
+
+情景记忆 $E$ 主要承担历史关系实例的液态动力学。
+
+其活动包括经历形成、关系绑定、
+情景强化、凝聚、碎裂、重构与蒸发。
+
+结构记忆 $\overline{\Theta}$ 则主要承担
+长期生成条件的晶态动力学。
+
+其活动包括公共内核继承、
+个体生成结构形成、晶化、
+局部可塑性调节、结构冲突修正、
+技能形成、重组与选择性遗忘。
+
+因此，可以建立如下对应关系：
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+h
+&:\quad
+\text{Active Cognitive Dynamics},
+\\[4pt]
+E
+&:\quad
+\text{Liquid Historical Dynamics},
+\\[4pt]
+\overline{\Theta}
+&:\quad
+\text{Persistent Generative Dynamics}.
+\end{aligned}
+\)}
+\end{statementbox}
+
+这三种动力学分别描述
+认知结构在不同功能尺度上的持续方式。
+
+工作记忆使结构能够在当前时间切面中活动；
+
+情景记忆使已经发生的变化
+能够保持历史身份与时间关联；
+
+结构记忆则使历史学习结果
+能够成为未来认知生成条件。
+
+因此，它们并不是三个平行存在、
+各自独立工作的存储系统。
+
+三相之间存在持续的生成与再生成关系：
+
+\begin{equation}
+\begin{aligned}
+h
+&\xrightarrow{\mathrm{Event\ Formation}}
+E,
+\\
+E
+&\xrightarrow{\mathrm{Structural\ Learning}}
+\Theta,
+\\
+\overline{\Theta}
+&\xrightarrow{\mathrm{Generative\ Activation}}
+h,
+\\
+E
+&\xrightarrow{\mathrm{Recall}}
+h,
+\\
+\overline{\Theta}
+&\xrightarrow{\mathrm{Interpretation}}
+E'.
+\end{aligned}
+\end{equation}
+
+此外，
+工作记忆中的某些结构也可以在受约束条件下
+直接影响长期生成结构。
+
+三相记忆由此形成一个持续开放的
+认知结构再生产循环。
+
+
+% ---------------------------------------------------------------------
+% 图八：完整三相记忆动力学
+% ---------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\node[
+    draw=purple!70!black,
+    fill=purple!7,
+    rounded corners=5pt,
+    minimum width=6cm,
+    minimum height=1.7cm,
+    align=center
+] (H) at (0,6.6)
+    {\textbf{工作记忆 $h$}\\[3pt]
+    FWLT 持续状态演化\\
+    相态自适应与功能恢复};
+
+\node[
+    draw=orange!80!black,
+    fill=orange!8,
+    rounded corners=5pt,
+    minimum width=5.3cm,
+    minimum height=1.7cm,
+    align=center
+] (E) at (-4.5,2.5)
+    {\textbf{情景记忆 $E$}\\[3pt]
+    液态历史动力学\\
+    凝聚、重构与蒸发};
+
+\node[
+    draw=teal!70!black,
+    fill=teal!8,
+    rounded corners=5pt,
+    minimum width=5.6cm,
+    minimum height=1.7cm,
+    align=center
+] (S) at (4.5,2.5)
+    {\textbf{广义结构记忆 $\overline{\Theta}$}\\[3pt]
+    $\vartheta\bowtie\Theta$\\
+    继承、晶化、重组与生成};
+
+\node[
+    draw=gray!70,
+    fill=gray!5,
+    rounded corners=4pt,
+    minimum width=3.8cm,
+    minimum height=1.6cm,
+    align=center
+] (C) at (0,3.25)
+    {\textbf{认知控制与}\\
+    \textbf{自指学习调度}\\[3pt]
+    BCRO / CPAR};
+
+\draw[->,very thick,purple!70!black]
+    (H.south west)
+    to[out=225,in=90]
+    node[midway,above left,font=\scriptsize]
+    {经历形成}
+    (E.north);
+
+\draw[->,thick,orange!80!black]
+    (E.west)--++(-.7,0)
+    |- ([yshift=.25cm]H.west);
+
+\node[rotate=90,font=\scriptsize,orange!80!black]
+    at (-7.9,4.6)
+    {历史召回};
+
+\draw[->,very thick,orange!80!black]
+    (E.south)
+    to[out=-65,in=-115]
+    node[midway,below,font=\scriptsize]
+    {经验内化、抽象与技能形成}
+    (S.south);
+
+\draw[->,dashed,teal!70!black,thick]
+    (S.south west)
+    to[out=205,in=-25]
+    node[midway,above,font=\scriptsize]
+    {历史解释与证据需求}
+    (E.south east);
+
+\draw[->,very thick,teal!70!black]
+    (S.north)
+    to[out=90,in=315]
+    node[midway,above right,font=\scriptsize]
+    {生成与条件化}
+    (H.south east);
+
+\draw[->,dashed,purple!70!black,thick]
+    (H.east)--++(4.0,0)
+    |- (S.east);
+
+\node[rotate=90,font=\scriptsize,purple!70!black]
+    at (7.85,4.7)
+    {受约束的直接结构更新};
+
+\draw[<->,thick,gray!75]
+    (C.north)--(H.south);
+
+\draw[<->,thick,gray!75]
+    (C.west)--(E.east);
+
+\draw[<->,thick,gray!75]
+    (C.east)--(S.west);
+
+\node[
+    draw=gray!70,
+    rounded corners=4pt,
+    fill=gray!5,
+    minimum width=12.5cm,
+    minimum height=.8cm,
+    align=center
+] (W) at (0,9)
+    {现实世界 / Body：输入、行为、扰动与功能验证};
+
+\draw[<->,very thick]
+    (W)--(H);
+
+\node[align=center,font=\scriptsize,gray!80]
+    at (0,-1.25)
+    {三个记忆相形成不同时间尺度的认知结构再生产循环，\\
+    控制面在有限资源和现实约束下治理其活动与可塑性。};
+
+\end{tikzpicture}
+}
+\caption{三相记忆完整动力学的统一示意。
+FWLT 提供当前认知活动机制，
+情景记忆提供历史经历组织机制，
+广义结构记忆提供长期生成条件。
+认知控制与自指学习调度治理不同时间尺度上的
+认知结构迁移、活动与学习，
+现实反馈则提供持续功能评价依据。}
+\label{fig:sm-complete-three-phase-dynamics}
+\end{figure}
+
+
+% =====================================================================
+\section{本章结论：结构记忆是历史成为未来的方式}
+
+本章从三相记忆中单独取出长期生成结构，
+研究了结构记忆的本体、组成、
+动力学、资源有限性与工程实现。
+
+首先，我们区分了公共参数记忆与狭义结构记忆。
+
+公共参数记忆是某一类或某一族 AgentOS
+共同继承的长期生成内核。
+
+狭义结构记忆则是具体主体在其生命周期中
+经过经验内化、知识学习与技能形成所获得的
+个体生成结构。
+
+二者具有相同的长期生成性功能，
+但具有不同的历史来源、
+知识归属、更新尺度及继承范围。
+
+由此定义广义结构记忆：
+
+\begin{equation}
+\boxed{
+\overline{\Theta}_i^{(g)}
+=
+\vartheta_f^{(g)}
+\bowtie
+\Theta_i.
+}
+\end{equation}
+
+这一表达既保留了此前三相记忆理论，
+又使公共基础认知能力与个体学习结果
+能够在统一生成结构中得到解释。
+
+其次，我们说明，
+结构记忆并不局限于神经参数或者知识数据库。
+
+它可以通过异构认知结构获得实现，
+并通过参数调制、显式条件化、
+知识生成、关系约束和技能执行等方式
+改变主体未来的认知动力学。
+
+LoRA 等参数高效微调机制
+为公共内核与个体生成增量的分离
+提供了一种重要工程参照，
+但不构成完整结构记忆理论。
+
+第三，我们说明，
+晶态生成结构并不是绝对静止的结构。
+
+它具有较长时间持续性与稳定生成作用，
+同时允许在现实证据、学习信用、
+可塑性预算及功能治理作用下发生局部变化。
+
+结构记忆的持续学习可以表现为：
+
+生成结构形成；
+
+稳定规律晶化；
+
+局部参数与关系修正；
+
+生成条件精细化；
+
+知识冲突分裂；
+
+功能结构合并；
+
+以及失效生成结构的选择性解除。
+
+因此，结构记忆的成长
+不等于知识数量的无界增长。
+
+主体可以通过重组已有生成结构，
+在固定资源条件下改善未来认知效率。
+
+第四，我们进一步明确，
+结构记忆的价值必须通过现实功能评价得到验证。
+
+它可以降低重复认知成本，
+缩短工作记忆的有效组织形成时间，
+改善认知相态转换与恢复能力，
+并通过长期经验塑造更加有效的适应性动力学。
+
+这些价值共同受到
+有限资源认知最优化原理的治理。
+
+最后，我们将结构记忆放回三相记忆整体中。
+
+\begin{statementbox}
+\centering
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+h
+&=\mathrm{State},
+\\[3pt]
+E
+&=\mathrm{Trajectory},
+\\[3pt]
+\overline{\Theta}
+&=\mathrm{Generator},
+\\[3pt]
+\overline{\Theta}
+&=\vartheta\bowtie\Theta.
+\end{aligned}
+\)}
+\end{statementbox}
+
+工作记忆是仍然参与当前活动的认知结构；
+
+情景记忆是已经退出当前活动、
+但仍然保持历史身份的认知结构；
+
+结构记忆是已经成为未来生成条件的认知结构。
+
+公共参数记忆使族群历史
+能够通过代际继承继续存在于个体之中；
+
+狭义结构记忆使个体历史
+能够通过持续学习继续存在于自身未来之中。
+
+因此，完整三相记忆理论
+不仅描述认知结构如何跨越个体生命周期，
+还可以进一步解释长期生成结构
+如何跨越个体、族群与代际。
+
+可以将本章最核心的认识概括为：
+
+\begin{statementbox}
+\begin{center}
+Working memory organizes the present.
+
+Episodic memory preserves the identity of the past.
+
+Structural memory transforms the past
+into the generative conditions of the future.
+\end{center}
+\end{statementbox}
+
+工作记忆组织现在；
+
+情景记忆保持过去的历史身份；
+
+结构记忆则使过去成为未来的生成条件。
+
+这三个过程不是相互独立的存储活动，
+而是一个持续认知主体
+在不同时间尺度上不断再生产自身认知结构的
+耦合动力过程。
+
+至此，第二编关于固定拓扑 AgentOS 的理论
+获得了更加完整的认知动力学表达。
+
+FWLT 提供持续活动认知的微观机制；
+
+三相记忆提供认知结构跨时间存在、
+历史承接与未来生成的组织机制；
+
+认知控制面提供有限资源下的动态调制机制；
+
+自指学习调度提供多时间尺度可塑性的治理机制；
+
+BCRO 则提供主体整体持续有效性的优化目标。
+
+但是，即使这些内部机制全部建立，
+一个持续认知主体仍然不能仅依赖自身内部生成结构
+确定现实世界究竟发生了什么。
+
+长期生成结构可以产生预测，
+却不能因此获得现实观测的权威；
+
+工作记忆可以形成行动方案，
+却不能因此保证行动已经成功；
+
+情景记忆可以保存过去的交互经历，
+却不能因此替代当前环境的真实反馈。
+
+因此，完整 AgentOS 必须进一步具有
+稳定的现实感知与行动承载机制。
+
+从下一编开始，
+本书将从认知内核走向身体运行时，
+研究持续主体如何通过 Body Runtime
+获得现实感知、局部预测、行动执行与反馈验证能力，
+使内部认知动力学真正闭合到现实环境之中。
+
+
+% =====================================================================
+% End of Chapter
+% 结构记忆动力学：
+% 从公共认知内核到个体生成结构的持续演化
+% =====================================================================
