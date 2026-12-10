@@ -4722,33 +4722,671 @@ P_{\mathrm{fail}}.
 
 
 % =====================================================================
-\section{三相记忆的三种动力学形态}
 
-通过本章讨论，
-此前三相记忆理论中的三个基本对象
-已经分别获得更加具体的动力学解释。
+% 本节同时作为第二编三相记忆理论的整体性总结。
+% =====================================================================
 
-工作记忆 $h$ 主要承担当前认知组织的活动动力学。
+\section{三相记忆的统一数学对象与动力学全景}
+\label{sec:three-phase-memory-unified-panorama}
 
-在 FWLT 中，
-这一动力学表现为有限工作空间内
-持续进行的状态演化、关系传播、
-结构竞争、候选融合与必要输出事件。
+至此，本书已经分别从工作记忆、情景记忆与结构记忆
+三个不同的动力学层次出发，
+建立了持续智能主体的记忆组织理论。
 
-情景记忆 $E$ 主要承担历史关系实例的液态动力学。
+最初提出三相记忆模型时，
+我们仅仅将其表示为三个具有不同功能的状态变量：
 
-其活动包括经历形成、关系绑定、
-情景强化、凝聚、碎裂、重构与蒸发。
+\[
+\mathcal M=(h,E,\Theta).
+\]
 
-结构记忆 $\overline{\Theta}$ 则主要承担
-长期生成条件的晶态动力学。
+其基本思想是：
 
-其活动包括公共内核继承、
-个体生成结构形成、晶化、
-局部可塑性调节、结构冲突修正、
-技能形成、重组与选择性遗忘。
+\[
+h=\mathrm{State},
+\qquad
+E=\mathrm{Trajectory},
+\qquad
+\Theta=\mathrm{Generator}.
+\]
 
-因此，可以建立如下对应关系：
+然而，随着有限认知界面理论、
+液态情景记忆理论、
+异构认知结构理论、
+自指学习调度原理、
+FWLT 持续认知动力学以及本章结构记忆动力学的发展，
+这三个状态变量已经不再只是抽象的功能占位符。
+
+它们分别获得了自身的数学对象、
+内部组织方式、演化规律、
+主导有限性以及跨相态的结构迁移机制。
+
+因此，现在可以从整体上重新审视三相记忆：
+
+\begin{statementbox}
+三相记忆不是三个不同保存时长的存储系统，
+而是认知结构在有限资源持续主体中，
+以当前活动、历史持续与长期生成三种主要动力学方式
+存在并相互转换的统一系统。
+\end{statementbox}
+
+
+% =====================================================================
+\subsection{三个记忆相的数学本体}
+
+工作记忆的微观活动机制，
+可以通过 FWLT 的有限认知工作空间获得实现：
+
+\begin{equation}
+H(t)
+=
+\left(
+I(t),D_F(t),O(t)
+\right).
+\end{equation}
+
+其中 $I$ 表示有限输入区，
+$D_F$ 表示隐空间草稿区，
+$O$ 表示多模态输出区。
+
+$H$ 是工作记忆 $h$ 的一种候选微观计算实现，
+而不必等同于工作记忆的全部功能状态。
+
+情景记忆则可以通过液态历史结构系统表示：
+
+\begin{equation}
+\mathcal E(t)
+=
+\left(
+\mu_E(t),\mathcal G_E(t)
+\right).
+\end{equation}
+
+其中 $\mu_E$ 表示情景记忆的质量分布与动态强度，
+$\mathcal G_E$ 表示具有历史身份的情景之间的关系结构。
+
+结构记忆则进一步区分为
+代际公共参数记忆与个体狭义结构记忆：
+
+\begin{equation}
+\overline{\Theta}_i^{(g)}(t)
+=
+\vartheta_f^{(g)}
+\bowtie
+\Theta_i(t).
+\end{equation}
+
+其中 $\vartheta_f^{(g)}$
+表示第 $g$ 代、第 $f$ 族主体共同继承的
+公共认知生成内核；
+
+$\Theta_i(t)$ 表示具体主体通过生命周期学习
+形成的个体生成结构；
+
+$\bowtie$ 表示两种生成结构之间的功能耦合。
+
+由此，三个记忆相分别具有自身的数学研究对象：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+h
+&\longmapsto
+H=(I,D_F,O),
+\\[5pt]
+E
+&\longmapsto
+\mathcal E=(\mu_E,\mathcal G_E),
+\\[5pt]
+\Theta
+&\longmapsto
+\overline{\Theta}
+=\vartheta\bowtie\Theta.
+\end{aligned}
+}
+\label{eq:three-phase-memory-mathematical-objects}
+\end{equation}
+
+这里的映射表示功能状态与其具体理论描述之间的关系，
+并不要求三个数学对象具有相同的状态空间、
+相同的数据结构或者相同的微观实现方式。
+
+特别是，第三行将狭义结构记忆
+扩展为包含公共生成内核的广义结构记忆，
+而不是在三相记忆之外增加一个独立的第四相。
+
+这三个数学对象及其典型动力学形态，
+可以通过图 \ref{fig:three-phase-memory-unified-panorama}
+进行统一表示。
+
+
+% =====================================================================
+% 核心插图：
+% 三相记忆的统一数学对象与动力学形态
+%
+% 采用原生 TikZ 矢量绘图。
+% 不需要外部图片文件。
+%
+% 紫色：工作记忆
+% 橙色：情景记忆
+% 青色：结构记忆
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    line cap=round,
+    line join=round
+]
+
+% ---------------------------------------------------------
+% 局部配色
+% ---------------------------------------------------------
+
+\definecolor{WMpurple}{RGB}{145,105,225}
+\definecolor{EMorange}{RGB}{228,145,68}
+\definecolor{SMteal}{RGB}{16,142,131}
+\definecolor{SMdefect}{RGB}{225,132,20}
+\definecolor{MemoryText}{RGB}{35,35,38}
+\definecolor{MemorySecondary}{RGB}{95,95,100}
+\definecolor{MemoryBorder}{RGB}{210,212,216}
+
+% ---------------------------------------------------------
+% 整体背景
+% ---------------------------------------------------------
+
+\draw[
+    rounded corners=9pt,
+    fill=gray!2,
+    draw=MemoryBorder,
+    line width=.7pt
+]
+    (0,0) rectangle (14.4,9.65);
+
+% 行分隔线
+
+\draw[MemoryBorder,line width=.5pt]
+    (.35,6.53)--(14.05,6.53);
+
+\draw[MemoryBorder,line width=.5pt]
+    (.35,3.58)--(14.05,3.58);
+
+
+% =========================================================
+% 第一行：工作记忆
+% =========================================================
+
+\begin{scope}[shift={(.5,7.15)}]
+
+% 活动节点的动态连接
+
+\draw[
+    WMpurple!75,
+    dashed,
+    line width=.75pt
+]
+    (.12,1.65)--(.88,1.15)
+    --(1.72,1.87);
+
+\draw[
+    WMpurple!75,
+    dashed,
+    line width=.75pt
+]
+    (.52,1.9)--(1.16,1.55)
+    --(1.98,.12);
+
+\draw[
+    WMpurple!65,
+    dashed,
+    line width=.7pt
+]
+    (.23,.87)--(1.55,1.04)
+    --(1.42,.36)
+    --(.82,.16);
+
+\draw[
+    WMpurple!75,
+    dashed,
+    line width=.75pt
+]
+    (.05,.28)--(.88,1.15)
+    --(1.55,1.04);
+
+\draw[
+    WMpurple!55,
+    dashed,
+    line width=.6pt
+]
+    (1.16,1.55)--(1.42,.36);
+
+% 不同激活程度与节点规模
+
+\foreach \x/\y/\r/\o in {
+    .12/1.65/2.7/.42,
+    .52/1.90/3.7/.75,
+    1.16/1.55/4.7/.96,
+    1.72/1.87/2.8/.38,
+    .88/1.15/4.5/.96,
+    .23/.87/3.6/.70,
+    1.55/1.04/2.8/.46,
+    .05/.28/3.7/.73,
+    .82/.16/4.5/.92,
+    1.42/.36/2.7/.42,
+    1.98/.12/3.6/.72
+}{
+    \fill[
+        WMpurple,
+        opacity=\o
+    ]
+        (\x,\y) circle (\r pt);
+}
+
+\end{scope}
+
+% 第一行标题
+
+\node[
+    anchor=west,
+    font=\large\bfseries,
+    text=MemoryText
+]
+    at (2.8,8.85)
+    {工作记忆：活动动力学};
+
+% 第一行数学对象
+
+\node[
+    anchor=west,
+    text=MemoryText
+]
+    at (2.8,8.15)
+    {$\displaystyle H=(I,D_F,O)$};
+
+% 第一行功能说明
+
+\node[
+    anchor=west,
+    align=left,
+    text width=10.9cm,
+    text=MemorySecondary
+]
+    at (2.8,7.42)
+    {持续演化、临时组织、认知相态转换与功能恢复。};
+
+
+% =========================================================
+% 第二行：情景记忆
+% =========================================================
+
+\begin{scope}[shift={(.5,4.24)}]
+
+% 液态边界
+% 表示历史结构的聚合、持续与局部重组
+
+\path[
+    fill=EMorange!13,
+    draw=EMorange,
+    line width=.85pt
+]
+    (.02,1.12)
+    .. controls (.25,1.76) and (.66,1.95) ..
+    (1.02,1.52)
+    .. controls (1.38,1.12) and (1.64,1.31) ..
+    (1.98,1.78)
+    .. controls (2.38,1.29) and (2.30,.47) ..
+    (1.80,.22)
+    .. controls (1.42,.02) and (1.14,.18) ..
+    (.94,.35)
+    .. controls (.40,-.03) and (.12,.31) ..
+    (.02,1.12)
+    --cycle;
+
+% 情景关系网络
+
+\draw[EMorange!85,line width=.8pt]
+    (.38,1.25)--(.72,1.55)
+    --(1.07,1.16)
+    --(1.44,1.46)
+    --(1.86,1.16)
+    --(1.48,.73)
+    --(.86,.75)
+    --(.38,1.25);
+
+\draw[EMorange!85,line width=.8pt]
+    (.72,1.55)--(.86,.75)
+    --(1.07,1.16)
+    --(1.48,.73);
+
+\draw[EMorange!65,line width=.7pt]
+    (.72,1.55)--(1.44,1.46);
+
+% 具有历史身份的情景节点
+
+\foreach \x/\y in {
+    .38/1.25,
+    .72/1.55,
+    1.07/1.16,
+    1.44/1.46,
+    1.86/1.16,
+    1.48/.73,
+    .86/.75
+}{
+    \fill[
+        EMorange,
+        opacity=.84
+    ]
+        (\x,\y) circle (4.1pt);
+}
+
+\end{scope}
+
+% 第二行标题
+
+\node[
+    anchor=west,
+    font=\large\bfseries,
+    text=MemoryText
+]
+    at (2.8,5.89)
+    {情景记忆：液态历史动力学};
+
+% 第二行数学对象
+
+\node[
+    anchor=west,
+    text=MemoryText
+]
+    at (2.8,5.19)
+    {$\displaystyle
+    \mathcal E=(\mu_E,\mathcal G_E)$};
+
+% 第二行功能说明
+
+\node[
+    anchor=west,
+    align=left,
+    text width=10.9cm,
+    text=MemorySecondary
+]
+    at (2.8,4.46)
+    {保持经历身份、历史关系、
+    凝聚、碎裂、重构与蒸发。};
+
+
+% =========================================================
+% 第三行：结构记忆
+% =========================================================
+
+\begin{scope}[shift={(.65,1.37)}]
+
+% 晶态关系骨架
+% 强调相对稳定的生成约束，而非真实物理晶格
+
+\foreach \i in {0,1,2,3}{
+
+    \draw[
+        SMteal!55,
+        line width=.75pt
+    ]
+        (0,{\i*.57})--(1.71,{\i*.57});
+
+    \draw[
+        SMteal!55,
+        line width=.75pt
+    ]
+        ({\i*.57},0)--({\i*.57},1.71);
+}
+
+% 稳定生成节点
+
+\foreach \i in {0,1,2,3}{
+    \foreach \j in {0,1,2,3}{
+        \fill[SMteal]
+            ({\i*.57},{\j*.57})
+            circle (3.8pt);
+    }
+}
+
+% 局部可塑区域
+
+\fill[SMdefect]
+    (1.14,1.14) circle (3.9pt);
+
+\draw[
+    SMdefect,
+    dashed,
+    line width=.85pt
+]
+    (1.14,1.14) circle (.28cm);
+
+\end{scope}
+
+% 第三行标题
+
+\node[
+    anchor=west,
+    font=\large\bfseries,
+    text=MemoryText
+]
+    at (2.8,2.92)
+    {结构记忆：晶态生成动力学};
+
+% 第三行数学对象
+
+\node[
+    anchor=west,
+    text=MemoryText
+]
+    at (2.8,2.22)
+    {$\displaystyle
+    \overline{\Theta}
+    =\vartheta\bowtie\Theta$};
+
+% 第三行功能说明
+
+\node[
+    anchor=west,
+    align=left,
+    text width=10.9cm,
+    text=MemorySecondary
+]
+    at (2.8,1.49)
+    {公共继承、个体内化、生成约束、
+    局部可塑性与长期结构重组。};
+
+
+% ---------------------------------------------------------
+% 底部统一说明
+% ---------------------------------------------------------
+
+\node[
+    anchor=west,
+    align=left,
+    text width=13.5cm,
+    font=\footnotesize,
+    text=MemorySecondary
+]
+    at (.35,.46)
+    {三种示意形态分别强调活动性、历史持续性与生成稳定性，
+    并不表示真实热力学物态。};
+
+\end{tikzpicture}
+}
+
+\caption{
+三相记忆的统一数学对象与动力学全景。
+工作记忆以快速活动的认知关系网络为特征，
+FWLT 为其提供有限工作空间中的持续演化机制；
+情景记忆以具有历史身份、动态强度与关系组织的
+液态结构为特征；
+结构记忆则以公共参数记忆与个体生成结构
+共同形成的长期生成条件为特征。
+结构记忆中的橙色局部节点表示受治理的局部可塑性，
+说明晶态结构具有相对稳定性，
+但并不意味着完全冻结。
+图中气态、液态与晶态的视觉隐喻
+仅用于区分认知结构的主导动力学性质，
+不构成真实物理物态的断言。
+}
+\label{fig:three-phase-memory-unified-panorama}
+
+\end{figure}
+
+
+% =====================================================================
+\subsection{三个记忆相的主导动力学}
+
+虽然三个记忆相共同属于主体记忆系统，
+但它们并不遵循完全相同的内部演化规律。
+
+工作记忆主要研究活动认知结构
+如何在有限工作空间中持续形成、传播、竞争、
+重组并产生必要的功能输出。
+
+对于 FWLT 的离散实现，
+其基本动力学可以表示为
+
+\begin{equation}
+H_{k+1}
+=
+\mathcal F_{\vartheta}
+\left(
+H_k,
+I_{\mathrm{env},k},
+\widehat E_k,
+\mathcal A_{\Theta,k},
+u_k
+\right).
+\end{equation}
+
+在适当的连续时间近似成立时，
+可以进一步表示为
+
+\begin{equation}
+\dot H
+=
+\mathcal M_u
+\left[
+F_{\overline{\Theta}}
+\left(
+H,\widehat E,I_{\mathrm{env}}
+\right)
+\right].
+\end{equation}
+
+其中 $\widehat E$ 表示经过有限选择的历史认知材料，
+$\mathcal A_\Theta$ 表示个体生成结构的有效激活，
+$\mathcal M_u$ 表示认知控制面对基础动力学的调制。
+
+这一动力学的普遍目标不是全局状态收敛，
+而是在现实变化下维持有效认知组织，
+并在受到扰动之后形成必要的相态转换与功能恢复。
+
+情景记忆的主导动力学则不同。
+
+情景记忆需要使已经退出当前活动的认知结构
+继续保持一定程度的历史身份，
+同时允许历史结构随新的经历不断发生重组。
+
+其基本动力学可以抽象表示为
+
+\begin{equation}
+\begin{aligned}
+\dot\mu_E
+={}&
+\mathcal S_{\mathrm{new}}
++
+\mathcal R_{\mathrm{reinforce}}
+-
+\mathcal D_{\mathrm{evap}}
++
+\mathcal C_{\mathrm{condense}}
++
+\mathcal F_{\mathrm{fragment}},
+\\[4pt]
+\mathcal G_E(t_k^+)
+={}&
+\mathcal J_{E,k}
+\left(
+\mathcal G_E(t_k^-),
+e_k,u_k^E
+\right).
+\end{aligned}
+\end{equation}
+
+这里的各项分别表示新经历写入、
+情景强化、蒸发、凝聚与碎裂
+对情景质量分布产生的变化作用。
+
+关系结构则可以通过相应离散事件完成重组。
+
+具体动力学形式与守恒条件
+沿用此前液态情景记忆理论的定义，
+此处只保留其统一的功能分解。
+
+情景记忆所追求的不是无限保留全部历史，
+而是在有限历史承载能力下，
+维持具有未来认知价值的经历结构。
+
+结构记忆的主导动力学
+则是长期生成条件的形成、维持与受治理修改。
+
+对于第一代 AgentOS 的固定公共内核假设，
+
+\begin{equation}
+\dot\vartheta_f^{(g)}=0.
+\end{equation}
+
+而个体结构记忆可以根据经历证据、
+学习信用及可塑性控制发生变化：
+
+\begin{equation}
+\dot\Theta_i
+=
+F_\Theta
+\left(
+\Theta_i,
+\widehat E_i,
+h_i,
+\mathbf c_i^L,
+u_i^L
+\right),
+\end{equation}
+
+或者通过离散结构更新事件
+
+\begin{equation}
+\Theta_i(t_k^+)
+=
+\mathcal J_{\Theta,k}
+\left(
+\Theta_i(t_k^-),
+e_k^\Theta,
+u_k^L
+\right)
+\end{equation}
+
+实现相应的生成结构修改。
+
+因此，即使公共参数记忆保持不变，
+主体的广义结构记忆仍然可以通过个体学习
+获得持续变化：
+
+\begin{equation}
+\overline{\Theta}_i(t)
+=
+\vartheta_f^{(g)}
+\bowtie
+\Theta_i(t).
+\end{equation}
+
+上述三种动力学分别体现了认知结构的
+三种主要持续化方式：
 
 \begin{statementbox}
 \centering
@@ -4757,11 +5395,11 @@ P_{\mathrm{fail}}.
 h
 &:\quad
 \text{Active Cognitive Dynamics},
-\\[4pt]
+\\[5pt]
 E
 &:\quad
 \text{Liquid Historical Dynamics},
-\\[4pt]
+\\[5pt]
 \overline{\Theta}
 &:\quad
 \text{Persistent Generative Dynamics}.
@@ -4769,389 +5407,4645 @@ E
 \)}
 \end{statementbox}
 
-这三种动力学分别描述
-认知结构在不同功能尺度上的持续方式。
+工作记忆使结构持续参与当前活动；
 
-工作记忆使结构能够在当前时间切面中活动；
+情景记忆使结构跨越当前活动而保持历史身份；
 
-情景记忆使已经发生的变化
-能够保持历史身份与时间关联；
+结构记忆使结构超越具体历史实例，
+成为能够反复参与未来认知的生成条件。
 
-结构记忆则使历史学习结果
-能够成为未来认知生成条件。
 
-因此，它们并不是三个平行存在、
-各自独立工作的存储系统。
+% =====================================================================
+\subsection{三种动力学对应的三种主导有限性}
 
-三相之间存在持续的生成与再生成关系：
+此前三相记忆的三重有限性原理已经指出，
+不同记忆相所受到的主要限制并不相同。
+
+工作记忆的主导有限性是
+瞬时认知容量与有效关系复杂度有限。
+
+情景记忆的主导有限性是
+能够维持有效历史身份的时间范围、
+经历保真程度及历史关系组织能力有限。
+
+结构记忆的主导有限性则是
+能够长期形成、组织、验证与维护的
+生成结构规模有限。
+
+三种有限性并不是互相排斥的物理约束。
+
+工作记忆同样具有时间持续限制；
+
+情景记忆同样受到存储规模限制；
+
+结构记忆同样受到激活带宽与计算成本限制。
+
+这里所谓主导有限性，
+是指对于相应记忆相的主要功能而言，
+最具有结构解释意义的限制形式。
+
+\begin{table}[htbp]
+\centering
+\small
+
+\renewcommand{\arraystretch}{1.35}
+
+\begin{tabularx}{\linewidth}{
+    p{.18\linewidth}
+    p{.25\linewidth}
+    X
+    X
+}
+\hline
+
+\textbf{记忆相}
+&
+\textbf{数学对象}
+&
+\textbf{主导动力学}
+&
+\textbf{主导有限性}
+\\
+
+\hline
+
+工作记忆 $h$
+&
+$H=(I,D_F,O)$
+&
+活动、传播、临时组织、
+相态转换与功能恢复
+&
+瞬时容量、关系复杂度
+与认知带宽有限
+\\
+
+情景记忆 $E$
+&
+$\mathcal E=(\mu_E,\mathcal G_E)$
+&
+历史绑定、强化、凝聚、
+碎裂、重构与蒸发
+&
+历史覆盖、经历保真
+与持续组织能力有限
+\\
+
+结构记忆 $\overline{\Theta}$
+&
+$\vartheta\bowtie\Theta$
+&
+公共继承、经验内化、
+晶化、局部重组与生成
+&
+生成结构规模、
+维护及有效耦合能力有限
+\\
+
+\hline
+
+\end{tabularx}
+
+\caption{
+三相记忆的数学对象、主导动力学与主导有限性。
+三个记忆相均受到有限资源约束，
+但其主导功能使有限性具有不同表现形式。
+}
+\label{tab:three-phase-memory-dynamics-finitude}
+
+\end{table}
+
+正因为三个记忆相均具有不同形式的有限性，
+持续主体才必须对认知结构进行选择、
+压缩、重组、抽象、遗忘与迁移。
+
+如果工作记忆可以无限承载当前认知结构，
+则主体不需要对瞬时认知复杂度进行治理。
+
+如果情景记忆可以无成本地维持全部历史，
+则主体不需要进行选择性经历保留。
+
+如果结构记忆可以无成本地增加并维持全部生成结构，
+则主体不需要在知识内化、结构复用与维护成本之间
+进行长期权衡。
+
+然而，对于有限资源适应性主体，
+这些无限性假设一般都不能成立。
+
+因此，三相记忆的不同有限性
+共同构成了主体持续结构学习的资源选择压力。
+
+这种选择压力并不能保证主体必然形成有效学习，
+但它解释了为什么一个能够持续成长的有限主体，
+必须具备选择性记忆组织与结构迁移能力。
+
+
+% =====================================================================
+\subsection{三相之间的结构迁移与时间连续性}
+
+三个记忆相不能被理解为
+三个完全独立的认知状态容器。
+
+对于持续主体而言，
+它们之间不断发生认知结构的跨时间迁移。
+
+设当前工作记忆中的认知结构为 $c_h$。
+
+在适当的事件切分、
+历史绑定与经历选择条件下，
+当前认知轨迹可以形成情景结构：
 
 \begin{equation}
-\begin{aligned}
-h
-&\xrightarrow{\mathrm{Event\ Formation}}
-E,
-\\
-E
-&\xrightarrow{\mathrm{Structural\ Learning}}
-\Theta,
-\\
-\overline{\Theta}
-&\xrightarrow{\mathrm{Generative\ Activation}}
-h,
-\\
-E
-&\xrightarrow{\mathrm{Recall}}
-h,
-\\
-\overline{\Theta}
-&\xrightarrow{\mathrm{Interpretation}}
-E'.
-\end{aligned}
+e_j
+=
+\mathcal T_{h\rightarrow E}
+\left(
+h\big|_{[a_j,b_j]},
+\mathcal F_j
+\right).
 \end{equation}
 
-此外，
-工作记忆中的某些结构也可以在受约束条件下
-直接影响长期生成结构。
+其中 $\mathcal F_j$ 表示与该经历相关的现实反馈。
 
-三相记忆由此形成一个持续开放的
-认知结构再生产循环。
+当若干情景经过证据整理、
+结构抽象与学习验证之后，
+其中具有长期生成价值的部分
+可以形成新的个体生成结构：
+
+\begin{equation}
+\widehat\sigma_k
+=
+\mathcal T_{E\rightarrow\Theta}
+\left(
+\{e_j\}_{j\in J_k},
+\overline{\Theta},
+\mathbf c_k^L
+\right).
+\end{equation}
+
+经过治理与提交之后，
+
+\begin{equation}
+\Theta^+
+=
+\mathcal J_\Theta
+\left(
+\Theta^-,
+\widehat\sigma_k,
+u_k^L
+\right).
+\end{equation}
+
+由此形成从当前活动到历史经历，
+再从历史经历到长期生成结构的典型路径。
+
+\begin{equation}
+h
+\xrightarrow{\mathrm{Event\ Formation}}
+E
+\xrightarrow{\mathrm{Structural\ Learning}}
+\Theta.
+\end{equation}
+
+但是，三相记忆并不是单向沉降流水线。
+
+既有情景可以通过召回与模式补全
+重新参与当前认知：
+
+\begin{equation}
+E
+\xrightarrow{\mathrm{Recall}}
+h.
+\end{equation}
+
+长期生成结构可以通过预测、解释、
+认知条件化与技能激活参与当前工作记忆：
+
+\begin{equation}
+\overline{\Theta}
+\xrightarrow{\mathrm{Generation}}
+h.
+\end{equation}
+
+既有结构记忆还可以参与历史经历的重新解释：
+
+\begin{equation}
+\overline{\Theta}
+\xrightarrow{\mathrm{Interpretation}}
+E'.
+\end{equation}
+
+其中 $E'$ 表示经过重新组织的历史解释结构，
+而不是对历史事实的任意修改。
+
+在具有足够来源证据、学习权限与验证条件时，
+某些认知结构也可以直接获得长期生成作用：
+
+\begin{equation}
+h
+\xrightarrow{\mathrm{Governed\ Learning}}
+\Theta.
+\end{equation}
+
+因此，更加完整的三相记忆组织关系
+可以表示为图
+\ref{fig:three-phase-memory-unified-transition}。
 
 
-% ---------------------------------------------------------------------
-% 图八：完整三相记忆动力学
-% ---------------------------------------------------------------------
+% =====================================================================
+% 补充插图：
+% 三相记忆的双向转换与公共内核继承
+% =====================================================================
 
 \begin{figure}[htbp]
 \centering
-\adjustbox{max width=.98\linewidth}{
+
+\adjustbox{max width=.96\linewidth}{
 \begin{tikzpicture}[
     >=Stealth,
-    every node/.style={font=\small}
+    font=\small,
+    memory/.style={
+        draw,
+        rounded corners=5pt,
+        minimum width=4.7cm,
+        minimum height=1.55cm,
+        align=center
+    }
 ]
 
+% 工作记忆
+
 \node[
+    memory,
     draw=purple!70!black,
-    fill=purple!7,
-    rounded corners=5pt,
-    minimum width=6cm,
-    minimum height=1.7cm,
-    align=center
-] (H) at (0,6.6)
-    {\textbf{工作记忆 $h$}\\[3pt]
-    FWLT 持续状态演化\\
-    相态自适应与功能恢复};
+    fill=purple!8
+] (H) at (0,5.8)
+{
+    \textbf{工作记忆 $h$}\\[3pt]
+    State\\
+    $H=(I,D_F,O)$
+};
+
+% 情景记忆
 
 \node[
+    memory,
     draw=orange!80!black,
-    fill=orange!8,
-    rounded corners=5pt,
-    minimum width=5.3cm,
-    minimum height=1.7cm,
-    align=center
-] (E) at (-4.5,2.5)
-    {\textbf{情景记忆 $E$}\\[3pt]
-    液态历史动力学\\
-    凝聚、重构与蒸发};
+    fill=orange!8
+] (E) at (-4.5,1.65)
+{
+    \textbf{情景记忆 $E$}\\[3pt]
+    Trajectory\\
+    $\mathcal E=(\mu_E,\mathcal G_E)$
+};
+
+% 结构记忆
 
 \node[
+    memory,
     draw=teal!70!black,
-    fill=teal!8,
-    rounded corners=5pt,
-    minimum width=5.6cm,
-    minimum height=1.7cm,
-    align=center
-] (S) at (4.5,2.5)
-    {\textbf{广义结构记忆 $\overline{\Theta}$}\\[3pt]
-    $\vartheta\bowtie\Theta$\\
-    继承、晶化、重组与生成};
+    fill=teal!8
+] (S) at (4.5,1.65)
+{
+    \textbf{广义结构记忆}\\[3pt]
+    Generator\\
+    $\overline{\Theta}
+    =\vartheta\bowtie\Theta$
+};
+
+% 认知控制
 
 \node[
     draw=gray!70,
-    fill=gray!5,
+    fill=gray!6,
     rounded corners=4pt,
-    minimum width=3.8cm,
-    minimum height=1.6cm,
+    minimum width=3.6cm,
+    minimum height=1.25cm,
     align=center
-] (C) at (0,3.25)
-    {\textbf{认知控制与}\\
-    \textbf{自指学习调度}\\[3pt]
-    BCRO / CPAR};
+] (C) at (0,2.85)
+{
+    认知控制面\\
+    自指学习调度\\
+    BCRO
+};
+
+% 工作记忆到情景记忆
 
 \draw[->,very thick,purple!70!black]
     (H.south west)
-    to[out=225,in=90]
+    to[out=220,in=90]
     node[midway,above left,font=\scriptsize]
     {经历形成}
     (E.north);
 
-\draw[->,thick,orange!80!black]
-    (E.west)--++(-.7,0)
-    |- ([yshift=.25cm]H.west);
+% 情景召回
 
-\node[rotate=90,font=\scriptsize,orange!80!black]
-    at (-7.9,4.6)
-    {历史召回};
+\draw[->,thick,orange!80!black]
+    (E.west)--++(-.65,0)
+    |- ([yshift=.2cm]H.west);
+
+\node[
+    rotate=90,
+    font=\scriptsize,
+    orange!80!black
+]
+    at (-7.3,3.7)
+    {召回与模式补全};
+
+% 情景沉降到结构
 
 \draw[->,very thick,orange!80!black]
-    (E.south)
-    to[out=-65,in=-115]
+    (E.south east)
+    to[out=-25,in=205]
     node[midway,below,font=\scriptsize]
-    {经验内化、抽象与技能形成}
-    (S.south);
+    {经验内化与生成结构形成}
+    (S.south west);
 
-\draw[->,dashed,teal!70!black,thick]
-    (S.south west)
-    to[out=205,in=-25]
+% 结构记忆解释情景
+
+\draw[->,dashed,thick,teal!70!black]
+    ([yshift=.18cm]S.west)
+    to[out=195,in=-15]
     node[midway,above,font=\scriptsize]
-    {历史解释与证据需求}
-    (E.south east);
+    {历史解释与组织}
+    ([yshift=.18cm]E.east);
+
+% 结构记忆到工作记忆
 
 \draw[->,very thick,teal!70!black]
     (S.north)
-    to[out=90,in=315]
+    to[out=90,in=320]
     node[midway,above right,font=\scriptsize]
     {生成与条件化}
     (H.south east);
 
-\draw[->,dashed,purple!70!black,thick]
-    (H.east)--++(4.0,0)
+% 直接结构学习
+
+\draw[->,dashed,thick,purple!70!black]
+    (H.east)--++(4.4,0)
     |- (S.east);
 
-\node[rotate=90,font=\scriptsize,purple!70!black]
-    at (7.85,4.7)
-    {受约束的直接结构更新};
+\node[
+    rotate=90,
+    font=\scriptsize,
+    purple!70!black
+]
+    at (7.05,4.05)
+    {受治理的直接结构学习};
 
-\draw[<->,thick,gray!75]
+% 控制面的三向治理
+
+\draw[<->,gray!75,thick]
     (C.north)--(H.south);
 
-\draw[<->,thick,gray!75]
+\draw[<->,gray!75,thick]
     (C.west)--(E.east);
 
-\draw[<->,thick,gray!75]
+\draw[<->,gray!75,thick]
     (C.east)--(S.west);
+
+% 现实世界
 
 \node[
     draw=gray!70,
-    rounded corners=4pt,
     fill=gray!5,
-    minimum width=12.5cm,
-    minimum height=.8cm,
+    rounded corners=4pt,
+    minimum width=11.5cm,
+    minimum height=.85cm,
     align=center
-] (W) at (0,9)
-    {现实世界 / Body：输入、行为、扰动与功能验证};
+] (W) at (0,8.0)
+{
+    现实环境：观测、行为、扰动与功能验证
+};
 
 \draw[<->,very thick]
-    (W)--(H);
+    (W.south)--(H.north);
 
-\node[align=center,font=\scriptsize,gray!80]
-    at (0,-1.25)
-    {三个记忆相形成不同时间尺度的认知结构再生产循环，\\
-    控制面在有限资源和现实约束下治理其活动与可塑性。};
+% 公共内核继承
+
+\node[
+    draw=blue!70!black,
+    fill=blue!7,
+    rounded corners=4pt,
+    minimum width=4.7cm,
+    minimum height=.85cm,
+    align=center
+] (P) at (4.5,-1.2)
+{
+    代际公共参数记忆
+    $\vartheta_f^{(g)}$
+};
+
+\draw[->,thick,blue!70!black]
+    (P.north)--(S.south)
+    node[midway,right,font=\scriptsize]
+    {公共继承};
+
+% 底部理论说明
+
+\node[
+    align=left,
+    text width=5.9cm,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (-3.5,-1.15)
+{
+    三相记忆的转换不是原始信息的简单复制，
+    而是认知结构在不同动力学角色之间的
+    保留、重组、抽象与再生成。
+};
 
 \end{tikzpicture}
 }
-\caption{三相记忆完整动力学的统一示意。
-FWLT 提供当前认知活动机制，
-情景记忆提供历史经历组织机制，
-广义结构记忆提供长期生成条件。
-认知控制与自指学习调度治理不同时间尺度上的
-认知结构迁移、活动与学习，
-现实反馈则提供持续功能评价依据。}
-\label{fig:sm-complete-three-phase-dynamics}
+
+\caption{
+三相记忆的跨尺度结构迁移与生成闭环。
+工作记忆形成当前活动结构，
+情景记忆维持历史身份并提供学习证据，
+广义结构记忆提供公共继承与个体学习形成的长期生成条件。
+认知控制面与自指学习调度共同治理三相之间的
+激活、资源分配与可塑性。
+真实历史、历史解释与生成性预测必须保持认识论区分。
+}
+\label{fig:three-phase-memory-unified-transition}
+
 \end{figure}
 
 
 % =====================================================================
-\section{本章结论：结构记忆是历史成为未来的方式}
+\subsection{三相记忆的统一混合动力学}
 
-本章从三相记忆中单独取出长期生成结构，
-研究了结构记忆的本体、组成、
-动力学、资源有限性与工程实现。
+基于上述认识，
+可以将三相记忆统一描述为一个
+开放、受控制、具有多时间尺度的混合动力系统。
 
-首先，我们区分了公共参数记忆与狭义结构记忆。
+设完整记忆状态为
 
-公共参数记忆是某一类或某一族 AgentOS
-共同继承的长期生成内核。
+\begin{equation}
+Z_M(t)
+=
+\left(
+h(t),E(t),\Theta(t),q_M(t)
+\right),
+\end{equation}
 
-狭义结构记忆则是具体主体在其生命周期中
-经过经验内化、知识学习与技能形成所获得的
-个体生成结构。
+其中 $q_M(t)$ 表示当前记忆组织与更新的离散模式。
 
-二者具有相同的长期生成性功能，
-但具有不同的历史来源、
-知识归属、更新尺度及继承范围。
+对于给定公共认知内核 $\vartheta$，
+定义广义生成条件
 
-由此定义广义结构记忆：
+\begin{equation}
+\overline{\Theta}(t)
+=
+\mathcal C_{\mathrm{gen}}
+\left(
+\vartheta,\Theta(t)
+\right).
+\end{equation}
+
+在具有适当连续表示的状态区域内，
+三个记忆相可以通过统一动力学表达：
 
 \begin{equation}
 \boxed{
-\overline{\Theta}_i^{(g)}
-=
-\vartheta_f^{(g)}
-\bowtie
-\Theta_i.
+\begin{aligned}
+\dot h
+&=
+F_h
+\left(
+h,\widehat E,\mathcal A_{\overline{\Theta}},
+u,x_{\mathrm{obs}}
+\right),
+\\[5pt]
+\dot E
+&=
+F_E
+\left(
+E,h,\mathcal A_{\overline{\Theta}},
+u,\mathcal F_{\mathrm{env}}
+\right),
+\\[5pt]
+\dot\Theta
+&=
+F_\Theta
+\left(
+\Theta,\widehat E,h,
+\mathbf c^L,u^L
+\right),
+\\[5pt]
+\overline{\Theta}
+&=
+\vartheta\bowtie\Theta,
+\\[5pt]
+\dot\vartheta
+&=
+0.
+\end{aligned}
 }
+\label{eq:three-phase-memory-unified-dynamics}
 \end{equation}
 
-这一表达既保留了此前三相记忆理论，
-又使公共基础认知能力与个体学习结果
-能够在统一生成结构中得到解释。
+这里：
 
-其次，我们说明，
-结构记忆并不局限于神经参数或者知识数据库。
+$x_{\mathrm{obs}}$ 表示经过现实接口获得的观测；
 
-它可以通过异构认知结构获得实现，
-并通过参数调制、显式条件化、
-知识生成、关系约束和技能执行等方式
-改变主体未来的认知动力学。
+$\mathcal F_{\mathrm{env}}$ 表示实际行为结果及现实反馈；
 
-LoRA 等参数高效微调机制
-为公共内核与个体生成增量的分离
-提供了一种重要工程参照，
-但不构成完整结构记忆理论。
+$u$ 表示认知控制；
 
-第三，我们说明，
-晶态生成结构并不是绝对静止的结构。
+$u^L$ 表示结构学习控制；
 
-它具有较长时间持续性与稳定生成作用，
-同时允许在现实证据、学习信用、
-可塑性预算及功能治理作用下发生局部变化。
+$\mathbf c^L$ 表示自指学习调度所产生的结构信用。
 
-结构记忆的持续学习可以表现为：
+各相之间的实际信息访问
+需要经过有限选择、激活与绑定过程。
 
-生成结构形成；
+因此，方程中的 $\widehat E$
+及 $\mathcal A_{\overline{\Theta}}$
+不意味着全部情景记忆或者全部长期生成结构
+都直接进入工作记忆。
 
-稳定规律晶化；
+对于事件形成、情景重组、
+结构提交、技能注册与其他离散过程，
+则采用相应事件更新：
 
-局部参数与关系修正；
+\begin{equation}
+Z_M(t_k^+)
+=
+\mathcal J_{M,e_k}
+\left(
+Z_M(t_k^-),
+e_k,u_k^L
+\right).
+\end{equation}
 
-生成条件精细化；
+公共参数记忆的代际更新
+可以进一步表示为相对独立的版本变化过程：
 
-知识冲突分裂；
+\begin{equation}
+\vartheta_f^{(g+1)}
+=
+\mathcal L_{\mathrm{gen}}
+\left(
+\vartheta_f^{(g)},
+\mathcal D_f^{(g)}
+\right).
+\end{equation}
 
-功能结构合并；
+由此形成两个不同但可以发生耦合的演化尺度：
 
-以及失效生成结构的选择性解除。
+\[
+\text{Individual Memory Dynamics}
+\]
 
-因此，结构记忆的成长
-不等于知识数量的无界增长。
+与
 
-主体可以通过重组已有生成结构，
-在固定资源条件下改善未来认知效率。
+\[
+\text{Cross-generational Kernel Evolution}.
+\]
 
-第四，我们进一步明确，
-结构记忆的价值必须通过现实功能评价得到验证。
+前者研究具体主体如何通过生命周期学习形成个体能力；
 
-它可以降低重复认知成本，
-缩短工作记忆的有效组织形成时间，
-改善认知相态转换与恢复能力，
-并通过长期经验塑造更加有效的适应性动力学。
+后者研究公共认知生成内核如何跨越主体与代际发生演化。
 
-这些价值共同受到
-有限资源认知最优化原理的治理。
-
-最后，我们将结构记忆放回三相记忆整体中。
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-\begin{aligned}
-h
-&=\mathrm{State},
-\\[3pt]
-E
-&=\mathrm{Trajectory},
-\\[3pt]
-\overline{\Theta}
-&=\mathrm{Generator},
-\\[3pt]
-\overline{\Theta}
-&=\vartheta\bowtie\Theta.
-\end{aligned}
-\)}
-\end{statementbox}
-
-工作记忆是仍然参与当前活动的认知结构；
-
-情景记忆是已经退出当前活动、
-但仍然保持历史身份的认知结构；
-
-结构记忆是已经成为未来生成条件的认知结构。
-
-公共参数记忆使族群历史
-能够通过代际继承继续存在于个体之中；
-
-狭义结构记忆使个体历史
-能够通过持续学习继续存在于自身未来之中。
-
-因此，完整三相记忆理论
-不仅描述认知结构如何跨越个体生命周期，
-还可以进一步解释长期生成结构
-如何跨越个体、族群与代际。
-
-可以将本章最核心的认识概括为：
-
-\begin{statementbox}
-\begin{center}
-Working memory organizes the present.
-
-Episodic memory preserves the identity of the past.
-
-Structural memory transforms the past
-into the generative conditions of the future.
-\end{center}
-\end{statementbox}
-
-工作记忆组织现在；
-
-情景记忆保持过去的历史身份；
-
-结构记忆则使过去成为未来的生成条件。
-
-这三个过程不是相互独立的存储活动，
-而是一个持续认知主体
-在不同时间尺度上不断再生产自身认知结构的
-耦合动力过程。
-
-至此，第二编关于固定拓扑 AgentOS 的理论
-获得了更加完整的认知动力学表达。
-
-FWLT 提供持续活动认知的微观机制；
-
-三相记忆提供认知结构跨时间存在、
-历史承接与未来生成的组织机制；
-
-认知控制面提供有限资源下的动态调制机制；
-
-自指学习调度提供多时间尺度可塑性的治理机制；
-
-BCRO 则提供主体整体持续有效性的优化目标。
-
-但是，即使这些内部机制全部建立，
-一个持续认知主体仍然不能仅依赖自身内部生成结构
-确定现实世界究竟发生了什么。
-
-长期生成结构可以产生预测，
-却不能因此获得现实观测的权威；
-
-工作记忆可以形成行动方案，
-却不能因此保证行动已经成功；
-
-情景记忆可以保存过去的交互经历，
-却不能因此替代当前环境的真实反馈。
-
-因此，完整 AgentOS 必须进一步具有
-稳定的现实感知与行动承载机制。
-
-从下一编开始，
-本书将从认知内核走向身体运行时，
-研究持续主体如何通过 Body Runtime
-获得现实感知、局部预测、行动执行与反馈验证能力，
-使内部认知动力学真正闭合到现实环境之中。
+这两个尺度具有不同的资源归属、
+知识权限与评价条件，
+不能被简化为同一次模型参数更新。
 
 
 % =====================================================================
-% End of Chapter
+\subsection{三相记忆与智能频谱的统一}
+
+第一编已经将本书所研究的狭义智能
+描述为多时空尺度上的多层嵌套闭环进程。
+
+三相记忆动力学是这一认识
+在持续主体内部的一种具体实现。
+
+在典型时间尺度分离条件下，
+
+\begin{equation}
+\tau_h
+\ll
+\tau_E
+\ll
+\tau_\Theta.
+\end{equation}
+
+引入公共参数记忆之后，
+在代际尺度上还可以考虑
+
+\begin{equation}
+\tau_\Theta
+\ll
+\tau_\vartheta.
+\end{equation}
+
+但这里的时间尺度关系主要表示典型的结构组织、
+可塑性与主导演化方式，
+并不要求任何具体记忆事件
+都满足严格的时间顺序。
+
+与此同时，
+结构记忆并不是主体中唯一的慢结构。
+
+此前已经引入自我结构 $\Psi$、
+生命周期方向结构 $\Omega$
+以及认知调制与学习治理结构。
+
+因此，主体的完整多尺度动力学
+仍然需要研究
+
+\begin{equation}
+\mathcal X_A(t)
+=
+\left(
+h,E,\Theta,
+\Psi,\Omega,
+Z_C,\mathbf r
+\right),
+\end{equation}
+
+其中 $Z_C$ 表示其他认知控制状态，
+$\mathbf r$ 表示主体资源状态。
+
+公共参数记忆 $\vartheta$
+在固定公共内核条件下
+可以作为上述动力系统的相对稳定生成条件。
+
+三相记忆主要描述认知结构
+如何跨越不同时间尺度而存在；
+
+自我与生命周期方向结构则进一步描述
+主体如何在这些认知结构持续变化的过程中
+维持自身的因果连续性与发展方向。
+
+因此，三相记忆并不能替代自我理论，
+也不能替代认知控制理论。
+
+它们共同构成持续主体的多尺度动力学。
+
+
+% =====================================================================
+\subsection{从记忆容量最大化转向主体持续有效性}
+
+如果从传统信息存储系统的角度理解记忆，
+记忆系统的主要性能指标
+往往表现为存储容量、检索速度与信息保真度。
+
+这些指标对于 AgentOS 同样具有工程意义，
+但不足以评价三相记忆的整体功能。
+
+因为本书研究的不是一般意义上的信息存储系统，
+而是广义智能中有限资源下的持续适应性智能。
+
+因此，三相记忆的整体评价
+必须回到有限资源认知最优化原理。
+
+设主体在评价窗口 $\mathcal W$ 内
+形成的完整认知与行为轨迹为
+
+\begin{equation}
+\Gamma_A\big|_{\mathcal W}.
+\end{equation}
+
+则记忆系统的总体功能价值
+应通过相应轨迹的现实功能评价得到体现：
+
+\begin{equation}
+J_{\mathcal W}
+=
+\mathcal Q_{\mathcal W}
+\left(
+\Gamma_A\big|_{\mathcal W}
+\right).
+\end{equation}
+
+在满足主体安全、权限与资源硬约束的条件下，
+可以将记忆机制的评价纳入 BCRO 的整体目标：
+
+\begin{equation}
+\begin{aligned}
+J_{\mathrm{BCRO}}
+=
+\mathbb E\bigg[
+&
+\int_{t_0}^{T}
+e^{-\rho(t-t_0)}\,\mathrm dR(t)
+\\
+&-
+\int_{t_0}^{T}
+e^{-\rho(t-t_0)}
+\boldsymbol\lambda^{\mathsf T}
+\mathbf c_A(t)\,\mathrm dt
+\\
+&-
+\sum_{k}
+e^{-\rho(t_k^L-t_0)}
+C_k^L
+\bigg].
+\end{aligned}
+\end{equation}
+
+其中 $R$ 表示经过现实功能评价的收益过程，
+$\mathbf c_A$ 表示主体实际运行资源成本，
+$C_k^L$ 表示未在运行成本中重复计入的
+离散结构学习成本。
+
+在这一统一评价框架下，
+
+工作记忆的价值
+不在于能够同时激活尽可能多的认知结构，
+而在于能够形成适合当前现实需求的有效认知组织；
+
+情景记忆的价值
+不在于完整保留尽可能多的历史，
+而在于能够为未来认知、历史解释和结构学习
+提供有效的经历证据；
+
+结构记忆的价值
+不在于生成结构数量或者参数规模无限增加，
+而在于能够利用长期生成规律
+改善未来认知效率、功能质量与适应性恢复能力。
+
+因此，三相记忆的共同优化目标
+可以概括为：
+
+\begin{statementbox}
+不是最大化记忆规模，
+而是最大化记忆结构在有限资源条件下
+对主体长期功能有效性的贡献。
+\end{statementbox}
+
+这也是为什么三相记忆必须与 FWLT、
+认知控制、自指学习调度和现实反馈
+构成一个统一动力学整体。
+
+记忆不能脱离认知计算获得功能意义；
+
+认知计算不能脱离历史结构形成持续学习；
+
+控制系统也不能脱离认知与记忆反馈
+形成有效的自适应调制。
+
+
+% =====================================================================
+\subsection{三相记忆作为持续主体的认知结构循环}
+
+从更加整体的角度看，
+三相记忆描述的实际上是
+认知结构如何在一个持续主体中完成再生产。
+
+当前现实通过感知与认知准入形成工作记忆活动；
+
+工作记忆活动经过事件切分与历史绑定
+形成情景记忆；
+
+情景记忆经过长期证据组织与结构学习
+形成新的生成结构；
+
+长期生成结构又与公共认知内核共同作用，
+改变未来工作记忆的认知演化方式；
+
+新的认知与行为进一步改变现实，
+并产生新的经历材料。
+
+因此，
+
+\begin{equation}
+\boxed{
+\mathrm{Reality}
+\longrightarrow
+h
+\longrightarrow
+E
+\longrightarrow
+\Theta
+\longrightarrow
+h'
+\longrightarrow
+\mathrm{Reality}'.
+}
+\end{equation}
+
+这一表达只保留典型主循环，
+完整系统仍然包含多条跨相召回、
+生成、控制与学习反馈通道。
+
+在这一循环中，
+主体不需要不断重新发现全部公共知识，
+因为它继承了代际公共生成内核 $\vartheta$。
+
+主体也不需要在每次现实变化时
+完整恢复全部历史经历，
+因为个体历史中的部分有效规律
+已经沉降为结构记忆 $\Theta$。
+
+同时，主体不能完全依赖公共内核与长期结构，
+因为现实仍然持续变化，
+当前输入与真实结果仍然需要通过工作记忆进行加工。
+
+因此，完整三相记忆同时具有三个基本作用：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+h
+&:\quad
+\text{Organization of the Present},
+\\[5pt]
+E
+&:\quad
+\text{Continuity of the Past},
+\\[5pt]
+\overline{\Theta}
+&:\quad
+\text{Generation of the Future}.
+\end{aligned}
+}
+\end{equation}
+
+工作记忆组织现在；
+
+情景记忆维持过去的历史连续性；
+
+结构记忆将公共历史与个体历史
+转化为未来认知的生成条件。
+
+从本书的认识论出发，
+可以将这一关系进一步凝结为：
+
+\begin{statementbox}
+
+\begin{center}
+
+\textbf{State
+$\rightleftarrows$
+Trajectory
+$\rightleftarrows$
+Generator}
+
+\medskip
+
+Working memory organizes cognition.
+
+Episodic memory organizes experience.
+
+Structural memory organizes future generation.
+
+\medskip
+
+Intelligence emerges from their governed
+and resource-bounded interaction.
+
+\end{center}
+
+\end{statementbox}
+
+这里所谓智能的形成，
+是指本书所限定的持续适应性智能
+能够在适当的认知计算、现实交互、
+资源治理与学习机制条件下得到实现。
+
+它并不意味着仅凭三个记忆相的存在
+就足以保证智能产生。
+
+三相记忆提供的是持续主体的记忆动力学基础，
+FWLT 提供的是持续认知计算机制，
+AgentOS 控制面提供的是主体对自身动力学的组织机制。
+
+三者共同形成此前提出的三元耦合动力学：
+
+\begin{equation}
+\boxed{
+\mathscr D_{\mathrm{AgentOS}}
+=
+\mathscr D_{\mathrm{FWLT}}
+\bowtie
+\mathscr D_{\mathrm{Mem}}
+\bowtie
+\mathscr D_{\mathrm{Ctrl}}.
+}
+\end{equation}
+
+其中 FWLT 的活动状态
+可以作为工作记忆的微观计算实现，
+因此三元耦合并不意味着三类状态空间
+必须在物理上完全分离，
+也不意味着需要重复计算工作记忆的状态与资源。
+
+至此，三相记忆不再只是
+关于记忆类型的功能分类理论。
+
+它已经发展为一个包含独立数学对象、
+异构信息几何、多时间尺度内部动力学、
+有限资源约束、跨相结构迁移、
+公共知识继承与个体持续学习的
+统一认知结构动力学理论。
+
+这构成第二编关于固定核心功能拓扑条件下
+持续智能主体形成机制的核心理论基础。
+
+% =====================================================================
+% End of Section
+% 三相记忆的统一数学对象与动力学全景
+% =====================================================================
+
+
+% =====================================================================
+
+% =====================================================================
+% AgentOS 原理论
+% File: chapters/ch_principle_048g.tex
+%
+% 最终总结性 Section：
+% 有限性驱动的认知选择与适应原理：
+% 从三相记忆到持续智能
+%
+% Finitude-Driven Cognitive Selection and Adaptation Principle
+% (FCSA)
+%
+% 插入位置：
+% \section{三相记忆的统一数学对象与动力学全景}
+% 之后，作为本章及第二编原理论的最后一个 Section。
+%
+% 建议替换原有：
+% \section{本章结论：结构记忆是历史成为未来的方式}
+%
+% 理论承接：
+% 1. 第一编：广义智能与狭义适应性智能
+% 2. 三相记忆的最小模型与信息相态
+% 3. 有限认知界面的三重约束原理
+% 4. 三相记忆的三重有限性与选择性进化原理
+% 5. 液态情景记忆动力学
+% 6. 自指学习调度原理
+% 7. FWLT 与有限资源认知最优化原理（BCRO）
+% 8. 工作记忆相态自适应与恢复原理（CPAR）
+% 9. 广义结构记忆的公共--私有生成结构
+%
+% 本节目的：
+% 将此前关于记忆有限性、认知动力学、结构学习、
+% 资源治理及持续适应的理论统一为一个基本原理，
+% 并作为第二编向第三编具身工程理论过渡的理论桥梁。
+% =====================================================================
+
+
+\section{有限性驱动的认知选择与适应原理：从三相记忆到持续智能}
+\label{sec:finitude-driven-cognitive-selection-adaptation}
+
+
+% =====================================================================
+\subsection{重新认识有限性：从认知约束到智能形成的选择压力}
+
+通过此前关于工作记忆、情景记忆与结构记忆的讨论，
+本书已经分别建立了三种具有不同数学对象、
+不同时间尺度与不同功能职责的记忆动力学。上一节里我们我们也讨论了一些三相记忆里的各种有限性，这一节里我们继续深入研究这种有限性的意义；
+
+工作记忆通过 FWLT 有限工作空间中的持续状态演化，
+承担当前认知结构的形成、传播、竞争、
+重组及必要功能输出。
+
+情景记忆通过具有历史身份的液态结构动力学，
+承担经历的保留、关联、强化、凝聚、
+碎裂、重构与蒸发。
+
+广义结构记忆则通过公共参数记忆与个体生成结构的耦合，
+使代际继承与个体学习共同成为未来认知的长期生成条件。
+
+然而，如果仅仅从功能分工的角度理解三相记忆，
+我们仍然没有回答一个更加基础的问题：
+
+\textbf{为什么一个持续智能主体需要形成这样的记忆动力学组织？}
+
+为什么主体必须选择当前认知对象，
+而不能同时认知所有可获得的结构？
+
+为什么主体必须选择性保留历史经历，
+而不能将全部历史永久保持在同一认知深度？
+
+为什么主体需要将具体经历抽象为生成规律，
+而不能为每一个现实问题分别保留一个独立的解决结构？
+
+为什么主体不仅需要获得知识，
+还必须学习如何选择、组合与应用已经拥有的知识？
+
+这些问题虽然分别涉及不同记忆相，
+但具有一个共同的理论起点：
+
+\begin{statementbox}
+有限性（Finitude）。
+\end{statementbox}
+
+此前本书主要从承载结构、
+认知界面、时间尺度与资源约束出发研究有限性。
+
+在这些讨论中，
+有限性首先表现为智能主体无法超越的客观边界。
+
+然而，从持续适应的角度观察，
+有限性还具有另外一种更加重要的理论意义。
+
+它不仅限制主体能够进行怎样的认知活动，
+还改变不同认知组织方式之间的相对价值，
+使主体必须在彼此竞争的认知对象、
+历史经历、生成结构及功能需求之间进行选择。
+
+如果一个主体能够无成本地同时处理全部信息，
+那么对当前认知对象进行选择的必要性便会降低。
+
+如果一个主体能够无损、无成本地永久保留并恢复全部经历，
+那么通过经验抽象降低历史依赖的资源压力便会减弱。
+
+如果一个主体能够无成本地无限增加长期生成结构，
+那么通过知识泛化、结构合并与技能复用
+节约长期结构容量的动力也会减弱。
+
+这些理想化假设并不意味着无限资源系统
+必然不需要抽象、学习或者知识组织。
+
+即使在资源极其充足的条件下，
+泛化、预测与结构学习仍然可能具有独立功能价值。
+
+这里真正需要强调的是：
+
+有限性使认知选择具有不可忽略的机会成本，
+并使不同认知组织方式之间的效率差异
+成为影响主体持续有效性的重要因素。
+
+因此，有限性不应仅仅被理解为
+智能系统需要尽可能消除的性能缺陷。
+
+它同时是促使有限主体形成有效认知组织、
+经验内化与生成结构优化的重要选择压力。
+
+由此，本书将此前关于三相记忆有限性的认识
+进一步提升为一个关于认知选择与持续适应的基本原理。
+
+
+% =====================================================================
+\subsection{三相记忆的三种主导有限性}
+
+设一个持续主体的广义三相记忆为
+
+\begin{equation}
+\overline{\mathcal M}_i(t)
+=
+\left(
+h_i(t),
+E_i(t),
+\overline{\Theta}_i(t)
+\right),
+\end{equation}
+
+其中
+
+\begin{equation}
+\overline{\Theta}_i(t)
+=
+\vartheta_f^{(g)}
+\bowtie
+\Theta_i(t).
+\end{equation}
+
+在第一代固定核心功能拓扑 AgentOS 中，
+公共参数记忆 $\vartheta_f^{(g)}$
+可以在个体生命周期的主要研究范围内保持相对固定。
+
+个体则通过工作记忆活动、
+情景记忆组织与狭义结构记忆学习，
+在既定公共认知能力及资源边界下形成适应性增长。
+
+三个记忆相分别具有不同的主导有限性。
+
+
+% ---------------------------------------------------------------------
+\subsubsection{工作记忆：认知界面与认知带宽的有限性}
+
+工作记忆承担当前认知活动。
+
+其主导有限性表现为：
+
+主体无法在任意时刻接收无限信息，
+无法在单个认知工作空间内建立无限复杂的关系结构，
+也无法在单位现实时间内完成无限认知计算。
+
+根据此前有限认知界面的三重约束原理，
+可以将工作记忆的主要资源边界表示为
+
+\begin{equation}
+\mathcal R_h
+=
+\left(
+I_{\max},
+C_{\max},
+B_{\max}
+\right).
+\end{equation}
+
+其中：
+
+$I_{\max}$ 表示有限认知界面的有效输入容量；
+
+$C_{\max}$ 表示单次认知活动能够承载的有效结构复杂度；
+
+$B_{\max}$ 表示单位现实时间内可实现的认知加工带宽。
+
+对于当前获得认知准入的活动结构集合
+$\mathcal A_h(t)$，必须满足
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+I\left(\mathcal A_h(t)\right)
+&\leq I_{\max},
+\\
+C\left(\mathcal A_h(t)\right)
+&\leq C_{\max},
+\\
+B_h(t)
+&\leq B_{\max}.
+\end{aligned}
+}
+\label{eq:fcsa-working-memory-finitude}
+\end{equation}
+
+因此，工作记忆的有限性
+并不只是意味着主体能够记住的内容较少。
+
+它意味着主体必须决定：
+
+哪些结构值得进入当前认知界面；
+
+哪些关系值得在当前工作空间中建立；
+
+哪些认知活动值得获得更多计算资源；
+
+哪些认知过程应当暂停、压缩、分解或者外化；
+
+以及何时已经形成足以满足现实需要的功能性认知组织。
+
+由此，工作记忆的有限性
+主要产生当前认知选择与动态调度压力。
+
+其对应的核心适应能力是
+
+\begin{equation}
+\boxed{
+h:
+\quad
+\text{Learn to Select and Organize}.
+}
+\end{equation}
+
+即学会选择与组织当前认知。
+
+
+% ---------------------------------------------------------------------
+\subsubsection{情景记忆：有效历史时间的有限性}
+
+情景记忆承担经历的跨时间保留。
+
+但是，一个持续主体无法在任意长的生命周期中，
+以不变的保真度、结构完整性、
+可访问性及功能关联程度保留全部历史经历。
+
+即使外部存储系统能够长期保存原始事件记录，
+主体自身对这些经历的重新识别、
+关系组织与有效调用能力仍然受到有限资源约束。
+
+因此，本书所研究的情景记忆时间有限性，
+主要不是指原始历史记录具有统一的物理删除期限，
+而是指经历作为具有历史身份的主体认知结构，
+其有效持续时间及可维持的历史深度受到限制。
+
+设经历 $e_j$ 的形成时间为 $t_j$，
+其当前有效历史保留程度为
+
+\begin{equation}
+\rho_j^E(t)\in[0,1].
+\end{equation}
+
+这里的 $\rho_j^E$ 可以综合表示
+经历的可重新识别性、关系保真度、
+认知可访问性与历史功能价值。
+
+对于给定评价条件 $\kappa$
+及有效保留阈值 $\epsilon$，
+可以定义主体的有效历史覆盖量：
+
+\begin{equation}
+T_E^{\mathrm{eff}}(t;\epsilon,\kappa)
+=
+\int_0^\infty
+w_E(t,a;\kappa)
+\mathbf 1
+\left[
+\rho_E(t,a;\kappa)\geq\epsilon
+\right]
+\,\mathrm da.
+\label{eq:fcsa-effective-history-coverage}
+\end{equation}
+
+其中 $a$ 表示历史年龄，
+$w_E$ 表示经过相应规范化的历史覆盖权重。
+
+这一量表示在给定保真度、
+可访问性与功能条件下，
+主体所维持的有效历史覆盖程度。
+
+它不要求历史覆盖在时间轴上连续，
+因此允许少量具有重大主体意义的早期经历
+长期存在。
+
+在给定情景记忆资源边界、
+经历输入条件及有效保留标准下，
+本书考虑如下有限性约束：
+
+\begin{equation}
+\boxed{
+T_E^{\mathrm{eff}}
+\leq
+T_{E,\max}^{\mathrm{eff}}.
+}
+\label{eq:fcsa-episodic-memory-finitude}
+\end{equation}
+
+这一约束是针对有限资源主体的建模前提，
+并不是说仅凭有限物理存储
+就能够无条件推导出统一的历史时间上界。
+
+它还依赖经历产生速率、
+历史表示方式、有效保真标准及维护成本。
+
+情景记忆的时间有限性意味着，
+主体必须在持续产生的新经历与已经存在的旧经历之间，
+建立选择性保留、压缩、重新组织与遗忘机制。
+
+但是，主体不能仅仅通过遗忘解决这一问题。
+
+对于具有长期价值的经历，
+主体还需要在其历史身份逐渐弱化之前，
+提取其中能够跨情境复用的结构关系与生成规律。
+
+因此，
+
+\begin{equation}
+E
+\xrightarrow{
+\text{Selection, Abstraction, Verification}
+}
+\Theta
+\end{equation}
+
+不仅是一种记忆相位转换，
+也是主体适应有效历史时间有限性的重要机制。
+
+由此，情景记忆的有限性
+主要产生历史选择与经验内化压力。
+
+其对应的核心适应能力是
+
+\begin{equation}
+\boxed{
+E:
+\quad
+\text{Learn from Experience}.
+}
+\end{equation}
+
+即学会从经历中提炼可以继续影响未来的结构。
+
+
+% ---------------------------------------------------------------------
+\subsubsection{结构记忆：长期生成结构容量的有限性}
+
+结构记忆承担长期认知生成职责。
+
+其主导有限性在于，
+主体能够形成、维持、验证、调用及更新的
+长期生成结构具有有限有效容量。
+
+对于广义结构记忆，
+
+\begin{equation}
+\overline{\Theta}_i
+=
+\vartheta_f^{(g)}
+\bowtie
+\Theta_i,
+\end{equation}
+
+需要区分公共生成内核的承载成本、
+个体生成结构的承载成本
+以及二者之间的耦合成本。
+
+设狭义结构记忆的有效结构容量度量为
+
+\begin{equation}
+L_\Theta(\Theta_i).
+\end{equation}
+
+在固定公共认知内核、
+固定主体主要资源边界的研究条件下，
+
+\begin{equation}
+\boxed{
+L_\Theta(\Theta_i(t))
+\leq
+L_{\Theta,\max}.
+}
+\label{eq:fcsa-structural-memory-finitude}
+\end{equation}
+
+这里的有效结构容量
+不能仅仅通过知识条目数量、
+图节点数量或者神经参数数量得到完整表达。
+
+它还需要考虑生成结构之间的依赖复杂度、
+维护成本、验证成本以及实际功能可达性。
+
+对于广义结构记忆整体，
+可以进一步建立资源向量：
+
+\begin{equation}
+\mathbf C_{\overline{\Theta}}
+=
+\left(
+C_{\mathrm{store}},
+C_{\mathrm{maintain}},
+C_{\mathrm{activate}},
+C_{\mathrm{verify}},
+C_{\mathrm{update}}
+\right).
+\end{equation}
+
+因此，主体不仅不能无限增加长期结构数量，
+也不能无条件维持所有生成结构的高可塑性、
+高激活频率与完整功能耦合。
+
+假设主体每次遇到新的问题，
+都为该问题建立一个完全独立的生成结构。
+
+经过 $N$ 次不同问题的学习之后，
+可能形成
+
+\begin{equation}
+\Theta_{\mathrm{specific}}
+=
+\{\sigma_1,\sigma_2,\ldots,\sigma_N\}.
+\end{equation}
+
+如果这种组织方式长期持续，
+主体的结构记忆将面临不断增长的容量与维护压力。
+
+因此，有限资源主体需要进一步发现
+不同问题之间可以被共享的生成结构。
+
+例如，
+
+\begin{equation}
+\{\sigma_1,\sigma_2,\ldots,\sigma_N\}
+\xrightarrow{\mathcal A_{\mathrm{gen}}}
+\{\phi_1,\phi_2,\ldots,\phi_K\}.
+\end{equation}
+
+其中 $\phi_j$ 表示具有跨情境生成能力的结构原语、
+知识规律、条件模型或者可复用技能。
+
+如果在保持相应功能质量与风险要求的条件下，
+能够实现
+
+\begin{equation}
+K\ll N
+\end{equation}
+
+并且满足
+
+\begin{equation}
+L_\Theta(\{\phi_j\}_{j=1}^{K})
+<
+L_\Theta(\{\sigma_j\}_{j=1}^{N}),
+\end{equation}
+
+那么主体便通过结构抽象与复用
+缓解了长期生成容量压力。
+
+需要强调，
+结构数量减少本身并不保证有效容量下降。
+
+一个高度复杂的通用生成器
+可能比多个简单局部结构具有更大的维护成本。
+
+因此，真正具有意义的是
+在功能质量与适用范围可比较的条件下，
+降低整体结构承载与功能实现成本。
+
+由此，结构记忆的容量有限性
+主要产生知识抽象、结构组合、
+功能复用及应用效率优化的选择压力。
+
+其对应的核心适应能力是
+
+\begin{equation}
+\boxed{
+\Theta:
+\quad
+\text{Learn to Generalize and Apply}.
+}
+\end{equation}
+
+即学会泛化与应用已经形成的生成结构。
+
+
+% =====================================================================
+\subsection{三种有限性与三种认知适应能力}
+
+由此，三相记忆的有限性
+可以归纳为三个具有不同主导方向的资源约束：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+h
+&:\quad
+\text{Interface and Bandwidth Finitude},
+\\[4pt]
+E
+&:\quad
+\text{Temporal Finitude},
+\\[4pt]
+\overline{\Theta}
+&:\quad
+\text{Generative Capacity Finitude}.
+\end{aligned}
+}
+\label{eq:fcsa-three-dominant-finitudes}
+\end{equation}
+
+即工作记忆的界面与带宽有限性，
+情景记忆的时间有限性，
+结构记忆的生成容量有限性。
+
+三种有限性分别作用于
+当前认知、历史承接与未来生成三个不同时间方向。
+
+它们使主体必须面对三个基本的认知选择问题：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+h
+&:\quad
+\text{What should be processed now?}
+\\[4pt]
+E
+&:\quad
+\text{What should be retained from the past?}
+\\[4pt]
+\Theta
+&:\quad
+\text{What should shape future generation?}
+\end{aligned}
+}
+\end{equation}
+
+当前什么值得认知；
+
+过去什么值得保留；
+
+什么值得成为未来的生成条件。
+
+进一步地，
+主体还必须解决一个贯穿三相记忆的共同问题：
+
+\begin{equation}
+\boxed{
+\text{How should existing structures be used effectively?}
+}
+\end{equation}
+
+即如何在有限资源条件下，
+正确应用已经拥有的认知结构。
+
+图 \ref{fig:fcsa-three-phase-memory-finitude}
+将三相记忆的数学对象、主导有限性与适应能力
+统一在同一个理论表达之中。
+
+
+% =====================================================================
+% 核心总结图：
+% 三相记忆：数学对象、有限性与适应能力
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    line cap=round,
+    line join=round
+]
+
+\definecolor{FCSAPurple}{RGB}{137,99,218}
+\definecolor{FCSAOrange}{RGB}{215,137,53}
+\definecolor{FCSATeal}{RGB}{15,137,126}
+\definecolor{FCSABlue}{RGB}{53,108,182}
+\definecolor{FCSAText}{RGB}{35,37,42}
+\definecolor{FCSASecondary}{RGB}{100,102,108}
+\definecolor{FCSABorder}{RGB}{211,214,219}
+
+% 整体外框
+
+\draw[
+    draw=FCSABorder,
+    fill=gray!2,
+    rounded corners=7pt
+]
+    (0,0) rectangle (14.4,12.2);
+
+\node[
+    font=\large\bfseries,
+    text=FCSAText
+]
+    at (7.2,11.65)
+    {三相记忆：数学对象、有限性与适应能力};
+
+\draw[FCSABorder]
+    (.4,8.25)--(14,8.25);
+
+\draw[FCSABorder]
+    (.4,4.95)--(14,4.95);
+
+\draw[FCSABorder]
+    (.4,1.65)--(14,1.65);
+
+
+% ---------------------------------------------------------
+% 第一行：工作记忆
+% ---------------------------------------------------------
+
+\begin{scope}[shift={(.7,8.85)}]
+
+\draw[FCSAPurple!65,dashed,thick]
+    (.1,1.7)--(.9,1.15)--(1.95,1.9);
+
+\draw[FCSAPurple!65,dashed,thick]
+    (.5,2.0)--(1.35,1.55)--(2.1,.15);
+
+\draw[FCSAPurple!65,dashed,thick]
+    (.25,.85)--(1.7,1.05)--(1.5,.35)--(.85,.15);
+
+\draw[FCSAPurple!65,dashed,thick]
+    (.04,.27)--(.9,1.15)--(1.7,1.05);
+
+\foreach \x/\y/\r/\o in {
+    .1/1.7/2.8/.45,
+    .5/2.0/3.6/.70,
+    1.35/1.55/4.7/.95,
+    1.95/1.9/2.8/.45,
+    .9/1.15/4.7/.95,
+    .25/.85/3.5/.70,
+    1.7/1.05/3/.55,
+    .04/.27/3.7/.75,
+    .85/.15/4.5/.92,
+    1.5/.35/2.8/.45,
+    2.1/.15/3.8/.70
+}{
+    \fill[FCSAPurple,opacity=\o]
+        (\x,\y) circle (\r pt);
+}
+
+\end{scope}
+
+\node[
+    anchor=west,
+    font=\large\bfseries,
+    text=FCSAText
+]
+    at (3.25,10.85)
+    {工作记忆：活动动力学};
+
+\node[
+    anchor=west,
+    text=FCSAText
+]
+    at (3.25,10.15)
+    {$\displaystyle H=(I,D_F,O)$};
+
+\node[
+    anchor=west,
+    text=FCSASecondary
+]
+    at (3.25,9.5)
+    {认知界面、有效复杂度与认知带宽有限};
+
+\node[
+    anchor=west,
+    font=\bfseries,
+    text=FCSAPurple
+]
+    at (3.25,8.88)
+    {学会选择与组织
+    \quad Learn to Select and Organize};
+
+
+% ---------------------------------------------------------
+% 第二行：情景记忆
+% ---------------------------------------------------------
+
+\begin{scope}[shift={(.6,5.57)}]
+
+\path[
+    draw=FCSAOrange,
+    fill=FCSAOrange!12,
+    thick
+]
+    (.02,1.12)
+    .. controls (.25,1.9) and (.7,2.0) ..
+    (1.08,1.6)
+    .. controls (1.48,1.12) and (1.75,1.38) ..
+    (2.08,1.83)
+    .. controls (2.48,1.27) and (2.43,.46) ..
+    (1.88,.22)
+    .. controls (1.48,.01) and (1.2,.2) ..
+    (.96,.38)
+    .. controls (.41,-.03) and (.12,.3) ..
+    (.02,1.12)
+    --cycle;
+
+\draw[FCSAOrange!85,thick]
+    (.4,1.25)--(.76,1.58)--(1.13,1.15)
+    --(1.52,1.49)--(1.95,1.16)
+    --(1.55,.72)--(.9,.75)--cycle;
+
+\draw[FCSAOrange!85,thick]
+    (.76,1.58)--(.9,.75)--(1.13,1.15)
+    --(1.55,.72);
+
+\draw[FCSAOrange!70]
+    (.76,1.58)--(1.52,1.49);
+
+\foreach \x/\y in {
+    .4/1.25,
+    .76/1.58,
+    1.13/1.15,
+    1.52/1.49,
+    1.95/1.16,
+    1.55/.72,
+    .9/.75
+}{
+    \fill[FCSAOrange,opacity=.84]
+        (\x,\y) circle (4.2pt);
+}
+
+\end{scope}
+
+\node[
+    anchor=west,
+    font=\large\bfseries,
+    text=FCSAText
+]
+    at (3.25,7.55)
+    {情景记忆：液态历史动力学};
+
+\node[
+    anchor=west,
+    text=FCSAText
+]
+    at (3.25,6.85)
+    {$\displaystyle
+      \mathcal E=(\mu_E,\mathcal G_E)$};
+
+\node[
+    anchor=west,
+    text=FCSASecondary
+]
+    at (3.25,6.2)
+    {有效历史覆盖与经历持续时间有限};
+
+\node[
+    anchor=west,
+    font=\bfseries,
+    text=FCSAOrange
+]
+    at (3.25,5.58)
+    {学会提炼经历
+    \quad Learn from Experience};
+
+
+% ---------------------------------------------------------
+% 第三行：结构记忆
+% ---------------------------------------------------------
+
+\begin{scope}[shift={(.8,2.35)}]
+
+\foreach \i in {0,1,2,3}{
+
+    \draw[FCSATeal!55,thick]
+        (0,{\i*.62})--(1.86,{\i*.62});
+
+    \draw[FCSATeal!55,thick]
+        ({\i*.62},0)--({\i*.62},1.86);
+}
+
+\foreach \i in {0,1,2,3}{
+    \foreach \j in {0,1,2,3}{
+        \fill[FCSATeal]
+            ({\i*.62},{\j*.62})
+            circle (3.9pt);
+    }
+}
+
+\fill[FCSAOrange]
+    (1.24,1.24) circle (4.1pt);
+
+\draw[FCSAOrange,dashed,thick]
+    (1.24,1.24) circle (.31cm);
+
+\end{scope}
+
+\node[
+    anchor=west,
+    font=\large\bfseries,
+    text=FCSAText
+]
+    at (3.25,4.25)
+    {结构记忆：晶态生成动力学};
+
+\node[
+    anchor=west,
+    text=FCSAText
+]
+    at (3.25,3.55)
+    {$\displaystyle
+      \overline{\Theta}=\vartheta\bowtie\Theta$};
+
+\node[
+    anchor=west,
+    text=FCSASecondary
+]
+    at (3.25,2.9)
+    {长期生成结构容量与维护能力有限};
+
+\node[
+    anchor=west,
+    font=\bfseries,
+    text=FCSATeal
+]
+    at (3.25,2.28)
+    {学会泛化与应用
+    \quad Learn to Generalize and Apply};
+
+
+% ---------------------------------------------------------
+% 底部统一理论表达
+% ---------------------------------------------------------
+
+\node[
+    font=\bfseries,
+    text=FCSAText
+]
+    at (7.2,1.05)
+    {有限性
+    $\longrightarrow$
+    选择压力
+    $\longrightarrow$
+    结构学习
+    $\longrightarrow$
+    适应性增长};
+
+\node[
+    font=\footnotesize,
+    text=FCSASecondary
+]
+    at (7.2,.43)
+    {Finitude $\longrightarrow$ Selection
+    $\longrightarrow$ Learning
+    $\longrightarrow$ Adaptation};
+
+\end{tikzpicture}
+}
+
+\caption{
+三相记忆的数学对象、主导有限性与适应能力。
+工作记忆受到认知界面和带宽有限性的约束，
+因此需要形成有效认知选择与动态资源组织能力；
+情景记忆受到有效历史时间有限性的约束，
+因此需要形成经历筛选、历史重组及经验内化能力；
+结构记忆受到有效生成容量有限性的约束，
+因此需要形成知识泛化、结构组合及功能应用能力。
+三种有限性共同产生认知组织的选择压力。
+图中活动态、液态与晶态为功能动力学隐喻，
+不表示真实热力学物态。
+底部的递进关系表示在适当认知计算、
+反馈学习及资源治理条件下可能形成的适应过程，
+而非仅由有限性推出智能增长的充分条件。
+}
+\label{fig:fcsa-three-phase-memory-finitude}
+
+\end{figure}
+
+
+上述关系可以进一步归纳为表
+\ref{tab:fcsa-finitude-selection-adaptation}。
+
+
+\begin{table}[htbp]
+\centering
+\small
+
+\renewcommand{\arraystretch}{1.35}
+
+\begin{tabularx}{\linewidth}{
+    p{.16\linewidth}
+    p{.20\linewidth}
+    X
+    X
+}
+\hline
+
+\textbf{记忆相}
+&
+\textbf{主导有限性}
+&
+\textbf{认知选择压力}
+&
+\textbf{主要适应能力}
+\\
+
+\hline
+
+工作记忆 $h$
+&
+界面与带宽有限
+&
+无法同时处理全部认知材料，
+必须决定当前认知与计算资源的分配。
+&
+注意、选择、抑制、
+压缩、分解与调度。
+\\[5pt]
+
+情景记忆 $E$
+&
+有效历史时间有限
+&
+无法永久等保真地维持全部经历，
+必须决定历史结构的保留与转换方式。
+&
+经历筛选、历史重组、
+选择性遗忘与经验提炼。
+\\[5pt]
+
+结构记忆 $\overline{\Theta}$
+&
+有效生成容量有限
+&
+无法为所有问题无限增加独立生成结构，
+必须提高已有结构的功能覆盖与复用价值。
+&
+抽象、泛化、组合、
+知识应用、技能复用与结构优化。
+\\
+
+\hline
+
+\end{tabularx}
+
+\caption{
+三相记忆有限性与认知适应能力之间的对应关系。
+不同记忆相均同时受到时间、空间及计算资源约束，
+表中只突出最具有相应功能解释意义的主导有限性。
+}
+\label{tab:fcsa-finitude-selection-adaptation}
+
+\end{table}
+
+
+% =====================================================================
+\subsection{有限性如何产生选择压力：一个形式化解释}
+
+为了避免将有限性与智能增长之间的关系
+停留在概念性描述层面，
+本节进一步从资源可行性与机会成本的角度
+建立一个简化的数学解释。
+
+设主体在给定现实条件 $\kappa$ 下，
+可考虑的认知操作集合为
+
+\begin{equation}
+\mathcal U(\kappa).
+\end{equation}
+
+其中可以包含认知材料准入、
+历史经历召回、生成结构激活、
+长期学习、结构维护与技能调用等操作。
+
+设选择某组认知操作 $u$
+所产生的功能收益为
+
+\begin{equation}
+J(u;\kappa),
+\end{equation}
+
+相应资源需求向量为
+
+\begin{equation}
+\mathbf c(u;\kappa)
+=
+\left(
+c_1(u),c_2(u),\ldots,c_m(u)
+\right).
+\end{equation}
+
+给定有限资源边界
+
+\begin{equation}
+\mathbf r_{\max}
+=
+\left(
+r_1^{\max},r_2^{\max},\ldots,r_m^{\max}
+\right),
+\end{equation}
+
+主体实际能够实现的认知操作集合为
+
+\begin{equation}
+\mathcal U_{\mathrm{feas}}
+(\kappa,\mathbf r_{\max})
+=
+\left\{
+u\in\mathcal U(\kappa):
+\mathbf c(u;\kappa)
+\preceq
+\mathbf r_{\max}
+\right\}.
+\end{equation}
+
+其中 $\preceq$ 表示逐分量资源约束。
+
+同时，主体还需要满足
+现实安全、行为权限、身份连续性与功能拓扑等
+不可被一般收益替代的硬约束。
+
+将满足这些治理条件的操作集合记为
+$\mathcal U_{\mathrm{adm}}(\kappa)$。
+
+则有限资源下的局部认知选择问题可以表示为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\sup_{u}\quad
+&J(u;\kappa),
+\\
+\mathrm{s.t.}\quad
+&u\in
+\mathcal U_{\mathrm{feas}}
+(\kappa,\mathbf r_{\max})
+\cap
+\mathcal U_{\mathrm{adm}}(\kappa).
+\end{aligned}
+}
+\label{eq:fcsa-resource-constrained-selection}
+\end{equation}
+
+当不同认知操作竞争相同资源时，
+增加某一认知操作的资源分配
+可能使另一认知操作无法执行。
+
+由此产生资源使用的机会成本。
+
+在具有可微连续松弛、
+适当约束资格及局部最优条件的简化模型中，
+可以引入拉格朗日函数：
+
+\begin{equation}
+\mathcal L(u,\boldsymbol\lambda)
+=
+J(u;\kappa)
+-
+\boldsymbol\lambda^{\mathsf T}
+\left(
+\mathbf c(u;\kappa)
+-
+\mathbf r_{\max}
+\right),
+\end{equation}
+
+其中
+
+\begin{equation}
+\lambda_j\geq 0.
+\end{equation}
+
+对于满足相应最优性条件的局部解 $u^*$，
+具有互补松弛关系：
+
+\begin{equation}
+\lambda_j
+\left(
+c_j(u^*)-r_j^{\max}
+\right)
+=
+0.
+\end{equation}
+
+因此，当某种资源约束
+真正具有正的边际机会成本时，
+主体就需要在该资源维度上实施差异化选择。
+
+但资源约束处于边界
+并不必然意味着其乘子严格大于零。
+
+同样，有限资源约束的存在
+也不意味着任意认知操作之间都会形成资源竞争。
+
+本节所谓选择压力，
+具体指资源约束使原本可能同时执行的操作
+无法全部进入可行域，
+并且不同资源分配方式
+会产生可区分的长期功能后果。
+
+这一解释可以分别作用于三个记忆相。
+
+对于工作记忆，
+机会成本主要表现为：
+
+将某个对象引入当前认知界面之后，
+其他对象可能失去同一时刻的认知资源。
+
+对于情景记忆，
+机会成本主要表现为：
+
+长期维持某项历史经历的可访问性、
+保真度及关系身份，
+可能减少主体维持其他经历的能力。
+
+对于结构记忆，
+机会成本主要表现为：
+
+继续增加或者维护某项生成结构，
+可能占用形成其他更有价值生成结构的资源。
+
+因此，有限性所产生的根本问题
+并不是简单地减少所有认知活动。
+
+它要求主体能够根据功能价值、
+现实需求与资源条件，
+重新组织不同认知活动之间的优先关系。
+
+
+\begin{bookproposition}
+在给定资源边界及功能评价条件下，
+如果多个具有潜在功能价值的认知操作
+不能同时满足资源可行性约束，
+并且存在能够产生不同功能收益的可行操作组合，
+则资源有限性将产生对认知操作进行差异化选择的必要性。
+
+这种必要性可以成为认知选择策略、
+经验保留策略与长期结构学习策略
+发生优化的选择压力。
+\end{bookproposition}
+
+\begin{proofidea}
+
+设存在两个认知操作 $u_a$ 与 $u_b$，
+它们分别满足相应资源约束。
+
+但同时执行二者所需的资源
+超出至少一个资源维度的可用上界。
+
+则同时无差别地执行全部操作
+不属于相应可行策略集合。
+
+如果选择 $u_a$ 与选择 $u_b$
+能够产生不同的功能收益，
+则不同选择具有可区分的功能后果。
+
+因此，为获得更高功能有效性，
+主体需要建立能够区分相应操作条件、
+收益及资源代价的选择机制。
+
+这一结论说明选择机制具有优化价值，
+但不保证主体已经具备识别最优选择、
+学习有效策略或者正确评价现实结果的能力。
+
+\end{proofidea}
+
+
+% =====================================================================
+\subsection{三种有限性之间的耦合：认知成本的跨时间迁移}
+
+三个记忆相的有限性
+并不是三个彼此独立的资源瓶颈。
+
+因为三相记忆之间存在持续的结构迁移关系，
+某个记忆相中的有限性压力
+可以通过认知结构转换被部分缓解，
+同时在另一个记忆相中形成新的资源需求。
+
+例如，工作记忆中的某些认知结构
+退出当前活动状态并形成情景记忆之后，
+可以释放当前工作空间资源。
+
+这一过程可以表示为
+
+\begin{equation}
+h
+\xrightarrow{\mathcal T_{h\rightarrow E}}
+E.
+\end{equation}
+
+但是，释放工作空间
+并不意味着相关认知结构不再具有资源成本。
+
+它可能需要新的历史组织、
+存储、索引及未来召回成本。
+
+类似地，
+情景记忆中的多个经历
+可以经过结构抽象形成新的生成器：
+
+\begin{equation}
+E
+\xrightarrow{\mathcal T_{E\rightarrow\Theta}}
+\Theta.
+\end{equation}
+
+这一过程可以减少主体对完整历史恢复的依赖，
+但需要付出结构学习、现实验证、
+知识冲突处理及长期维护成本。
+
+结构记忆中的生成规律
+可以通过选择性激活参与当前认知：
+
+\begin{equation}
+\overline{\Theta}
+\xrightarrow{\mathcal A_{\Theta}}
+h.
+\end{equation}
+
+这一过程可以降低主体重复进行显式认知搜索的需求，
+但仍然需要付出生成结构选择、
+条件匹配、激活与功能验证成本。
+
+因此，三相之间的结构迁移
+可以被理解为认知成本在不同时间尺度
+及不同承载结构之间的重新分布。
+
+为描述这一过程，
+设认知资源成本向量为
+
+\begin{equation}
+\mathbf C_M
+=
+\left(
+\mathbf C_h,
+\mathbf C_E,
+\mathbf C_\Theta
+\right).
+\end{equation}
+
+对于一个认知结构迁移事件 $\mathcal T$，
+其资源影响可以表示为
+
+\begin{equation}
+\Delta\mathbf C_M^{\mathcal T}
+=
+\left(
+\Delta\mathbf C_h^{\mathcal T},
+\Delta\mathbf C_E^{\mathcal T},
+\Delta\mathbf C_\Theta^{\mathcal T}
+\right).
+\end{equation}
+
+同时，还存在迁移过程自身的资源成本
+
+\begin{equation}
+\mathbf C_{\mathrm{transition}}^{\mathcal T}.
+\end{equation}
+
+某一迁移操作可以降低部分资源维度上的压力，
+同时增加其他维度上的资源消耗。
+
+因此，不能建立普遍成立的认知成本守恒定律，
+也不能假设每次结构迁移
+都会自动降低主体的总认知成本。
+
+学习可能降低未来累计成本，
+但也可能由于错误抽象、过度维护、
+知识冲突或者低复用频率，
+增加主体的长期资源负担。
+
+正确的评价对象
+应当是给定生命周期评价窗口中的净功能收益
+与实际累计资源代价。
+
+这一点与前一章 BCRO 中
+关于认知复杂度迁移及有限资源最优化的分析一致。
+
+
+% =====================================================================
+% 插图：
+% 三相记忆有限性驱动的认知结构循环
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    mem/.style={
+        draw,
+        rounded corners=5pt,
+        align=center,
+        minimum height=2.0cm
+    }
+]
+
+% 三个记忆相
+
+\node[
+    mem,
+    draw=purple!70!black,
+    fill=purple!7,
+    minimum width=6.2cm
+] (H) at (0,7)
+{
+    \textbf{工作记忆 $h$}\\[4pt]
+    界面与带宽有限\\[4pt]
+    \textcolor{purple!75!black}
+    {学会选择与组织}
+};
+
+\node[
+    mem,
+    draw=orange!80!black,
+    fill=orange!8,
+    minimum width=5.6cm
+] (E) at (-4.6,1.9)
+{
+    \textbf{情景记忆 $E$}\\[4pt]
+    有效历史时间有限\\[4pt]
+    \textcolor{orange!85!black}
+    {学会提炼经历}
+};
+
+\node[
+    mem,
+    draw=teal!75!black,
+    fill=teal!8,
+    minimum width=5.6cm
+] (S) at (4.6,1.9)
+{
+    \textbf{广义结构记忆 $\overline{\Theta}$}\\[4pt]
+    有效生成容量有限\\[4pt]
+    \textcolor{teal!75!black}
+    {学会泛化与应用}
+};
+
+% 中央控制面
+
+\node[
+    draw=gray!70,
+    dashed,
+    fill=gray!4,
+    rounded corners=5pt,
+    align=center,
+    minimum width=4.5cm,
+    minimum height=1.9cm
+] (C) at (0,4)
+{
+    \textbf{AgentOS 认知控制面}\\[4pt]
+    自指学习调度\\
+    BCRO / CPAR\\
+    有限资源与可塑性治理
+};
+
+% 工作记忆到情景记忆
+
+\draw[
+    ->,
+    very thick,
+    purple!70!black
+]
+    (H.south west)
+    to[out=220,in=100]
+    node[midway,above left,align=center,font=\scriptsize]
+    {事件形成\\释放当前工作空间}
+    (E.north);
+
+% 情景记忆到结构记忆
+
+\draw[
+    ->,
+    very thick,
+    orange!80!black
+]
+    (E.south east)
+    to[out=-30,in=210]
+    node[midway,below,align=center,font=\scriptsize]
+    {经验内化与结构抽象\\
+    降低对完整历史恢复的依赖}
+    (S.south west);
+
+% 结构记忆到工作记忆
+
+\draw[
+    ->,
+    very thick,
+    teal!75!black
+]
+    (S.north)
+    to[out=80,in=320]
+    node[midway,above right,align=center,font=\scriptsize]
+    {生成、组合与技能复用\\
+    减少重复显式认知计算}
+    (H.south east);
+
+% 认知控制的作用通道
+
+\draw[<->,gray!75,dashed,thick]
+    (C.north)--(H.south);
+
+\draw[<->,gray!75,dashed,thick]
+    (C.south west)--(E.north east);
+
+\draw[<->,gray!75,dashed,thick]
+    (C.south east)--(S.north west);
+
+% 现实环境
+
+\node[
+    draw=gray!65,
+    fill=gray!5,
+    rounded corners=4pt,
+    minimum width=13cm,
+    minimum height=.9cm,
+    align=center
+] (W) at (0,9.35)
+{
+    现实环境：持续输入、功能需求、行动结果与扰动反馈
+};
+
+\draw[<->,very thick,gray!80]
+    (W.south)--(H.north);
+
+% 统一说明
+
+\node[
+    align=center,
+    text=gray!80,
+    font=\scriptsize
+]
+    at (0,-1.05)
+{
+    结构迁移能够改变认知资源的时域分布，
+    但不能消除主体整体有限性。\\
+    所有转换均需要承担相应的学习、维护、
+    激活、验证或外部调用成本。
+};
+
+\end{tikzpicture}
+}
+
+\caption{
+三相记忆有限性驱动的认知结构循环。
+工作记忆通过事件形成与历史承接释放当前活动空间；
+情景记忆通过经验抽象与结构学习降低长期历史依赖；
+结构记忆通过生成、泛化与技能复用降低未来重复认知成本。
+认知控制与自指学习调度共同治理跨相结构迁移。
+图中仅突出与有限性缓解直接相关的典型迁移闭环，
+完整三相记忆仍然包含此前建立的召回、
+反向解释、直接学习及其他反馈关系。
+}
+\label{fig:fcsa-finitude-driven-memory-cycle}
+
+\end{figure}
+
+
+从更加整体的角度观察，
+三相记忆通过结构迁移
+不断改变主体认知资源的时间分布。
+
+工作记忆主要承担在线认知成本；
+
+情景记忆主要承担历史保留与再访问成本；
+
+结构记忆主要承担长期生成结构的形成、
+维持及应用成本。
+
+因此，持续学习的一个重要功能，
+是将不适合长期重复承担的在线认知成本，
+转化为具有未来复用价值的结构投资。
+
+但是，认知成本的迁移必须受到整体资源治理。
+
+否则，主体可能只是将工作记忆过载
+转化为情景记忆膨胀，
+或者将情景记忆膨胀
+转化为结构记忆的长期维护危机。
+
+这正是三相记忆需要耦合控制，
+而不能分别进行局部容量最大化的原因。
+
+
+% =====================================================================
+\subsection{从记忆积累走向知识应用：结构记忆的真正价值}
+
+有限性不仅迫使主体学会选择，
+还迫使主体学会应用已经形成的认知结构。
+
+这是本章结构记忆理论
+需要特别强调的认识。
+
+如果一个主体仅仅能够不断增加知识，
+却无法在具体情境中识别知识的适用条件，
+无法组织不同知识之间的关系，
+也无法将知识转化为实际认知与行为，
+那么结构记忆的增长并不会自动形成适应性增长。
+
+因此，需要区分两种能力：
+
+\begin{equation}
+\begin{aligned}
+\text{Knowledge Acquisition}
+&:\quad
+\text{知识获得},
+\\
+\text{Knowledge Application}
+&:\quad
+\text{知识应用}.
+\end{aligned}
+\end{equation}
+
+知识获得主要回答：
+
+主体已经形成了哪些长期生成结构。
+
+知识应用主要回答：
+
+在当前现实条件下，
+主体应当选择哪些生成结构，
+如何组合这些结构，
+以及如何使相应结构形成有效预测、
+解释、决策或者现实行为。
+
+设广义结构记忆为
+
+\begin{equation}
+\overline{\Theta}
+=
+\vartheta\bowtie\Theta.
+\end{equation}
+
+对于当前工作记忆状态 $h$、
+目标条件 $G$、认知控制状态 $u$
+及资源边界 $\mathbf r$，
+定义结构应用算子：
+
+\begin{equation}
+\mathcal A_{\overline{\Theta}}
+=
+\mathcal U_{\Theta}
+\left(
+\overline{\Theta},
+h,
+G,
+u,
+\mathbf r
+\right).
+\label{eq:fcsa-structural-application-operator}
+\end{equation}
+
+该算子不仅可以选择适当知识，
+还可以形成不同生成结构之间的有效组合。
+
+在一种候选功能表达中，
+
+\begin{equation}
+\mathcal A_{\overline{\Theta}}
+=
+\left(
+\mathcal S_{\mathrm{act}},
+\mathcal C_{\mathrm{compose}},
+\mathcal K_{\mathrm{condition}},
+\mathcal F_{\mathrm{execute}}
+\right).
+\end{equation}
+
+其中：
+
+$\mathcal S_{\mathrm{act}}$
+表示具有当前功能意义的结构选择；
+
+$\mathcal C_{\mathrm{compose}}$
+表示生成结构之间的功能组合；
+
+$\mathcal K_{\mathrm{condition}}$
+表示当前适用条件及相关约束；
+
+$\mathcal F_{\mathrm{execute}}$
+表示生成结构实际参与认知或者行动的作用方式。
+
+因此，结构记忆的应用
+并不是简单地将已有知识文本注入工作空间。
+
+它还可以通过参数调制、
+关系推导、局部预测、
+技能调用及程序性结构组合等方式，
+直接塑造认知生成过程。
+
+对于同一广义结构记忆，
+不同结构应用策略可以产生不同功能表现：
+
+\begin{equation}
+\mathcal U_{\Theta}^{(1)}
+\neq
+\mathcal U_{\Theta}^{(2)}
+\end{equation}
+
+并可能导致
+
+\begin{equation}
+J^{(1)}
+\neq
+J^{(2)}.
+\end{equation}
+
+这意味着，
+两个主体即使拥有相同的公共参数记忆，
+甚至拥有相近的个体知识与技能结构，
+也可能由于知识选择、组合、调度及应用能力不同，
+表现出不同的适应性智能。
+
+因此，结构记忆学习不能只修改
+生成结构本身，
+
+\[
+\Theta_0\longrightarrow\Theta_1,
+\]
+
+还需要通过相应控制结构的学习，
+改变已有生成结构的应用方式：
+
+\[
+\Phi_0\longrightarrow\Phi_1.
+\]
+
+这里的 $\Phi$ 表示参与认知调制、
+结构选择及功能应用的控制结构。
+
+由此得到一个重要结论：
+
+\begin{statementbox}
+主体不仅需要学习新的知识与技能，
+还需要学习如何更有效地使用
+已经拥有的知识与技能。
+
+知识的拥有量不能完整决定主体的适应性智能；
+知识的生成性、可组合性、适用条件及应用效率，
+同样是有限资源适应能力的重要组成部分。
+\end{statementbox}
+
+这也是为什么结构记忆的容量有限性
+不能仅通过更大的存储空间获得根本解决。
+
+主体真正需要提高的，
+是在有限生成结构条件下
+能够实现的有效功能覆盖与现实应用能力。
+
+
+% =====================================================================
+\subsection{固定容量下的适应性增长}
+
+根据此前对广义智能的区分，
+认知边界拓展智能主要研究
+认知系统可以达到怎样的问题求解能力前沿。
+
+而本书所研究的狭义适应性智能，
+则主要研究有限资源主体
+如何在给定认知能力边界内，
+持续改善其现实功能表现。
+
+三相记忆的有限性
+为这一研究目标提供了更加明确的实验条件。
+
+设主体的主要资源边界为
+
+\begin{equation}
+\mathcal R_0
+=
+\left(
+I_{\max},
+C_{\max},
+B_{\max},
+T_{E,\max}^{\mathrm{eff}},
+L_{\Theta,\max},
+\mathbf r_{\mathrm{other}}
+\right).
+\label{eq:fcsa-fixed-resource-envelope}
+\end{equation}
+
+其中 $\mathbf r_{\mathrm{other}}$
+表示外部工具、身体能力、
+总体计算预算及其他需要明确控制的资源条件。
+
+对于第一代 AgentOS，
+进一步保持
+
+\begin{equation}
+\vartheta_f^{(g)}
+=
+\mathrm{const}.
+\end{equation}
+
+此时，主体不能单纯依靠扩大基础模型、
+增加当前工作空间、
+延长有效历史覆盖量或者无限扩大个体结构容量
+获得无条件的功能增长。
+
+但是，主体仍然可以通过内部状态与结构演化，
+
+\begin{equation}
+(E_0,\Theta_0,\Phi_0)
+\longrightarrow
+(E_1,\Theta_1,\Phi_1),
+\end{equation}
+
+改善后续认知动力学。
+
+设在给定任务评价分布
+$\mathcal D_{\mathrm{eval}}$ 下，
+主体处于生命周期阶段 $t$ 时的适应性表现为
+
+\begin{equation}
+A_i(t\mid\mathcal R_0,\vartheta)
+=
+\mathbb E_{\sigma\sim\mathcal D_{\mathrm{eval}}}
+\left[
+J_\sigma
+\left(
+\mathcal X_i(t);
+\mathcal R_0,\vartheta
+\right)
+\right].
+\end{equation}
+
+其中 $\mathcal X_i(t)$
+表示主体相应生命周期阶段的完整功能状态。
+
+在评价任务规范、
+现实输入条件、风险要求与主要资源边界
+具有可比较性的前提下，
+如果
+
+\begin{equation}
+\boxed{
+A_i(t_1\mid\mathcal R_0,\vartheta)
+>
+A_i(t_0\mid\mathcal R_0,\vartheta),
+\qquad t_1>t_0,
+}
+\label{eq:fcsa-fixed-resource-adaptive-growth}
+\end{equation}
+
+则主体在固定主要资源边界下
+获得了相应功能评价意义上的适应性改善。
+
+若进一步通过受控比较、
+功能消融及历史信息暴露控制，
+将这种改善归因于个体记忆与控制结构的学习，
+则可以认为主体获得了
+由生命周期学习产生的适应性增长。
+
+这里需要严格区分两种不同的增长：
+
+\begin{equation}
+\begin{aligned}
+\text{Resource Expansion}
+&:\quad
+\mathcal R_0\longrightarrow\mathcal R_1,
+\\[4pt]
+\text{Adaptive Organization}
+&:\quad
+(E_0,\Theta_0,\Phi_0)
+\longrightarrow
+(E_1,\Theta_1,\Phi_1).
+\end{aligned}
+\end{equation}
+
+前者通过改变资源边界
+获得更大的可用认知空间；
+
+后者通过改变资源使用方式与生成结构，
+提高既定边界内的功能有效性。
+
+二者可以相互促进，
+但不能在理论与实验评价中被无条件等同。
+
+这正是第一代固定资源 AgentOS
+具有独立研究意义的原因之一。
+
+
+% =====================================================================
+% 插图：
+% 固定资源条件下的适应性增长
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small
+]
+
+% 坐标轴
+
+\draw[->,thick]
+    (0,0)--(11.5,0)
+    node[below left]{生命周期与累积经历};
+
+\draw[->,thick]
+    (0,0)--(0,6.8)
+    node[above right]{适应性功能评价};
+
+% 有效学习轨迹
+
+\draw[
+    teal!75!black,
+    very thick
+]
+    (0,.9)
+    .. controls (1.1,1.1) and (1.5,2.3) ..
+    (2.5,2.7)
+    .. controls (3.4,3.1) and (3.7,2.65) ..
+    (4.4,3.1)
+    .. controls (5.4,4.05) and (6.2,4.55) ..
+    (7.2,4.8)
+    .. controls (8.0,5.0) and (8.35,4.7) ..
+    (9.0,5.1)
+    .. controls (9.7,5.5) and (10.4,5.65) ..
+    (11,5.75);
+
+% 低效结构组织轨迹
+
+\draw[
+    gray!75,
+    thick,
+    dashed
+]
+    (0,.9)
+    .. controls (2,1.3) and (3,1.8) ..
+    (4.5,1.9)
+    .. controls (5.5,2.1) and (6.5,1.7) ..
+    (7.5,2.0)
+    .. controls (9.0,2.3) and (10,2.0) ..
+    (11,2.2);
+
+\node[
+    text=teal!75!black,
+    align=left
+]
+    at (7.7,6.05)
+    {有效的认知选择、\\
+    经验内化与结构应用学习};
+
+\node[
+    text=gray!80,
+    align=left
+]
+    at (8.0,1.25)
+    {缺少有效结构内化\\
+    或认知资源组织效率较低};
+
+% 对比区间
+
+\draw[
+    <->,
+    orange!85!black,
+    thick
+]
+    (10,2.12)--(10,5.5);
+
+\node[
+    text=orange!85!black,
+    font=\scriptsize,
+    align=center
+]
+    at (9.0,3.75)
+    {相同资源边界下\\
+    的功能差异};
+
+% 底部固定资源说明
+
+\node[
+    draw=blue!65!black,
+    fill=blue!5,
+    rounded corners=4pt,
+    align=center,
+    minimum width=10.9cm,
+    minimum height=.85cm
+] at (5.5,-1.4)
+{
+    公共认知内核 $\vartheta$ 与主要资源边界
+    $\mathcal R_0$ 保持不变
+};
+
+\node[
+    font=\scriptsize,
+    text=gray!80,
+    align=center
+]
+    at (5.5,-2.3)
+{
+    以上曲线为概念性示意，
+    不表示实测数据，
+    也不预设适应性学习必然单调增长。
+};
+
+\end{tikzpicture}
+}
+
+\caption{
+固定主要资源边界条件下的适应性增长。
+主体可以在不扩大公共基础模型、
+工作记忆界面、情景记忆有效历史覆盖量
+及结构记忆容量上界的条件下，
+通过经历组织、结构学习与控制策略改进
+获得更高的功能有效性。
+这种增长具有条件性，
+可能受到学习错误、环境变化、
+结构失配及长期资源代价的影响。
+}
+\label{fig:fcsa-fixed-resource-adaptive-growth}
+
+\end{figure}
+
+
+% =====================================================================
+\subsection{有限性、认知效率与学习效率}
+
+有限资源下的适应性增长
+还需要进一步区分两个不同的效率概念。
+
+第一是认知效率（Cognitive Efficiency）。
+
+第二是学习效率（Learning Efficiency）。
+
+认知效率主要描述主体在已经形成的认知结构条件下，
+如何将当前可用资源转化为有效认知与行为。
+
+学习效率则描述主体投入一定学习资源之后，
+能够在多大程度上改善未来认知动力学。
+
+设主体在给定评价窗口 $\mathcal W$ 内
+获得的功能收益为
+
+\begin{equation}
+V_{\mathrm{fun}}(\mathcal W).
+\end{equation}
+
+相应资源成本向量为
+
+\begin{equation}
+\mathbf C_A(\mathcal W).
+\end{equation}
+
+当功能收益具有非负比率尺度，
+且资源成本可以在明确价值权重下进行标量聚合时，
+可以考虑如下认知效率指标：
+
+\begin{equation}
+\eta_{\mathrm{cog}}
+=
+\frac{
+V_{\mathrm{fun}}(\mathcal W)
+}{
+\boldsymbol\lambda^{\mathsf T}
+\mathbf C_A(\mathcal W)
+}.
+\end{equation}
+
+其中分母要求严格大于零。
+
+相应地，
+对于某次学习操作 $\mathcal L$，
+可以定义其在给定未来评价窗口内
+产生的增量功能价值为
+
+\begin{equation}
+\Delta V_{\mathrm{future}}^{\mathcal L}
+=
+V_{\mathrm{future}}(\mathcal X^+)
+-
+V_{\mathrm{future}}(\mathcal X^-).
+\end{equation}
+
+在学习成本可以进行相应标量计量时，
+可定义候选学习效率指标：
+
+\begin{equation}
+\eta_{\mathrm{learn}}
+=
+\frac{
+\Delta V_{\mathrm{future}}^{\mathcal L}
+}{
+C_{\mathrm{learn}}^{\mathcal L}
+}.
+\end{equation}
+
+这些比率只是特定评价条件下的效率指标，
+并非具有普遍统一量纲的智能测量标准。
+
+对于多维资源约束、
+具有不同风险要求的功能任务，
+或者包含不可交易硬约束的治理问题，
+仍然需要采用相应的多目标评价
+与受约束优化方法。
+
+认知效率与学习效率之间
+存在重要的跨时间关系。
+
+有效学习可以使未来认知效率提高；
+
+较高认知效率可以释放部分资源，
+使主体有机会承担进一步学习；
+
+新的学习则可能重新改变
+主体的长期生成结构及资源使用方式。
+
+由此形成一个潜在的正向适应循环：
+
+\begin{equation}
+\boxed{
+\text{Effective Learning}
+\longrightarrow
+\text{Higher Cognitive Efficiency}
+\longrightarrow
+\text{Available Learning Resources}
+\longrightarrow
+\text{Further Adaptation}.
+}
+\end{equation}
+
+然而，这一循环并不具有无条件的自增强性质。
+
+资源可能被其他现实需求重新占用；
+
+学习可能形成错误结构；
+
+环境可能改变既有知识的适用条件；
+
+长期学习成本也可能超过未来收益。
+
+因此，认知效率与学习效率的共同提高，
+仍然需要通过自指学习调度、
+现实功能评价与资源治理得到维持。
+
+
+% =====================================================================
+\subsection{公共知识继承也是对个体有限性的一种适应}
+
+本章所引入的广义结构记忆
+
+\begin{equation}
+\overline{\Theta}_i
+=
+\vartheta_f^{(g)}
+\bowtie
+\Theta_i
+\end{equation}
+
+还使有限性理论具有跨个体与跨代际意义。
+
+如果每一个主体都必须从完全空白的生成结构出发，
+独立重新发现全部公共知识、
+基础技能、语言规律及认知变换方式，
+那么大量个体生命周期资源
+将被用于重复形成相同的基础能力。
+
+公共参数记忆的存在，
+使某些具有跨主体价值的生成结构
+可以通过公共训练与代际继承获得复用。
+
+主体因此不需要将自身有限学习资源
+全部投入基础认知能力的重新形成。
+
+它可以将更多资源用于：
+
+具体环境关系的学习；
+
+个体经历的组织；
+
+领域知识的情境化；
+
+个体技能的形成；
+
+以及已有公共认知能力的有效应用。
+
+因此，公共参数记忆与狭义结构记忆的分离，
+不仅是一种模型工程组织方式，
+也具有明确的有限资源适应意义。
+
+公共内核承担可跨主体继承的生成结构；
+
+个体内核承担具有生命周期特异性的生成结构。
+
+从更加广泛的尺度看，
+公共参数记忆可以被理解为
+经过代际选择与公共训练内化的生成规律。
+
+狭义结构记忆则可以被理解为
+经过个体选择与生命周期学习内化的生成规律。
+
+二者均体现了
+
+\begin{equation}
+\text{Experience}
+\longrightarrow
+\text{Selection}
+\longrightarrow
+\text{Generative Structure}.
+\end{equation}
+
+但具有不同的主体边界、资源归属、
+学习权限及时间尺度。
+
+因此，本书可以将有限性所产生的学习压力
+进一步理解为具有多尺度组织性质的选择压力。
+
+个体尺度上的结构学习
+主要解决具体主体的现实适应问题。
+
+族群尺度上的知识共享
+主要解决多个主体之间的经验复用问题。
+
+代际尺度上的公共内核更新
+主要解决可继承生成能力的形成与优化问题。
+
+需要注意，
+公共内核所承载的训练成本虽然可以跨主体摊销，
+却并不因此消失。
+
+每一个主体实际使用公共认知内核时，
+仍然需要承担相应推理、
+激活及现实功能验证成本。
+
+个体经验向公共生成内核的迁移
+也必须经过授权、证据筛选、知识验证、
+隐私治理及跨主体泛化评价。
+
+因此，代际知识继承
+不是一种取消有限性的机制。
+
+它是将部分认知能力形成成本
+重新组织到更加适合复用的时间尺度
+与主体范围之中的机制。
+
+这一认识也表明，
+个体适应性智能与认知边界拓展智能
+并不构成彼此排斥的研究方向。
+
+公共认知能力的形成与拓展
+可以为个体适应提供新的生成材料；
+
+个体适应过程中形成的现实经验
+又可以为公共生成能力的发展提供新的学习材料。
+
+由此形成公共知识下行与个体经验上行的跨尺度闭环。
+
+
+% =====================================================================
+\subsection{有限性与 FWLT 工作记忆相态适应的统一}
+
+此前 FWLT 理论已经指出，
+持续认知动力学的普遍目标
+并不是使全部内部认知状态
+收敛到某个预先规定的终端状态。
+
+FWLT 的循环演化时间
+也不必然等同于一次任务的起止时间
+或者输出序列的生成时间。
+
+主体可以持续进行认知状态演化，
+并在现实需要时产生必要且符合功能要求的输出事件。
+
+因此，认知动力学所需要维持的，
+是有限资源条件下的持续功能有效性。
+
+在工作记忆宏观尺度上，
+这种持续有效性体现为
+认知相态的自适应形成、动态维持、
+受控转换及功能恢复。
+
+设 FWLT 内部活动状态为
+
+\begin{equation}
+H(t)
+=
+\left(
+I(t),D_F(t),O(t)
+\right).
+\end{equation}
+
+设工作记忆的宏观认知组织状态为
+
+\begin{equation}
+\mathbf z_h(t)
+=
+\mathcal P_h(h(t),H(t)).
+\end{equation}
+
+在适当宏观近似成立的情况下，
+可以表示为
+
+\begin{equation}
+\dot{\mathbf z}_h
+\approx
+F_{\mathrm{phase}}
+\left(
+\mathbf z_h,
+\widehat E,
+\overline{\Theta},
+Z_C,
+x_{\mathrm{obs}},
+\mathbf r
+\right).
+\end{equation}
+
+其中 $\widehat E$ 表示经过有限选择的情景历史材料，
+$\overline{\Theta}$ 表示长期生成条件，
+$Z_C$ 表示认知控制状态。
+
+由此可以看出，
+工作记忆的相态适应能力
+并不完全由 FWLT 基础模型单独决定。
+
+当主体通过情景记忆获得相关历史证据，
+并通过结构学习形成更加有效的生成规律之后，
+工作记忆面向相似扰动的宏观演化条件
+可能发生持续改变。
+
+例如，在形成某项知识之前，
+主体面对某种复杂环境变化，
+可能需要进行较长时间的关系搜索与认知重组。
+
+其工作记忆可能经历
+更高强度的结构竞争与湍流活动。
+
+在形成适当生成结构之后，
+相似环境变化可能通过较短的局部认知演化
+得到有效处理。
+
+这种改善并不要求工作记忆界面扩大，
+也不要求基础模型参数发生变化。
+
+它可以通过改变认知结构的初始条件、
+生成规律、关系约束及控制策略得到实现。
+
+设在给定环境条件 $\kappa$
+及资源边界 $\mathcal R_0$ 下，
+工作记忆的功能可行状态域为
+
+\begin{equation}
+\mathcal V_h(\kappa,\mathcal R_0).
+\end{equation}
+
+主体受到扰动之后，
+其认知组织可能暂时偏离相应功能可行域。
+
+有效的情景记忆、结构记忆及认知控制
+可以在适当条件下改善主体重新进入
+当前现实条件所对应功能可行域的能力。
+
+因此，认知恢复并不要求
+
+\begin{equation}
+H(t_{\mathrm{rec}})
+=
+H(t_{\mathrm{before}}).
+\end{equation}
+
+因为环境变化之后，
+原先有效的认知结构可能已经不再适用。
+
+真正需要恢复的是当前条件下的功能有效性，
+而不是旧认知状态的完整复制。
+
+对于具有可比较扰动条件的评价实验，
+可以通过
+
+\begin{equation}
+\mathcal M_{\mathrm{rec}}
+=
+\left(
+T_{\mathrm{rec}},
+L_{\mathrm{disruption}},
+C_{\mathrm{rec}},
+P_{\mathrm{fail}}
+\right)
+\end{equation}
+
+考察主体的恢复时间、
+功能中断损失、恢复成本与恢复失败概率。
+
+有效的经验内化与结构应用学习
+可能使这些恢复指标获得改善。
+
+这说明三相记忆的有限性所推动的结构学习，
+最终可以在工作记忆的宏观相态动力学中
+表现出可观测的适应性结果。
+
+因此，CPAR 并不是独立于三相记忆的工作记忆控制理论。
+
+它是三相记忆、
+FWLT 与认知控制共同作用之后，
+在当前认知组织尺度上的一种重要功能表现。
+
+
+% =====================================================================
+\subsection{认知控制面：将有限性转化为有效适应的机制}
+
+有限性本身不能保证主体获得智能增长。
+
+如果主体缺少适当的认知组织与学习机制，
+有限性也可能仅仅表现为：
+
+工作记忆持续过载；
+
+重要历史经历不断丢失；
+
+长期生成结构相互冲突；
+
+知识结构无法正确应用；
+
+认知控制持续失衡；
+
+以及主体整体功能不断下降。
+
+因此，不能建立如下无条件推论：
+
+\begin{equation}
+\text{Finitude}
+\quad\Rightarrow\quad
+\text{Intelligence}.
+\end{equation}
+
+有限性所提供的是选择压力，
+而不是选择机制本身。
+
+为了将这种选择压力转化为适应性增长，
+主体至少需要具有以下功能条件：
+
+能够形成及演化认知状态的计算机制；
+
+能够跨时间保留与生成认知结构的记忆机制；
+
+能够感知功能结果与资源状态的反馈机制；
+
+能够实施差异化认知选择的控制机制；
+
+能够修改长期生成结构及控制策略的学习机制；
+
+以及能够验证、限制和治理相应修改的功能边界。
+
+在 AgentOS 中，
+这些功能分别由此前已经建立的理论机制承担。
+
+FWLT 提供持续活动认知的微观计算动力学。
+
+三相记忆提供当前状态、历史经历
+与长期生成结构之间的持续化机制。
+
+SPC 提供对主体当前状态、
+资源压力与功能条件的有限状态压缩。
+
+AHC 提供与主体持续性需求相关的内部动力学调制。
+
+TCE 根据当前认知条件
+调节认知模式、计算投入与组织方向。
+
+CCM 负责治理有限认知界面中的复杂度压力。
+
+Scheduler 负责在竞争性认知活动之间
+组织实际可用计算资源。
+
+Boundary 负责认知准入、
+行为权限及其他不可被一般收益覆盖的硬约束。
+
+自指学习调度则负责将现实反馈与功能残差
+转换为具有适当归因关系的结构学习信用。
+
+因此，认知控制面
+并不是附加于三相记忆之外的辅助调度工具。
+
+它承担的是将有限性选择压力
+转化为可执行认知组织与学习行为的核心职责。
+
+设三个记忆相分别形成资源压力描述：
+
+\begin{equation}
+\mathbf p_M(t)
+=
+\left(
+\mathbf p_h(t),
+\mathbf p_E(t),
+\mathbf p_\Theta(t)
+\right).
+\end{equation}
+
+其中可以分别包含：
+
+工作记忆的界面负载、
+结构复杂度与带宽压力；
+
+情景记忆的历史保留压力、
+经历衰减风险与组织成本；
+
+结构记忆的容量压力、
+功能冲突与长期维护成本。
+
+经过 SPC 等状态压缩机制，
+
+\begin{equation}
+\widehat{\mathbf p}_M(t)
+=
+\mathcal P_{\mathrm{SPC}}
+\left(
+\mathbf p_M(t),
+\mathcal X_A(t)
+\right).
+\end{equation}
+
+认知控制面据此形成候选调制：
+
+\begin{equation}
+\widetilde u(t)
+=
+\pi_\Phi
+\left(
+\widehat{\mathbf p}_M(t),
+G(t),
+a(t),
+\mathcal X_A(t)
+\right).
+\end{equation}
+
+经过资源、复杂度及权限治理之后，
+
+\begin{equation}
+u(t)
+=
+\mathcal G_{\mathrm{ctrl}}
+\left(
+\widetilde u(t);
+\mathbf r(t),
+\mathcal C_{\mathrm{adm}}
+\right).
+\end{equation}
+
+实际控制作用进一步改变：
+
+工作记忆中的认知对象选择及演化速度；
+
+情景记忆中的经历保留、重组与学习材料提取；
+
+结构记忆中的激活、组合、更新及维护方式。
+
+在长期学习尺度上，
+现实功能反馈还可以修改主体的控制策略 $\Phi$。
+
+因此，主体不仅能够学习外部世界中的知识与技能，
+还能够学习如何组织自身的有限认知资源。
+
+这正是自指学习对于适应性智能的重要意义。
+
+
+% =====================================================================
+% 插图：
+% 有限性转化为适应性智能的动力学机制
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    process/.style={
+        draw,
+        rounded corners=4pt,
+        align=center,
+        minimum width=11.8cm,
+        minimum height=1.2cm
+    }
+]
+
+\node[
+    process,
+    draw=gray!70,
+    fill=gray!6
+] (F) at (0,9)
+{
+    \textbf{三相记忆的有限性}\\
+    界面与带宽有限
+    \quad 历史时间有限
+    \quad 生成容量有限
+};
+
+\node[
+    process,
+    draw=orange!80!black,
+    fill=orange!7
+] (P) at (0,7.1)
+{
+    \textbf{认知资源选择压力}\\
+    不能同时处理一切、永久保留一切、
+    无限内化一切
+};
+
+\node[
+    process,
+    draw=purple!70!black,
+    fill=purple!7
+] (C) at (0,5.2)
+{
+    \textbf{FWLT、三相记忆与 AgentOS 控制面的耦合}\\
+    状态演化、认知选择、经历组织、
+    生成结构学习与资源治理
+};
+
+\node[
+    draw=purple!70!black,
+    fill=purple!6,
+    rounded corners=4pt,
+    align=center,
+    minimum width=3.65cm,
+    minimum height=1.35cm
+] (S1) at (-4.05,2.95)
+{
+    \textbf{学会选择}\\
+    Select and Organize
+};
+
+\node[
+    draw=orange!80!black,
+    fill=orange!7,
+    rounded corners=4pt,
+    align=center,
+    minimum width=3.65cm,
+    minimum height=1.35cm
+] (S2) at (0,2.95)
+{
+    \textbf{学会提炼经历}\\
+    Learn from Experience
+};
+
+\node[
+    draw=teal!75!black,
+    fill=teal!7,
+    rounded corners=4pt,
+    align=center,
+    minimum width=3.65cm,
+    minimum height=1.35cm
+] (S3) at (4.05,2.95)
+{
+    \textbf{学会泛化与应用}\\
+    Generalize and Apply
+};
+
+\node[
+    process,
+    draw=teal!75!black,
+    fill=teal!7
+] (A) at (0,.75)
+{
+    \textbf{有限资源下的持续适应性增长}\\
+    更有效的认知组织、现实行动、
+    结构复用与功能恢复
+};
+
+\draw[->,very thick] (F)--(P);
+\draw[->,very thick] (P)--(C);
+
+\foreach \n in {S1,S2,S3}{
+
+    \draw[->,thick,gray!75]
+        (\n.north|-C.south)--(\n.north);
+
+    \draw[->,thick,gray!75]
+        (\n.south)--(\n.south|-A.north);
+}
+
+\node[
+    draw=gray!65,
+    fill=gray!5,
+    rounded corners=4pt,
+    minimum width=11.8cm,
+    minimum height=.85cm,
+    align=center
+] (W) at (0,-1.15)
+{
+    现实功能评价：行为结果、预测残差、
+    资源成本与适应性反馈
+};
+
+\draw[->,very thick,gray!75]
+    (A)--(W);
+
+\draw[
+    ->,
+    dashed,
+    very thick,
+    teal!75!black
+]
+    (W.east)--++(.9,0)
+    |- (C.east);
+
+\node[
+    rotate=90,
+    font=\scriptsize,
+    text=teal!75!black
+]
+    at (7.15,2)
+    {现实反馈与自指学习};
+
+\end{tikzpicture}
+}
+
+\caption{
+有限性转化为持续适应性增长的动力学机制。
+有限性首先产生资源竞争与认知选择压力；
+FWLT、三相记忆及认知控制面的耦合，
+为主体形成有效选择、经历提炼与结构应用能力
+提供计算、记忆和调制机制。
+现实功能评价与自指学习使相关机制能够持续修正。
+整个过程需要满足主体功能、
+资源及治理条件，有限性本身并非智能产生的充分条件。
+}
+\label{fig:fcsa-finitude-to-adaptive-intelligence}
+
+\end{figure}
+
+
+% =====================================================================
+\subsection{有限性驱动的认知选择与适应原理}
+
+基于上述分析，
+本书现在可以正式提出：
+
+\begin{statementbox}
+
+\textbf{有限性驱动的认知选择与适应原理}
+
+Finitude-Driven Cognitive Selection and Adaptation Principle
+
+（FCSA）
+
+\medskip
+
+对于具有持续认知动力学、
+现实反馈机制与有限资源边界的智能主体，
+工作记忆的认知界面与带宽有限性、
+情景记忆的有效历史时间有限性，
+以及结构记忆的有效生成容量有限性，
+共同构成其认知结构持续演化的选择压力。
+
+工作记忆的有限性要求主体对当前认知对象、
+认知关系与计算资源进行选择和组织；
+
+情景记忆的有限性要求主体对历史经历
+进行选择性保留、重组、抽象与内化；
+
+结构记忆的有限性要求主体对长期生成结构
+进行选择性形成、泛化、组合、复用与应用。
+
+在具有适当认知计算、
+跨时间记忆组织、现实反馈、
+自指学习及资源治理机制的条件下，
+上述有限性所产生的选择压力
+可以转化为主体持续改善认知效率、
+结构学习效率及现实功能有效性的动力来源。
+
+因此，有限性不仅规定主体能够做什么，
+还规定主体为了在现实条件下持续有效，
+需要形成怎样的认知组织、学习与应用能力。
+
+\end{statementbox}
+
+这一原理进一步明确了
+本书狭义适应性智能的一个基本理论特征。
+
+主体的智能增长不必首先表现为资源规模增长。
+
+它也可以表现为：
+
+在相同工作空间中形成更加有效的认知组织；
+
+在相同历史承载条件下保留更加有价值的经历；
+
+在相同结构记忆容量下形成更加有效的生成规律；
+
+在相同基础模型条件下
+提高知识应用及技能组合能力；
+
+在相同现实时间与认知带宽条件下，
+更快恢复或者重新形成有效功能状态。
+
+这些不同形式的增长，
+共同构成有限资源主体的适应性增长。
+
+因此，FCSA 与此前有限资源认知最优化原理
+具有明确的理论分工。
+
+FCSA 主要回答：
+
+\begin{equation}
+\text{Why must a finite subject learn to adapt?}
+\end{equation}
+
+即为什么有限主体需要形成认知选择、
+经历提炼与知识应用能力。
+
+BCRO 主要回答：
+
+\begin{equation}
+\text{How should bounded cognitive resources be organized?}
+\end{equation}
+
+即如何在现实目标与资源约束下，
+组织这些认知活动与学习过程。
+
+CPAR 主要回答：
+
+\begin{equation}
+\text{How can effective cognition be maintained and recovered?}
+\end{equation}
+
+即主体的持续认知组织
+如何在现实变化与扰动条件下
+形成、维持、转换及恢复有效状态。
+
+三个原理分别从选择压力、
+整体优化及运行态适应三个不同层次，
+描述有限资源持续主体的动力学性质。
+
+它们并非彼此独立的智能定义，
+而是本书狭义适应性智能理论的不同组成部分。
+
+
+% =====================================================================
+\subsection{FCSA 的条件性理论命题}
+
+为了进一步明确本原理的适用范围，
+可以建立以下几个条件性命题。
+
+
+\paragraph{命题一：有限性使认知组织具有机会成本。}
+
+\begin{bookproposition}
+当多个具有潜在功能价值的认知活动
+竞争不能同时满足其全部需求的有限资源时，
+不同认知组织方式可以具有不同的功能收益。
+
+因此，资源有限性能够使认知选择与调度
+成为影响主体持续有效性的重要功能机制。
+\end{bookproposition}
+
+这一命题并不要求所有资源约束
+在所有时刻都处于紧张状态。
+
+只有当相应资源限制实际影响可行认知操作时，
+该约束才形成相应的有效选择压力。
+
+
+\paragraph{命题二：经验内化可以降低对历史保留的依赖。}
+
+\begin{bookproposition}
+如果多个历史经历中存在能够被可靠抽象的共同生成规律，
+并且所形成的生成结构能够在适当条件下
+保持相关现实功能，
+
+那么主体可以在不完整恢复全部原始经历的情况下，
+通过结构记忆继续利用相应历史学习结果。
+\end{bookproposition}
+
+这一命题依赖生成规律的可抽象性与功能有效性。
+
+它不意味着所有经历都可以被长期结构完全替代，
+也不意味着已经遗忘的历史细节
+能够通过生成结构获得无损恢复。
+
+
+\paragraph{命题三：有限结构容量与功能增长可以相容。}
+
+\begin{bookproposition}
+如果已有生成结构能够通过抽象、组合、
+关系重组或适用条件修正，
+实现更加有效的功能生成，
+
+则主体适应性功能的增长
+不必以结构记忆容量的持续扩大为前提。
+\end{bookproposition}
+
+因此，结构记忆学习既可以表现为结构数量增长，
+也可以表现为生成能力提高与已有结构组织方式改善。
+
+
+\paragraph{命题四：知识应用策略可以独立影响适应性。}
+
+\begin{bookproposition}
+对于具有相同长期生成结构的主体，
+如果不同知识选择、结构组合与应用策略
+能够产生不同的功能轨迹及资源成本，
+
+则主体适应性智能不能仅由
+其所拥有的长期知识与技能结构决定。
+\end{bookproposition}
+
+这一命题说明，
+认知控制与自指学习
+具有不能被知识积累完全替代的理论职责。
+
+
+\paragraph{命题五：有限性是学习的选择压力，而非充分条件。}
+
+\begin{bookproposition}
+资源约束可以使认知选择、
+经验内化及结构优化具有长期功能价值。
+
+但是，如果主体缺少适当的状态演化、
+学习可塑性、反馈评价与资源治理机制，
+有限性本身不能保证其形成适应性学习能力。
+\end{bookproposition}
+
+过强的资源限制
+甚至可能使必要认知功能无法实现。
+
+因此，FCSA 不意味着资源越少，
+主体就必然越智能。
+
+它要求资源边界至少能够支持
+相应功能所需要的最低认知、学习与行动过程。
+
+
+% =====================================================================
+\subsection{有限性与 BCRO 的整体统一}
+
+在上述原理之下，
+三个记忆相的有限性
+不能被分别处理为三个独立的局部优化问题。
+
+因为工作记忆选择会影响经历形成；
+
+经历保留方式会影响结构学习；
+
+生成结构学习会影响未来认知活动；
+
+而认知活动又会通过现实行为
+形成新的历史经历与资源消耗。
+
+因此，主体真正需要优化的，
+是三相记忆、FWLT 与控制面共同形成的整体认知动力学。
+
+设主体状态为
+
+\begin{equation}
+\mathcal X_A(t)
+=
+\left(
+h,E,\Theta,\Psi,\Omega,
+Z_C,\mathbf r
+\right).
+\end{equation}
+
+设公共参数记忆为
+
+\begin{equation}
+\vartheta=\mathrm{const}.
+\end{equation}
+
+则其完整长期生成条件为
+
+\begin{equation}
+\overline{\Theta}(t)
+=
+\vartheta\bowtie\Theta(t).
+\end{equation}
+
+三相记忆的实际演化
+受到认知控制策略 $\pi_\Phi$
+及学习控制策略 $\pi_L$ 的共同组织。
+
+对于给定生命周期评价窗口 $[t_0,T]$，
+可以沿用此前 BCRO 的统一优化表达：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\sup_{\pi_\Phi,\pi_L}
+\quad
+\mathbb E\bigg[
+&
+\int_{t_0}^{T}
+e^{-\rho(t-t_0)}
+\,\mathrm dR(t)
+\\
+&-
+\int_{t_0}^{T}
+e^{-\rho(t-t_0)}
+\boldsymbol\lambda^{\mathsf T}
+\mathbf c_A(t)\,\mathrm dt
+\\
+&-
+\sum_{k}
+e^{-\rho(t_k^L-t_0)}
+C_k^L
+\bigg].
+\end{aligned}
+}
+\label{eq:fcsa-bcro-unified-objective}
+\end{equation}
+
+其中：
+
+$R(t)$ 表示经过现实功能评价的收益过程；
+
+$\mathbf c_A(t)$ 表示主体实际运行资源成本；
+
+$C_k^L$ 表示未在运行成本中重复计入的
+离散学习成本；
+
+$\rho$ 表示给定评价模型中的时间折现条件。
+
+同时，主体需要满足相应硬约束：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+I(h(t))
+&\leq I_{\max},
+\\
+C(h(t))
+&\leq C_{\max},
+\\
+B_A(t)
+&\leq B_{\max}^{\mathrm{physical}},
+\\
+T_E^{\mathrm{eff}}(t)
+&\leq T_{E,\max}^{\mathrm{eff}},
+\\
+L_\Theta(\Theta(t))
+&\leq L_{\Theta,\max},
+\\
+\mathcal X_A(t)
+&\in\mathcal K_A(t),
+\\
+\mathcal T_{\mathrm{core}}(t)
+&=\mathcal T_{\mathrm{core}}(t_0).
+\end{aligned}
+}
+\label{eq:fcsa-bcro-unified-constraints}
+\end{equation}
+
+其中 $\mathcal K_A(t)$ 表示主体连续性、
+权限、安全及其他功能治理条件所形成的合法状态域。
+
+上式中的 $B_A(t)$ 表示主体整体实际计算带宽使用，
+不仅包括 FWLT 工作记忆计算，
+还包括情景记忆访问、结构激活、
+认知控制、结构学习及其他需要共同核算的资源开销。
+
+因此，不能假设三个记忆相
+以及认知控制面能够同时独立使用
+全部物理计算资源。
+
+上述优化表达是统一规范性目标，
+而不是假设实际主体已经能够精确求解
+整个生命周期的全局最优控制问题。
+
+有限资源主体通常只能通过局部状态估计、
+近似收益预测、多尺度调度与持续反馈，
+逐步改善相应资源组织方式。
+
+然而，这一统一表达具有重要理论意义。
+
+它明确说明了：
+
+工作记忆不应独立追求最大认知活跃度；
+
+情景记忆不应独立追求最大历史保留量；
+
+结构记忆不应独立追求最大知识与技能规模；
+
+学习系统也不应独立追求最大结构修改速率。
+
+它们必须共同服务于
+主体在有限资源条件下的持续功能有效性。
+
+因此，FCSA 给出了记忆组织与结构学习的选择压力来源，
+而 BCRO 则进一步提供这种选择压力之下的
+主体整体优化方向。
+
+
+% =====================================================================
+\subsection{有限性驱动原理的可检验性}
+
+为了使 FCSA 成为具有实际研究价值的理论原理，
+而不是仅仅停留在哲学性表述层面，
+需要对其建立可操作的实验验证条件。
+
+可以采用具有共同公共内核、
+相同核心功能拓扑及可比较主要资源边界的主体，
+分别改变其认知选择、历史保留、
+结构学习与知识应用机制。
+
+例如，设计四类主体：
+
+\begin{equation}
+\begin{aligned}
+A_0
+&:
+\text{固定认知与记忆组织策略},
+\\
+A_1
+&:
+\text{可学习的工作记忆选择策略},
+\\
+A_2
+&:
+\text{进一步具有经历内化机制},
+\\
+A_3
+&:
+\text{进一步具有生成结构应用学习}.
+\end{aligned}
+\end{equation}
+
+在共同现实环境及任务规范下，
+分别评价其短期功能表现与长期适应能力。
+
+可以使用以下评价维度：
+
+\begin{equation}
+\mathcal Q_A
+=
+\left(
+J_{\mathrm{fun}},
+C_{\mathrm{online}},
+C_{\mathrm{learn}},
+T_{\mathrm{rec}},
+P_{\mathrm{fail}},
+Q_{\mathrm{transfer}}
+\right).
+\end{equation}
+
+其中 $Q_{\mathrm{transfer}}$
+表示主体在未直接经历过的新情境中的
+结构迁移与知识应用能力。
+
+进一步，可以对三个记忆相
+分别施加受控资源约束变化，
+考察不同有限性如何影响相应认知组织策略。
+
+\begin{table}[htbp]
+\centering
+\small
+
+\renewcommand{\arraystretch}{1.35}
+
+\begin{tabularx}{\linewidth}{
+    p{.20\linewidth}
+    X
+    X
+}
+\hline
+
+\textbf{实验方向}
+&
+\textbf{主要操纵变量}
+&
+\textbf{主要评价对象}
+\\
+
+\hline
+
+工作记忆选择
+&
+有效输入容量、结构复杂度上界、
+认知带宽及选择策略。
+&
+有效对象准入、认知效率、
+响应时效与相态恢复能力。
+\\[5pt]
+
+情景记忆学习
+&
+有效历史覆盖、保真要求、
+保留策略及经验内化机制。
+&
+重要经历保持、
+历史依赖程度与结构学习收益。
+\\[5pt]
+
+结构记忆泛化
+&
+生成容量上界、结构组合机制、
+知识应用策略及维护成本。
+&
+单位容量功能覆盖、
+知识复用及未见情境迁移能力。
+\\[5pt]
+
+固定资源成长
+&
+公共内核与资源边界固定，
+生命周期学习策略不同。
+&
+长期功能收益、累计资源成本
+及适应性增长曲线。
+\\[5pt]
+
+跨相迁移
+&
+不同的事件形成、
+经验抽象与生成结构激活机制。
+&
+资源压力迁移、
+学习净收益及整体功能有效性。
+\\
+
+\hline
+
+\end{tabularx}
+
+\caption{
+有限性驱动的认知选择与适应原理的候选实验体系。
+实验需要控制初始主体能力、
+实际资源成本、历史信息暴露、
+评价任务分布及现实风险要求，
+并记录学习失败与功能退化，
+而不仅记录成功样本。
+}
+\label{tab:fcsa-experimental-evaluation}
+
+\end{table}
+
+对于资源约束实验，
+不应预设资源越紧张，
+主体必然获得更强的学习能力。
+
+更加合理的研究问题是：
+
+在仍然具有基本功能可行性的资源范围内，
+具有适当学习机制的主体，
+是否能够通过更加有效的认知组织，
+降低资源有限性造成的功能损失？
+
+以及，在主要资源边界保持不变时，
+主体是否能够通过长期经历
+形成具有可重复功能意义的适应性改善？
+
+如果主体只能通过扩大资源规模
+改善功能表现，
+而不能通过内部组织学习形成适应性增长，
+则当前实现尚未充分体现本原理所描述的机制。
+
+如果主体形成了大量新知识，
+但其累计学习与维护成本超过未来功能收益，
+则相应结构学习也不能被直接评价为有效适应。
+
+因此，FCSA 的实验评价
+需要与 BCRO 的整体资源核算、
+CPAR 的认知恢复评价以及
+自指学习的结构归因机制联合进行。
+
+
+% =====================================================================
+\subsection{第二编的理论收束：有限主体如何形成持续智能}
+
+至此，本书第二编关于固定核心功能拓扑 AgentOS 的讨论，
+已经能够形成一个具有明确内部逻辑的理论整体。
+
+第一编首先限定了本书所研究的狭义智能：
+
+有限资源条件下，
+具有持续状态演化、
+多时间尺度组织及反馈适应性质的智能过程。
+
+第二编进一步研究，
+这种持续适应性智能
+是否能够在核心功能拓扑保持相对固定的条件下得到实现。
+
+为了回答这一问题，
+本书首先引入三相记忆最小模型：
+
+\begin{equation}
+\mathcal M=(h,E,\Theta).
+\end{equation}
+
+工作记忆负责当前认知状态承接；
+
+情景记忆负责历史经历身份保持；
+
+结构记忆负责未来认知生成条件。
+
+随后，生命周期记忆体、
+自我结构及发展方向结构
+为主体的长期因果连续性提供了进一步理论描述。
+
+有限认知界面及三相记忆有限性理论
+则明确规定了认知活动、
+历史保留与生成结构的资源边界。
+
+液态情景记忆理论进一步解释了
+经历如何形成、凝聚、重组与蒸发。
+
+FWLT 理论解释了当前认知
+如何在有限工作空间内持续演化，
+并在必要时产生有效输出事件。
+
+本章结构记忆理论进一步解释了
+公共认知内核与个体生成结构
+如何共同塑造未来认知动力学。
+
+自指学习调度回答了
+现实反馈如何获得修改内部结构的资格。
+
+认知控制面则回答了
+不同认知过程如何在有限资源条件下
+获得协调、调制与治理。
+
+由此，本书可以将完整主体记忆表示为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\overline{\mathcal M}_i(t)
+&=
+\left(
+h_i(t),
+E_i(t),
+\overline{\Theta}_i(t)
+\right),
+\\[5pt]
+\overline{\Theta}_i(t)
+&=
+\vartheta_f^{(g)}
+\bowtie
+\Theta_i(t).
+\end{aligned}
+}
+\end{equation}
+
+将其整体内部动力学表示为
+
+\begin{equation}
+\boxed{
+\mathscr D_{\mathrm{AgentOS}}
+=
+\mathscr D_{\mathrm{FWLT}}
+\bowtie
+\mathscr D_{\mathrm{Mem}}
+\bowtie
+\mathscr D_{\mathrm{Ctrl}}.
+}
+\end{equation}
+
+这里的三元耦合表示三种功能动力学
+之间的相互塑造关系，
+而不意味着 FWLT 工作空间、
+主体工作记忆及其他控制状态
+必须处于相互独立的物理状态空间。
+
+其中，FWLT 为主体提供活动认知演化机制；
+
+三相记忆使认知结构能够跨越当前时间，
+保持历史身份或者形成未来生成规律；
+
+AgentOS 控制面使主体能够在有限资源与现实约束下，
+组织这些认知动力学的实际活动方式。
+
+有限性驱动的认知选择与适应原理，
+则进一步解释了这一整体
+为什么必须具有选择、记忆迁移、
+结构学习及知识应用能力。
+
+由此，第二编的主要理论
+可以归纳为表 \ref{tab:fcsa-second-part-theory-unification}。
+
+
+\begin{table}[htbp]
+\centering
+\small
+
+\renewcommand{\arraystretch}{1.35}
+
+\begin{tabularx}{\linewidth}{
+    p{.30\linewidth}
+    X
+}
+\hline
+
+\textbf{理论组成}
+&
+\textbf{在持续适应性智能中的职责}
+\\
+
+\hline
+
+有限认知界面
+&
+规定当前认知活动的输入容量、
+结构复杂度与认知带宽边界。
+\\[4pt]
+
+三相记忆有限性
+&
+规定当前活动、历史承接及长期生成结构
+各自具有的主导资源约束。
+\\[4pt]
+
+FWLT
+&
+提供有限工作空间内持续进行的
+认知微观状态演化机制。
+\\[4pt]
+
+液态情景记忆
+&
+提供经历身份保持、
+历史关系组织与经验学习材料。
+\\[4pt]
+
+广义结构记忆
+&
+将代际公共认知能力与个体学习结果
+统一为长期生成条件。
+\\[4pt]
+
+自我与生命周期方向
+&
+为持续主体提供跨时间连续性、
+主体约束及长期发展方向。
+\\[4pt]
+
+认知控制面
+&
+组织有限资源下的认知选择、
+活动调制、复杂度治理及功能调度。
+\\[4pt]
+
+自指学习调度
+&
+将现实反馈转换为具有结构归因关系的
+受治理学习过程。
+\\[4pt]
+
+CPAR
+&
+描述工作记忆认知相态的自适应形成、
+动态维持、转换及功能恢复。
+\\[4pt]
+
+BCRO
+&
+提供有限资源下主体整体认知动力学的
+持续功能有效性优化目标。
+\\[4pt]
+
+FCSA
+&
+解释有限性如何产生认知选择、
+经历提炼、结构泛化与知识应用的选择压力。
+\\
+
+\hline
+
+\end{tabularx}
+
+\caption{
+第二编固定核心功能拓扑 AgentOS 原理论的整体分工。
+不同理论从资源边界、认知计算、
+记忆结构、主体连续性、动态控制与学习机制
+等不同层次，共同描述有限资源持续适应性智能。
+}
+\label{tab:fcsa-second-part-theory-unification}
+
+\end{table}
+
+
+这些理论最终可以收束为一个统一的认识：
+
+智能主体的持续成长，
+不只是认知内容的不断积累。
+
+它是主体在有限资源与现实变化条件下，
+不断重新组织自身认知动力学的过程。
+
+工作记忆选择什么进入现在；
+
+情景记忆决定什么能够继续作为过去存在；
+
+结构记忆决定什么能够成为未来的生成规律；
+
+认知控制面决定这些过程
+如何在现实需求与资源边界之内相互协调。
+
+因此，持续主体的成长
+不仅表现为知道更多，
+还表现为能够更好地决定：
+
+什么值得认知；
+
+什么值得保留；
+
+什么值得内化；
+
+什么应当被遗忘；
+
+以及如何有效使用已经拥有的认知结构。
+
+本书最终将这种认识概括为：
+
+\begin{statementbox}
+
+\begin{center}
+
+\textbf{Because cognition is bounded,\\
+the subject must learn to select.}
+
+\medskip
+
+\textbf{Because history cannot be retained without limit,\\
+the subject must learn from experience.}
+
+\medskip
+
+\textbf{Because generative capacity is bounded,\\
+the subject must learn to generalize and apply.}
+
+\end{center}
+
+因为无法同时认知一切，
+所以主体必须学会选择。
+
+因为无法永久保留一切经历，
+所以主体必须学会提炼经验。
+
+因为无法无限形成与维护生成结构，
+所以主体必须学会泛化、组合与应用已有知识。
+
+\end{statementbox}
+
+这并不是对有限性的浪漫化理解。
+
+有限性始终是真实的资源约束，
+它可以限制功能、造成损失，
+甚至导致主体无法继续有效运行。
+
+但对于具有适当认知计算、
+记忆动力学、现实反馈与学习治理机制的主体，
+有限性也可以成为推动其持续改善认知组织方式的选择压力。
+
+因此，本书所追求的持续适应性智能，
+并不是一种最终摆脱所有有限性的智能。
+
+它是一种能够认识自身有限性、
+适应自身有限性，
+并在有限性之内持续改善自身功能的智能。
+
+
+% =====================================================================
+\subsection{从内部认知有限性走向现实具身有限性}
+
+截至目前，
+本书主要从主体内部出发，
+研究固定核心功能拓扑上的认知动力学。
+
+我们已经建立了有限认知界面、
+三相记忆、结构生成、认知控制与持续学习
+之间的统一理论关系。
+
+但是，一个持续主体所面对的有限性，
+并不只来自其内部认知资源。
+
+真实环境还具有自身的时间尺度、
+空间结构、物理规律、行动限制、
+观测不确定性及资源供给条件。
+
+一个主体即使具有有效的内部认知组织，
+也必须面对现实世界所提出的进一步约束。
+
+主体不能仅仅根据自身长期生成结构，
+确定现实中实际发生了什么。
+
+它不能仅仅根据工作记忆中的行动方案，
+断言相应行动已经成功。
+
+它也不能仅仅根据情景记忆中的历史经验，
+保证当前现实仍然遵循相同条件。
+
+因此，内部认知动力学必须进一步与
+外部现实动力学发生稳定耦合。
+
+设主体内部状态为 $\mathcal X_A$，
+身体运行状态为 $x_B$，
+现实环境状态为 $x_W$。
+
+完整的现实适应过程
+需要在联合状态空间
+
+\begin{equation}
+\mathcal X_{\mathrm{joint}}
+=
+\left(
+\mathcal X_A,
+x_B,
+x_W
+\right)
+\end{equation}
+
+中进行研究。
+
+内部认知结构通过身体接口
+获得有限现实观测；
+
+认知活动通过行动生成
+对身体与环境施加实际影响；
+
+现实结果则通过反馈、
+预测误差与功能评价
+重新进入主体认知及学习过程。
+
+由此形成持续的开放动力学闭环：
+
+\begin{equation}
+\boxed{
+\mathrm{Reality}
+\longrightarrow
+\mathrm{Cognition}
+\longrightarrow
+\mathrm{Action}
+\longrightarrow
+\mathrm{Feedback}
+\longrightarrow
+\mathrm{Adaptation}.
+}
+\end{equation}
+
+这个闭环不能被理解为
+一次任务完成之后才重新开始的串行计算流程。
+
+它应当被理解为
+多个时间尺度上的持续感知、
+认知、行动、反馈与学习活动
+相互嵌套形成的开放过程。
+
+FWLT 的认知演化可以在输出之后继续存在；
+
+身体可以在中央认知过程之外
+承担较快的局部预测与控制；
+
+情景记忆可以异步形成新的经历结构；
+
+长期生成结构可以在受治理条件下
+发生相对独立的慢速学习。
+
+因此，真实具身智能
+需要研究的不只是中央认知能力，
+还包括认知系统与身体之间的功能分工，
+以及不同现实时间尺度上的反馈闭环。
+
+这使本书从内部认知有限性
+自然走向现实具身有限性。
+
+从第三编开始，
+我们将进一步研究 Body Runtime、
+现实感知、语义空间坐标、
+局部功能场、预测控制与功能对齐等机制，
+使第二编所建立的持续认知动力学
+获得可以作用于现实的工程承载结构。
+
+这一转变并不改变本书的基本研究目标。
+
+无论主体是在内部进行认知演化，
+还是通过身体参与现实活动，
+其主要研究问题始终是：
+
+\begin{statementbox}
+
+\begin{center}
+
+\textbf{How can a bounded subject remain effective,
+adaptive, and continuous in a changing reality?}
+
+\end{center}
+
+一个具有明确资源边界的持续主体，
+如何在不断变化的现实之中，
+维持自身功能有效性，
+形成新的适应能力，
+并保持生命周期的因果连续性？
+
+\end{statementbox}
+
+这既是第二编原理论的最终问题，
+也是第三编具身工程理论的出发点。
+
+
+% =====================================================================
+% 第二编最终理论凝结
+% =====================================================================
+
+\begin{statementbox}
+
+\begin{center}
+
+\textbf{\large Finitude, Selection, Learning and Adaptation}
+
+\medskip
+
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\text{Finitude}
+&:\quad
+\text{Defines the boundaries of cognition},
+\\[5pt]
+\text{Selection}
+&:\quad
+\text{Organizes limited cognitive resources},
+\\[5pt]
+\text{Memory}
+&:\quad
+\text{Preserves structure across time},
+\\[5pt]
+\text{Learning}
+&:\quad
+\text{Reshapes future cognitive dynamics},
+\\[5pt]
+\text{Application}
+&:\quad
+\text{Realizes the value of acquired structure},
+\\[5pt]
+\text{Adaptation}
+&:\quad
+\text{Sustains effectiveness in reality}.
+\end{aligned}
+\)}
+
+\medskip
+
+有限性规定认知的边界；
+
+选择性组织有限的认知资源；
+
+记忆使认知结构能够跨越时间；
+
+学习使历史能够塑造未来认知动力学；
+
+应用使已有生成结构获得现实功能价值；
+
+适应使持续主体能够在变化的现实中保持有效。
+
+\end{center}
+
+\end{statementbox}
+
+因此，AgentOS 所研究的智能，
+不是无限资源条件下对所有问题的无条件求解能力。
+
+它是一个具有有限认知界面、
+有限历史承载能力、
+有限长期生成容量及有限现实行动资源的主体，
+如何通过持续认知演化、三相记忆、
+结构学习与自适应控制，
+不断改善自身在现实中的功能有效性。
+
+有限性不是这一理论需要回避的前提。
+
+有限性正是这一理论的出发点。
+
+
+% =====================================================================
+% End of Section
+% 有限性驱动的认知选择与适应原理：
+% 从三相记忆到持续智能
+%
+% End of Chapter 048g
 % 结构记忆动力学：
 % 从公共认知内核到个体生成结构的持续演化
+%
+% End of Part II
+% 原理论：固定拓扑 AgentOS 如何形成持续主体
 % =====================================================================
