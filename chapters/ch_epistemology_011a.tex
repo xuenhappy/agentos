@@ -1,0 +1,985 @@
+% AgentOS, Part I — insert after ch_epistemology_011 and before 012.
+% Dependencies: existing main.tex (amsmath, mathtools, TikZ, adjustbox,
+% tabularx, hyperref, chapterlead, statementbox). No new package required.
+% Companion: CSO.lean (Lean 4 core, selected elementary statements).
+% The structural calculus below is a proposed formalization, not a physical law.
+
+\chapter{CSO 的数学基础：开放结构、认知演算与多尺度动力学}
+\label{chap:cso-mathematical-foundations}
+
+\begin{chapterlead}
+前两章将认知结构对象（Cognitive Structure Object，CSO）确立为智能活动的基本研究对象，
+并将其与具体主体中的 Agent-CSO 区分开来。本章不再询问某个认知结构应当存成何种数据格式，
+而询问怎样构造一个数学对象，使其可以被比较、组合、分解、抽象、实现、迁移和评价，
+并且使这些操作具有明确的定义域、语义与可证明的性质。
+
+本章采取分层形式化的路线：以多类型关系结构为离散骨架，以开放边界规定组合接口，
+以可观察语义规定结构的功能身份，以结构映射和重写规定运算，以信息论和条件描述长度规定度量，
+最终以混合动力系统描述结构及其实现的共同演化。此处的统一并不是将所有信息强制转化为图；
+连续场、概率模型、神经状态及程序仍可保持各自的实现语言，通过类型化接口参与认知结构演算。
+
+特别地，本章给出精确抽象的最粗充分划分、上下文替换、结构粘合、跨尺度动力学降阶、
+时间有效性嵌套、有限资源放置等条件性数学结论。伴随的 \texttt{CSO.lean} 将其中若干核心定义与引理
+写为 Lean 4 的定理及证明项；它并不是整章全部数学内容的机器形式化。
+数学推导所建立的性质与关于真实智能的经验假设必须始终分开。
+\end{chapterlead}
+
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+
+% Local theorem typography: independent of elegantbook's theorem counters.
+\newcounter{csoformal}[chapter]
+\renewcommand{\thecsoformal}{\thechapter.\arabic{csoformal}}
+\newenvironment{csoformal}[2]{%
+  \par\addvspace{.7\baselineskip}\refstepcounter{csoformal}%
+  \noindent\textcolor{cyanink}{\textbf{#1~\thecsoformal\quad #2}}\quad\ignorespaces
+}{\par\addvspace{.35\baselineskip}}
+\newenvironment{csoproof}{\par\noindent\textit{证明.}\quad\ignorespaces}{\unskip\nobreak\hfill$\square$\par\smallskip}
+
+\section{形式化的目标与理论分层}
+\label{sec:csof-levels}
+
+第\ref{chap:cso-ontology}章的原始表达为
+\[
+C=(\mathcal I,\mathcal P,\mathcal R,\mathcal D,\mathcal A).
+\]
+它给出了身份、属性、关系、动力学与可操作性，却尚未指定这些量的数学类型。若不补足类型，
+诸如 ``两个 CSO 合并'' 或 ``低频 CSO 被提取'' 就只能作为过程的自然语言描述，不能直接作为可复核的数学命题。
+本章将其分为四个不可混同的层次。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+  lev/.style={draw=cyanink,rounded corners=3pt,fill=cyanink!5,minimum width=12cm,minimum height=1.05cm,align=center}]
+\node[lev] (a) at (0,4.8) {\textbf{结构语言}\quad 类型、关系、边界与内部状态};
+\node[lev] (b) at (0,3.2) {\textbf{语义语言}\quad 指称、逻辑满足、预测、可观察功能};
+\node[lev] (c) at (0,1.6) {\textbf{演算语言}\quad 映射、粘合、重写、抽象、生成};
+\node[lev,draw=warmgold,fill=warmgold!8] (d) at (0,0) {\textbf{主体实现}\quad Agent-CSO、承载、资源与混合动力学};
+\foreach \x/\y in {a/b,b/c,c/d}{\draw[->,thick] (\x)--(\y);}
+\draw[->,dashed,thick,warmgold] (d.east)--++(.55,0)|-(b.east);
+\node[rotate=90,font=\scriptsize,anchor=south] at (6.75,1.65) {现实验证与反馈};
+\end{tikzpicture}
+\caption{形式语言与主体实现的分层。数学结构不是物理编码，语义也不是结构连边的同义词。}
+\label{fig:csof-levels}
+\end{figure}
+
+本章的数学工作依赖若干明确的建模选择：先固定问题域 $\kappa$、观察尺度 $\sigma$、类型签名 $\Sigma$，
+再研究这一语言中的有限结构。无限状态空间和连续动力学可以作为结构的语义装饰，而不要求显式枚举。
+尺度或签名改变时，需要另外定义跨语言映射；不存在默认的、与尺度无关的全局 CSO 等号。
+以下把这些背景参数省略，除非讨论本身需要显式区分。
+
+\section{多类型关系结构：最小可构造对象}
+\label{sec:csof-typed-core}
+
+\begin{csoformal}{定义}{类型签名}\label{def:csof-signature}
+取有限节点类型集 $\mathsf T_V$、超关系类型集 $\mathsf T_E$ 与角色集 $\mathsf R$，以及部分函数
+\[
+s:\mathsf T_E\times\mathsf R\rightharpoonup\mathsf T_V.
+\]
+若 $s(a,r)=b$，则类型 $a$ 的关系必须在角色 $r$ 上连接一个类型 $b$ 的节点；未定义表示该角色不适用。
+重复参数通过不同角色命名，例如 $\mathrm{source}$ 与 $\mathrm{target}$。可变元数关系可由不同签名或容器节点表示。
+\end{csoformal}
+
+\begin{csoformal}{定义}{类型化角色超图}\label{def:csof-graph}
+一个 $\Sigma$-超图为
+\[
+H=(V,E,\tau_V,\tau_E,\iota),\qquad
+\iota_e:\operatorname{dom}s(\tau_E(e),- )\longrightarrow V,
+\]
+其中 $V,E$ 分别是有限节点与具有独立身份的关系实例集合，$\tau_V:V\to\mathsf T_V$，
+$\tau_E:E\to\mathsf T_E$。对每一合法角色要求
+\begin{equation}
+\tau_V(\iota_e(r))=s(\tau_E(e),r).
+\label{eq:csof-typing}
+\end{equation}
+不同关系实例可以具有相同类型及相同端点，因此本语言允许多重关系；同一个节点可以占据多个角色。
+\end{csoformal}
+
+这一表示等价于将 $V,E$ 按类型拆为有限集合 $V_b,E_a$，并对每个定义的 $(a,r)$ 给出函数
+$\iota_{a,r}:E_a\to V_{s(a,r)}$。我们采用函数而非无序端点集合，因为关系角色具有语义方向。
+身份节点、关系节点、状态节点、时间节点、约束节点等均可定义为类型。若需要谈论关系本身，
+使用专门的关系实例引用类型及身份映射，而不是把一个集合直接当成自己的元素。
+引用和组成必须是两种独立关系；组成可以要求无环，引用可以有环。因此自指不要求非良基集合论。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Stealth, every node/.style={align=center}]
+\node[draw=cyanink,rounded corners] (a) at (-1.9,1.4) {Alice};
+\node[draw=cyanink,rounded corners] (b) at (1.9,1.4) {Bob};
+\node[draw=cyanink,rounded corners] (o) at (-1.9,-1.4) {书};
+\node[draw=cyanink,rounded corners] (t) at (1.9,-1.4) {$t_1$};
+\node[draw=warmgold,fill=warmgold!12,rounded corners] (e) at (0,0) {$e_1$\\Transfer};
+\draw[->] (e)--(a) node[midway,above left,font=\scriptsize]{给予者};
+\draw[->] (e)--(b) node[midway,above right,font=\scriptsize]{接收者};
+\draw[->] (e)--(o) node[midway,below left,font=\scriptsize]{物品};
+\draw[->] (e)--(t) node[midway,below right,font=\scriptsize]{时间};
+\end{tikzpicture}
+\par\smallskip\textbf{(a) 角色化的多元关系}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\node[draw=cyanink,rounded corners] (e) at (-1.6,1.3) {$\mathrm{ref}(e_1)$};
+\node[draw=cyanink,rounded corners] (p) at (1.6,1.3) {$\mathrm{ref}(e_2)$};
+\node[draw=warmgold,fill=warmgold!12,rounded corners] (r) at (0,-.2) {Causes};
+\draw[->] (r)--(e) node[midway,left,font=\scriptsize]{原因};
+\draw[->] (r)--(p) node[midway,right,font=\scriptsize]{结果};
+\node[font=\scriptsize,align=center] at (0,-1.45) {关系实例可以成为\\其他关系的指称对象};
+\end{tikzpicture}
+\par\smallskip\textbf{(b) 关系对象化}
+\end{minipage}
+\caption{二元边只是多元角色关系的特例。类型和角色规定语法，因果是否真实则由语义和证据决定。}
+\label{fig:csof-rolegraph}
+\end{figure}
+
+\paragraph{属性与约束。} 属性可以由额外关系表达，也可由类型化函数 $a_b:V_b\to Y_b$ 表达，
+其中 $Y_b$ 可以是有限集合、数值空间、流形、函数空间或其他指定数学对象。固定属性的精确保持与
+连续状态变化不是同一件事。为了证明结构组合性质，以下首先使用不带任意属性约束的超图范畴。
+所有装饰与语义约束在组合后另行检查；这一步不可被略去。
+
+\section{开放边界与完整 CSO 的语义装饰}
+\label{sec:csof-open-objects}
+
+\begin{csoformal}{定义}{开放结构}\label{def:csof-open}
+类型化接口 $B$ 是有限的带类型端口集合。开放结构由 $H$ 和类型保持映射 $b:B\to V$ 构成。
+需要指定输入、输出方向时写成余跨度
+\[
+L(B_{\rm in})\xrightarrow{b_{\rm in}}H\xleftarrow{b_{\rm out}}L(B_{\rm out}),
+\]
+其中 $L(B)$ 是只有端口节点、没有关系实例的离散超图。输入与输出在此表示接口角色，
+不自动意味着物理因果方向。端口映射允许重合；若工程要求独立端口，再增加单射条件。
+\end{csoformal}
+
+\begin{csoformal}{定义}{语义化开放 CSO}\label{def:csof-full}
+在给定 $\Sigma,\sigma,\kappa$ 下，一个完整 CSO 的候选形式为
+\begin{equation}
+\boxed{C=(H,b,X,\mathcal S,\mathcal D,\mathcal A).}
+\label{eq:csof-full}
+\end{equation}
+$H,b$ 为开放结构骨架，$X$ 为允许状态空间，$\mathcal S$ 为指称条件、属性、约束与语义解释，
+$\mathcal D$ 为状态或轨迹的允许演化，$\mathcal A$ 为可用操作的类型、前置条件与结果语义。
+静态事实可取单点状态空间与恒等演化；一个技能可以带有输入、输出、内部状态和部分状态变换。
+对于现实对象，接口描述相对于指定身体和问题域的可操作性，不授予真实执行权限。
+\end{csoformal}
+
+原书 $\mathcal I,\mathcal P,\mathcal R,\mathcal D,\mathcal A$ 分别落实于指称条件、属性解释、关系骨架、
+轨迹语义及操作契约。这里的边界 $b$ 与第011章的物理或逻辑载体 $B_t$ 不是同一概念。
+前者是结构的交互接口，后者是主体中的实现位置。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[draw=cyanink,fill=cyanink!3,rounded corners=5pt,dashed] (-4.5,-1.8) rectangle (4.5,1.9);
+\node[font=\bfseries,text=cyanink] at (0,1.55) {开放 CSO};
+\foreach \x/\y/\n in {-2.6/.65/a,0/.65/b,2.6/.65/c,-1.4/-.55/d,1.4/-.55/e}{
+\node[circle,draw=cyanink,fill=white,minimum size=7mm] (\n) at (\x,\y) {$\n$};}
+\draw[thick,cyanink!60] (a)--(b)--(c)--(e)--(d)--(a) (b)--(d) (b)--(e);
+\foreach \y in {.65,-.55}{\fill[cyanink] (-4.5,\y) circle (2pt);\fill[cyanink] (4.5,\y) circle (2pt);}
+\draw[->,thick] (-5.3,.65)--(-4.5,.65)--(a);\draw[->,thick] (c)--(4.5,.65)--(5.3,.65);
+\draw[->,thick] (-5.3,-.55)--(-4.5,-.55)--(d);\draw[->,thick] (e)--(4.5,-.55)--(5.3,-.55);
+\node[align=center,font=\scriptsize] at (-5.4,1.35) {输入\\接口};
+\node[align=center,font=\scriptsize] at (5.4,1.35) {输出\\接口};
+\node[draw=warmgold,fill=warmgold!10,rounded corners,minimum width=7.5cm] at (0,-1.35) {$X,\mathcal S,\mathcal D,\mathcal A$：状态、解释、动力学、操作契约};
+\end{tikzpicture}
+\caption{结构骨架通过开放接口组成更大对象；状态与语义装饰可保留异构数学类型。}
+\label{fig:csof-open}
+\end{figure}
+
+\subsection{语义解释、证据与现实权威}
+
+多类型逻辑签名还可包含函数、谓词及约束理论 $\mathbb T$。在候选模型空间 $\mathfrak M_\kappa$ 上，
+事实或假设型结构的描述式 $\Phi_C$ 对应模型集合
+\[
+\llbracket C\rrbracket=\{M\in\mathfrak M_\kappa:M\models\mathbb T\cup\{\Phi_C\}\}.
+\]
+需要比较自由变量时，应在同一变量接口及赋值空间上比较。模型集合非空仅表示可满足，并不表示真实。
+事件的实际发生、预测的可能发生与目标的期望发生必须用不同模态或记录类型表示。
+对不完整或冲突证据，不应使用封闭世界假设将缺失断言直接变为否定事实。
+
+对于概率型语义，给出候选模型空间的可测结构及信念分布 $p_A(M\mid\mathcal E)$；
+对于受控随机状态，给出转移核 $K_C(dx'\mid x,u)$；对于连续确定性系统，给出局部向量场
+$\dot x=f_C(x,u,t)$。动作因果语义可以由结构因果模型和干预分布给出，
+但相关性并不能推出干预有效性。对不适合概率或因果模型的静态约束，不强制赋予概率或微分方程。
+
+语义装饰由数学模型解释；Agent 对模型的证据、置信状态、预测来源和权限则属于主体实现及治理层。
+一个对错误假设的精确实现仍可以是合法的 Agent-CSO，却不是现实中的真实结构。
+这一点保证本章与第三编的现实权威原则相容。
+
+\section{结构映射、同一性及可组合的等价关系}
+\label{sec:csof-equivalence}
+
+\begin{csoformal}{定义}{结构同态}\label{def:csof-hom}
+对固定签名的 $H,H'$，定义 $f=(f_V,f_E)$，其中两个分量分别为节点及关系实例的函数，且保持类型与关联：
+\[
+\begin{aligned}
+\tau'_V f_V&=\tau_V,&\tau'_E f_E&=\tau_E,\\
+f_V(\iota_e(r))&=\iota'_{f_E(e)}(r).
+\end{aligned}
+\]
+若接口相同，另要求 $f_V b=b'$。具有逆同态的映射称同构。这里首先讨论骨架；
+对语义化 CSO 的映射须额外指定所保持的语义及操作契约。
+\end{csoformal}
+
+\begin{csoformal}{命题}{结构映射形成范畴}\label{thm:csof-category}
+固定签名的有限角色超图及其同态构成范畴 $\mathbf H_\Sigma$；
+固定端口对象 $L(B)$ 的开放骨架与保持端口的同态构成余逗号范畴 $L(B)\!\downarrow\!\mathbf H_\Sigma$。
+\end{csoformal}
+\begin{csoproof}
+恒等函数满足全部保持条件。对 $f:H\to H'$ 与 $g:H'\to H''$，
+$(g_Vf_V,g_Ef_E)$ 保持类型；对关联有
+$g_Vf_V(\iota_e(r))=g_V(\iota'_{f_E(e)}(r))=\iota''_{g_Ef_E(e)}(r)$。
+结合律与单位律由函数复合获得。若 $f_Vb=b'$ 且 $g_Vb'=b''$，则 $g_Vf_Vb=b''$。
+\end{csoproof}
+
+\noindent\begin{minipage}[t]{.48\linewidth}
+\small\textbf{结构同一与指称同一.}\par
+同一关系图的不同节点编号可以同构；两辆型号相同的汽车可能同构却不是同一辆车。
+同一历史事件的两份描述也可能彼此矛盾。因此，指称身份由指称协议与证据建立，不能由图同构自动推出。
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\small\textbf{语义同一与功能同一.}\par
+逻辑等价要求在同一模型类中具有相同满足集合。功能等价只要求在指定合法测试域内行为相同。
+它们不必彼此蕴含；例如两个控制器可实现相同输入输出，却包含不同内部状态与知识描述。
+\end{minipage}
+
+\begin{csoformal}{定义}{可观察语义与功能等价}\label{def:csof-obs}
+在共同接口、问题域及测试集 $Q$ 下，令 $o:C\times Q\to Y$ 为观察函数。
+此处以 $C$ 简记待比较对象空间 $\mathfrak C$；$Y$ 可为状态、轨迹、真值、响应分布等。
+定义
+\begin{equation}
+C_1\equiv_Q C_2\iff\forall q\in Q,\ o(C_1,q)=o(C_2,q).
+\label{eq:csof-obs}
+\end{equation}
+测试的输入域、环境、初始条件及干预协议必须一致；随机模型的等号可以是概率律相等。
+若观察只部分定义，需统一定义域或把不可用结果作为额外观察值，不能忽略失败。
+\end{csoformal}
+
+\begin{csoformal}{命题}{等价类与测试单调性}\label{thm:csof-eq}
+$\equiv_Q$ 为等价关系。若 $Q_1\subseteq Q_2$，则 $\equiv_{Q_2}\subseteq\equiv_{Q_1}$。
+\end{csoformal}
+\begin{csoproof}
+自反、对称、传递由 $Y$ 中的等号逐测试继承。若两个对象在 $Q_2$ 的所有测试中相等，
+它们当然在 $Q_1$ 的所有测试中相等。测试增加只能细化等价划分，不能使原来不等价的对象变为等价。
+\end{csoproof}
+
+这一命题使 ``相同 CSO'' 的主体比较获得严格而可证伪的边界：测试覆盖范围决定功能等价声明的强度。
+有限测试通过不代表所有未见情境等价。尤其在技能下沉时，安全边界及失败行为必须进入测试语言。
+
+\subsection{上下文等价与可替换性}
+
+单独使用两个结构时的等价，不保证放入更大的结构后仍然等价。设 $\mathcal K$ 是同一类型上的合法上下文集合，
+每个 $k\in\mathcal K$ 是对象空间上的函数，且包含恒等函数、对复合封闭。
+例如把一个技能放入某个更大的控制闭环中，就是一种上下文。定义
+\[
+C_1\equiv_{\mathcal K,Q}C_2
+\iff\forall k\in\mathcal K,\ k(C_1)\equiv_Q k(C_2).
+\]
+\begin{csoformal}{定理}{最大上下文稳定等价}\label{thm:csof-context}
+$\equiv_{\mathcal K,Q}$ 是包含于 $\equiv_Q$ 中、对所有 $\mathcal K$ 上下文保持稳定的最大等价关系。
+\end{csoformal}
+\begin{csoproof}
+逐上下文取等价关系的交仍为等价关系；恒等上下文给出 $\equiv_{\mathcal K,Q}\subseteq\equiv_Q$。
+设 $C_1\equiv_{\mathcal K,Q}C_2$ 且 $d\in\mathcal K$，对任意 $k\in\mathcal K$，
+$k\circ d\in\mathcal K$，故 $k(d(C_1))\equiv_Q k(d(C_2))$。
+若另一等价关系 $R\subseteq\equiv_Q$ 对所有上下文稳定，则 $C_1RC_2$ 蕴含
+$k(C_1)Rk(C_2)$，从而 $k(C_1)\equiv_Q k(C_2)$。所以 $R\subseteq\equiv_{\mathcal K,Q}$。
+\end{csoproof}
+
+\begin{statementbox}
+\textbf{推论：技能迁移的真正保持条件是上下文稳定性，而不是孤立任务的输出相同。}
+在开放结构的多类型版本中，可将上述条件推广到每种合法的单孔上下文。
+如果迁移后的实现仅在独立测试中相同，却在与控制、权限、其他技能组合后表现不同，
+就不能宣称发生了无损功能迁移。
+\end{statementbox}
+
+\section{CSO 的组合代数：并置、绑定与粘合}
+\label{sec:csof-algebra}
+
+\subsection{结构并置与接口组合}
+
+在骨架范畴中，不交并 $H_1\sqcup H_2$ 给出并置，节点和边采用带来源标签的集合并；
+这既避免编号冲突，也防止把同名对象无条件视为同一身份。不交并具有结合、交换与空图单位律（均至同构）。
+绑定是在并置结构中添加新的合法关系实例；若加入的是新的语义断言，则必须保存证据及其认识状态。
+绑定不同于把两个节点识别为同一节点。
+
+\begin{csoformal}{定理}{类型化超图的粘合构造}\label{thm:csof-pushout}
+对固定签名下的任意有限骨架跨度 $H_1\xleftarrow{i_1}K\xrightarrow{i_2}H_2$，存在推出
+$P=H_1\sqcup_K H_2$。若 $i_1,i_2$ 均在节点及关系实例上单射，粘合不会额外识别各来源内部的不同节点或边。
+\end{csoformal}
+\begin{csoproof}
+按每个节点及关系类型分别取不交并，再取由 $i_1(k)\sim i_2(k)$ 生成的等价关系的商集。
+定义商中关系实例的角色关联为代表元的关联节点之等价类。若关系代表元因 $K$ 中的实例而被识别，
+同态的关联保持性保证其端点已经被识别；沿等价链即得到良定义。
+类型保持性使商集仍满足式\eqref{eq:csof-typing}。两来源的商映射 $j_1,j_2$ 满足 $j_1i_1=j_2i_2$。
+对任何满足 $f_1i_1=f_2i_2$ 的同态对，定义 $u([x])=f_j(x)$（$x$ 来自第 $j$ 个来源）。
+该定义沿生成的等价关系不变，保持关联和类型，而且每个商元素都有来源代表，故 $u$ 唯一。
+当两映射皆单射时，生成的识别链只跨来源连接相应的共同元素，不会产生来源内部的新识别。
+\end{csoproof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node (k) at (0,2.2) {$K$};\node (a) at (3.7,2.2) {$H_1$};
+\node (b) at (0,0) {$H_2$};\node[draw=cyanink,fill=cyanink!6,rounded corners] (p) at (3.7,0) {$P$};
+\draw[->] (k)--node[above]{$i_1$}(a);\draw[->] (k)--node[left]{$i_2$}(b);
+\draw[->] (a)--node[right]{$j_1$}(p);\draw[->] (b)--node[below]{$j_2$}(p);
+\node (z) at (5.5,-1.5) {$Z$};
+\draw[->,dashed,warmgold,thick] (p)--node[above right]{$\exists!u$}(z);
+\draw[->,bend left=18] (a) to node[right,font=\scriptsize]{$f_1$}(z);
+\draw[->,bend right=16] (b) to node[below,font=\scriptsize]{$f_2$}(z);
+\end{tikzpicture}
+\par\smallskip\textbf{(a) 推出的泛性质}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[circle,draw=cyanink] (a) at (-1.6,2.1) {$a$};
+\node[circle,draw=warmgold,fill=warmgold!15] (k1) at (-.2,2.1) {$k$};
+\node[circle,draw=warmgold,fill=warmgold!15] (k2) at (.65,2.1) {$k$};
+\node[circle,draw=cyanink] (b) at (2,2.1) {$b$};
+\draw (a)--(k1) (k2)--(b);\draw[dashed,warmgold] (k1)--(k2);
+\draw[->,thick] (.2,1.65)--(.2,.85);
+\node[circle,draw=cyanink] (aa) at (-1.6,.2) {$a$};
+\node[circle,draw=warmgold,fill=warmgold!15] (kk) at (.2,.2) {$k$};
+\node[circle,draw=cyanink] (bb) at (2,.2) {$b$};\draw (aa)--(kk)--(bb);
+\node[font=\scriptsize,align=center] at (.2,-.85) {只识别共同身份；\\保留来源及关系实例};
+\end{tikzpicture}
+\par\smallskip\textbf{(b) 沿共享部分粘合}
+\end{minipage}
+\caption{推出是严格定义的结构合并。它的存在不等价于合并后的逻辑一致性或现实真实性。}
+\label{fig:csof-pushout}
+\end{figure}
+
+\paragraph{演算的类型与定义域。} 令 $\Gamma$ 为上下文（类型签名、开放接口、可用证据及硬约束）。
+判断 $\Gamma\vdash C:B$ 表示 $C$ 是具有接口 $B$ 的合法结构；
+$\Gamma\vdash C\xRightarrow{o}C':B$ 表示操作 $o$ 在该上下文中有定义且保留指定接口。
+例如对骨架粘合可写出如下类型规则：
+\[
+\frac{\Gamma\vdash H_1\quad \Gamma\vdash H_2\quad K\to H_1,\ K\to H_2}
+     {\Gamma\vdash H_1\sqcup_K H_2\quad (\text{骨架合法})}.
+\]
+对语义化合并必须另加指称对齐及相容性前提；对主体执行还要加权限及资源前提。
+这样，类型判断、逻辑判断、功能判断和执行判断形成不同的判定层。
+在固定签名的有限骨架片段中，可构造的对象是类型化集合与关联函数；
+可组合性由上述推出构造导出，而不是将任意 CSO 合并视为无条件公理。
+
+\paragraph{组合的结合性。} 对开放骨架 $B_0\to H_1\leftarrow B_1$ 与 $B_1\to H_2\leftarrow B_2$，
+沿中间接口推出得到 $B_0\to H_1\sqcup_{L(B_1)}H_2\leftarrow B_2$。
+三段连续组合无论采用何种括号，其结果都是同一串联图式的余极限，因而存在唯一相容的同构。
+恒等开放结构由 $L(B)\to L(B)\leftarrow L(B)$ 给出。取余跨度同构类后获得严格的范畴复合。
+并置可提供对称幺半结构；若需要超图范畴的额外 Frobenius 结构，应另行规定接口复制、合并及其代数律，
+不可假设认知内容都允许无成本复制或删除。
+
+\paragraph{语义粘合不是骨架粘合。} 两个具有公共人物身份的情景可以粘合；但两个来源若分别断言同一时间的
+$\mathrm{Locked}(d)$ 和 $\neg\mathrm{Locked}(d)$，其合取不可满足。若二者时间不同，则可能完全相容。
+因此对语义化 CSO，合法合并是部分运算：先消歧与对齐，再检查共享接口，执行骨架粘合，
+最后检查约束、时空条件与功能契约。具有任意全局公理的子范畴不保证对推出封闭。
+冲突应保留来源并形成待解结构，而不是任意覆盖事实。
+
+\section{结构重写：离散演化及局部保持}
+\label{sec:csof-rewrite}
+
+在骨架语言中，结构变换可由双推出重写（double-pushout，DPO）描述。固定签名的角色超图可表示为
+由有限类型与关联函数组成的函子图式；集合上的推出逐分量计算。这里仅使用单射规则及单射匹配的明确片段，
+避免将一般属性约束或不确定语义直接套入图重写定理。
+
+\begin{csoformal}{定义}{局部结构重写规则}\label{def:csof-dpo}
+规则为 $L\xleftarrow{l}K\xrightarrow{r}R$，其中 $l,r$ 为逐分量单射。
+$L$ 是匹配模式，$K$ 是保留部分，$R$ 是新模式。给定匹配 $m:L\hookrightarrow G$，
+若不存在宿主中保留的关系实例关联至将被删除的节点（悬挂条件），则可删除 $m(L\setminus l(K))$，
+得到上下文 $D$；再取 $G'=D\sqcup_K R$。若存在固定外部端口，不得删除其关联节点。
+\end{csoformal}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \x/\n/\s in {-4/L/{旧模式},0/K/{保留},4/R/{新模式}}{
+\node[draw=cyanink,fill=cyanink!5,rounded corners,minimum width=2.6cm,minimum height=.8cm,align=center] (\n) at (\x,2.3) {$\n$：\s};}
+\foreach \x/\n/\s in {-4/G/{宿主},0/D/{上下文},4/H/{结果}}{
+\node[draw=warmgold,fill=warmgold!7,rounded corners,minimum width=2.6cm,minimum height=.8cm,align=center] (\n) at (\x,0) {$\n$：\s};}
+\draw[->] (K)--node[above]{$l$}(L);\draw[->] (K)--node[above]{$r$}(R);
+\draw[->] (L)--node[left]{$m$}(G);\draw[->] (K)--(D);\draw[->] (R)--(H);
+\draw[->] (D)--(G);\draw[->] (D)--(H);
+\node[font=\scriptsize,text=cyanink] at (-2,1.15) {推出补};
+\node[font=\scriptsize,text=cyanink] at (2,1.15) {推出};
+\node[font=\small,align=center] at (0,-1.1) {保留外部上下文，删除旧局部结构，加入新局部结构};
+\end{tikzpicture}
+\caption{双推出重写的两个交换方块。新图 $H=G'$ 与原宿主共享保留上下文 $D$，并非要求存在全局同态 $G\to G'$。}
+\label{fig:csof-dpo}
+\end{figure}
+
+\begin{csoformal}{命题}{局部边界保持}\label{thm:csof-boundary}
+在定义\ref{def:csof-dpo}的条件下，若原宿主外部端口映射全部经过 $D$，
+则重写结果具有同类型外部端口映射；未被删除的上下文通过单射嵌入 $G'$。
+\end{csoformal}
+\begin{csoproof}
+悬挂条件保证删除后 $D$ 的每个保留关系仍具有全部角色端点。
+将端口映射与推出嵌入 $D\hookrightarrow G'$ 复合即得结果端口，类型保持由复合保持性得出。
+嵌入单射由定理\ref{thm:csof-pushout}的单射粘合结论得出。
+\end{csoproof}
+
+对两个局部更新，若其被读、被删和被新增的身份集合互不干扰、端口分配不冲突，
+且任何全局约束检查均独立，则可以按任意顺序执行，结果至身份重命名同构。
+这可直接通过对互不相交的删除及添加集合交换顺序证明；它不是一般 DPO 系统的全局合流性结论。
+当学习更新共享规则或依赖节点时，应由冲突检测、版本控制和事务治理决定提交次序。
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{p{.25\linewidth}XX}
+\hline
+\textbf{运算} & \textbf{骨架构造} & \textbf{额外语义义务}\\\hline
+选择、投影 & 子结构或接口映射 & 保留任务所需的关系；处理被截断依赖\\
+绑定、并置 & 添加角色关系；不交并 & 指称对齐、证据来源与适用域\\
+合并 & 沿公共结构推出 & 约束一致、历史身份不误合并\\
+分解 & 子结构族与公共接口 & 可重组性不自动成立\\
+重写 & 匹配、删除、粘合 & 语义验证、依赖及权限保护\\
+抽象、生成 & 语义商、统计模型、生成器 & 功能充分性及泛化验证\\
+迁移 & 作用于 Agent-CSO 实现 & 保持规定语义、边界及资源可行性\\\hline
+\end{tabularx}
+\caption{CSO 演算的基本操作。它们具有不同数学类型，不能统一误写成任意两个对象的加法。}
+\label{tab:csof-ops}
+\end{table}
+
+\section{抽象的数学本质：最小充分结构与信息丢失}
+\label{sec:csof-abstraction}
+
+本书所说的抽象既可能是删除不必要的属性，也可能是从多个历史事件中生成新的规律。
+我们首先建立一个不依赖具体实现的精确抽象理论，然后讨论有限资源下的近似抽象。
+
+\begin{csoformal}{定义}{观察剖面与充分抽象}\label{def:csof-profile}
+设 $X$ 是一组细尺度对象或历史结构，$Q$ 是测试集，$Y$ 是观察值空间。
+令 $o:X\times Q\to Y$。定义剖面 $p:X\to Y^Q$ 为 $p(x)(q)=o(x,q)$。
+一个抽象 $a:X\to Z$ 称 $Q$-充分，若存在读出 $d:Z\to Y^Q$ 使 $p=d\circ a$。
+这里只要求保留观察，不要求恢复全部细结构。
+\end{csoformal}
+
+\begin{csoformal}{定理}{最粗精确充分划分}\label{thm:csof-coarsest}
+观察剖面 $p$ 本身是 $Q$-充分的。对任意 $Q$-充分抽象 $a$，有
+\[
+a(x)=a(y)\Rightarrow p(x)=p(y).
+\]
+因此商空间 $X/{\equiv_Q}$ 与 $p(X)$ 自然双射，它给出所有精确充分抽象中最粗的等价划分。
+\end{csoformal}
+\begin{csoproof}
+$p$ 的读出是恒等映射。若 $p=d\circ a$，则 $a(x)=a(y)$ 蕴含 $p(x)=p(y)$。
+按定义 $x\equiv_Q y$ 当且仅当 $p(x)=p(y)$，故 $[x]\mapsto p(x)$ 良定义、单射且在像上满射。
+任意充分抽象的纤维都是 $p$ 的纤维的子集。因而该划分最粗。
+\end{csoproof}
+
+这一定理给出了 ``合适尺度的 CSO'' 的一个可推导解释：如果两种细结构对指定认知功能永远不可区分，
+则相对于这组测试，可以把它们合并为同一粗尺度状态。反之，任何保留全部测试结果的抽象都不能进一步合并
+具有不同观察剖面的对象。最粗划分不等于最短编码，也不保证剖面可枚举或可有效计算。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \x/\n in {-4.5/1,-2.7/2,-.9/3,.9/4,2.7/5,4.5/6}{
+\node[circle,draw=cyanink,fill=cyanink!5] (x\n) at (\x,2.5) {$x_\n$};}
+\foreach \x/\n in {-3.6/1,0/2,3.6/3}{\node[draw=warmgold,fill=warmgold!9,rounded corners] (z\n) at (\x,.5) {$[x]_\n$};}
+\foreach \a/\b in {1/1,2/1,3/2,4/2,5/3,6/3}{\draw[->,cyanink!65] (x\a)--(z\b);}
+\node[draw=cyanink,rounded corners,fill=cyanink!5,minimum width=9cm] (q) at (0,-1.2) {按测试集 $Q$ 保留不同观察剖面};
+\foreach \i in {1,2,3}{\draw[->] (z\i.south)--(z\i.south|-q.north);}
+\node[font=\scriptsize] at (0,3.25) {不同细结构与历史实例};
+\end{tikzpicture}
+\caption{充分抽象通过观察剖面形成商划分。历史实例身份可在原始情景中单独保存，不能从粗尺度商类唯一恢复。}
+\label{fig:csof-quotient}
+\end{figure}
+
+\begin{csoformal}{推论}{可区分状态数的下界}\label{cor:csof-bits}
+若有限 $X$ 的观察剖面有 $m\geq1$ 个不同取值，则任何精确充分抽象在其像上至少具有 $m$ 个状态。
+若采用固定长度二进制编码，则至少需要 $\lceil\log_2m\rceil$ 比特。
+\end{csoformal}
+\begin{csoproof}
+由定理\ref{thm:csof-coarsest}，充分抽象的每个像元素最多对应一个观察剖面；
+故其像基数不小于 $m$。长度为 $b$ 的二进制串至多有 $2^b$ 个，故 $2^b\geq m$。
+\end{csoproof}
+
+这给出了有限认知界面的一种数学容量下界：对给定测试任务必须同时保有的可区分状态数量，
+比单纯计算节点数更接近实际表示需求。它只约束固定长度精确编码，并未给出带宽、运行时延或概率平均长度下界。
+
+\begin{csoformal}{推论}{抽象不可逆性}\label{cor:csof-noinverse}
+若存在 $x\ne y$ 且 $a(x)=a(y)$，则不存在 $r$ 使 $r\circ a=\mathrm{id}_X$。
+\end{csoformal}
+\begin{csoproof}
+若存在此 $r$，则 $x=r(a(x))=r(a(y))=y$，矛盾。
+\end{csoproof}
+
+这一区分直接支撑情景记忆与结构记忆：规则可以保持未来生成作用，却不能保证还原每个真实历史事件。
+生成器的反向展开通常是新的候选实例，而不是原始历史的逆变换。
+
+\section{跨尺度动力学：何时可以真正进行降阶}
+\label{sec:csof-lumpability}
+
+仅保留当前观察并不足以保证未来演化。若抽象后的状态无法决定下一抽象状态，
+粗尺度系统就不是闭合的 Markov 动力系统。此处给出一个精确判据。
+
+\begin{csoformal}{定理}{受控确定性动力学的精确降阶判据}\label{thm:csof-lumpability}
+设 $X$ 为细状态空间，$U$ 为共同合法输入空间，$F:X\times U\to X$ 为确定性一步演化，
+$p:X\twoheadrightarrow Z$ 为满射。存在 $\bar F:Z\times U\to Z$ 使
+\begin{equation}
+\bar F(p(x),u)=p(F(x,u))
+\label{eq:csof-commute}
+\end{equation}
+当且仅当
+\begin{equation}
+p(x)=p(y)\Longrightarrow p(F(x,u))=p(F(y,u)),\qquad\forall u\in U.
+\label{eq:csof-fiber}
+\end{equation}
+在此条件下，$\bar F$ 在 $Z\times U$ 上唯一。
+\end{csoformal}
+\begin{csoproof}
+若式\eqref{eq:csof-commute}成立，则等纤维元素经过 $F$ 及 $p$ 后具有相同结果，得到必要性。
+反之对任意 $z\in Z$ 取其原像 $x$，定义 $\bar F(z,u)=p(F(x,u))$。
+式\eqref{eq:csof-fiber}保证定义与代表元无关。满射性保证所有 $z$ 都被覆盖，故唯一。
+若输入合法性依赖细状态，应额外要求同纤维内可用输入集合相同，或把许可状态纳入抽象。
+\end{csoproof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node (x) at (0,2.2) {$X$};\node (y) at (4,2.2) {$X$};
+\node (z) at (0,0) {$Z$};\node (w) at (4,0) {$Z$};
+\draw[->,thick] (x)--node[above]{$F_u$}(y);\draw[->] (x)--node[left]{$p$}(z);\draw[->] (y)--node[right]{$p$}(w);
+\draw[->,thick,cyanink] (z)--node[below]{$\bar F_u$}(w);
+\node[font=\scriptsize,align=center] at (2,1.1) {$p\circ F_u=\bar F_u\circ p$};
+\end{tikzpicture}
+\par\smallskip\textbf{(a) 闭合的粗尺度动力学}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[circle,draw=cyanink] (x) at (-1.4,2.2) {$x$};\node[circle,draw=cyanink] (y) at (1.4,2.2) {$y$};
+\node[draw=warmgold,rounded corners] (z) at (0,1.1) {$p(x)=p(y)$};
+\node[draw=cyanink,rounded corners] (a) at (-1.4,-.2) {$z_1$};\node[draw=cyanink,rounded corners] (b) at (1.4,-.2) {$z_2$};
+\draw[->] (x)--(z);\draw[->] (y)--(z);
+\draw[->,dashed,warmgold] (z)--(a);\draw[->,dashed,warmgold] (z)--(b);
+\node[font=\scriptsize] at (0,-.75) {$z_1\ne z_2$：粗状态不足};
+\end{tikzpicture}
+\par\smallskip\textbf{(b) 纤维条件失败}
+\end{minipage}
+\caption{精确降阶的交换图及反例。当前观测相同的两种细状态可能具有不同未来，必须扩充状态或保留记忆。}
+\label{fig:csof-lump}
+\end{figure}
+
+\begin{csoformal}{推论}{任意有限输入轨迹的保持}\label{cor:csof-trace}
+若精确降阶成立，则对任意共同合法的有限输入序列 $u_0,\ldots,u_{n-1}$，
+细轨迹 $x_{k+1}=F(x_k,u_k)$ 与粗轨迹 $z_{k+1}=\bar F(z_k,u_k)$ 在 $z_0=p(x_0)$ 时满足 $z_k=p(x_k)$。
+\end{csoformal}
+\begin{csoproof}
+以 $k$ 归纳。初始条件成立；若 $z_k=p(x_k)$，由式\eqref{eq:csof-commute}得
+$z_{k+1}=\bar F(p(x_k),u_k)=p(x_{k+1})$。
+\end{csoproof}
+
+对于概率转移核，应以任意粗状态可测集合 $A$ 的转移概率 $K(p^{-1}(A)\mid x,u)$
+在每个纤维上相等作为相应的强可聚合条件，并补充商可测性。对于连续系统，在可微降阶及向量场条件下，
+相应条件为 $Dp(x)f(x,u)=\bar f(p(x),u)$；一般离散图则不存在直接的向量导数。
+这些推广是本章的数学接口，不是已被伴随 Lean 文件验证的定理。
+
+\subsection{近似降阶的误差传播}
+
+现实认知的抽象通常有损。设粗状态带度量 $d$，候选粗演化 $\bar F$ 对状态具有统一 Lipschitz 常数 $\lambda\geq0$，
+并满足单步误差 $d(p(F(x,u)),\bar F(p(x),u))\leq\epsilon$。
+\begin{csoformal}{命题}{多步抽象误差界}\label{thm:csof-error}
+对共同输入序列，令 $e_k=d(p(x_k),z_k)$，则
+\[
+e_n\leq\lambda^ne_0+\epsilon\sum_{j=0}^{n-1}\lambda^j.
+\]
+若 $0\leq\lambda<1$，则 $e_n\leq\lambda^ne_0+\epsilon/(1-\lambda)$。
+\end{csoformal}
+\begin{csoproof}
+由三角不等式将 $e_{k+1}$ 分成单步模型误差与粗状态初始误差的传播，得
+$e_{k+1}\leq\epsilon+\lambda e_k$。递推展开即得有限几何级数界；当 $\lambda<1$ 时对级数取上界。
+\end{csoproof}
+
+这说明低成本技能或长期生成器的单次预测准确，不保证长期执行准确。
+若误差放大，主体需要更频繁地回到高分辨率观测、显式认知或现实残差校验。
+这为后续 Body Runtime 的局部预测、异常上升及跨尺度控制提供一个非隐喻的数学解释。
+
+\section{CSO 的度量理论：结构、信息与有限主体}
+\label{sec:csof-measures}
+
+\subsection{结构规模、概率信息与语义距离}
+
+骨架规模可以取 $|V|,|E|$ 及 $\sum_e|\operatorname{dom}\iota_e|$。这些统计量不等于描述复杂度，
+更不能等同于任务难度。若在固定尺度、签名及等价关系的可数商空间上给出概率质量函数 $P$，
+则结构自信息与熵为
+\[
+I(C)=-\log_2 P([C]),\qquad H=-\sum_cP(c)\log_2P(c).
+\]
+取 $0\log0=0$，零概率事件的自信息为无穷；熵可能发散。它们是 Shannon 信息论在结构对象空间的应用。
+功能意义、真假与资源价值不是概率自信息的同义词。不同等价关系会改变样本空间，因此计算熵前必须固定比较协议。
+
+令 $Y$ 带度量 $d_Y$，定义
+\[
+d_Q(C_1,C_2)=\sup_{q\in Q}d_Y(o(C_1,q),o(C_2,q)).
+\]
+当 $Q$ 非空且上确界有限时，它是伪度量：非负、对称、三角不等式逐测试成立并可取上确界。
+其零距离等价关系就是式\eqref{eq:csof-obs}，在相应商空间上成为度量。
+近似关系 $d_Q\leq\epsilon$ 通常不传递：取实数 $0,\epsilon,2\epsilon$ 即可得到反例（$\epsilon>0$）。
+故多个近似迁移不能无条件合称为无损迁移；应累计误差或直接重新验证。
+
+结构编辑距离可写作合法路径代价的下确界 $d_{\rm edit}(H,H')=\inf_\gamma\sum_{r\in\gamma}w(r)$。
+只有编辑可逆、代价对称且非退化等条件满足时才可称度量；通常是有向代价，甚至可能不可达。
+
+\subsection{条件描述长度与编码预算}
+
+与后续第\ref{chap:cso-mdl-topology}章一致，固定可用编码族 $\mathcal Q_{A,B}$、前缀编码长度 $\ell$、
+解码器 $D_B$ 与主体背景 $M$，定义
+\begin{equation}
+L_A^\epsilon(C\mid M,B)=\inf\{\ell(q):q\in\mathcal Q_{A,B},\ d_Q(C,D_B(q,M))\leq\epsilon\}.
+\label{eq:csof-mdl}
+\end{equation}
+空可行集合的代价取 $+\infty$。$\epsilon=0$ 并非自动恢复全部历史身份，只意味着在 $Q$ 下精确等价；
+若需要原书的完全无损定义，应将功能距离条件替换为指定的结构或指称同一条件。
+严格 Kolmogorov 复杂度不可计算，具体工程使用受限编码族及可执行解码器。
+
+\begin{csoformal}{命题}{条件编码候选集的单调性}\label{thm:csof-mdl}
+若更新后的背景与解码机制仍允许复现全部旧的合法编码候选及其成本，同时增加了新候选，
+则更新后的最优描述长度不大于旧值。
+\end{csoformal}
+\begin{csoproof}
+旧可行成本集合包含于新可行成本集合；对后者取下确界不会增大结果。
+若背景更新删除旧知识、改变解码含义或增加维护成本，则该包含条件可能失败。
+\end{csoproof}
+
+共享部分 $K$ 允许以联合码描述多个结构：在使用可拼接前缀码及可重构绑定信息的条件下，
+\[
+L(C_1,C_2)\leq L(K)+L(C_1\mid K)+L(C_2\mid K)+c_{\rm bind}.
+\]
+此式是显式构造的上界，不是任意编码体系的等式。它揭示 CSO 合并与共享背景可以产生描述复用，
+但绑定、验证及使用成本仍可能抵消其收益。后续章节将进一步把实际认知代价与描述长度区分。
+
+\subsection{结构闭合度与时间有效性}
+
+第010章的闭合度可获得一种操作性解释。给定预测损失 $\mathcal L\geq0$，分别对仅使用内部及边界信息的
+候选预测器族、以及可使用更多外部信息的扩展族求最小预期损失 $\ell_{\rm in},\ell_{\rm ext}$。
+若扩展族包含原族，则 $0\leq\ell_{\rm ext}\leq\ell_{\rm in}$。对 $\delta>0$，定义
+\[
+\chi_Q(C)=1-\frac{\ell_{\rm in}-\ell_{\rm ext}}{\ell_{\rm in}+\delta}\in[0,1].
+\]
+高闭合度表示指定额外信息的边际贡献小，不保证已有模型的绝对表现高；若二者都预测很差，仍可能得到高闭合度。
+所以闭合度必须与绝对损失阈值共同使用，且需报告所选外部信息及测试范围。
+
+给定证据 $\mathcal E_t$ 与情境 $\kappa$，可定义未来相对时间 $s\geq0$ 上的功能保持概率
+$v_C(s)=\Pr(Q_C(t+s)\geq q_0\mid\mathcal E_t,\kappa)$。取阈值 $\alpha\in(0,1]$，定义
+\begin{equation}
+T_{\rm valid}(C)=\sup\{T\geq0:\forall s\in[0,T],\ v_C(s)\geq\alpha\}.
+\label{eq:csof-validity}
+\end{equation}
+若初始即不合格，记为无可行有效窗口，不以零有效期混淆是否当前有效。
+这一定义是逐时刻边际可靠性，而不是整个窗口无一次失败的联合生存概率。
+需要联合保证时，改用 $\Pr(\forall s\in[0,T],Q_C(t+s)\geq q_0\mid\mathcal E_t,\kappa)$，并明确路径事件可测性。
+
+\begin{csoformal}{命题}{有效窗口的嵌套}\label{thm:csof-horizon}
+固定结构、评价条件和阈值。若结构在 $[0,T_2]$ 满足逐时刻准入条件，则对任意 $0\leq T_1\leq T_2$，
+它在 $[0,T_1]$ 也满足同一条件。
+\end{csoformal}
+\begin{csoproof}
+$[0,T_1]\subseteq[0,T_2]$，对全称条件限制定义域即可。联合可靠性版本亦由长窗口事件包含于短窗口事件得到。
+\end{csoproof}
+
+此命题为三相记忆的时间有效性准入提供数学基础，但不意味着工作、情景、结构记忆的集合彼此包含：
+它们分别承担活动、历史身份与生成职责，评价函数和转换算子通常不同。
+长期知识可以被高频激活，罕见事件也可能具有长期价值；有效期不是激活频率、参数更新率或 Fourier 频率。
+
+\section{多尺度 CSO 过滤：从实例到生成规律}
+\label{sec:csof-filtering}
+
+如果两个尺度 $\sigma_1,\sigma_2$ 的对象空间分别为 $X_1,X_2$，则粗粒化可表示为部分映射
+$p_{12}:X_1\dashrightarrow X_2$。在三个尺度上，若所有对象均位于共同定义域，且预先定义了兼容的商关系，
+可要求 $p_{23}p_{12}=p_{13}$（或通过指定同构相等）。这是一种一致性条件，不是所有上下文抽象的天然性质。
+例如两组测试 $Q_2\subseteq Q_1$，由命题\ref{thm:csof-eq}，可以从 $X/{\equiv_{Q_1}}$ 到
+$X/{\equiv_{Q_2}}$ 定义 $[x]_{Q_1}\mapsto[x]_{Q_2}$，因而确实得到嵌套的商系统。
+
+三相记忆中的过滤更为一般：工作记忆中具体活动的选择与绑定形成历史实例；多个历史实例又通过模式学习形成新生成器。
+令数据 $\mathcal E=\{(\kappa_i,C_i)\}$，候选生成器 $g$ 及其残差码长 $L(\mathcal E\mid g)$ 均属于指定编码体系。
+可以采用模型选择目标
+\[
+\widehat g\in\arg\min_g\{L(g)+L(\mathcal E\mid g)\},
+\qquad d_Q(C_i,g(\kappa_i))\leq\epsilon_i.
+\]
+若最优值不取到，则使用近似最优可行解。对于新情境，还需要独立验证而不是以训练重构误差代替泛化。
+
+\paragraph{一个具有明确假设的低频模型。}
+对于已经完成身份对齐的同一数值属性或固定结构特征，设 $y_k=s+\eta_k$，其中 $s$ 为时间窗口内的常量，
+$\eta_k$ 独立、零均值、方差 $\sigma_\eta^2$。则平均算子 $\bar y_n=n^{-1}\sum_{k=1}^ny_k$
+满足 $\mathbb E\bar y_n=s$、$\operatorname{Var}(\bar y_n)=\sigma_\eta^2/n$。
+这一结论只由独立性及方差加法推出，说明稳定成分可在高频扰动中被估计。
+若 $s$ 漂移、噪声相关或身份对齐错误，则不能套用此结论。
+对任意语义 CSO，不存在默认的向量加法或频域变换；必须先定义可比较的属性或关系特征，
+或在生成器模型空间进行统计归纳。低频结构过滤的严谨内涵是长期有效关系的筛选、合并与生成，而不是逐字取平均。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->,gray] (-.2,0)--(11.8,0) node[right,font=\scriptsize]{$t$};
+\draw[->,gray] (0,-.3)--(0,3.5) node[above,font=\scriptsize]{特征};
+\draw[cyanink,thin,domain=0:11.4,samples=220] plot(\x,{1.6+.25*sin(25*\x)+.45*sin(270*\x)+.2*sin(630*\x)});
+\draw[warmgold,very thick,domain=0:11.4,samples=100] plot(\x,{1.6+.25*sin(25*\x)});
+\node[fill=white,font=\scriptsize,text=cyanink] at (2.25,3.1) {活动特征（示意）};
+\node[fill=white,font=\scriptsize,text=warmgold] at (8.6,3.1) {估计的慢变化成分};
+\draw[->,thick] (5.7,-.35)--(5.7,-1.0);
+\node[draw=cyanink,fill=cyanink!5,rounded corners,align=center] (a) at (1.75,-1.7) {$h$：活动 CSO\\选择与准入};
+\node[draw=warmgold,fill=warmgold!8,rounded corners,align=center] (b) at (5.7,-1.7) {$E$：历史 CSO\\身份与时间绑定};
+\node[draw=cyanink,fill=cyanink!9,rounded corners,align=center] (c) at (9.65,-1.7) {$\Theta$：生成 CSO\\抽象与验证};
+\draw[->,thick] (a)--(b);\draw[->,thick] (b)--(c);
+\draw[->,dashed,cyanink] (c.south)--++(0,-.45)-|(a.south);
+\node[font=\scriptsize,fill=white] at (5.7,-2.55) {长期生成条件反向塑造活动认知};
+\end{tikzpicture}
+\caption{数值特征的低通示意与语义结构过滤的区别。上图不是整个 CSO 的 Fourier 分解；下图涉及历史身份、生成抽象及真实验证。}
+\label{fig:csof-filter}
+\end{figure}
+
+\section{Agent-CSO：实现、放置及有限资源选择}
+\label{sec:csof-realization}
+
+原书第011章及第\ref{chap:cso-migration}章的表达保持不变：
+\[
+\operatorname{ACSO}_A(C,t)=(C,R_t,F_t,\tau_t,B_t,S_t).
+\]
+这里 $R,F,\tau,B,S$ 分别表示表示形式、功能位置、时间尺度、承载边界与运行状态。
+令 $\mathfrak Z_A$ 为具体主体的实现空间，以部分语义解释 $\operatorname{Sem}_A:\mathfrak Z_A\dashrightarrow\mathfrak C$
+表示实现所承担的功能内容。对于分布式实现，映射可以作用于一组协同载体而非单一参数或神经元。
+实际解释不可完全确定时，保留候选集合、解释证据及误差，不假定万能语义解码器。
+
+严格的保持型迁移 $m:z\mapsto z'$ 需要在共同问题域内满足
+$\operatorname{Sem}_A(z)\equiv_{\mathcal K,Q}\operatorname{Sem}_A(z')$；近似迁移则需给定误差与适用范围。
+此处同一事件的身份仍由证据判定，不由功能等价单独保证。改变结构内容的学习与保持内容的载体迁移必须分开记账。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[draw=cyanink,fill=cyanink!5,rounded corners,minimum width=3cm] (c) at (0,3.1) {抽象结构 $C$};
+\node[draw=cyanink,rounded corners,align=center,minimum width=4cm] (z) at (-3.6,1) {实现 $z$\\$h$：活动表示};
+\node[draw=warmgold,rounded corners,align=center,minimum width=4cm] (w) at (3.6,1) {实现 $z'$\\$\Theta$/Skill：生成或执行};
+\draw[->] (z)--node[left,font=\scriptsize]{$\operatorname{Sem}_A$}(c);
+\draw[->] (w)--node[right,font=\scriptsize]{$\operatorname{Sem}_A$}(c);
+\draw[->,very thick,cyanink] (z)--node[above]{迁移 $m$}(w);
+\node[draw=warmgold,fill=warmgold!7,rounded corners,align=center,minimum width=10cm] (q) at (0,-1) {上下文功能保持、资源核算、现实验证};
+\draw[->] (z.south)--(z.south|-q.north);\draw[->] (w.south)--(w.south|-q.north);
+\end{tikzpicture}
+\caption{保持型迁移要求语义图在指定功能等价意义下交换。结构形成与内容修正则可以改变上层对象。}
+\label{fig:csof-placement}
+\end{figure}
+
+对主体已有背景 $M$、载体与候选放置 $P$，定义有效资源成本向量 $\mathbf c(C,P;M)$，其分量包括
+形成、维护、激活、计算、访问时延及验证。允许放置集合 $\mathcal P_{\rm adm}$ 首先满足权限、安全与功能条件。
+可以写成局部问题
+\[
+\inf_{P\in\mathcal P_{\rm adm}}\boldsymbol\lambda^\top\mathbf c(C,P;M),\qquad
+ d_Q(C,\operatorname{Sem}_A(P))\leq\epsilon,\quad \mathbf c\preceq\mathbf r.
+\]
+这里 $\operatorname{Sem}_A(P)$ 是对相应放置中实际实现的简写，并非位置本身具有语义。
+向量权重须有明确单位转换；不同 CSO 的联合成本可能共享计算与维护，不能无条件逐对象相加。
+
+\begin{csoformal}{命题}{复用次数的投资下界}\label{thm:csof-amortization}
+设在线构造每次成本 $c_o$，形成长期生成结构后的每次应用成本 $c_s$，
+固定形成、验证和窗口内维护成本为 $F\geq0$，且两方案的功能与风险可比较。
+当 $c_o>c_s$ 时，长期方案严格优于重复在线构造，当且仅当 $N>F/(c_o-c_s)$。
+\end{csoformal}
+\begin{csoproof}
+两方案的总成本分别为 $Nc_o$ 与 $F+Nc_s$。
+后者严格较小当且仅当 $F<N(c_o-c_s)$；因分母为正，可等价移项及除法。
+若未来适用性降低、维护成本随复用次数增加或出现额外协调成本，应重新计算实际成本。
+\end{csoproof}
+
+\begin{csoformal}{命题}{有限资源与组合选择的不可约性}\label{thm:csof-selection}
+设 $\mathcal U$ 为有限候选 CSO 族，$c(S)$ 为子族 $S$ 的联合资源成本，且 $c(\varnothing)=0$、预算 $b\geq0$。
+若 $c(\mathcal U)>b$，则任何可行组织 $S$ 都不能包含全部候选。若存在两种可行组织具有不同功能收益，
+则资源选择对功能表现有非平凡影响。即使每个对象有独立的正价值，也不能据此断定按单对象价值排序会得到最优组织。
+\end{csoformal}
+\begin{csoproof}
+第一项由可行性条件 $c(S)\leq b$ 直接推出；第二项由两个可行组织的收益不同推出。
+最后一项用反例说明：取三个对象 $a,b,c$，各成本为 $1$，预算为 $2$。
+令收益 $U(S)=3\mathbf 1_{a\in S}+2\mathbf 1_{b\in S}+2\mathbf 1_{c\in S}+5\mathbf 1_{\{b,c\}\subseteq S}$。
+单对象收益排序优先选 $a$，任一包含 $a$ 的可行二元组收益至多为 $5$；而 $\{b,c\}$ 的收益为 $9$。
+所以选择需要考虑关系组织的协同作用，单对象排序不能普遍保证最优。
+\end{csoproof}
+
+该结论为 BSCO 的放置理论建立最简可检验机制。有限资源的存在使选择成为问题，
+并不单独保证注意、抽象或学习机制能自发形成。适应性增长还依赖可学习结构、反馈、证据与可达策略空间。
+
+\section{双图理论的严格化：结构流与功能拓扑}
+\label{sec:csof-doublegraph}
+
+后续第015章的认知结构图 $\mathcal G_C$ 与功能拓扑图 $\mathcal G_F$ 可以获得共同构造语言，
+但二者并不是同一张图。上层的节点可以引用复合 CSO，下层的节点表示具有实际因果功能的处理区域。
+动态承载关系 $\mu_t$ 不是普通单值图同态：一个结构可由多个功能区域、多个时间尺度共同实现。
+例如可以写为
+\[
+\mu_t(C)\subseteq V_F\times\mathsf T_{\rm role}\times[0,1]\times\mathbb R_{>0}.
+\]
+其中权重描述有效承载强度，并不要求总和为一。关联结构、真实资源计量及功能流量需要分别定义。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[cyanink,fill=cyanink!3,rounded corners] (-5.7,1.25) rectangle (5.7,3.4);
+\node[font=\bfseries,text=cyanink] at (0,3.05) {认知结构图 $\mathcal G_C$};
+\foreach \x/\n in {-3.8/1,0/2,3.8/3}{\node[circle,draw=cyanink,fill=white,minimum size=9mm] (c\n) at (\x,2.1) {$C_\n$};}
+\draw[thick,cyanink] (c1)--(c2)--(c3);\draw[cyanink] (c1) to[bend left=15] (c3);
+\draw[warmgold,fill=warmgold!4,rounded corners] (-5.7,-2.1) rectangle (5.7,0);
+\foreach \x/\n/\s in {-4/a/h,-2/b/E,0/c/\Theta,2/d/Skill,4/e/Body}{
+\node[draw=warmgold,fill=white,rounded corners,minimum width=1.55cm] (\n) at (\x,-.7) {$\s$};}
+\draw[->,warmgold] (a)--(b);\draw[->,warmgold] (b)--(c);\draw[->,warmgold] (c)--(d);\draw[->,warmgold] (d)--(e);
+\node[font=\bfseries,text=warmgold] at (0,-1.65) {功能拓扑图 $\mathcal G_F$};
+\foreach \i/\j in {1/a,1/b,2/a,2/c,3/c,3/d,3/e}{\draw[dashed,cyanink!65] (c\i.south)--(\j.north);}
+\node[fill=white,font=\scriptsize] at (0,.6) {动态承载关系 $\mu_t$};
+\end{tikzpicture}
+\caption{双图及其多值承载关系。认知结构变化不必改变核心功能拓扑；虚线是承载，不是语义边。}
+\label{fig:csof-dual}
+\end{figure}
+
+令离散配置 $q=(\mathcal G_C,\mathcal G_F,\mu^{\rm disc})$，每个配置具有自己的连续状态空间 $X_q$。
+主体状态可取异构并 $\mathcal Z_A=\bigsqcup_q\{q\}\times X_q$。在固定配置的驻留区间中，
+\[
+\dot x=f_q(x,u,w),\qquad x\in X_q;
+\]
+当合法重写或迁移事件 $r$ 的守卫条件满足时，发生
+\[
+(q,x)\xrightarrow{r}(q',x'),\qquad x'\in J_r(x).
+\]
+若 $J_r$ 是确定性复位函数，则结果唯一；不然可为关系或概率核。每条轨迹仍须满足资源约束。
+这种表达避免了将节点增加、关系消失及载体切换直接写成一个没有定义的图导数。
+第一代 AgentOS 可以固定核心功能职责图，只允许认知结构和有效承载路径变化。
+
+\paragraph{功能通量的一个可测定义。} 在时间窗口 $[t,t+\Delta]$ 中，为每个实际承载转移事件记录
+来源功能 $i$、目标功能 $j$ 与可计量负载 $w_k$（例如实际传输字节或一次调用的成本）。令
+\[
+J_{ij}(t,\Delta)=\Delta^{-1}\!\sum_{k:\,i\to j}w_k.
+\]
+该量是按明确单位计数的事件流；CSO 并无必须守恒的质量，合并、复制、生成与撤销可以改变数量。
+拓扑慢学习可以依据该通量及实际收益构建低通更新，但从通量大并不能单独推出应添加新功能连接。
+这为第016及016a章的拓扑沉降提供可观测接口。
+
+\section{一个贯穿结构演算的最小实例}
+\label{sec:csof-example}
+
+考虑一个具有授权操作能力的机器人，在一个限定类型的门上学习开门。细状态为 $x=(o,l)$，
+$o,l\in\{0,1\}$ 分别表示开启与锁定；在此玩具模型中只允许 $(0,0),(0,1),(1,0)$ 三种状态。
+操作 $\mathrm{unlock}$ 的适用条件为关闭且锁定，结果为 $(0,0)$；$\mathrm{open}$ 的适用条件为关闭且未锁定，
+结果为 $(1,0)$。现实门锁可能有其他状态及失败原因，实际技能需另行验证。
+
+\noindent\begin{minipage}[t]{.48\linewidth}
+\small\textbf{结构形成与历史绑定.}\par
+对象型 CSO $d$ 指向具体门，状态型 CSO 描述当前 $x$，目标型 CSO 描述 $o=1$。
+一次经过观测验证的经历为
+\[
+(0,1)\xrightarrow{\rm unlock}(0,0)
+\xrightarrow{\rm open}(1,0).
+\]
+将动作、状态、时间、对象及结果绑定，形成具有独立身份的事件 CSO。多次事件可沿共同门身份粘合，
+但不能把不同发生时刻的事件实例当作同一个事件。
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\small\textbf{粗粒化失败与修复.}\par
+若粗状态只保留 $p(o,l)=o$，关闭锁定与关闭未锁定落在同一纤维；
+一次 \texttt{open} 对二者的合法性不同。故该投影不能保持带权限与适用条件的完整操作接口。
+将锁定状态纳入粗状态，或者将合法性与失败观测纳入控制协议，才可能建立闭合模型。
+\end{minipage}
+
+进一步从已验证经历形成条件化生成规律 ``对此类型的门，锁定时先解锁，再在验证通过后开启''。
+该规律是新生成性 CSO，既不是某次事件的复制，也不是两个状态节点的简单合并。
+可将其编译为技能，并在指定观测、权限、失败处理与现实反馈测试中比较上下文行为。
+若每次在线诊断耗费 $c_o=10$ 个统一资源单位，技能应用耗费 $c_s=3$，形成及验证成本 $F=35$，
+则由命题\ref{thm:csof-amortization}，在这些假设下第六次复用起累计成本严格更低。
+该数值只是演算示例，不是机器人实测结果。
+
+\section{Lean 4 形式化子集与可计算性边界}
+\label{sec:csof-lean}
+
+数学证明与计算机形式化承担不同职责。前者给出模型、假设及推导；后者将指定子集编码为依赖类型、函数及命题，
+由证明检查器验证每一步是否符合形式系统。伴随文件 \texttt{CSO.lean} 采用 Lean 4 核心库，未引入自定义公理或
+\texttt{sorry} 占位；它是待编译核验的源代码，不在此宣称已通过 Lean 内核。
+
+\begin{verbatim}
+structure Signature where
+  VType : Type
+  EType : Type
+  Role : Type
+  roleSort : EType -> Role -> Option VType
+\end{verbatim}
+
+文件中的 \texttt{Graph} 将关联表示成三元谓词 \texttt{inc}，并用类型、存在及唯一性条件落实定义\ref{def:csof-graph}。
+其载体取一般 \texttt{Type}；有限可执行版本还需要有限枚举、可判定相等与可判定关联。
+\texttt{Hom} 的恒等和复合构造对应结构同态命题；一般超图推出的纸面证明不等价于已经在 Lean 中实现了全套范畴论。
+文件只对共享部分以不交并给定的集合级粘合证明了存在映射及唯一性。
+
+\begin{verbatim}
+def ObsEq (obs : X -> Q -> Y) (a b : X) : Prop :=
+  forall q, obs a q = obs b q
+\end{verbatim}
+
+观察等价是最适合优先形式化的接口，因为它不依赖底层是神经表示还是符号结构。
+由其证明等价关系、充分抽象的因子分解、测试限制、上下文稳定性及非单射抽象无左逆等性质，
+可直接支持后续主体记忆与技能的形式模型。
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{p{.47\linewidth}X}
+\hline
+\textbf{Lean 声明} & \textbf{本章对应数学内容}\\\hline
+\texttt{Signature, Graph, Hom, OpenGraph} & 定义\ref{def:csof-signature}--\ref{def:csof-hom}的骨架子集\\
+\texttt{Hom.identity, Hom.comp} & 命题\ref{thm:csof-category}的构造部分\\
+\texttt{glue\_left, glue\_right, glue\_unique} & 定理\ref{thm:csof-pushout}的特殊集合级粘合\\
+\texttt{obsSetoid, test\_restrict} & 命题\ref{thm:csof-eq}\\
+\texttt{sufficient\_fiber, profile\_minimal} & 定理\ref{thm:csof-coarsest}的因子分解与纤维性质\\
+\texttt{context\_congruence, context\_maximal} & 定理\ref{thm:csof-context}的稳定性及最大性部分\\
+\texttt{collision\_no\_left\_inverse} & 推论\ref{cor:csof-noinverse}\\
+\texttt{lumpability, coarse\_unique, trace\_preservation} & 定理\ref{thm:csof-lumpability}及推论\ref{cor:csof-trace}（显式右逆给定）\\
+\texttt{horizon\_monotone} & 命题\ref{thm:csof-horizon}的离散时间版本\\
+\texttt{migration\_preserves\_content} & 仅证明实现记录的内容字段不变，非实际功能验证\\\hline
+\end{tabularx}
+\caption{机器形式化的覆盖范围。Lean 源文件的可检查性与实际编译通过必须区分；未形式化的分析、概率及一般 DPO 结果仍为纸面推导。}
+\label{tab:csof-lean}
+\end{table}
+
+\paragraph{可计算片段。} 若所有骨架节点、边、角色及有限属性均可枚举，且匹配、类型检查与有限约束判定可执行，
+则类型检查、有限结构枚举、穷举同构判断及指定规则的有限匹配可以构造算法。
+但这不意味着它们均具有低计算复杂度。任意一阶理论的可满足性、任意程序的语义等价、
+任意神经实现的全域功能等价及最短通用程序长度一般不可判定或不可有效计算。
+因此工程实现必须选择有限逻辑片段、限制重写范围、使用预算化搜索，并将未知与失败显式返回。
+
+\paragraph{形式化的后续路线。} 第一层验证类型化图和边界；第二层利用 mathlib 中的范畴、商及有限集合语言
+建立一般推出与重写；第三层建立有限测试域下的精确抽象与误差界；第四层才是概率、连续动力系统及资源优化。
+所有数学结论应保持显式假设，不以经验规律作为未经说明的公理。尤其不能以类型检查替代对现实模型的验证。
+
+\section{本章结论：为智能动力学建立统一结构语言}
+\label{sec:csof-conclusion}
+
+本章所建立的候选数学体系可以概括为
+\[
+\boxed{\mathfrak T_{\rm CSO}=(\Sigma,\mathfrak C,\mathfrak M,\mathfrak O,\llbracket\cdot\rrbracket,\mathfrak D,\mathfrak F).}
+\]
+其中 $\Sigma$ 是签名及构造规则，$\mathfrak C$ 是合法对象空间，$\mathfrak M$ 是结构映射与等价关系，
+$\mathfrak O$ 是具有适用条件的演算规则，$\llbracket\cdot\rrbracket$ 是语义解释，$\mathfrak D$ 是度量族，
+$\mathfrak F$ 是结构及状态演化语言。它们不是独立堆叠的数学名词，而是分别解决构造、解释、操作、比较和演化的问题。
+
+数学上最重要的结果并不在于把所有认知对象写成六元组，而在于：
+结构可以沿公共接口组合；可观察语义可以给出明确的等价划分；充分抽象具有不可再压缩的可区分性下界；
+上下文稳定性给出替换条件；精确降阶具有可证的纤维判据；近似降阶具有误差传播界；
+时间有效性与实际资源成本可以约束结构的放置和复用。
+
+这些数学结果在各自假设内成立，却不能推出人脑或任意有限 Agent 必然具有相应机制。
+它们提供的是一种可以实现、反驳、比较和进一步证明的建模语言。
+
+\begin{statementbox}
+\textbf{CSO 理论研究认知结构的构造、语义、运算、度量及演化；AgentOS 理论研究有限主体如何组织、放置并持续改善这些结构。}
+本体与实现的分离允许异构认知载体保持不同信息几何；结构充分性与现实验证则规定这种自由的边界。
+在这一语言中，记忆是跨时间的结构持续，学习是结构及其实现的持续变化，注意是活动资源的组织，
+技能是生成结构的稳定实现，而不是相互割裂的对象本体。
+\end{statementbox}
+
+接下来的复杂度迁移、CSO 迁移、双图与拓扑沉降诸章，将在此基础上研究结构如何获得更适当的功能承载；
+第二编的三相记忆及统一原理则将研究这种演化怎样在有限主体中持续发生。
+
+\subsection*{数学背景与延伸阅读}
+以下文献提供本章所借用的数学工具，而非对 CSO 或 AgentOS 特有命题的既有证明。
+\begin{itemize}[leftmargin=2em,itemsep=.2em]
+\item \emph{Many-Sorted Logic}，Stanford Encyclopedia of Philosophy，\url{https://plato.stanford.edu/entries/logic-many-sorted/}。
+\item J. C. Baez 与 K. Courser，\emph{Structured Cospans}，2020，\href{https://math.ucr.edu/home/baez/structured.pdf}{作者公开稿}。
+\item F. Bonchi、F. Gadducci、A. Kissinger、P. Sobociński 与 F. Zanasi，\emph{String Diagram Rewrite Theory I: Rewriting with Frobenius Structure}，\url{https://arxiv.org/abs/2012.01847}。
+\item C. E. Shannon，\emph{A Mathematical Theory of Communication}，1948；J. Rissanen，\emph{Modeling by Shortest Data Description}，1978。参见后续第\ref{chap:cso-mdl-topology}章的条件描述长度讨论。
+\item \emph{Theorem Proving in Lean 4}，\url{https://leanprover.github.io/theorem_proving_in_lean4/}。
+\end{itemize}
+% End of ch_epistemology_011a.tex
