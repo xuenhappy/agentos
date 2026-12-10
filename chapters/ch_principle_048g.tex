@@ -7326,6 +7326,8659 @@ E
 
 
 % =====================================================================
+%
+% 核心理论：
+% 1. 时间是三相记忆的共同组织坐标。
+% 2. 记忆相位与认知结构的时间有效性相匹配。
+% 3. 三相记忆构成多尺度非线性认知结构过滤系统。
+% 4. 情景沉淀与结构固化逐级提取低频结构信息。
+% 5. 低频生成结构反向约束高频认知活动。
+% 6. 有限性推动选择、压缩、泛化与知识应用。
+% =====================================================================
+
+
+\subsection{认知结构的时间有效性匹配与逐级筛选}
+\label{sec:fcsa-temporal-validity-hierarchical-selection}
+
+此前本书已经从认知结构的功能性质出发，
+将主体记忆划分为工作记忆、情景记忆与结构记忆：
+
+\[
+h=\mathrm{State},
+\qquad
+E=\mathrm{Trajectory},
+\qquad
+\overline{\Theta}=\mathrm{Generator}.
+\]
+
+其中
+
+\[
+\overline{\Theta}
+=
+\vartheta\bowtie\Theta
+\]
+
+表示公共参数记忆与个体狭义结构记忆
+共同形成的长期生成条件。
+
+三种记忆相分别承担当前活动认知、
+历史经历持续化以及未来认知生成的功能。
+
+在此前有限性理论中，
+我们又进一步指出，
+三个记忆相分别受到不同的主导有限性约束：
+
+工作记忆的认知界面与带宽有限性；
+
+情景记忆的有效历史时间有限性；
+
+结构记忆的有效生成容量有限性。
+
+然而，这三个记忆相虽然具有不同的功能组织形式，
+却存在一个共同的基本组织坐标：
+
+\begin{statementbox}
+时间（Time）。
+\end{statementbox}
+
+具体而言，
+认知结构在主体内部采用怎样的存在方式，
+不仅取决于该结构当前所具有的语义内容，
+还取决于该结构能够在多长的未来时间范围内
+继续产生有效认知作用。
+
+一个仅仅在当前现实条件下成立的信息，
+与一个能够在未来数月中继续发挥历史解释作用的经历，
+以及一个能够在未来数年中持续生成有效认知与行为的规律，
+不应该采用完全相同的记忆组织方式。
+
+因此，三相记忆还可以被理解为：
+
+\begin{statementbox}
+有限资源主体针对不同时间有效性的认知结构，
+所形成的多时间尺度选择、过滤、沉淀、
+固化与再生成系统。
+\end{statementbox}
+
+这一认识将三相记忆理论、
+多频智能频谱理论与有限性驱动的认知选择原理
+进一步统一起来。
+
+在这一统一视角下，
+记忆系统并非仅仅负责保存已经获得的信息。
+
+它还负责从持续变化的现实信息中，
+逐层提取能够跨越更长时间尺度而继续存在的认知结构。
+
+这一过程具有类似多尺度信号过滤的性质，
+但其过滤对象不是单纯的数值信号，
+而是具有语义、关系、功能、历史身份
+及未来生成价值的认知结构。
+
+
+% =====================================================================
+\subsubsection{时间是三相记忆的共同组织坐标}
+
+现实环境中的不同信息
+具有不同的变化速度、持续时间与功能有效期。
+
+例如，主体在某一时刻接收到的瞬时位置、
+当前任务进度、临时对话内容及中间计算结果，
+可能仅在数秒、数小时或者数天内具有直接作用。
+
+主体在较长时间范围内形成的具体经历、
+人物交互历史、项目发展过程及成功与失败轨迹，
+则可能在未来数周或者数月中
+继续承担历史解释与经验参考作用。
+
+而从多个具体经历中形成的知识规律、
+稳定关系、问题求解策略与可复用技能，
+则可能在季度、年度甚至更加长期的时间范围内
+持续参与认知生成。
+
+因此，在第一代 AgentOS 的一种候选工程配置中，
+可以将三个记忆相的典型功能时间尺度表示为
+
+\begin{equation}
+\begin{aligned}
+T_h
+&\sim
+\text{Seconds to Days},
+\\[4pt]
+T_E
+&\sim
+\text{Weeks to Months},
+\\[4pt]
+T_\Theta
+&\sim
+\text{Quarters to Years}.
+\end{aligned}
+\label{eq:tvhs-typical-memory-timescales}
+\end{equation}
+
+即：
+
+工作记忆主要承载当前及近期有效的认知结构，
+其功能有效时间可以从瞬时延伸至数天；
+
+情景记忆主要承载具有中期历史意义的经历结构，
+其典型有效时间可以延伸至数周或者数月；
+
+结构记忆主要承载具有长期生成作用的认知结构，
+其典型有效时间可以达到季度、年度或者更长。
+
+公共参数记忆则具有另外一种更加缓慢的更新时间尺度。
+
+对于具有代际继承关系的 AgentOS，
+
+\[
+\vartheta_f^{(g)}
+\]
+
+可以在一个或者多个主体生命周期内保持相对稳定，
+并通过公共训练及代际更新发生变化。
+
+在具有明确时间尺度分离的架构中，
+可以建立典型关系：
+
+\begin{equation}
+\boxed{
+T_h
+\ll
+T_E
+\ll
+T_\Theta
+\lesssim
+T_\vartheta.
+}
+\label{eq:tvhs-memory-temporal-hierarchy}
+\end{equation}
+
+这里需要特别强调，
+上述时间范围是 AgentOS 的候选工程时间尺度，
+而不是所有智能主体必须满足的固定记忆期限。
+
+不同类型主体可以根据其现实活动方式、
+环境变化速度、生命周期长度及功能需求，
+采用不同的时间尺度配置。
+
+例如，一个实时控制 AgentOS 的短期认知窗口
+可能远小于一个长期项目管理 AgentOS 的认知窗口。
+
+某些具有重大历史身份价值的情景记忆，
+也可以跨越数年甚至整个生命周期而继续存在。
+
+因此，时间尺度是记忆相位的重要组织依据，
+但不能代替此前建立的功能本体分类。
+
+工作记忆仍然是当前活动状态；
+
+情景记忆仍然是具有历史身份的经历轨迹；
+
+结构记忆仍然是能够塑造未来认知的生成结构。
+
+三相记忆的功能性质与时间性质
+需要联合起来进行理解。
+
+
+% =====================================================================
+\subsubsection{信息年龄、功能有效期与结构特征时间}
+
+为了严格建立时间有效性匹配原理，
+首先需要区分四个容易混淆的时间概念。
+
+设某一认知结构 $c$ 在时刻 $t_0$ 形成。
+
+其信息年龄可以表示为
+
+\begin{equation}
+a_c(t)=t-t_0.
+\end{equation}
+
+信息年龄仅仅说明
+距离该结构形成已经过去了多长时间。
+
+然而，一个结构已经存在很长时间，
+并不意味着它已经失去功能价值。
+
+反过来，
+一个刚刚获得的认知结构
+也可能立即因现实条件变化而失效。
+
+因此，需要进一步定义认知结构的功能有效期。
+
+设 $\kappa(t)$ 表示主体当前的现实条件、
+目标条件、历史状态与资源环境。
+
+认知结构 $c$ 在未来时间偏移 $s$ 下的
+预期功能贡献可以表示为
+
+\begin{equation}
+v_c(t,s\mid\kappa)
+=
+\mathbb E
+\left[
+U_c(t+s)
+\mid
+\mathcal I_t,\kappa(t)
+\right].
+\end{equation}
+
+其中 $\mathcal I_t$
+表示主体在当前时刻实际可获得的信息。
+
+在具有连续有效区间的简化条件下，
+可以定义预测功能有效期：
+
+\begin{equation}
+T_{\mathrm{valid}}(c,t;\epsilon)
+=
+\inf
+\left\{
+s\geq 0:
+v_c(t,s\mid\kappa)<\epsilon
+\right\}.
+\label{eq:tvhs-predicted-validity-horizon}
+\end{equation}
+
+其中 $\epsilon$ 表示相应功能价值阈值。
+
+该定义适用于从当前时刻开始，
+功能价值具有相对连续持续区间的认知结构。
+
+对于周期性知识、间歇性技能、
+低频但高重要性的历史事件，
+则不能简单地使用首次低于阈值的时间
+作为其完整有效期。
+
+在更加一般的情况下，
+可以定义有效时间集合：
+
+\begin{equation}
+\mathcal V_c(t;\epsilon)
+=
+\left\{
+s\geq 0:
+v_c(t,s\mid\kappa)\geq\epsilon
+\right\}.
+\end{equation}
+
+这一集合可以具有多个不连续的有效区间。
+
+例如，一个仅在特定季节使用的技能，
+可能在大部分时间处于非激活状态，
+但仍然具有跨年度的长期生成价值。
+
+此外，
+主体对认知结构的实际保留时间
+可以表示为
+
+\[
+T_{\mathrm{retain}}(c).
+\]
+
+认知结构内部状态发生显著变化的
+典型动力学时间尺度则表示为
+
+\[
+\tau_c.
+\]
+
+因此，必须明确区分：
+
+\begin{equation}
+\boxed{
+a_c,\qquad
+T_{\mathrm{valid}},\qquad
+T_{\mathrm{retain}},\qquad
+\tau_c.
+}
+\end{equation}
+
+四者分别对应：
+
+信息已经存在了多久；
+
+信息在未来还能发挥多久的功能作用；
+
+主体实际上保留该结构多久；
+
+该结构自身以怎样的速度发生变化。
+
+一般不能建立
+
+\begin{equation}
+T_{\mathrm{valid}}
+\equiv
+T_{\mathrm{retain}}
+\equiv
+\tau_c.
+\end{equation}
+
+例如，一个人的居住地址
+可能具有数年的现实有效期。
+
+但是，当主体需要根据该地址执行某项操作时，
+相关信息可能只在工作记忆中活跃数秒。
+
+同样，一个持续数秒的重大现实事件，
+可能在情景记忆中保持数年的历史意义，
+甚至通过结构学习改变主体长期行为方式。
+
+这说明认知结构的时间有效性，
+不能由原始事件的持续时间直接决定。
+
+对于此前 FWLT 理论，
+这一区分尤其重要。
+
+FWLT 的微观循环演化可能发生在
+远短于主体近期认知任务的时间尺度上。
+
+工作记忆中的某项近期任务结构
+即使具有数天的功能有效期，
+也不意味着它必须在 FWLT 草稿工作空间中
+连续保持数天的高强度激活。
+
+主体可以通过近期状态承接、
+有限结构引用、选择性重新激活
+及其他工作记忆组织机制，
+在保持有限瞬时认知界面的条件下
+维持跨越更长时间的认知连续性。
+
+因此，工作记忆的近期有效时间，
+与 FWLT 内部的微观演化时间
+属于不同的理论层次。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabularx}{\linewidth}{
+    p{.22\linewidth}
+    p{.23\linewidth}
+    X
+}
+\hline
+
+\textbf{时间概念}
+&
+\textbf{符号}
+&
+\textbf{理论含义}
+\\
+\hline
+
+信息年龄
+&
+$a_c$
+&
+距离认知结构形成或者获得已经过去的时间。
+\\[4pt]
+
+功能有效期
+&
+$T_{\mathrm{valid}}$
+&
+结构在给定条件下仍然具有未来功能价值的时间范围。
+\\[4pt]
+
+实际保留期
+&
+$T_{\mathrm{retain}}$
+&
+主体实际维持相应认知结构的时间范围。
+\\[4pt]
+
+动力学特征时间
+&
+$\tau_c$
+&
+认知结构自身发生显著状态变化的典型时间尺度。
+\\[4pt]
+
+目标记忆尺度
+&
+$T_p$
+&
+某个记忆相主要面向的未来功能评价范围。
+\\
+
+\hline
+\end{tabularx}
+
+\caption{
+认知结构的不同时间概念。
+信息年龄、功能有效期、实际保留时间、
+动力学特征时间与记忆相的目标时间尺度
+具有不同的理论意义，不能直接等同。
+}
+\label{tab:tvhs-temporal-concepts}
+
+\end{table}
+
+
+% =====================================================================
+\subsubsection{从信号过滤到认知结构过滤}
+
+第一编关于多频智能频谱的讨论已经指出，
+持续智能过程并非运行在单一时间频率上。
+
+主体同时具有快速感知与行动闭环、
+中等时间尺度的情境组织闭环、
+慢速知识形成闭环以及更加缓慢的主体结构演化闭环。
+
+不同时间尺度的认知过程相互嵌套，
+并通过相应状态结构发生耦合。
+
+这一认识可以进一步应用于三相记忆理论。
+
+在传统信号处理中，
+对于一个具有时间变化的信号
+
+\[
+x(t),
+\]
+
+如果其满足相应数学条件，
+可以通过频域变换得到
+
+\begin{equation}
+X(\omega)
+=
+\int_{-\infty}^{+\infty}
+x(t)e^{-\mathrm i\omega t}
+\,\mathrm dt.
+\end{equation}
+
+不同频率成分描述信号在不同时间尺度上的变化。
+
+低频成分通常对应相对缓慢的变化结构；
+
+高频成分通常对应更加快速的局部变化。
+
+通过低通滤波器，
+可以抑制部分高频变化，
+并提取具有较长时间持续性的信号成分。
+
+例如，
+
+\begin{equation}
+y(t)
+=
+\int_0^\infty
+k_\tau(s)x(t-s)
+\,\mathrm ds,
+\end{equation}
+
+其中 $k_\tau$ 表示具有特征时间尺度 $\tau$
+的因果过滤核。
+
+对于指数过滤核，
+
+\begin{equation}
+k_\tau(s)
+=
+\frac{1}{\tau}
+e^{-s/\tau},
+\qquad s\geq 0,
+\end{equation}
+
+相应过滤过程可以表示为
+
+\begin{equation}
+\tau\dot y(t)+y(t)=x(t).
+\end{equation}
+
+其频率响应为
+
+\begin{equation}
+K_\tau(\omega)
+=
+\frac{1}{1+\mathrm i\omega\tau}.
+\end{equation}
+
+因此，
+
+\begin{equation}
+|K_\tau(\omega)|
+=
+\frac{1}{\sqrt{1+(\omega\tau)^2}}.
+\end{equation}
+
+随着特征时间 $\tau$ 增大，
+对于快速变化成分的抑制作用增强。
+
+其截止角频率为
+
+\begin{equation}
+\omega_c=\frac{1}{\tau}.
+\end{equation}
+
+这一传统信号过滤模型
+为理解三相记忆提供了一个重要参照。
+
+主体持续获得的现实信息
+通常包含大量快速变化的局部结构。
+
+其中有些结构只对当前认知有效；
+
+有些结构能够在一定历史时间范围内
+保持关系持续性；
+
+还有一些结构能够跨越多个现实情境，
+形成更加缓慢、稳定及可复用的生成规律。
+
+因此，可以将三相记忆理解为
+逐级提取不同时间尺度结构信息的过程。
+
+但是，认知结构不是普通的一维数值信号。
+
+认知结构通常具有对象身份、语义关系、
+历史因果、适用条件与生成作用。
+
+对于一个复杂的认知对象，
+不能直接通过对其向量表示进行时间平均，
+就认为已经获得了具有长期功能价值的结构。
+
+因此，三相记忆需要建立的不是简单的数值低通滤波，
+而是
+
+\begin{statementbox}
+Semantic and Functional Structural Filtering.
+
+语义与功能结构过滤。
+\end{statementbox}
+
+这种过滤需要根据认知结构在不同时间尺度上的
+关系稳定性、历史价值及未来生成能力，
+决定哪些结构应该继续保留，
+哪些结构应该被抽象、重组或者消散。
+
+
+% =====================================================================
+% 核心理论：
+% 1. CSO 是三相记忆统一的认知结构操作对象。
+% 2. 三相记忆描述 CSO 的不同时间存在形式。
+% 3. 跨相沉淀是 CSO 的筛选、合并与结构变换。
+% 4. 合并形成的 CSO 应当符合目标记忆相的时间有效性。
+% 5. 低频结构提取是对 CSO 稳定关系与生成规律的提取。
+% 6. CSO 的跨相演化具有非线性、非单射及反馈生成性质。
+% 7. 有限性推动 CSO 的逐级筛选与生成性组织。
+%
+% 本节中的数学对象是对原有 CSO 理论的功能性扩展，
+% 不替代第一编已经建立的 CSO 本体定义。
+% =====================================================================
+
+
+\subsubsection{以 CSO 为统一操作对象的多尺度结构过滤}
+\label{sec:tvhs-cso-multiscale-structural-filtering}
+
+前面借助传统信号过滤理论，
+我们已经初步建立了三相记忆作为多时间尺度
+认知结构过滤系统的认识。
+
+但是，这一认识仍然需要回答一个更加基础的问题：
+
+\textbf{三相记忆中的结构过滤，
+究竟是对什么数学对象进行过滤？}
+
+如果不能明确这一操作对象，
+那么所谓信息过滤、情景沉淀、结构固化、
+经验抽象与长期知识形成，
+就可能分别演化为相互独立的理论描述，
+而无法在统一的认知动力学体系中获得解释。
+
+第一编关于认知结构对象的讨论，
+已经为这一问题提供了基本答案。
+
+本书此前引入认知结构对象
+（Cognitive Structure Object，CSO），
+正是为了避免将智能系统中的认知内容
+简单地理解为自然语言文本、
+离散符号或者无结构的向量信息。
+
+CSO 所描述的是能够具有对象身份、
+语义关系、功能关联及一定结构组织方式的认知对象。
+
+对于具体智能主体而言，
+现实结构需要经过有限感知、
+认知准入及内部结构实现，
+才能成为主体能够操作的 Agent-CSO。
+
+因此，在三相记忆理论中，
+本书不再引入独立于 CSO 的另一种基本信息对象。
+
+工作记忆中的活动结构，
+情景记忆中的历史结构，
+以及结构记忆中的长期生成结构，
+都可以在 CSO 的统一功能本体下获得描述。
+
+由此，可以建立一个重要认识：
+
+\begin{statementbox}
+
+三相记忆具有统一的认知结构操作对象，即 CSO。
+
+不同记忆相的区别，
+并不在于它们分别处理三种完全不同的信息本体，
+
+而在于 CSO 在不同时间尺度上
+具有不同的组织方式、持续机制与动力学职责。
+
+\end{statementbox}
+
+这里所说的统一，
+是认知功能本体上的统一，
+而不是要求全部记忆相采用相同的数据结构、
+相同的向量空间或者相同的物理计算载体。
+
+工作记忆中的 CSO
+可以通过 FWLT 内部活动状态获得实现；
+
+情景记忆中的 CSO
+可以通过具有时间身份的关系结构、
+局部拓扑结构及分布式语义结构获得实现；
+
+结构记忆中的 CSO
+则可以通过知识关系、生成规则、
+程序性技能、参数适配器及其他长期生成机制获得实现。
+
+公共参数记忆中的生成规律
+还可以通过分布式神经参数获得隐式承载。
+
+这些实现方式可以彼此不同，
+但它们均可以从认知结构的功能及演化角度
+纳入统一的 CSO 理论。
+
+
+% =====================================================================
+% 一、三相记忆是 CSO 的三种主要时间存在形式
+% =====================================================================
+
+\paragraph{三相记忆是 CSO 的三种主要时间存在形式。}
+
+设具体主体 $A$ 的认知结构对象空间为
+
+\[
+\mathfrak C_A.
+\]
+
+在给定时刻 $t$，
+可以根据不同记忆相的功能职责，
+分别定义相应的 CSO 组织状态：
+
+\begin{equation}
+\begin{aligned}
+\mathcal C_h(t)
+&=
+\left\{
+c_i^h(t)
+\right\}_{i\in J_h(t)},
+\\[4pt]
+\mathcal C_E(t)
+&=
+\left\{
+c_j^E(t)
+\right\}_{j\in J_E(t)},
+\\[4pt]
+\mathcal C_\Theta(t)
+&=
+\left\{
+c_k^\Theta(t)
+\right\}_{k\in J_\Theta(t)}.
+\end{aligned}
+\label{eq:cso-mfsc-three-phase-objects}
+\end{equation}
+
+其中：
+
+$\mathcal C_h$ 表示参与当前认知活动
+及近期认知状态承接的 CSO；
+
+$\mathcal C_E$ 表示具有历史身份、
+时间关联及经历组织作用的 CSO；
+
+$\mathcal C_\Theta$ 表示具有长期生成作用的
+个体结构记忆 CSO。
+
+这里的集合表达
+主要用于描述具有可识别功能身份的认知结构。
+
+对于连续分布式神经状态、
+隐空间生成器及其他不可直接离散枚举的结构，
+可以采用相应的功能投影、
+结构引用或者隐式承载方式。
+
+因此，
+不能将上述表达理解为
+所有记忆相在物理实现上
+都必须由有限个独立的数据库记录构成。
+
+更一般地，
+可以将三个记忆相表示为
+相应 CSO 组织状态及其动力学机制的耦合：
+
+\begin{equation}
+\begin{aligned}
+h
+&=
+\operatorname{Org}_h
+\left(
+\mathcal C_h,\mathcal R_h,Z_h
+\right),
+\\[4pt]
+E
+&=
+\operatorname{Org}_E
+\left(
+\mathcal C_E,\mathcal R_E,Z_E
+\right),
+\\[4pt]
+\Theta
+&=
+\operatorname{Org}_\Theta
+\left(
+\mathcal C_\Theta,\mathcal R_\Theta,Z_\Theta
+\right).
+\end{aligned}
+\label{eq:cso-mfsc-memory-organization}
+\end{equation}
+
+其中 $\mathcal R_p$
+表示相应记忆相中的认知结构关系，
+
+$Z_p$ 表示相应的活动状态、
+历史组织状态、生成状态及其他必要动力学变量。
+
+由此可以看出，
+记忆相并不等同于其中所承载的 CSO 集合。
+
+记忆相还包含这些 CSO
+如何发生关系组织、
+如何被激活、
+如何进行持续化、
+如何发生转换与学习的动力学机制。
+
+从时间存在形式出发，
+三个记忆相可以分别概括为：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+h
+&:\quad
+\text{Active CSO Organization},
+\\[5pt]
+E
+&:\quad
+\text{Historical CSO Organization},
+\\[5pt]
+\Theta
+&:\quad
+\text{Generative CSO Organization}.
+\end{aligned}
+}
+\label{eq:cso-mfsc-existence-forms}
+\end{equation}
+
+工作记忆是 CSO 的活动性组织；
+
+情景记忆是 CSO 的历史性组织；
+
+结构记忆是 CSO 的生成性组织。
+
+三种组织方式具有不同的时间持续机制。
+
+在第一代 AgentOS 的候选工程尺度下，
+工作记忆主要承担日级及更短时间尺度的认知有效性；
+
+情景记忆主要承担月级及相近时间尺度的历史有效性；
+
+结构记忆主要承担季度、年度及更长时间尺度的生成有效性。
+
+公共参数记忆 $\vartheta$
+则可以从更长的代际尺度上
+承载公共 CSO 生成规律。
+
+因此，广义结构记忆仍然表示为
+
+\[
+\overline{\Theta}
+=
+\vartheta\bowtie\Theta.
+\]
+
+这一组织并不增加第四种记忆相。
+
+它只是进一步区分了长期生成结构的
+公共继承来源与个体学习来源。
+
+
+% =====================================================================
+% 二、CSO 的时域治理切面
+% =====================================================================
+
+\paragraph{CSO 的时间有效性及其治理切面。}
+
+为了使 CSO 能够作为多尺度记忆过滤的操作对象，
+需要对其时间性质建立明确的功能描述。
+
+本书不需要因此修改原有 CSO 的核心本体定义，
+而可以在原有结构上增加一个时域治理切面。
+
+设 $c$ 是一个具有相应功能身份的 Agent-CSO。
+
+定义其时间治理描述为
+
+\begin{equation}
+\boxed{
+\mathfrak T(c,t)
+=
+\left(
+t_c^{\mathrm{origin}},
+t_c^{\mathrm{update}},
+t_c^{\mathrm{verify}},
+\mathcal V_c(t),
+\tau_c,
+\kappa_c,
+q_c^T
+\right).
+}
+\label{eq:cso-mfsc-temporal-governance-view}
+\end{equation}
+
+其中：
+
+$t_c^{\mathrm{origin}}$
+表示该 CSO 的来源时间或者形成时间；
+
+$t_c^{\mathrm{update}}$
+表示最近一次有效结构更新时间；
+
+$t_c^{\mathrm{verify}}$
+表示最近一次具有实际证据支持的功能验证时间；
+
+$\mathcal V_c(t)$
+表示该 CSO 在当前判断条件下
+所具有的未来功能有效时间集合；
+
+$\tau_c$
+表示相应结构的主导演化特征时间；
+
+$\kappa_c$
+表示该结构成立或者能够发挥相应功能的适用条件；
+
+$q_c^T$
+表示主体对于该结构时间有效性的估计置信状态。
+
+这里的时域治理描述
+可以由记忆系统、认知控制面
+或者相应学习治理机制进行维护。
+
+它不要求每个隐式 CSO
+都必须具有一组完全显式的时间戳字段。
+
+时域治理切面的主要作用，
+是使主体能够判断：
+
+该结构目前是否仍然有效；
+
+该结构在未来多长时间范围内可能继续有效；
+
+该结构需要多久进行重新验证；
+
+该结构是否具有跨记忆相沉淀的资格；
+
+以及主体是否应该继续为其分配记忆与维护资源。
+
+特别需要区分的是：
+
+CSO 已经存在的时间，
+并不等于 CSO 未来仍然有效的时间。
+
+设某个 CSO 的年龄为
+
+\[
+a_c(t)
+=
+t-t_c^{\mathrm{origin}}.
+\]
+
+则一般不存在如下等价关系：
+
+\begin{equation}
+a_c(t)
+\equiv
+T_{\mathrm{valid}}(c,t)
+\equiv
+\tau_c.
+\end{equation}
+
+一个已经存在多年的知识结构，
+仍然可能具有很长的未来有效期。
+
+一个刚刚形成的状态结构，
+也可能因为现实条件变化而立即失效。
+
+因此，记忆过滤不能简单依据
+CSO 的年龄进行机械排序。
+
+主体真正需要评价的是：
+
+\begin{statementbox}
+
+一个 CSO 是否具有与目标记忆相
+相匹配的未来功能有效性。
+
+\end{statementbox}
+
+这也是为什么工作记忆中的某些 CSO
+可以在较短时间后直接消散，
+
+而另一些 CSO
+则值得经过历史沉淀与生成结构学习，
+获得更加长期的存在方式。
+
+
+% =====================================================================
+% 三、CSO 过滤的基本结构操作
+% =====================================================================
+
+\paragraph{CSO 多尺度过滤的基本操作原语。}
+
+传统信号过滤主要作用于
+可以进行数值运算的信号表示。
+
+例如，
+
+\[
+x(t)
+\xrightarrow{\mathcal F}
+y(t).
+\]
+
+在具有线性结构的信号空间中，
+过滤可以通过卷积、频域乘积、
+状态空间演化等数学形式实现。
+
+但是，在一般认知结构空间中，
+CSO 可以具有对象身份、
+关系拓扑、语义约束、
+功能依赖及不同的信息几何。
+
+因此，认知结构过滤
+通常不能直接等同于数值信号的线性变换。
+
+在 AgentOS 中，
+CSO 过滤可以通过一组基本结构操作实现：
+
+\begin{equation}
+\mathfrak O_{\mathrm{CSO}}
+=
+\left\{
+\mathcal S,
+\mathcal B,
+\mathcal M,
+\mathcal A,
+\mathcal R,
+\mathcal D
+\right\}.
+\label{eq:cso-mfsc-operation-primitives}
+\end{equation}
+
+其中：
+
+\textbf{选择算子 $\mathcal S$（Selection）}
+
+根据当前目标、现实条件、
+目标时间尺度及资源边界，
+选择具有相应功能价值的 CSO。
+
+\textbf{绑定算子 $\mathcal B$（Binding）}
+
+在不同 CSO 之间建立对象身份、
+时间关系、空间关系、语义关系
+以及相应的功能依赖。
+
+\textbf{合并算子 $\mathcal M$（Merge）}
+
+将具有可组合关系的多个 CSO
+组织为一个新的复合 CSO，
+或者形成具有共同功能身份的结构。
+
+\textbf{抽象算子 $\mathcal A$（Abstraction）}
+
+从多个具体 CSO 中提取
+相对稳定的共同关系、
+适用条件及生成规律。
+
+\textbf{重组算子 $\mathcal R$（Reorganization）}
+
+修改 CSO 的关系组织方式、
+功能结构、适用范围或者承载形式。
+
+\textbf{消散算子 $\mathcal D$（Dissipation）}
+
+释放已经不再具有相应功能价值、
+历史价值或者生成价值的 CSO 表示，
+或者撤销其在当前记忆相中的活动资格。
+
+这里的消散
+并不必然意味着删除相应对象的全部历史记录。
+
+它也可以表现为解除当前激活、
+降低保留精度、撤销生成资格、
+迁移至外部归档或者其他承载形式。
+
+因此，对于目标记忆相 $p$，
+可以将其候选结构过滤算子表示为
+
+\begin{equation}
+\mathfrak F_p^{\mathrm{CSO}}
+=
+\operatorname{Compose}_p
+\left(
+\mathcal S_p,
+\mathcal B_p,
+\mathcal M_p,
+\mathcal A_p,
+\mathcal R_p,
+\mathcal D_p
+\right).
+\label{eq:cso-mfsc-general-filter-operator}
+\end{equation}
+
+在某个简化的具体处理流程中，
+也可以写成
+
+\begin{equation}
+\mathfrak F_p^{\mathrm{CSO}}
+=
+\mathcal D_p
+\circ
+\mathcal R_p
+\circ
+\mathcal A_p
+\circ
+\mathcal M_p
+\circ
+\mathcal B_p
+\circ
+\mathcal S_p.
+\end{equation}
+
+但这一复合表达
+只代表一种可能的操作组织顺序。
+
+实际认知系统中的选择、绑定、
+合并、抽象及重组可以相互交错，
+可以具有反馈关系，
+也可以通过离散事件或连续动力学获得实现。
+
+因此，本书所定义的是
+CSO 过滤的基本功能操作集合，
+而不是唯一固定的认知处理流水线。
+
+三个记忆相可以共享这些基本操作原语，
+但是具有不同的操作目标、
+准入标准、持续时间及资源成本。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabularx}{\linewidth}{
+    p{.15\linewidth}
+    X
+    X
+    X
+}
+\hline
+
+\textbf{操作}
+&
+\textbf{工作记忆}
+&
+\textbf{情景记忆}
+&
+\textbf{结构记忆}
+\\
+
+\hline
+
+选择
+&
+当前相关性选择
+&
+历史价值筛选
+&
+长期生成价值筛选
+\\[4pt]
+
+绑定
+&
+当前对象与关系组织
+&
+时间、空间及经历身份绑定
+&
+知识、技能及生成依赖绑定
+\\[4pt]
+
+合并
+&
+临时复合认知结构
+&
+具有历史身份的情景结构
+&
+可复用的生成结构
+\\[4pt]
+
+抽象
+&
+局部问题结构提取
+&
+经历压缩及历史关系提炼
+&
+跨实例规律及适用条件提取
+\\[4pt]
+
+重组
+&
+认知焦点与局部关系调整
+&
+历史关系凝聚、碎裂及重构
+&
+生成结构修正、组合与再结晶
+\\[4pt]
+
+消散
+&
+释放当前活动空间
+&
+蒸发、遗忘或归档
+&
+撤销生成权、替换或外化
+\\
+
+\hline
+\end{tabularx}
+
+\caption{
+CSO 基本结构操作在三相记忆中的不同功能表现。
+三个记忆相共享基本认知结构操作原语，
+但其操作对象所承担的功能、
+目标时间尺度及结构持续方式不同。
+}
+\label{tab:cso-mfsc-operation-primitives}
+
+\end{table}
+
+
+% =====================================================================
+% 四、三相记忆是逐级 CSO 筛选与合并系统
+% =====================================================================
+
+\paragraph{三相记忆作为逐级 CSO 筛选与合并系统。}
+
+设主体从现实环境中获得的
+候选认知结构材料为
+
+\[
+\mathcal C_{\mathrm{in}}(t).
+\]
+
+由于有限认知界面的存在，
+主体无法将所有候选结构
+同时转化为活动 Agent-CSO。
+
+因此，首先需要经过当前认知准入：
+
+\begin{equation}
+\widehat{\mathcal C}_h(t)
+=
+\mathcal S_h
+\left(
+\mathcal C_{\mathrm{in}}(t);
+G(t),u(t),\mathbf r(t)
+\right).
+\end{equation}
+
+随后，
+经过 FWLT 及当前认知组织过程，
+形成具有当前功能关系的活动 CSO：
+
+\begin{equation}
+\mathcal C_h(t^+)
+=
+\mathcal J_h
+\left(
+\mathcal C_h(t^-),
+\widehat{\mathcal C}_h(t),
+\widehat E(t),
+\overline{\Theta}(t),
+u(t)
+\right).
+\end{equation}
+
+在这一过程中，
+不同 CSO 可以在当前认知焦点下
+形成暂时性组合。
+
+例如，
+
+\[
+\left\{
+c_1^h,c_2^h,\ldots,c_n^h
+\right\}
+\xrightarrow{\mathcal M_h}
+c_*^h.
+\]
+
+这里的 $c_*^h$
+是为了当前认知需要而形成的复合结构。
+
+当认知焦点、任务条件或者现实环境发生变化时，
+相应复合结构可能被重新组织，
+也可能直接退出当前活动状态。
+
+因此，工作记忆中的第一次筛选
+主要依据当前及近期功能有效性。
+
+对于具有历史持续价值的活动结构，
+主体进一步通过情景沉淀，
+使其形成具有历史身份的复合 CSO。
+
+设某个现实经历窗口为
+
+\[
+\mathcal W_j=[a_j,b_j].
+\]
+
+在该窗口内，
+工作记忆形成了相应的活动认知轨迹。
+
+经过情景材料选择，
+
+\begin{equation}
+\mathcal U_j^E
+=
+\mathcal S_E
+\left(
+\mathcal C_h\big|_{\mathcal W_j},
+\mathcal F_j;
+T_E,\kappa_j,u_j^E
+\right).
+\end{equation}
+
+其中 $\mathcal F_j$
+表示与这一经历相关的现实观测、
+行动结果及其他必要历史证据。
+
+随后，通过历史身份绑定与结构合并，
+
+\begin{equation}
+\boxed{
+c_j^E
+=
+\mathcal M_E
+\left[
+\mathcal B_E
+\left(
+\mathcal U_j^E;
+\mathcal W_j,\kappa_j
+\right)
+\right].
+}
+\label{eq:cso-mfsc-episodic-consolidation}
+\end{equation}
+
+这里形成的 $c_j^E$
+并非工作记忆中某条信息的简单长期复制。
+
+它可以将多个活动 CSO
+组织为具有独立历史身份的复合结构。
+
+例如，
+
+\begin{equation}
+\begin{aligned}
+\{
+&c_{\mathrm{person}},
+c_{\mathrm{location}},
+c_{\mathrm{action}},
+\\
+&c_{\mathrm{condition}},
+c_{\mathrm{result}}
+\}
+\longrightarrow
+c_{\mathrm{episode}}.
+\end{aligned}
+\end{equation}
+
+情景 CSO 通过结构绑定，
+使原本分散在多个时间切面中的活动信息
+形成一个可以被重新识别的历史对象。
+
+在形成这一历史对象时，
+大量仅对当时认知过程具有作用的
+临时推理状态、局部中间结果及重复信息，
+可以不再进入长期历史组织。
+
+因此，情景沉淀
+是一种面向中期历史有效性的
+CSO 筛选、压缩与合并过程。
+
+进一步地，
+主体可以在多个情景 CSO 中
+寻找具有长期生成价值的共同结构。
+
+设经过学习调度与证据筛选的情景材料为
+
+\[
+\mathcal U_k^\Theta
+=
+\left\{
+c_j^E:j\in J_k
+\right\}.
+\]
+
+通过跨情景结构匹配、
+语义关系识别与生成性抽象，
+
+\begin{equation}
+\widehat c_k^\Theta
+=
+\mathcal A_\Theta
+\left[
+\mathcal M_\Theta
+\left(
+\mathcal B_\Theta
+\left(
+\mathcal U_k^\Theta
+\right)
+\right)
+\right].
+\label{eq:cso-mfsc-generative-consolidation}
+\end{equation}
+
+得到具有潜在长期生成价值的候选 CSO。
+
+经过相应现实验证、
+时间有效性评价、
+学习信用分配及资源治理后，
+
+\begin{equation}
+\Theta^+
+=
+\mathcal J_\Theta
+\left(
+\Theta^-,
+\widehat c_k^\Theta,
+u_k^L
+\right).
+\end{equation}
+
+由此，原本存在于具体历史实例中的
+部分关系与功能规律，
+可以获得长期生成结构的存在方式。
+
+这一过程可以统一概括为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathcal C_{\mathrm{in}}
+&\xrightarrow{\mathfrak F_h^{\mathrm{CSO}}}
+\mathcal C_h,
+\\[5pt]
+\mathcal C_h
+&\xrightarrow{\mathfrak F_{h\rightarrow E}^{\mathrm{CSO}}}
+\mathcal C_E,
+\\[5pt]
+\mathcal C_E
+&\xrightarrow{\mathfrak F_{E\rightarrow\Theta}^{\mathrm{CSO}}}
+\mathcal C_\Theta.
+\end{aligned}
+}
+\label{eq:cso-mfsc-hierarchical-consolidation}
+\end{equation}
+
+在这一典型跨相路径中，
+认知结构经过逐级筛选、
+绑定、合并及抽象，
+形成具有更加长期功能有效性的 CSO。
+
+但必须强调，
+这一过程不要求所有 CSO
+都按照相同路径依次经过三个记忆相。
+
+具有充分证据的外部知识
+可以直接进入长期结构学习过程；
+
+具有特殊主体连续性价值的经历
+可以长期保留其历史身份；
+
+已经形成的生成结构
+可以通过应用与召回重新参与工作记忆。
+
+因此，三相记忆的逐级筛选
+是一个具有多路径、反馈及结构再生成能力的系统，
+而不是简单的单向信息漏斗。
+
+
+% =====================================================================
+% 图一：
+% CSO 的逐级过滤、合并与沉淀
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.97\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    line cap=round,
+    line join=round
+]
+
+\definecolor{MFSCpurple}{RGB}{137,99,218}
+\definecolor{MFSCorange}{RGB}{215,137,53}
+\definecolor{MFSCteal}{RGB}{15,137,126}
+\definecolor{MFSCblue}{RGB}{53,108,182}
+
+% 现实 CSO 材料
+
+\node[font=\bfseries]
+    at (0,13.2)
+    {现实结构与候选认知材料};
+
+\foreach \i in {0,...,15}{
+    \foreach \j in {0,1}{
+        \pgfmathsetmacro{\opa}{.35+.18*mod(\i+\j,4)}
+        \pgfmathsetmacro{\rad}{1.5+mod(\i+\j,3)}
+
+        \fill[gray!70,opacity=\opa]
+            ({-5.25+.7*\i},{12.25+.35*\j})
+            circle (\rad pt);
+    }
+}
+
+\draw[->,very thick,gray!75]
+    (0,12.0)--(0,11.1);
+
+\node[anchor=west,font=\scriptsize]
+    at (.25,11.58)
+    {有限认知准入};
+
+% 工作记忆
+
+\draw[
+    draw=MFSCpurple,
+    fill=MFSCpurple!7,
+    rounded corners=5pt,
+    thick
+]
+    (-5.55,8.1) rectangle (5.55,11.0);
+
+\node[
+    font=\large\bfseries,
+    text=MFSCpurple
+]
+    at (0,10.55)
+    {工作记忆 $h$};
+
+\node[align=center]
+    at (0,10.03)
+    {活动 CSO：高频、局部、近期有效};
+
+\node[
+    font=\scriptsize,
+    text=gray!80
+]
+    at (0,9.65)
+    {典型时间尺度：瞬时至数天};
+
+\foreach \x/\y/\r in {
+    -4.5/8.85/3,
+    -3.7/9.15/4,
+    -2.8/8.55/3,
+    -1.9/9.1/5,
+    -.95/8.65/3,
+    0/9.0/4,
+    .9/8.65/3,
+    1.9/9.15/5,
+    2.8/8.6/3,
+    3.7/9.1/4,
+    4.5/8.8/3
+}{
+    \fill[MFSCpurple,opacity=.85]
+        (\x,\y) circle (\r pt);
+}
+
+\draw[MFSCpurple!65,dashed,thick]
+    (-4.5,8.85)--(-3.7,9.15)--(-2.8,8.55)
+    --(-1.9,9.1)--(-.95,8.65)--(0,9.0)
+    --(.9,8.65)--(1.9,9.15)--(2.8,8.6)
+    --(3.7,9.1)--(4.5,8.8);
+
+\draw[MFSCpurple!55,dashed]
+    (-3.7,9.15)--(-1.9,9.1);
+
+\draw[MFSCpurple!55,dashed]
+    (1.9,9.15)--(3.7,9.1);
+
+% 情景沉淀
+
+\draw[->,very thick,MFSCpurple]
+    (0,8.05)--(0,6.9);
+
+\node[
+    anchor=west,
+    align=left,
+    font=\scriptsize
+]
+    at (.25,7.48)
+    {筛选、时间绑定与历史合并\\
+     提取中期有效的复合 CSO};
+
+\draw[
+    ->,
+    dashed,
+    thick,
+    gray!65
+]
+    (-5.55,8.45)--(-6.7,7.65);
+
+\node[
+    anchor=east,
+    align=right,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (-6.75,7.65)
+    {临时 CSO\\
+     消散或释放};
+
+% 情景记忆
+
+\draw[
+    draw=MFSCorange,
+    fill=MFSCorange!8,
+    rounded corners=5pt,
+    thick
+]
+    (-4.7,3.9) rectangle (4.7,6.8);
+
+\node[
+    font=\large\bfseries,
+    text=MFSCorange
+]
+    at (0,6.35)
+    {情景记忆 $E$};
+
+\node[align=center]
+    at (0,5.82)
+    {历史复合 CSO：经历身份与关系持续};
+
+\node[
+    font=\scriptsize,
+    text=gray!80
+]
+    at (0,5.43)
+    {典型时间尺度：数周至数月};
+
+\foreach \x in {-3.1,0,3.1}{
+
+    \draw[
+        MFSCorange!75,
+        fill=MFSCorange!12
+    ]
+        (\x,4.65) ellipse (.85cm and .58cm);
+
+    \draw[
+        MFSCorange!85,
+        thick
+    ]
+        ({\x-.35},4.77)
+        --
+        ({\x+.35},4.77)
+        --
+        (\x,4.31)
+        --cycle;
+
+    \foreach \dx/\y in {
+        -.35/4.77,
+        .35/4.77,
+        0/4.31
+    }{
+        \fill[MFSCorange]
+            ({\x+\dx},\y)
+            circle (3.5pt);
+    }
+}
+
+\draw[MFSCorange!75,dashed,thick]
+    (-2.25,4.65)--(-.85,4.65);
+
+\draw[MFSCorange!75,dashed,thick]
+    (.85,4.65)--(2.25,4.65);
+
+% 结构固化
+
+\draw[->,very thick,MFSCorange]
+    (0,3.85)--(0,2.7);
+
+\node[
+    anchor=west,
+    align=left,
+    font=\scriptsize
+]
+    at (.25,3.28)
+    {跨情景匹配、抽象与结构固化\\
+     提取长期生成性 CSO};
+
+\draw[
+    ->,
+    dashed,
+    thick,
+    gray!65
+]
+    (-4.7,4.2)--(-6.1,3.35);
+
+\node[
+    anchor=east,
+    align=right,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (-6.15,3.35)
+    {历史 CSO\\
+     蒸发或归档};
+
+% 结构记忆
+
+\draw[
+    draw=MFSCteal,
+    fill=MFSCteal!8,
+    rounded corners=5pt,
+    thick
+]
+    (-3.75,-.35) rectangle (3.75,2.6);
+
+\node[
+    font=\large\bfseries,
+    text=MFSCteal
+]
+    at (0,2.15)
+    {结构记忆 $\Theta$};
+
+\node[align=center]
+    at (0,1.65)
+    {低频、稳定、生成性 CSO};
+
+\node[
+    font=\scriptsize,
+    text=gray!80
+]
+    at (0,1.25)
+    {典型时间尺度：季度、年度及以上};
+
+\foreach \i in {0,...,5}{
+    \draw[MFSCteal!60,thick]
+        ({-2+.8*\i},.02)
+        --
+        ({-2+.8*\i},.73);
+
+    \fill[MFSCteal]
+        ({-2+.8*\i},.02) circle (3.7pt);
+
+    \fill[MFSCteal]
+        ({-2+.8*\i},.73) circle (3.7pt);
+}
+
+\draw[MFSCteal!65,thick]
+    (-2,.02)--(2,.02);
+
+\draw[MFSCteal!65,thick]
+    (-2,.73)--(2,.73);
+
+% 公共参数记忆
+
+\node[
+    draw=MFSCblue,
+    fill=MFSCblue!7,
+    rounded corners=4pt,
+    minimum width=7.5cm,
+    minimum height=.85cm,
+    align=center
+] (P) at (0,-1.8)
+{
+    公共参数记忆 $\vartheta$：
+    公共 CSO 生成规律
+};
+
+\draw[->,very thick,MFSCblue]
+    (P.north)--(0,-.35);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=MFSCblue
+]
+    at (.25,-.85)
+    {公共继承与生成耦合};
+
+% 反向生成
+
+\draw[
+    ->,
+    very thick,
+    dashed,
+    MFSCteal
+]
+    (3.75,1.1)--(6.4,1.1)
+    --(6.4,9.4)--(5.55,9.4);
+
+\node[
+    rotate=90,
+    font=\scriptsize,
+    text=MFSCteal
+]
+    at (6.78,5.2)
+    {长期生成性 CSO 反向生成与组织当前 CSO};
+
+% 底部说明
+
+\node[
+    align=center,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (0,-2.95)
+{
+    逐级收窄表示来源材料的选择性；\\
+    合并与抽象可以形成新的 CSO，
+    不表示认知信息量或 CSO 数量必然单调下降。
+};
+
+\end{tikzpicture}
+}
+
+\caption{
+CSO 的逐级过滤、合并、沉淀与生成反馈。
+工作记忆首先组织具有当前及近期功能价值的活动 CSO；
+情景记忆通过筛选、时间绑定与历史合并
+形成具有中期持续价值的复合 CSO；
+结构记忆进一步通过跨情景抽象与生成性固化
+形成具有长期功能价值的低频 CSO。
+公共参数记忆提供可继承的生成规律。
+长期生成性 CSO 又通过生成、约束及应用
+反向塑造当前活动认知。
+}
+\label{fig:cso-mfsc-hierarchical-consolidation}
+
+\end{figure}
+
+
+% =====================================================================
+% 五、不同记忆相中的三种 CSO 合并
+% =====================================================================
+
+\paragraph{三种记忆相中的 CSO 合并具有不同的功能性质。}
+
+尽管三个记忆相均可以使用 CSO 合并操作，
+但不同记忆相中的合并
+并不具有完全相同的结构意义。
+
+工作记忆中的合并
+主要服务当前认知活动。
+
+情景记忆中的合并
+主要服务历史身份的形成与持续。
+
+结构记忆中的合并
+则主要服务长期生成规律的形成与应用。
+
+因此，可以区分三种典型合并方式：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathcal M_h
+&:\quad
+\text{Temporary Composition},
+\\[4pt]
+\mathcal M_E
+&:\quad
+\text{Historical Consolidation},
+\\[4pt]
+\mathcal M_\Theta
+&:\quad
+\text{Generative Consolidation}.
+\end{aligned}
+}
+\label{eq:cso-mfsc-three-merge-types}
+\end{equation}
+
+第一种是临时性合并。
+
+例如，在当前问题求解过程中，
+主体可能将一个对象 CSO、
+一个目标 CSO、
+一个约束 CSO
+及一个预测结果 CSO
+组织为暂时性的认知关系结构。
+
+这一合并结果
+不一定具有长期独立存在的价值。
+
+它主要依赖当前认知情境。
+
+第二种是历史性合并。
+
+多个活动 CSO
+经过事件边界识别、
+时间绑定及现实反馈关联之后，
+可以获得一个新的复合历史身份。
+
+这一合并结果
+需要能够在离开当前活动状态之后，
+仍然作为某次经历被主体重新识别。
+
+第三种是生成性合并。
+
+多个具有历史身份的 CSO
+可以通过结构抽象，
+形成超越单一经历实例的共同规律。
+
+这一合并结果
+不再主要承担某次具体事件的历史身份，
+而是承担未来认知生成职责。
+
+例如，多个情景 CSO
+可能共同支持同一个知识规律。
+
+\begin{equation}
+\left\{
+c_1^E,c_2^E,\ldots,c_n^E
+\right\}
+\xrightarrow{\mathcal M_\Theta,\mathcal A_\Theta}
+c_*^\Theta.
+\end{equation}
+
+这一生成性 CSO
+可以在未来未曾经历过的新情境中
+参与认知与行为的生成。
+
+由此可见，
+合并并不是简单的信息聚集。
+
+真正具有认知意义的合并
+需要根据目标记忆相的功能职责，
+形成新的关系组织与持续方式。
+
+特别是结构记忆中的生成性合并，
+并不要求输出 CSO
+是所有输入 CSO 的关系并集。
+
+简单地保留所有输入关系，
+可能只会形成更加庞大、
+更加复杂的长期结构。
+
+有效的生成性合并
+通常需要识别：
+
+哪些关系具有跨情境稳定性；
+
+哪些关系只是局部条件下的偶然表现；
+
+哪些关系可以通过更加一般的生成规律得到解释；
+
+哪些例外条件必须继续保留；
+
+以及哪些原有关系应该被修正或者撤销。
+
+因此，生成性合并通常同时包含
+选择、抽象、条件化及结构重组。
+
+其目标不是最大化结构规模，
+而是提高有限结构容量下的生成能力。
+
+
+% =====================================================================
+% 图二：
+% 三种记忆相中的三种 CSO 合并
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    line cap=round
+]
+
+\definecolor{Mpurple}{RGB}{137,99,218}
+\definecolor{Morange}{RGB}{215,137,53}
+\definecolor{Mteal}{RGB}{15,137,126}
+
+% 三行背景
+
+\foreach \y in {0,3.2,6.4}{
+    \draw[
+        gray!35,
+        fill=gray!2,
+        rounded corners=4pt
+    ]
+        (0,\y) rectangle (13.5,{\y+2.95});
+}
+
+% 第一行：临时合并
+
+\foreach \y in {7.0,7.75,8.5}{
+    \fill[Mpurple,opacity=.8]
+        (.65,\y) circle (4.5pt);
+
+    \draw[Mpurple!65,dashed,thick,->]
+        (.9,\y)--(2.2,7.75);
+}
+
+\draw[
+    Mpurple,
+    dashed,
+    thick,
+    fill=Mpurple!8
+]
+    (3.2,7.75) ellipse (.95cm and 1.03cm);
+
+\draw[Mpurple,thick]
+    (2.8,8.15)--(3.6,8.15)
+    --(3.2,7.2)--cycle;
+
+\foreach \x/\y in {
+    2.8/8.15,3.6/8.15,3.2/7.2
+}{
+    \fill[Mpurple] (\x,\y) circle (4pt);
+}
+
+\node[
+    anchor=west,
+    font=\bfseries,
+    text=Mpurple
+]
+    at (4.75,8.65)
+    {工作记忆：临时性合并};
+
+\node[
+    anchor=west,
+    text width=8.2cm,
+    align=left
+]
+    at (4.75,7.85)
+    {为当前认知形成局部复合 CSO，
+    可以随认知焦点和现实条件变化而解体。};
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (4.75,7.0)
+    {Composition for Cognition};
+
+% 第二行：历史合并
+
+\foreach \y in {3.8,4.55,5.3}{
+    \fill[Morange,opacity=.85]
+        (.65,\y) circle (4.5pt);
+
+    \draw[Morange!75,thick,->]
+        (.9,\y)--(2.2,4.55);
+}
+
+\draw[
+    Morange,
+    thick,
+    fill=Morange!9
+]
+    (3.2,4.55) ellipse (.98cm and 1.03cm);
+
+\draw[Morange,thick]
+    (2.7,5.05)--(3.7,5.05)
+    --(3.7,4.05)--(2.7,4.05)--cycle;
+
+\draw[Morange!65]
+    (2.7,5.05)--(3.7,4.05);
+
+\foreach \x/\y in {
+    2.7/5.05,3.7/5.05,
+    3.7/4.05,2.7/4.05
+}{
+    \fill[Morange] (\x,\y) circle (4pt);
+}
+
+\node[
+    anchor=west,
+    font=\bfseries,
+    text=Morange
+]
+    at (4.75,5.45)
+    {情景记忆：历史性合并};
+
+\node[
+    anchor=west,
+    text width=8.2cm,
+    align=left
+]
+    at (4.75,4.65)
+    {通过时间、空间及事件关系绑定，
+    形成具有独立历史身份的复合 CSO。};
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (4.75,3.8)
+    {Composition for History};
+
+% 第三行：生成性合并
+
+\foreach \y in {.65,1.45,2.25}{
+
+    \draw[
+        Morange!85,
+        fill=Morange!10
+    ]
+        (.85,\y) ellipse (.55cm and .3cm);
+
+    \fill[Morange]
+        (.65,{\y+.07}) circle (2.8pt);
+
+    \fill[Morange]
+        (1.05,{\y-.07}) circle (2.8pt);
+
+    \draw[gray!65,thick,->]
+        (1.45,\y)--(2.3,1.45);
+}
+
+\draw[
+    Mteal,
+    thick,
+    fill=Mteal!7,
+    rounded corners=3pt
+]
+    (2.4,.45) rectangle (4.1,2.45);
+
+\draw[Mteal,thick]
+    (2.7,.8)--(3.8,.8)
+    --(3.8,2.1)--(2.7,2.1)--cycle;
+
+\draw[Mteal,thick]
+    (2.7,.8)--(3.8,2.1);
+
+\draw[Mteal,thick]
+    (2.7,2.1)--(3.8,.8);
+
+\foreach \x/\y in {
+    2.7/.8,3.8/.8,
+    3.8/2.1,2.7/2.1,
+    3.25/1.45
+}{
+    \fill[Mteal] (\x,\y) circle (4pt);
+}
+
+\node[
+    anchor=west,
+    font=\bfseries,
+    text=Mteal
+]
+    at (4.75,2.25)
+    {结构记忆：生成性合并};
+
+\node[
+    anchor=west,
+    text width=8.2cm,
+    align=left
+]
+    at (4.75,1.45)
+    {从多个历史 CSO 中提取稳定关系，
+    形成可以跨经历、跨情境复用的生成结构。};
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (4.75,.6)
+    {Composition for Generation};
+
+\end{tikzpicture}
+}
+
+\caption{
+三个记忆相中的三种典型 CSO 合并方式。
+工作记忆为了当前认知而合并，
+情景记忆为了历史持续而合并，
+结构记忆为了未来生成而合并。
+它们具有共同的认知结构操作本体，
+但形成的复合结构具有不同的功能身份、
+组织方式与时间有效性。
+}
+\label{fig:cso-mfsc-three-merge-types}
+
+\end{figure}
+
+
+% =====================================================================
+% 六、CSO 的低频结构提取
+% =====================================================================
+
+\paragraph{低频结构提取是 CSO 稳定关系的发现与重构。}
+
+为了将 CSO 多尺度过滤
+与此前信号过滤理论联系起来，
+可以从一个简化的结构匹配问题出发。
+
+设主体在多个时间切面中
+获得了一组相关 CSO：
+
+\[
+c_1,c_2,\ldots,c_n.
+\]
+
+这些 CSO 可能描述同一对象、
+同一类型的事件，
+或者具有相似功能的认知结构。
+
+对于具有显式关系表示的部分 CSO，
+可以采用候选图或超图表达：
+
+\begin{equation}
+c_i
+=
+\left(
+V_i,\mathcal R_i,\mathcal A_i
+\right).
+\end{equation}
+
+其中 $V_i$ 表示结构对象，
+
+$\mathcal R_i$ 表示对象之间的关系，
+
+$\mathcal A_i$ 表示有关属性、
+条件及其他功能信息。
+
+该表示只是 CSO 的一种实现参照，
+并不是对 CSO 一般本体的限制。
+
+不同时间切面中的 CSO
+可能共享某些相对稳定的对象关系，
+同时具有不同的局部状态与临时结构。
+
+例如，在适当语义对齐的条件下，
+可以将其概念性地分解为
+
+\begin{equation}
+c_i
+\simeq
+c_*
+\boxplus
+\delta c_i.
+\label{eq:cso-mfsc-stable-residual-decomposition}
+\end{equation}
+
+其中 $c_*$
+表示跨时间或者跨情境相对稳定的结构部分，
+
+$\delta c_i$
+表示特定实例中的局部变化与条件残差。
+
+符号 $\boxplus$ 表示结构组合，
+而不是一般意义上的数值加法。
+
+不同 CSO 之间的稳定结构
+也不要求具有完全相同的节点、
+边或者属性值。
+
+它们可以在经过语义身份映射、
+局部拓扑变换及功能等价识别之后，
+表现出相应的结构稳定性。
+
+设从候选稳定结构 $c_*$ 到实例 $c_i$
+的对齐映射为
+
+\[
+\phi_i:c_*\dashrightarrow c_i.
+\]
+
+其中虚线箭头表示允许部分对应的结构映射。
+
+那么，可以考虑如下候选结构提取问题：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\widehat c_*
+\in
+\arg\min_{c_*\in\mathfrak C_{\mathrm{adm}}}
+\bigg\{
+&
+\sum_{i=1}^{n}
+w_i
+d_{\mathrm{struct}}
+\left(
+c_i,
+\mathcal G(c_*;\kappa_i)
+\right)
+\\
+&+
+\lambda L(c_*)
+\bigg\}.
+\end{aligned}
+}
+\label{eq:cso-mfsc-stable-structure-extraction}
+\end{equation}
+
+其中：
+
+$\mathcal G(c_*;\kappa_i)$
+表示候选稳定结构在第 $i$ 个情境条件下
+所能够生成或者解释的相应结构；
+
+$d_{\mathrm{struct}}$
+表示相应的结构、语义或者功能差异度量；
+
+$w_i$ 表示经过证据质量、
+历史关联及功能价值确定的样本权重；
+
+$L(c_*)$ 表示候选结构的有效描述复杂度
+或者相应资源承载代价；
+
+$\lambda$ 表示结构解释能力
+与结构复杂度之间的权衡条件。
+
+这一表达借用了结构辨识与复杂度正则化的思想。
+
+它并不意味着真实 CSO 的学习
+必须通过这一目标函数进行统一数值求解。
+
+对于显式知识结构，
+相应操作可以通过关系匹配、
+逻辑归纳与语义抽象实现。
+
+对于神经生成结构，
+可以通过参数学习与潜在表示形成实现。
+
+对于程序性技能，
+则可以通过程序构造、
+策略学习与现实功能验证实现。
+
+其统一的功能意义是：
+
+从多个具有局部变化的 CSO 中，
+提取能够解释、约束或者生成
+相应实例的稳定结构。
+
+因此，所谓低频结构信息，
+并不一定直接对应原始观测中
+具有较低数值频率的成分。
+
+它可以是高频变化实例背后
+具有较长有效时间的关系结构或生成规律。
+
+\begin{statementbox}
+
+低频 CSO 不一定是高频 CSO 的时间平均。
+
+它可以是能够解释、组织与生成
+大量高频 CSO 的稳定认知结构。
+
+\end{statementbox}
+
+这一点使三相记忆中的 CSO 过滤
+具有比普通数值低通滤波更加丰富的功能含义。
+
+其目标不仅是消除快速变化，
+还包括发现快速变化背后的稳定结构。
+
+
+% =====================================================================
+% 图三：
+% 多个高频 CSO 中的共同稳定结构提取
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    line cap=round
+]
+
+\definecolor{SPurple}{RGB}{137,99,218}
+\definecolor{STeal}{RGB}{15,137,126}
+
+% 三个实例
+
+\foreach \x/\i in {-4.5/1,0/2,4.5/3}{
+
+    \begin{scope}[shift={(\x,4.4)}]
+
+    \draw[
+        SPurple!75,
+        fill=SPurple!4,
+        rounded corners=4pt
+    ]
+        (-1.95,-1.6) rectangle (1.95,1.75);
+
+    \node[font=\bfseries]
+        at (0,1.38)
+        {CSO $\i$};
+
+    % 共同稳定结构
+
+    \draw[STeal,very thick]
+        (-.65,.4)--(.65,.4)--(0,-.75)--cycle;
+
+    \foreach \dx/\dy in {
+        -.65/.4,.65/.4,0/-.75
+    }{
+        \fill[STeal]
+            (\dx,\dy) circle (4.5pt);
+    }
+
+    % 各实例局部变化
+
+    \pgfmathsetmacro{\xa}{-1.45+.1*\i}
+    \pgfmathsetmacro{\ya}{.85-.14*\i}
+
+    \pgfmathsetmacro{\xb}{1.5-.1*\i}
+    \pgfmathsetmacro{\yb}{-.5-.2*\i}
+
+    \pgfmathsetmacro{\xc}{-1.35+.2*\i}
+    \pgfmathsetmacro{\yc}{-1.05+.12*\i}
+
+    \fill[SPurple,opacity=.85]
+        (\xa,\ya) circle (3.8pt);
+
+    \fill[SPurple,opacity=.85]
+        (\xb,\yb) circle (3.8pt);
+
+    \fill[SPurple,opacity=.85]
+        (\xc,\yc) circle (3.8pt);
+
+    \draw[SPurple!75,dashed,thick]
+        (\xa,\ya)--(-.65,.4);
+
+    \draw[SPurple!75,dashed,thick]
+        (\xb,\yb)--(.65,.4);
+
+    \draw[SPurple!75,dashed,thick]
+        (\xc,\yc)--(0,-.75);
+
+    \end{scope}
+
+    \draw[
+        ->,
+        thick,
+        gray!70
+    ]
+        (\x,2.75)
+        to[out=-90,in=90]
+        ({.35*\x},1.15);
+}
+
+% 中间抽象过程
+
+\node[
+    draw=gray!65,
+    fill=gray!5,
+    rounded corners=4pt,
+    minimum width=8.0cm,
+    minimum height=.85cm,
+    align=center
+] (A) at (0,.7)
+{
+    语义对齐、关系匹配、选择、合并与抽象
+};
+
+\draw[->,very thick,STeal]
+    (A.south)--(0,-.65);
+
+% 长期结构
+
+\draw[
+    STeal,
+    fill=STeal!8,
+    thick,
+    rounded corners=4pt
+]
+    (-3.1,-4.0) rectangle (3.1,-.7);
+
+\node[
+    font=\bfseries,
+    text=STeal
+]
+    at (0,-1.1)
+    {候选长期生成性 CSO};
+
+\draw[STeal,very thick]
+    (-.85,-1.8)--(.85,-1.8)--(0,-3.0)--cycle;
+
+\foreach \x/\y in {
+    -.85/-1.8,.85/-1.8,0/-3.0
+}{
+    \fill[STeal]
+        (\x,\y) circle (5.5pt);
+}
+
+\node[
+    font=\scriptsize,
+    align=center,
+    text=gray!80
+]
+    at (0,-3.55)
+{
+    稳定关系与生成条件\\
+    经过现实验证后获得长期结构资格
+};
+
+% 图例
+
+\fill[SPurple] (-4.8,-4.8) circle (3.5pt);
+\node[anchor=west,font=\scriptsize]
+    at (-4.55,-4.8)
+    {局部变化结构};
+
+\fill[STeal] (1.0,-4.8) circle (3.5pt);
+\node[anchor=west,font=\scriptsize]
+    at (1.25,-4.8)
+    {跨实例稳定结构};
+
+\end{tikzpicture}
+}
+
+\caption{
+从多个高频变化 CSO 中提取长期稳定结构的概念性示意。
+紫色节点表示特定时间切面或情境中的局部变化，
+青色节点及关系表示经过对齐后
+能够在多个实例中识别出的相对稳定结构。
+真实生成性抽象不仅可以保留共同关系，
+也可以形成原有实例中未显式存在的生成规则。
+共同关系是否具有长期价值，
+仍然需要适用条件识别及现实功能验证。
+}
+\label{fig:cso-mfsc-stable-relation-extraction}
+
+\end{figure}
+
+
+% =====================================================================
+% 七、合并不是简单的交集或并集
+% =====================================================================
+
+\paragraph{CSO 合并既不是简单的关系并集，
+也不是机械的共同结构交集。}
+
+从多个 CSO 中提取共同结构时，
+一种直观方法是寻找它们的关系交集。
+
+假设经过语义对齐之后，
+多个 CSO 的关系集合分别为
+
+\[
+\mathcal R_1,\mathcal R_2,\ldots,\mathcal R_n.
+\]
+
+那么，可以考虑
+
+\[
+\mathcal R_{\cap}
+=
+\bigcap_{i=1}^{n}\mathcal R_i.
+\]
+
+这一操作可以提取
+在全部实例中共同出现的显式关系。
+
+但是，一般结构学习
+不能被完整地归结为这一关系交集。
+
+因为真实环境中的稳定规律
+可能只在特定适用条件下成立。
+
+某些关系可能在部分实例中由于观测不完整
+而未被显式识别。
+
+某些稳定规律还可能通过多个实例之间的比较
+才能被发现，
+并不直接出现在任意单个实例中。
+
+另一方面，如果采用简单关系并集，
+
+\[
+\mathcal R_{\cup}
+=
+\bigcup_{i=1}^{n}\mathcal R_i,
+\]
+
+则可能将各实例中的局部偶然关系、
+互相冲突的状态信息及已经失效的结构
+全部纳入长期记忆。
+
+因此，一般而言，
+
+\begin{equation}
+\boxed{
+\mathcal M_\Theta(c_1,\ldots,c_n)
+\not\equiv
+\bigcup_{i=1}^{n}c_i,
+}
+\end{equation}
+
+同时也有
+
+\begin{equation}
+\boxed{
+\mathcal M_\Theta(c_1,\ldots,c_n)
+\not\equiv
+\bigcap_{i=1}^{n}c_i.
+}
+\end{equation}
+
+这里的并集和交集
+只适用于具有统一关系表示的特定 CSO 实现。
+
+从更加一般的意义上说，
+生成性合并是对多个认知结构
+进行重新解释、条件化及生成组织的过程。
+
+例如，主体从多个经历中
+观察到如下关系：
+
+\[
+c_1:
+\quad
+a\land k_1\Rightarrow b,
+\]
+
+\[
+c_2:
+\quad
+a\land k_2\Rightarrow b,
+\]
+
+\[
+c_3:
+\quad
+a\land k_3\Rightarrow d.
+\]
+
+如果直接进行无条件合并，
+可能错误得到
+
+\[
+a\Rightarrow b.
+\]
+
+但这一规律无法解释第三个实例。
+
+更加合理的结构学习
+需要寻找可以区分这些实例的适用条件。
+
+例如，
+
+\begin{equation}
+c_*:
+\begin{cases}
+a\land K(x)\Rightarrow b,
+\\[3pt]
+a\land \neg K(x)\Rightarrow d.
+\end{cases}
+\end{equation}
+
+这一候选结构
+不一定完整存在于任何一个原始 CSO 中。
+
+它是通过比较多个实例、
+分析不同条件与现实结果之间的关系
+而形成的新认知结构。
+
+因此，生成性合并
+不只是从多个结构中提取共同部分。
+
+它还可以从实例之间的差异中
+提取更加稳定的条件化生成规律。
+
+从认知动力学角度观察，
+差异和残差并不总是应当被过滤掉的噪声。
+
+它们也可能是揭示生成规律、
+发现适用边界、
+修正长期知识及形成新结构的重要材料。
+
+这一性质与此前多频智能理论中
+高频残差逐渐塑造低频结构的认识一致。
+
+
+% =====================================================================
+% 八、目标时间尺度决定 CSO 合并的准入资格
+% =====================================================================
+
+\paragraph{CSO 合并结果必须满足目标记忆相的时间有效性。}
+
+此前本书已经指出，
+不同记忆相具有不同的目标时间尺度。
+
+因此，CSO 之间具有可合并关系，
+并不意味着合并结果
+就自动具有进入更长期记忆相的资格。
+
+设一组来源 CSO 为
+
+\[
+\mathcal U
+=
+\{c_1,c_2,\ldots,c_n\}.
+\]
+
+经过针对目标记忆相 $q$
+的结构过滤与合并之后，
+
+\begin{equation}
+\widehat c_q
+=
+\mathfrak F_q^{\mathrm{CSO}}(\mathcal U).
+\end{equation}
+
+这里的 $\widehat c_q$
+只是候选目标结构。
+
+它还需要满足目标记忆相的功能与时域准入要求。
+
+定义其相应的功能匹配条件：
+
+\[
+A_q^{\mathrm{role}}(\widehat c_q)
+\in\{0,1\}.
+\]
+
+其时间有效性匹配条件为
+
+\[
+A_q^{\mathrm{time}}(\widehat c_q,t)
+\in\{0,1\}.
+\]
+
+其证据及现实验证条件为
+
+\[
+A_q^{\mathrm{evidence}}(\widehat c_q,t)
+\in\{0,1\}.
+\]
+
+其资源可行性及治理条件分别为
+
+\[
+A_q^{\mathrm{resource}}(\widehat c_q,t)
+\in\{0,1\},
+\]
+
+\[
+A_q^{\mathrm{boundary}}(\widehat c_q,t)
+\in\{0,1\}.
+\]
+
+由此，可以将跨相 CSO 准入条件表示为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\Gamma_{\mathcal U\rightarrow q}(t)
+={}&
+A_q^{\mathrm{role}}(\widehat c_q)
+\\
+&\cdot
+A_q^{\mathrm{time}}(\widehat c_q,t)
+\\
+&\cdot
+A_q^{\mathrm{evidence}}(\widehat c_q,t)
+\\
+&\cdot
+A_q^{\mathrm{resource}}(\widehat c_q,t)
+\\
+&\cdot
+A_q^{\mathrm{boundary}}(\widehat c_q,t).
+\end{aligned}
+}
+\label{eq:cso-mfsc-temporal-admission}
+\end{equation}
+
+只有在上述条件得到满足之后，
+候选结构才可以获得相应目标记忆相的正式资格。
+
+其中，时间有效性条件
+不是要求来源 CSO 已经实际存在了足够长时间。
+
+它主要要求：
+
+经过合并与抽象之后形成的新 CSO，
+具有与目标记忆相相适应的预期功能持续性。
+
+例如，
+一个工作记忆中的具体状态 CSO
+可能只具有数小时或者数天的有效期。
+
+但它与其他认知结构经过合并之后，
+可以形成具有数月历史参考价值的情景 CSO。
+
+多个情景 CSO
+经过生成性抽象之后，
+又可能形成具有季度以上有效性的知识结构。
+
+由此，可以建立典型的时间有效性提升关系：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\{c_i^h\}
+&\xrightarrow{
+\mathrm{Selection+Consolidation}
+}
+c^E,
+\\
+T_{\mathrm{valid}}(c^E)
+&\sim T_E,
+\\[6pt]
+\{c_j^E\}
+&\xrightarrow{
+\mathrm{Selection+Abstraction}
+}
+c^\Theta,
+\\
+T_{\mathrm{valid}}(c^\Theta)
+&\sim T_\Theta.
+\end{aligned}
+}
+\label{eq:cso-mfsc-validity-consolidation}
+\end{equation}
+
+其中通常具有
+
+\[
+T_h<T_E<T_\Theta.
+\]
+
+需要注意，
+这里不要求任何输出 CSO
+都具有严格长于每一个输入 CSO 的有效期。
+
+某些输入结构本身可能已经具有长期价值，
+
+某些新形成的生成结构
+也可能在进一步现实验证中被证明并不可靠。
+
+因此，时间有效性的逐级提升
+描述的是目标结构的典型准入要求
+及成功沉淀的功能结果，
+而不是任意结构合并操作
+都必然满足的数学单调性。
+
+其最重要的认识在于：
+
+\begin{statementbox}
+
+情景沉淀和结构固化
+并不是通过人为延长原始信息的保存时间，
+使其成为长期记忆。
+
+它们是通过 CSO 的筛选、合并与结构变换，
+形成具有相应长期有效性的认知结构。
+
+\end{statementbox}
+
+
+% =====================================================================
+% 九、CSO 的时间压缩与生成能力
+% =====================================================================
+
+\paragraph{逐级筛选是面向未来功能的 CSO 时间压缩。}
+
+有限资源主体不能完整保存
+其全部认知活动及历史经历。
+
+因此，三相记忆中的 CSO 合并
+通常还具有压缩性质。
+
+设一组历史结构为
+
+\[
+\mathcal U
+=
+\{c_1,c_2,\ldots,c_n\}.
+\]
+
+经过结构抽象之后，
+形成候选生成性 CSO：
+
+\[
+c_*
+=
+\mathcal A(\mathcal U).
+\]
+
+设原始结构的有效描述成本为
+
+\[
+L(\mathcal U),
+\]
+
+候选生成结构的描述成本为
+
+\[
+L(c_*).
+\]
+
+对于具有共同生成规律的结构集合，
+可能存在
+
+\begin{equation}
+L(c_*)<L(\mathcal U).
+\end{equation}
+
+但是，描述成本下降
+并不意味着主体的有效认知能力下降。
+
+如果 $c_*$ 能够在不同适用条件下
+生成、解释或者约束多个具体实例，
+
+\begin{equation}
+\widehat c_i
+=
+\mathcal G(c_*;\kappa_i),
+\end{equation}
+
+则主体便可以利用较少的长期生成结构
+实现多个不同情境中的认知功能。
+
+因此，结构记忆的压缩
+与普通历史存储压缩之间
+存在一个重要区别。
+
+普通存储压缩
+通常关注如何恢复原始数据；
+
+生成性 CSO 压缩
+则更加强调如何保留和形成未来功能所需要的
+关系、规律及生成条件。
+
+设未来功能相关的结构变量为
+
+\[
+Y_{\mathrm{future}}.
+\]
+
+那么，结构学习所追求的
+并不是对原始经历的完全恢复，
+
+而是在有限长期结构容量下，
+形成能够支持未来功能的表示：
+
+\begin{equation}
+\boxed{
+c_*
+\in
+\arg\max_{c\in\mathfrak C_{\mathrm{adm}}}
+\left[
+\mathbb E
+\left(
+U_{\mathrm{future}}(c)
+\right)
+-
+\lambda L(c)
+\right].
+}
+\label{eq:cso-mfsc-future-functional-compression}
+\end{equation}
+
+在实际系统中，
+还需要纳入生成结构的应用成本、
+验证成本、维护成本及学习成本。
+
+因此，较小的结构描述长度
+也不必然意味着较低的整体认知成本。
+
+一个过度复杂的通用生成器，
+可能比多个局部生成结构更加难以应用。
+
+同时，一个错误的抽象结构
+即使具有很高压缩率，
+也可能造成长期功能退化。
+
+因此，CSO 压缩的正确目标
+不是无条件追求结构数量下降。
+
+而是提高有限认知结构容量下的
+长期有效功能覆盖与生成能力。
+
+需要特别强调，
+对于必须保持历史真实性与独立历史身份的 CSO，
+生成性压缩不能被用来替代全部历史事实。
+
+因为多个不同经历
+可能形成相同生成规律：
+
+\[
+\mathcal A(\mathcal U_1)
+=
+\mathcal A(\mathcal U_2),
+\]
+
+其中
+
+\[
+\mathcal U_1\neq\mathcal U_2.
+\]
+
+此时抽象映射不是单射。
+
+因此，结构记忆中的生成性 CSO
+一般不能无损恢复形成它的全部原始历史。
+
+这说明三相记忆中的压缩
+具有功能选择性与历史非对称性。
+
+主体可以遗忘某项经历的具体细节，
+同时保留由该经历所支持的知识与技能。
+
+但主体不能因为拥有这些知识与技能，
+就认为自己仍然能够准确恢复
+相应历史经历的全部内容。
+
+
+% =====================================================================
+% 十、CSO 的跨尺度演化实例
+% =====================================================================
+
+\paragraph{实例：从短期状态 CSO 到长期关系 CSO。}
+
+为了更加直观地理解上述过程，
+考虑一个具有长期人物交互能力的 AgentOS。
+
+在某次交互中，
+主体观察到对象 $P$
+执行了某个行为 $a_1$，
+并产生了相应结果 $r_1$。
+
+当前工作记忆中的相关 CSO
+可以包括：
+
+对象身份；
+
+当时的空间位置；
+
+当前对话内容；
+
+行为条件；
+
+主体自身的即时反应；
+
+以及相应现实结果。
+
+这些 CSO 共同构成当前活动认知结构：
+
+\[
+c_1^h
+=
+\operatorname{Compose}_h
+\left(
+P,a_1,r_1,\kappa_1
+\right).
+\]
+
+在当前交互结束后，
+大量局部状态失去直接认知价值。
+
+但是，如果这一经历
+仍然具有未来历史参考价值，
+则可以形成一个情景 CSO：
+
+\[
+c_1^E
+=
+\operatorname{Bind}_E
+\left(
+P,a_1,r_1,t_1,\kappa_1
+\right).
+\]
+
+在后续不同时间，
+主体又获得多个相关历史经历：
+
+\[
+c_2^E,c_3^E,\ldots,c_n^E.
+\]
+
+这些情景 CSO
+可以具有不同的位置、时间、
+交互内容及具体行为条件。
+
+如果经过历史关系组织、
+跨情景匹配及现实证据评价，
+发现对象 $P$ 在一类条件下
+具有相对稳定的行为倾向，
+
+那么主体便可以形成相应的
+长期关系生成 CSO：
+
+\begin{equation}
+c_*^\Theta
+=
+\operatorname{Generalize}
+\left(
+c_1^E,\ldots,c_n^E
+\right).
+\end{equation}
+
+例如，
+
+\[
+c_*^\Theta:
+\quad
+P
+\xrightarrow[\kappa]{\mathrm{Reliable}}
+A.
+\]
+
+这里的关系表示：
+在一定适用条件下，
+主体具有支持对象 $P$ 可靠性的长期经验依据。
+
+这一结构不是关于对象 $P$
+在所有未来情境下必然可靠的绝对断言。
+
+它仍然需要保留适用条件、
+证据来源及必要的不确定性。
+
+随着新的现实经历出现，
+相应关系可以继续得到强化，
+也可能被修正、条件化或者撤销。
+
+通过这一过程，
+原本大量具有短期有效性的交互状态，
+经过情景沉淀形成具有中期历史价值的经历 CSO，
+
+再经过结构合并与抽象，
+形成具有长期生成作用的关系 CSO。
+
+最终，
+主体在新的交互情境中，
+不需要重新恢复全部历史经历，
+便可以利用这一长期关系结构
+形成适当的认知先验与行为候选。
+
+这正是低频 CSO
+反向塑造高频认知活动的一个具体例子。
+
+
+% =====================================================================
+% 图四：
+% CSO 时间尺度转换的具体实例
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    phase/.style={
+        draw,
+        rounded corners=4pt,
+        align=center,
+        text width=11.5cm,
+        minimum height=1.7cm
+    }
+]
+
+% 工作记忆
+
+\node[
+    phase,
+    draw=purple!75!black,
+    fill=purple!7
+] (H) at (0,7.2)
+{
+    \textbf{工作记忆：具体交互状态 CSO}\\[4pt]
+    人物身份、当前位置、当前对话、
+    行为条件及即时结果\\[3pt]
+    瞬时至数天的近期有效性
+};
+
+% 情景沉淀
+
+\draw[->,very thick,purple!75!black]
+    (H.south)--(0,5.7);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    align=left
+]
+    at (.25,6.05)
+    {选择、事件绑定与历史合并};
+
+% 情景记忆
+
+\node[
+    phase,
+    draw=orange!85!black,
+    fill=orange!8
+] (E) at (0,4.65)
+{
+    \textbf{情景记忆：具有历史身份的交互经历}\\[4pt]
+    $c_1^E,\ c_2^E,\ \ldots,\ c_n^E$\\[3pt]
+    不同时间、不同场景中的相关经历与行为结果
+};
+
+% 结构固化
+
+\draw[->,very thick,orange!85!black]
+    (E.south)--(0,3.1);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    align=left
+]
+    at (.25,3.55)
+    {跨情景抽象、证据验证与生成性合并};
+
+% 结构记忆
+
+\node[
+    phase,
+    draw=teal!75!black,
+    fill=teal!8
+] (S) at (0,2.05)
+{
+    \textbf{结构记忆：长期关系生成 CSO}\\[4pt]
+    $P\xrightarrow[\kappa]{\mathrm{Reliable}}A$\\[3pt]
+    具有长期价值的条件化关系认知
+};
+
+% 重新应用
+
+\node[
+    phase,
+    draw=gray!65,
+    fill=gray!5
+] (A) at (0,-.75)
+{
+    \textbf{新的现实交互}\\[4pt]
+    在有限工作空间内激活相关关系结构，
+    形成当前认知与行为候选
+};
+
+\draw[->,very thick,teal!75!black]
+    (S)--(A)
+    node[midway,right,font=\scriptsize]
+    {生成与应用};
+
+% 现实反馈回路
+
+\draw[
+    ->,
+    dashed,
+    very thick,
+    gray!75
+]
+    (A.east)--++(.8,0)
+    |- (H.east);
+
+\node[
+    rotate=90,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (7.35,3.25)
+    {新的现实反馈继续形成认知经历};
+
+\end{tikzpicture}
+}
+
+\caption{
+从短期交互状态 CSO 到长期关系生成 CSO 的实例。
+工作记忆保存当前认知所需要的局部结构，
+情景记忆保留经过选择的具体历史经历，
+结构记忆则从多个经历中提取具有长期作用的
+条件化关系结构。
+长期结构可以在新的现实交互中被激活，
+同时仍然接受持续现实反馈的验证与修正。
+}
+\label{fig:cso-mfsc-temporal-consolidation-example}
+
+\end{figure}
+
+
+% =====================================================================
+% 十一、低频结构对高频结构的生成与组织
+% =====================================================================
+
+\paragraph{长期 CSO 是未来高频 CSO 的生成条件。}
+
+如果三相记忆只是从大量短期结构中
+提取少量长期结构，
+
+那么它所形成的仍然主要是一种
+历史压缩与存储组织系统。
+
+AgentOS 三相记忆更重要的性质在于：
+
+已经形成的长期生成性 CSO
+能够重新参与未来认知过程。
+
+设主体当前具有广义结构记忆
+
+\[
+\overline{\Theta}
+=
+\vartheta\bowtie\Theta.
+\]
+
+其中 $\Theta$
+包含经过个体学习形成的长期生成性 CSO，
+
+$\vartheta$
+包含通过公共训练与代际继承形成的
+公共生成规律。
+
+在当前认知条件下，
+主体可以通过选择性激活，
+
+\begin{equation}
+\mathcal C_{\mathrm{act}}^\Theta(t)
+=
+\operatorname{Activate}_\Theta
+\left(
+\Theta(t);
+h(t),G(t),u(t),\mathbf r(t)
+\right),
+\end{equation}
+
+得到具有当前功能价值的长期结构作用。
+
+需要注意，
+这里的激活结果可以是显式知识结构、
+技能引用、关系约束，
+也可以是隐式生成动力学的有效调制。
+
+它不要求将所有长期结构
+转换为自然语言内容并放入当前工作空间。
+
+结合公共参数内核、
+经过选择的历史证据与当前现实输入，
+可以将新的活动 CSO 形成过程表示为
+
+\begin{equation}
+\boxed{
+\mathcal C_h(t^+)
+=
+\mathcal G_h
+\left(
+\mathcal C_h(t^-),
+\mathcal C_{\mathrm{in}}(t),
+\widehat{\mathcal C}_E(t),
+\mathcal C_{\mathrm{act}}^\Theta(t);
+\vartheta,u(t)
+\right).
+}
+\label{eq:cso-mfsc-generative-feedback}
+\end{equation}
+
+这意味着，
+长期 CSO 的价值
+不仅体现在它能够继续存在，
+
+还体现在它能够使主体
+在未来更加有效地形成新的活动 CSO。
+
+例如，已经形成的知识规律
+可以缩小当前认知中的关系搜索空间；
+
+已经形成的技能 CSO
+可以减少重复构造行动过程的计算需求；
+
+已经形成的长期关系 CSO
+可以提供适当的交互先验；
+
+已经形成的预测结构
+可以使主体更加快速地识别现实变化。
+
+因此，长期生成性 CSO
+可以通过改变高频认知的生成条件，
+降低有限工作记忆所承受的部分资源压力。
+
+这种作用对应于
+三相记忆中的反向生成过程：
+
+\begin{equation}
+\boxed{
+\mathcal C_\Theta
+\xrightarrow{
+\mathrm{Activation+Generation}
+}
+\mathcal C_h.
+}
+\label{eq:cso-mfsc-low-to-high-generation}
+\end{equation}
+
+而当前活动 CSO
+又会通过现实交互与历史沉淀，
+形成新的学习材料：
+
+\begin{equation}
+\mathcal C_h
+\longrightarrow
+\mathcal C_E
+\longrightarrow
+\mathcal C_\Theta.
+\end{equation}
+
+由此形成一个跨时间尺度的
+CSO 持续再生产循环。
+
+在这一循环中，
+
+高频认知结构不断提供低频生成结构的形成材料；
+
+低频生成结构不断塑造高频认知结构的形成方式；
+
+中频历史结构则为二者之间的转换
+提供具有历史身份的经验承接与学习证据。
+
+这一关系与此前多频闭环智能频谱理论
+具有直接的动力学一致性。
+
+
+% =====================================================================
+% 图五：
+% CSO 的跨频率学习与反向生成闭环
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.97\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    memory/.style={
+        draw,
+        rounded corners=5pt,
+        align=center,
+        minimum width=7.8cm,
+        minimum height=1.65cm
+    }
+]
+
+% 现实世界
+
+\node[
+    draw=gray!65,
+    fill=gray!5,
+    rounded corners=4pt,
+    align=center,
+    minimum width=11.8cm,
+    minimum height=.9cm
+] (W) at (0,10.25)
+{
+    现实世界 CSO：持续变化的现实结构及反馈
+};
+
+% 工作记忆
+
+\node[
+    memory,
+    draw=purple!75!black,
+    fill=purple!7
+] (H) at (0,8.0)
+{
+    \textbf{高频活动 CSO}\\[4pt]
+    工作记忆 $h$ / FWLT\\
+    当前选择、局部组织与快速生成
+};
+
+% 情景记忆
+
+\node[
+    memory,
+    draw=orange!85!black,
+    fill=orange!8
+] (E) at (0,4.85)
+{
+    \textbf{中频历史 CSO}\\[4pt]
+    情景记忆 $E$\\
+    历史绑定、关系凝聚与经历持续化
+};
+
+% 结构记忆
+
+\node[
+    memory,
+    draw=teal!75!black,
+    fill=teal!8
+] (S) at (0,1.7)
+{
+    \textbf{低频生成 CSO}\\[4pt]
+    广义结构记忆 $\overline{\Theta}$\\
+    稳定规律、知识、技能与生成约束
+};
+
+% 现实交互
+
+\draw[<->,very thick]
+    (W)--(H);
+
+% 向下学习路径
+
+\draw[->,very thick,purple!75!black]
+    ([xshift=-2.6cm]H.south)
+    --
+    ([xshift=-2.6cm]E.north);
+
+\node[
+    anchor=east,
+    align=right,
+    font=\scriptsize
+]
+    at (-2.85,6.43)
+{
+    选择与历史合并\\
+    情景沉淀
+};
+
+\draw[->,very thick,orange!85!black]
+    ([xshift=-2.6cm]E.south)
+    --
+    ([xshift=-2.6cm]S.north);
+
+\node[
+    anchor=east,
+    align=right,
+    font=\scriptsize
+]
+    at (-2.85,3.28)
+{
+    抽象与生成性合并\\
+    结构固化
+};
+
+% 向上历史作用
+
+\draw[->,very thick,orange!85!black]
+    ([xshift=2.6cm]E.north)
+    --
+    ([xshift=2.6cm]H.south);
+
+\node[
+    anchor=west,
+    align=left,
+    font=\scriptsize
+]
+    at (2.85,6.43)
+{
+    历史召回\\
+    经历证据
+};
+
+\draw[->,very thick,teal!75!black]
+    ([xshift=2.6cm]S.north)
+    --
+    ([xshift=2.6cm]E.south);
+
+\node[
+    anchor=west,
+    align=left,
+    font=\scriptsize
+]
+    at (2.85,3.28)
+{
+    历史解释\\
+    结构条件化
+};
+
+% 左侧直接学习通道
+
+\draw[
+    ->,
+    dashed,
+    thick,
+    purple!75!black
+]
+    (H.west)--++(-2.5,0)
+    |- (S.west);
+
+\node[
+    rotate=90,
+    text=purple!75!black,
+    font=\scriptsize
+]
+    at (-6.85,4.85)
+{
+    受治理的直接结构学习
+};
+
+% 右侧生成反馈
+
+\draw[
+    ->,
+    very thick,
+    teal!75!black
+]
+    (S.east)--++(2.5,0)
+    |- (H.east);
+
+\node[
+    rotate=90,
+    text=teal!75!black,
+    font=\scriptsize
+]
+    at (6.85,4.85)
+{
+    长期生成 CSO 反向组织当前认知
+};
+
+% 公共内核
+
+\node[
+    draw=blue!65!black,
+    fill=blue!7,
+    rounded corners=4pt,
+    align=center,
+    minimum width=7.8cm,
+    minimum height=.85cm
+] (P) at (0,-.8)
+{
+    公共参数记忆 $\vartheta$：
+    代际公共生成内核
+};
+
+\draw[->,very thick,blue!70!black]
+    (P.north)--(S.south);
+
+% 底部总结
+
+\node[
+    align=center,
+    font=\bfseries
+]
+    at (0,-2.0)
+{
+    学习：高频 CSO $\longrightarrow$ 低频生成结构\\[5pt]
+    应用：低频生成结构 $\longrightarrow$ 高频 CSO
+};
+
+\end{tikzpicture}
+}
+
+\caption{
+CSO 的跨频率学习与反向生成闭环。
+高频工作记忆通过选择与历史合并形成中频情景 CSO，
+情景 CSO 进一步通过抽象与生成性合并
+形成低频生成结构。
+情景记忆和结构记忆分别通过历史召回、
+生成条件化及技能应用反向塑造当前认知。
+这一组织不是严格单向的记忆流水线，
+而是具有多尺度反馈的 CSO 再生产系统。
+}
+\label{fig:cso-mfsc-cross-frequency-cycle}
+
+\end{figure}
+
+
+% =====================================================================
+% 十二、CSO 过滤的整体资源意义
+% =====================================================================
+
+\paragraph{有限性是 CSO 逐级筛选与合并的选择压力。}
+
+现在可以将 CSO 多尺度过滤机制
+重新放回此前建立的 FCSA 原理之中。
+
+工作记忆的有限性，
+首先限制了主体能够同时激活、
+关联与加工的 CSO 数量及有效结构复杂度。
+
+因此，主体必须选择：
+
+哪些现实结构能够进入当前认知界面；
+
+哪些活动 CSO 应该继续占用认知资源；
+
+哪些 CSO 可以通过合并降低当前组织复杂度；
+
+以及哪些已经失效的活动结构
+应该退出当前工作空间。
+
+情景记忆的时间有限性，
+进一步限制了主体能够以有效历史身份
+持续维持的经历结构。
+
+因此，主体必须选择：
+
+哪些活动 CSO 值得形成历史经历；
+
+哪些历史 CSO 可以进行关系凝聚；
+
+哪些经历值得长期强化；
+
+哪些已经失去历史价值的结构
+应该蒸发或者退出；
+
+以及哪些经历具有进一步形成长期生成结构的价值。
+
+结构记忆的容量有限性，
+则进一步限制了主体能够长期形成、
+维持与有效应用的生成性 CSO。
+
+因此，主体必须学习：
+
+哪些生成结构具有长期功能价值；
+
+哪些局部结构可以合并为更加一般的生成规律；
+
+哪些结构可以通过组合获得新的应用能力；
+
+哪些已有结构存在冗余、冲突或者失效；
+
+以及怎样以有限生成结构
+支持更加丰富的未来认知活动。
+
+由此，可以建立如下关系：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\text{Interface Finitude}
+&\longrightarrow
+\text{CSO Selection},
+\\[4pt]
+\text{Temporal Finitude}
+&\longrightarrow
+\text{CSO Consolidation},
+\\[4pt]
+\text{Capacity Finitude}
+&\longrightarrow
+\text{CSO Generalization}.
+\end{aligned}
+}
+\label{eq:cso-mfsc-finitude-selection}
+\end{equation}
+
+三个记忆相的有限性
+分别对 CSO 的当前组织、
+历史持续及长期生成形成选择压力。
+
+在具备相应认知计算、
+结构学习、现实反馈与资源治理条件时，
+这些选择压力可以转化为
+主体持续改善 CSO 组织方式的动力。
+
+但是，有限性不会自动形成有效的 CSO 抽象。
+
+如果主体缺少适当的结构匹配机制，
+可能无法识别跨实例稳定关系。
+
+如果主体缺少现实验证，
+则可能将暂时的偶然关系错误固化为长期知识。
+
+如果主体缺少资源治理，
+则可能通过不断合并形成越来越复杂、
+越来越难以应用的长期结构。
+
+因此，CSO 过滤的价值
+仍然需要纳入此前 BCRO 的整体评价体系。
+
+相应的优化目标不是最大化 CSO 保留数量，
+也不是最小化 CSO 数量。
+
+而是在有限资源条件下，
+最大化具有实际未来功能价值的
+CSO 组织、生成与应用能力。
+
+
+% =====================================================================
+% 十三、CSO 多尺度过滤的统一动力学表达
+% =====================================================================
+
+\paragraph{CSO 多尺度过滤的统一动力学表达。}
+
+基于上述分析，
+可以从 CSO 组织动力学角度
+重新描述三相记忆。
+
+设三个记忆相中的 CSO 组织状态为
+
+\[
+Z_{\mathrm{CSO}}(t)
+=
+\left(
+\mathcal C_h(t),
+\mathcal C_E(t),
+\mathcal C_\Theta(t),
+\mathcal R(t)
+\right).
+\]
+
+其中 $\mathcal R(t)$
+表示相关跨相语义身份、
+结构依赖及功能绑定关系。
+
+不同 CSO 组织区域
+可以具有不同的连续活动动力学
+和离散结构更新机制。
+
+对于具有适当连续参数化表示的状态，
+可以采用
+
+\begin{equation}
+\begin{aligned}
+\dot z_h
+&=
+F_h^{\mathrm{CSO}}
+\left(
+Z_{\mathrm{CSO}},
+\vartheta,
+x_{\mathrm{obs}},
+u
+\right),
+\\[4pt]
+\dot z_E
+&=
+F_E^{\mathrm{CSO}}
+\left(
+Z_{\mathrm{CSO}},
+\mathcal F_{\mathrm{env}},
+u^E
+\right),
+\\[4pt]
+\dot z_\Theta
+&=
+F_\Theta^{\mathrm{CSO}}
+\left(
+Z_{\mathrm{CSO}},
+\mathbf c^L,
+u^L
+\right).
+\end{aligned}
+\end{equation}
+
+这里的 $z_h,z_E,z_\Theta$
+表示相应组织状态的连续实现部分。
+
+对于一般离散 CSO、
+关系图、超图及结构身份变化，
+则应使用相应的离散更新算子：
+
+\begin{equation}
+Z_{\mathrm{CSO}}(t_k^+)
+=
+\mathcal J_{e_k}^{\mathrm{CSO}}
+\left(
+Z_{\mathrm{CSO}}(t_k^-),
+u_k
+\right).
+\end{equation}
+
+其事件类型可以包括
+
+\begin{equation}
+\begin{aligned}
+e_k\in\{
+&
+\mathrm{Activate},
+\mathrm{Select},
+\mathrm{Bind},
+\\
+&
+\mathrm{Merge},
+\mathrm{Abstract},
+\mathrm{Split},
+\\
+&
+\mathrm{Consolidate},
+\mathrm{Reorganize},
+\\
+&
+\mathrm{Deactivate},
+\mathrm{Evaporate},
+\\
+&
+\mathrm{Offload},
+\mathrm{Invalidate},
+\mathrm{Restore}
+\}.
+\end{aligned}
+\end{equation}
+
+上述动力学表达
+使 CSO 结构关系的持续变化、
+跨相转换与长期学习
+可以在统一混合系统中得到描述。
+
+结合此前三相记忆的典型时间尺度关系，
+
+\[
+\tau_h\ll\tau_E\ll\tau_\Theta,
+\]
+
+可以进一步将整体 CSO 记忆动力学表示为
+
+\begin{equation}
+\boxed{
+\mathscr D_{\mathrm{Mem}}
+=
+\mathscr D_{\mathrm{CSO}}^{\mathrm{fast}}
+\bowtie
+\mathscr D_{\mathrm{CSO}}^{\mathrm{middle}}
+\bowtie
+\mathscr D_{\mathrm{CSO}}^{\mathrm{slow}}.
+}
+\label{eq:cso-mfsc-memory-spectral-dynamics}
+\end{equation}
+
+其中
+
+\begin{equation}
+\begin{aligned}
+\mathscr D_{\mathrm{CSO}}^{\mathrm{fast}}
+&\longleftrightarrow h,
+\\
+\mathscr D_{\mathrm{CSO}}^{\mathrm{middle}}
+&\longleftrightarrow E,
+\\
+\mathscr D_{\mathrm{CSO}}^{\mathrm{slow}}
+&\longleftrightarrow \Theta.
+\end{aligned}
+\end{equation}
+
+这里的频率分类描述三个记忆相的
+典型主导演化尺度，
+而不是要求每一相中的所有 CSO
+只能在某个固定频率范围内发生变化。
+
+同一功能结构可以具有不同时间尺度的表示。
+
+较慢结构也可以在重大现实证据作用下
+发生快速局部更新。
+
+公共参数记忆 $\vartheta$
+则可以作为固定代际条件下的公共生成结构，
+与狭义结构记忆共同形成广义结构记忆。
+
+因此，
+CSO 的跨时间尺度演化
+既包括个体内部的多相记忆动力学，
+也为未来族群与代际学习理论
+提供了统一的认知结构接口。
+
+
+% =====================================================================
+% 十四、学习作为 CSO 的组织方式与承载位置变化
+% =====================================================================
+
+\paragraph{学习是 CSO 的持续结构演化，
+而不只是信息积累。}
+
+通过 CSO 多尺度过滤理论，
+还可以进一步解释第一编中
+关于认知结构学习的基本认识。
+
+主体的学习并不必然表现为
+新增一个独立的知识对象。
+
+它可以表现为：
+
+原有 CSO 之间形成新的关系；
+
+多个 CSO 被组织为新的复合结构；
+
+某个已有 CSO 获得更加明确的适用条件；
+
+原有情景 CSO 被抽象为长期生成结构；
+
+某个错误生成 CSO 被修正或者撤销；
+
+某个已经形成的生成结构
+获得更加有效的承载形式；
+
+以及主体学习如何更加有效地激活、
+组合与应用已有认知结构。
+
+因此，学习可以同时改变
+CSO 的结构实现与功能承载位置。
+
+设某个功能意义上的认知结构为 $c$，
+其当前实现形式为
+
+\[
+\operatorname{Realization}(c,t),
+\]
+
+其当前功能承载方式为
+
+\[
+\operatorname{Placement}(c,t).
+\]
+
+那么，可以沿用第一编关于学习本体的认识，
+
+\begin{equation}
+\boxed{
+\mathrm{Learning}
+=
+\mathrm{Change\ of\ CSO\
+Realization\ and\ Placement}.
+}
+\end{equation}
+
+这里的改变
+应当理解为能够持续影响未来认知动力学的
+结构变化及功能组织变化。
+
+并非每一次临时 CSO 合并
+都构成长期学习。
+
+例如，
+工作记忆为了当前问题形成的暂时性认知结构，
+如果在问题结束之后完全消散，
+且没有留下可持续影响未来认知的结构变化，
+则其主要属于当前认知计算。
+
+只有当相应变化能够以某种持续形式
+影响后续认知生成与资源组织，
+才构成本书所研究的生命周期学习结果。
+
+因此，三相记忆中的 CSO 沉淀与固化，
+可以被理解为实现持续学习的重要结构通道。
+
+它使部分高频活动结构
+获得中频历史承载形式，
+
+又使部分历史结构
+获得低频生成承载形式。
+
+从这一角度观察，
+
+\[
+h\longrightarrow E\longrightarrow\Theta
+\]
+
+并不只是记忆容器之间的数据迁移。
+
+它是 CSO 的功能角色、
+组织结构与持续方式
+发生变化的认知学习过程。
+
+
+% =====================================================================
+% 十五、统一理论命题
+% =====================================================================
+
+\paragraph{CSO 多尺度过滤与结构凝聚原理。}
+
+基于上述讨论，
+可以将此前的时间有效性匹配与逐级筛选原理
+进一步具体化到 CSO 本体层面。
+
+本书将这一功能性表达称为：
+
+\begin{statementbox}
+
+\textbf{CSO 多尺度过滤与结构凝聚原理}
+
+CSO Multiscale Filtering and Structural Consolidation Principle
+
+（MFSC）
+
+\medskip
+
+三相记忆以 CSO 为统一的认知结构操作对象。
+
+工作记忆、情景记忆与结构记忆
+分别描述 CSO 在不同时间尺度上的
+活动性组织、历史性组织与生成性组织。
+
+在有限认知界面、有限历史时间
+及有限生成结构容量的共同约束下，
+
+主体通过对 CSO 进行选择、绑定、合并、
+抽象、重组与消散，
+从大量高频变化的活动认知结构中，
+逐级提取具有中期历史价值的复合 CSO，
+以及具有长期生成价值的低频 CSO。
+
+每一个获得目标记忆相准入资格的 CSO，
+都应当具有与该记忆相功能职责及目标时间尺度
+相匹配的持续有效性。
+
+已经形成的长期生成性 CSO
+又可以通过选择性激活、生成、预测、
+约束、组合与技能应用，
+反向塑造未来高频 CSO 的形成与演化。
+
+由此，
+有限资源主体形成以 CSO 为统一认知本体、
+以时间为组织坐标、
+以有限性为选择压力、
+以结构过滤与凝聚为学习机制、
+以现实功能有效性为评价目标的
+多时间尺度持续认知动力学。
+
+\end{statementbox}
+
+这里的 MFSC
+不是独立于三相记忆时间有效性原理之外的
+另一套基本记忆理论。
+
+它是 TVHS 在 CSO 本体层面的具体化。
+
+TVHS 规定了认知结构
+应该满足怎样的时间有效性匹配要求。
+
+MFSC 则进一步明确：
+这一匹配过程通过对怎样的对象进行
+怎样的结构操作得到实现。
+
+FCSA 则从资源有限性出发，
+解释主体为什么需要形成
+这种逐级选择、合并与抽象能力。
+
+因此，三个原理具有不同但相互一致的理论职责。
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathrm{FCSA}
+&:\quad
+\text{Why Select?}
+\\[4pt]
+\mathrm{TVHS}
+&:\quad
+\text{What Should Persist, and for How Long?}
+\\[4pt]
+\mathrm{MFSC}
+&:\quad
+\text{What Is Filtered and Consolidated?}
+\end{aligned}
+}
+\end{equation}
+
+FCSA 回答为什么有限主体必须进行选择；
+
+TVHS 回答什么结构应该持续存在，
+以及应该在哪一个时间尺度上持续存在；
+
+MFSC 回答被筛选、合并、
+抽象和沉淀的基本认知结构对象是什么。
+
+三个原理共同构成
+三相记忆逐级时间结构学习的统一描述。
+
+
+% =====================================================================
+% 十六、条件性命题
+% =====================================================================
+
+\paragraph{命题一：三相记忆的统一 CSO 本体与异构实现相容。}
+
+\begin{bookproposition}
+如果不同记忆相中的认知结构
+可以通过功能身份、语义绑定
+及相应结构变换建立统一的 CSO 描述，
+
+则不同记忆相采用不同的信息几何、
+物理载体与计算机制，
+并不妨碍三相记忆在认知功能本体上的统一。
+\end{bookproposition}
+
+这一命题说明，
+统一 CSO 本体不等于统一物理数据结构。
+
+三相记忆可以采用异构实现，
+同时保持统一的认知结构操作语义。
+
+
+\paragraph{命题二：CSO 的生成性合并可以提高长期功能有效性。}
+
+\begin{bookproposition}
+如果多个具有局部变化的 CSO
+由相对稳定且可以被识别的生成规律所组织，
+
+并且主体能够通过结构匹配、
+合并、抽象与现实验证形成相应生成性 CSO，
+
+则该生成性 CSO
+可以在超越具体输入实例的时间尺度上
+持续发挥功能作用。
+\end{bookproposition}
+
+\begin{proofidea}
+
+设多个具体实例满足
+
+\[
+c_i
+\simeq
+\mathcal G(c_*;\kappa_i).
+\]
+
+其中 $c_*$ 表示相对稳定的生成结构。
+
+如果主体能够从相关实例中识别
+具有足够功能有效性的近似生成器
+$\widehat c_*$，
+
+则在未来适用条件仍然成立的情况下，
+
+\[
+\widehat c
+=
+\mathcal G(\widehat c_*;\kappa_{\mathrm{new}})
+\]
+
+可以形成新的有效认知结构。
+
+此时，主体不必完整保留
+所有原始实例的局部状态，
+也可以继续使用由其形成的生成规律。
+
+因此，相应长期结构的有效时间
+可以超越具体状态实例的有效时间。
+
+该结论依赖生成规律的可辨识性、
+适用条件的持续性及学习结果的真实性。
+
+\end{proofidea}
+
+
+\paragraph{命题三：跨相合并不能普遍表示为无损信息复制。}
+
+\begin{bookproposition}
+如果多个不同的来源 CSO 集合
+可以通过结构合并与抽象
+形成相同的目标生成性 CSO，
+
+则一般不存在能够根据该生成性 CSO
+唯一恢复全部来源结构的无损逆变换。
+\end{bookproposition}
+
+因此，情景沉淀与结构固化
+需要保留必要的历史身份及来源证据，
+不能将生成性重构误认为真实历史恢复。
+
+
+\paragraph{命题四：CSO 的合并价值不能仅由结构数量决定。}
+
+\begin{bookproposition}
+即使某项 CSO 合并减少了长期结构对象数量，
+也不能由此直接推出
+主体整体认知成本下降或者适应性能力提高。
+
+合并的功能价值
+还取决于生成结构的适用范围、
+正确性、调用成本、维护复杂度及实际应用能力。
+\end{bookproposition}
+
+因此，CSO 的长期优化
+必须与有限资源认知最优化原理联合评价。
+
+
+\paragraph{命题五：低频生成 CSO 可以改变高频认知动力学。}
+
+\begin{bookproposition}
+如果经过长期学习形成的生成性 CSO
+能够在新的现实情境中
+提供有效生成条件、预测规律、
+关系约束或者可复用技能，
+
+则它可以在不扩大工作记忆主要资源边界的条件下，
+改变高频活动 CSO 的形成路径与资源需求。
+\end{bookproposition}
+
+这一命题将长期结构学习
+与工作记忆的认知效率、
+相态适应及功能恢复能力联系起来。
+
+它说明低频结构的形成
+不仅是一种历史持续化结果，
+
+还可能成为主体未来高频认知动力学
+发生持续改善的重要机制。
+
+
+% =====================================================================
+% 十七、与全书主要理论的统一关系
+% =====================================================================
+
+\paragraph{CSO 多尺度过滤与 AgentOS 整体理论的统一。}
+
+通过上述讨论，
+本书此前建立的多个理论对象
+可以获得更加明确的内在联系。
+
+第一编中的 CSO 理论
+定义了认知结构的基本操作对象。
+
+多频智能频谱理论
+描述这些认知结构在不同时间尺度上的
+持续演化及相互塑造关系。
+
+三相记忆理论
+描述 CSO 在当前活动、历史持续及长期生成
+三个主要功能尺度上的存在方式。
+
+有限认知界面理论
+规定当前活动 CSO 所受到的
+输入容量、结构复杂度与认知带宽约束。
+
+三相记忆的三重有限性
+进一步规定历史 CSO 与生成 CSO
+所受到的长期资源边界。
+
+TVHS 规定不同认知结构
+应该具有与相应记忆相匹配的时间有效性。
+
+MFSC 给出这种时间匹配
+如何通过 CSO 筛选、合并与结构凝聚实现的
+统一操作对象与功能机制。
+
+自指学习调度原理
+则负责治理哪些现实反馈
+能够获得修改相应 CSO 组织结构的权力。
+
+FWLT 提供活动 CSO 的持续微观演化机制。
+
+CPAR 描述不同 CSO 组织条件下
+工作记忆的有效认知相态形成、转换与恢复。
+
+BCRO 则规定整个 CSO 认知动力学系统
+在有限资源条件下的统一优化目标。
+
+这些理论并不是分别对不同智能现象
+建立相互独立的解释。
+
+它们共同描述的是同一个有限资源持续主体中，
+认知结构如何形成、存在、沉淀、
+演化、生成并获得现实功能价值。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabularx}{\linewidth}{
+    p{.27\linewidth}
+    X
+}
+\hline
+
+\textbf{理论组成}
+&
+\textbf{在统一 CSO 动力学中的职责}
+\\
+
+\hline
+
+CSO 理论
+&
+规定认知结构的统一操作对象及功能本体。
+\\[4pt]
+
+多频智能频谱
+&
+规定认知结构的多时间尺度演化及快慢耦合关系。
+\\[4pt]
+
+三相记忆
+&
+规定活动 CSO、历史 CSO 与生成性 CSO
+的不同时间组织方式。
+\\[4pt]
+
+有限性理论
+&
+规定 CSO 活动、持续与长期生成的资源边界。
+\\[4pt]
+
+FCSA
+&
+解释有限性如何产生认知结构选择与适应压力。
+\\[4pt]
+
+TVHS
+&
+规定 CSO 的目标时间尺度
+与未来功能有效性匹配要求。
+\\[4pt]
+
+MFSC
+&
+具体描述 CSO 的逐级选择、绑定、合并、
+抽象、重组及结构持续化机制。
+\\[4pt]
+
+FWLT
+&
+提供高频活动 CSO 的有限工作空间持续演化机制。
+\\[4pt]
+
+自指学习调度
+&
+治理 CSO 的跨尺度转换、
+长期结构学习与可塑性修改。
+\\[4pt]
+
+CPAR
+&
+评价活动 CSO 组织的适应、
+动态维持与功能恢复能力。
+\\[4pt]
+
+BCRO
+&
+优化 CSO 的整体组织、
+结构学习、生成应用及资源利用方式。
+\\
+
+\hline
+\end{tabularx}
+
+\caption{
+AgentOS 主要理论在统一 CSO 多时间尺度动力学中的分工。
+CSO 提供认知结构本体，
+时间提供组织坐标，
+有限性提供选择压力，
+三相记忆提供持续化方式，
+结构学习与认知控制则使这些结构能够
+在现实反馈中持续演化并获得功能价值。
+}
+\label{tab:cso-mfsc-theoretical-unification}
+
+\end{table}
+
+
+% =====================================================================
+% 十八、本节总结
+% =====================================================================
+
+\paragraph{总结：记忆是 CSO 跨越时间的存在方式。}
+
+现在可以对三相记忆作出更加统一的认识。
+
+工作记忆、情景记忆与结构记忆
+并非分别对应三种完全独立的认知信息本体。
+
+它们共同描述认知结构对象
+在不同时间尺度上的组织、持续及生成过程。
+
+工作记忆通过有限认知界面
+选择具有当前及近期价值的活动 CSO。
+
+情景记忆通过历史绑定、
+结构合并及选择性沉淀，
+使部分活动 CSO
+获得具有中期历史价值的存在形式。
+
+结构记忆进一步通过跨情景抽象、
+稳定关系提取、生成性合并与现实验证，
+使部分历史学习结果
+获得长期生成性 CSO 的存在形式。
+
+在这个过程中，
+原始认知结构并不必然被完整保留。
+
+大量局部、临时与失效的 CSO
+可以退出主体当前组织体系。
+
+其中具有中期历史价值的结构
+可以获得情景持续性。
+
+其中具有长期生成价值的结构
+则可以形成知识、技能、
+稳定关系及其他未来生成条件。
+
+因此，三相记忆的整体功能
+可以概括为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\text{Working Memory}
+&:
+\text{Selection of Active CSOs},
+\\[5pt]
+\text{Episodic Memory}
+&:
+\text{Consolidation of Historical CSOs},
+\\[5pt]
+\text{Structural Memory}
+&:
+\text{Formation of Generative CSOs}.
+\end{aligned}
+}
+\end{equation}
+
+而长期生成性 CSO
+又可以通过生成与应用
+参与新的当前认知活动。
+
+由此形成典型的跨尺度结构循环：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\text{High-frequency CSOs}
+&\longrightarrow
+\text{Historical CSOs}
+\\
+&\longrightarrow
+\text{Low-frequency Generative CSOs},
+\\[6pt]
+\text{Low-frequency Generative CSOs}
+&\longrightarrow
+\text{Effective High-frequency Cognition}.
+\end{aligned}
+}
+\end{equation}
+
+这一循环使历史不必以全部原始信息的形式
+永久存在于主体之中，
+
+而可以通过 CSO 的选择、
+合并、抽象与结构转换，
+使其中具有未来功能价值的部分
+获得新的长期存在方式。
+
+由此，本书可以进一步凝结出
+关于认知结构动力学的六层统一关系：
+
+\begin{statementbox}
+
+\begin{center}
+
+\textbf{CSO, Time, Finitude, Memory,
+Learning and Intelligence}
+
+\end{center}
+
+\medskip
+
+\adjustbox{max width=.96\linewidth}{\(\displaystyle
+\begin{aligned}
+\mathrm{CSO}
+&:\quad
+\text{The Ontology of Cognitive Structure},
+\\[5pt]
+\mathrm{Time}
+&:\quad
+\text{The Coordinate of Organization},
+\\[5pt]
+\mathrm{Finitude}
+&:\quad
+\text{The Pressure of Selection},
+\\[5pt]
+\mathrm{Memory}
+&:\quad
+\text{The Persistence of Structure},
+\\[5pt]
+\mathrm{Learning}
+&:\quad
+\text{The Evolution of Structure},
+\\[5pt]
+\mathrm{Intelligence}
+&:\quad
+\text{Effective Structural Generation and Use}.
+\end{aligned}
+\)}
+
+\medskip
+
+CSO 是认知结构的操作本体；
+
+时间是认知结构的组织坐标；
+
+有限性是认知结构演化的选择压力；
+
+记忆是认知结构跨越时间的持续机制；
+
+学习是认知结构及其承载方式的持续演化；
+
+智能则体现为认知结构的有效形成、
+生成、组织与现实应用。
+
+\end{statementbox}
+
+因此，AgentOS 所追求的持续适应性智能，
+并不是无条件保留尽可能多的认知信息。
+
+它要求主体在有限资源条件下，
+从持续产生的现实结构与活动 CSO 中，
+
+选择那些值得继续认知的结构，
+
+合并那些值得持续保留的结构，
+
+提取那些值得成为长期生成规律的结构，
+
+并在未来变化的现实中
+有效应用这些已经形成的认知结构。
+
+在这一意义下，
+
+三相记忆是 CSO 的多时间尺度存在机制；
+
+结构沉淀是 CSO 的时间有效性转换机制；
+
+结构学习是 CSO 的持续生成性演化机制；
+
+适应性增长则是主体通过这些机制，
+在有限资源条件下不断改善自身现实功能的过程。
+
+接下来，需要进一步讨论
+如何对上述 CSO 的高频、中频与低频性质
+建立具有操作意义的时间尺度度量，
+
+从而使认知结构过滤
+不仅具有统一的认知本体，
+还能够获得更加明确的动力学刻画。
+
+
+% =====================================================================
+% End of Subsubsection
+% 以 CSO 为统一操作对象的多尺度结构过滤
+% =====================================================================
+
+% =====================================================================
+\subsubsection{认知结构频率的操作性定义}
+
+为了使低频认知结构这一概念
+具有更加明确的理论意义，
+需要首先说明：
+
+认知结构的频率，
+并不必然对应一个可以直接执行傅里叶变换的
+物理周期信号。
+
+这里所说的高频与低频，
+主要描述认知结构在给定观察尺度下的变化速率、
+功能持续性与时间稳定程度。
+
+设某个具有稳定功能身份的认知结构为
+
+\[
+c(t).
+\]
+
+在给定语义比较条件 $\kappa$
+与功能度量 $d_\kappa$ 下，
+可以定义其时间滞后差异：
+
+\begin{equation}
+D_c(\Delta;\kappa)
+=
+\mathbb E
+\left[
+d_\kappa
+\left(
+c(t+\Delta),c(t)
+\right)
+\right].
+\label{eq:tvhs-structural-temporal-variation}
+\end{equation}
+
+如果对于较大的时间偏移 $\Delta$，
+认知结构仍然具有较小的功能差异，
+则说明该结构在相应评价条件下
+具有较强的时间持续性。
+
+相应地，
+可以定义一种候选功能特征时间：
+
+\begin{equation}
+\tau_c^{\mathrm{fun}}
+=
+\inf
+\left\{
+\Delta>0:
+D_c(\Delta;\kappa)
+\geq\epsilon_c
+\right\}.
+\end{equation}
+
+其中 $\epsilon_c$
+表示可接受的结构功能差异阈值。
+
+在这一特征时间具有正且有限取值的条件下，
+可以进一步引入等效变化频率：
+
+\begin{equation}
+f_c^{\mathrm{eff}}
+=
+\frac{1}{\tau_c^{\mathrm{fun}}}.
+\end{equation}
+
+这一频率是针对认知结构功能变化的等效描述，
+并不意味着该结构必须执行周期性振荡。
+
+对于非平稳结构、
+离散关系事件及具有周期性重新激活的结构，
+还可以使用局部时间尺度分析、
+多尺度相关分析或者事件强度模型。
+
+因此，本书所谓低频认知结构，
+主要是指：
+
+\begin{statementbox}
+在相应功能观察尺度下，
+能够跨越较长时间范围而保持有效关系、
+稳定约束或者可复用生成作用的认知结构。
+\end{statementbox}
+
+例如，某个对象当前所在的位置
+可能是一个快速变化的高频状态。
+
+该对象在较长时间范围内所具有的行为习惯，
+可能表现为中等时间尺度的关系结构。
+
+从多个对象及多个情境中抽象形成的
+空间运动规律或者行为生成规则，
+则可能表现为更加低频的长期生成结构。
+
+需要注意，
+低频结构并不必然正确，
+也不必然具有较高功能价值。
+
+一个长期保持不变的错误观念，
+同样可能具有低变化频率。
+
+因此，频率稳定性与现实有效性
+必须作为两个不同的评价条件。
+
+结构记忆所需要的不是任意低频结构，
+而是具有真实功能价值的低频生成结构。
+
+
+% =====================================================================
+\subsubsection{三相记忆作为逐级低频结构提取系统}
+
+从上述定义出发，
+三相记忆可以被理解为具有多个时间尺度的
+非线性认知结构过滤系统。
+
+设主体通过现实感知与认知准入
+获得的认知结构输入过程为
+
+\[
+\mathcal C_{\mathrm{in}}(t).
+\]
+
+该过程包含不同变化速率、
+不同语义层次与不同功能价值的认知结构。
+
+工作记忆通过有限认知界面
+对输入结构进行当前选择与组织：
+
+\begin{equation}
+h(t)
+=
+\mathfrak F_h
+\left[
+\mathcal C_{\mathrm{in}}(t);
+\overline{\Theta},E,G,u,\mathbf r
+\right].
+\label{eq:tvhs-working-structural-filter}
+\end{equation}
+
+其中 $\mathfrak F_h$
+表示受到目标、长期生成条件、
+历史经历与资源约束共同调制的当前认知过滤过程。
+
+工作记忆并不要求对所有输入进行长期保存。
+
+其主要职责是从大量现实变化中，
+选择具有当前及近期功能意义的活动结构，
+并通过 FWLT 持续认知动力学完成相应加工。
+
+当部分工作记忆活动形成具有历史身份的经历时，
+可以通过情景沉淀算子
+
+\begin{equation}
+e_j
+=
+\mathfrak F_{h\rightarrow E}
+\left[
+h\big|_{\mathcal W_j},
+\mathcal F_j;
+\kappa_j,u_j^L
+\right]
+\label{eq:tvhs-episodic-structural-filter}
+\end{equation}
+
+提取能够跨越当前认知窗口而继续存在的历史结构。
+
+其中：
+
+$\mathcal W_j$ 表示相应经历形成的时间窗口；
+
+$\mathcal F_j$ 表示现实反馈；
+
+$\kappa_j$ 表示经历的功能条件；
+
+$u_j^L$ 表示相关保留与学习控制。
+
+这一过程可以去除大量只在当前认知过程中
+具有局部作用的临时结构，
+同时保留具有历史解释、
+经验复用及主体连续性价值的关系。
+
+因此，情景沉淀可以被理解为
+从高频活动认知轨迹中
+提取具有中期持续性的历史结构。
+
+进一步地，
+主体可以从多个已经形成的情景结构中
+寻找具有更加长期持续性的关系与规律。
+
+设经过选择的情景结构为
+
+\[
+E_J=\{e_j:j\in J\}.
+\]
+
+通过结构抽象与生成学习，
+
+\begin{equation}
+\widehat{\sigma}
+=
+\mathfrak F_{E\rightarrow\Theta}
+\left[
+E_J;
+\overline{\Theta},\mathbf c^L,u^L
+\right],
+\label{eq:tvhs-generative-structural-filter}
+\end{equation}
+
+得到候选长期生成结构 $\widehat{\sigma}$。
+
+经过证据验证、适用条件识别、
+长期功能评价与资源治理后，
+
+\begin{equation}
+\Theta^+
+=
+\mathcal J_\Theta
+\left(
+\Theta^-,
+\widehat{\sigma},
+u^L
+\right).
+\end{equation}
+
+这一过程从具体经历的局部历史关系中，
+进一步提取可以跨越多个情境、
+持续参与未来认知生成的结构。
+
+因此，结构固化可以被理解为
+从中期历史结构中提取更低频的生成性结构信息。
+
+整体而言，
+
+\begin{equation}
+\boxed{
+\mathcal C_{\mathrm{in}}
+\xrightarrow{\mathfrak F_h}
+h
+\xrightarrow{\mathfrak F_{h\rightarrow E}}
+E
+\xrightarrow{\mathfrak F_{E\rightarrow\Theta}}
+\Theta.
+}
+\label{eq:tvhs-hierarchical-structural-filtering}
+\end{equation}
+
+这是一条典型的逐级时间结构提取路径。
+
+其含义不是所有信息都必须依次经过三个记忆相。
+
+某些结构可以直接消散；
+
+某些经历可以长期保持历史身份；
+
+某些经过验证的知识可以直接形成生成结构；
+
+某些重大现实事件可以通过受治理的快速学习通道，
+直接引起长期结构变化。
+
+因此，三相记忆的逐级过滤
+是一种主要动力学组织形式，
+而不是不可跨越的严格串行处理流水线。
+
+
+% =====================================================================
+% 图一：
+% 三相记忆的时间尺度过滤与结构沉淀
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.97\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    line cap=round,
+    line join=round
+]
+
+\definecolor{TVHpurple}{RGB}{137,99,218}
+\definecolor{TVHorange}{RGB}{215,137,53}
+\definecolor{TVHteal}{RGB}{15,137,126}
+\definecolor{TVHblue}{RGB}{53,108,182}
+
+% 整体时间轴
+
+\draw[->,gray!75,thick]
+    (0,-.7)--(12.6,-.7)
+    node[right] {$t$};
+
+% 第一层：现实输入
+
+\node[anchor=west,font=\bfseries]
+    at (0,10.65)
+    {现实输入：多尺度变化的认知材料};
+
+\draw[gray!45,dashed]
+    (0,9.65)--(12,9.65);
+
+\draw[
+    gray!80,
+    thick,
+    domain=0:12,
+    samples=340,
+    smooth
+]
+    plot
+    (
+        \x,
+        {
+          9.65
+          +.34*sin(610*\x)
+          +.28*sin(240*\x)
+          +.32*sin(86*\x)
+          +.32*sin(24*\x)
+        }
+    );
+
+% 工作记忆
+
+\node[
+    anchor=west,
+    font=\bfseries,
+    text=TVHpurple
+]
+    at (0,8.1)
+    {工作记忆 $h$：快速活动与近期结构};
+
+\draw[TVHpurple!35,dashed]
+    (0,7.2)--(12,7.2);
+
+\draw[
+    TVHpurple,
+    very thick,
+    domain=0:12,
+    samples=300,
+    smooth
+]
+    plot
+    (
+        \x,
+        {
+          7.2
+          +.28*sin(430*\x)
+          +.24*sin(180*\x)
+          +.34*sin(86*\x)
+          +.34*sin(24*\x)
+        }
+    );
+
+\draw[->,thick,gray!75]
+    (6.1,9.05)--(6.1,8.35);
+
+\node[font=\scriptsize,anchor=west]
+    at (6.35,8.75)
+    {认知准入与有限工作空间组织};
+
+% 情景记忆
+
+\node[
+    anchor=west,
+    font=\bfseries,
+    text=TVHorange
+]
+    at (0,5.65)
+    {情景记忆 $E$：中期历史关系结构};
+
+\draw[TVHorange!35,dashed]
+    (0,4.75)--(12,4.75);
+
+\draw[
+    TVHorange,
+    very thick,
+    domain=0:12,
+    samples=220,
+    smooth
+]
+    plot
+    (
+        \x,
+        {
+          4.75
+          +.12*sin(180*\x)
+          +.35*sin(86*\x)
+          +.37*sin(24*\x)
+        }
+    );
+
+\draw[->,thick,TVHorange]
+    (6.1,6.6)--(6.1,5.92);
+
+\node[
+    anchor=west,
+    align=left,
+    font=\scriptsize
+]
+    at (6.35,6.25)
+    {情景沉淀：\\
+    保留具有中期历史价值的结构};
+
+% 结构记忆
+
+\node[
+    anchor=west,
+    font=\bfseries,
+    text=TVHteal
+]
+    at (0,3.15)
+    {结构记忆 $\Theta$：长期生成规律};
+
+\draw[TVHteal!35,dashed]
+    (0,2.25)--(12,2.25);
+
+\draw[
+    TVHteal,
+    very thick,
+    domain=0:12,
+    samples=180,
+    smooth
+]
+    plot
+    (
+        \x,
+        {
+          2.25
+          +.08*sin(86*\x)
+          +.45*sin(24*\x)
+        }
+    );
+
+\draw[->,thick,TVHteal]
+    (6.1,4.15)--(6.1,3.42);
+
+\node[
+    anchor=west,
+    align=left,
+    font=\scriptsize
+]
+    at (6.35,3.8)
+    {结构固化：\\
+    提取长期可复用生成规律};
+
+% 公共参数记忆
+
+\node[
+    anchor=west,
+    font=\bfseries,
+    text=TVHblue
+]
+    at (0,.95)
+    {公共参数记忆 $\vartheta$：代际生成内核};
+
+\draw[
+    TVHblue,
+    very thick
+]
+    (0,.35)--(8.4,.35)--(8.4,.58)--(12,.58);
+
+\draw[
+    TVHblue!65,
+    dashed
+]
+    (8.4,-.1)--(8.4,.8);
+
+\node[
+    font=\scriptsize,
+    text=TVHblue,
+    anchor=west
+]
+    at (8.6,.02)
+    {公共内核版本更新};
+
+% 右侧方向提示
+
+\draw[
+    ->,
+    very thick,
+    gray!70
+]
+    (12.75,9.75)--(12.75,1.6);
+
+\node[
+    rotate=90,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (13.1,5.75)
+    {主导变化频率降低，结构时间持续性增强};
+
+% 左侧反向作用
+
+\draw[
+    ->,
+    very thick,
+    TVHteal,
+    dashed
+]
+    (-.25,2.25)--(-.85,2.25)
+    --(-.85,7.2)--(-.25,7.2);
+
+\node[
+    rotate=90,
+    font=\scriptsize,
+    text=TVHteal
+]
+    at (-1.18,4.7)
+    {低频生成结构反向塑造高频认知};
+
+% 底部说明
+
+\node[
+    align=center,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (6,-1.35)
+    {曲线表示不同时间尺度的概念性结构变化，
+    并非真实神经信号或线性滤波实验数据。};
+
+\end{tikzpicture}
+}
+
+\caption{
+三相记忆的时间尺度过滤与结构沉淀示意。
+现实输入包含不同时间尺度上的变化信息。
+工作记忆首先选择当前与近期相关结构；
+情景记忆通过沉淀提取具有中期持续性的历史关系；
+结构记忆进一步通过抽象、验证与固化
+提取具有长期生成价值的低频结构信息。
+公共参数记忆具有相对独立的代际更新时间尺度。
+低频生成结构又可以反向约束和塑造
+工作记忆中的高频认知动力学。
+图中的频率降低表示主导结构时间尺度的变化，
+不表示严格的线性低通滤波关系。
+}
+\label{fig:tvhs-multiscale-structural-filtering}
+
+\end{figure}
+
+
+% =====================================================================
+\subsubsection{线性多尺度过滤模型的数学参照}
+
+为了更加清晰地说明三相记忆的
+逐级低频结构提取性质，
+可以首先建立一个简化的线性参照模型。
+
+假设某个经过稳定语义绑定的认知变量
+可以被表示为向量时间序列
+
+\[
+x(t)\in\mathbb R^d.
+\]
+
+在相应语义坐标保持可比较的条件下，
+引入三个不同时间尺度的过滤状态：
+
+\[
+z_h(t),\qquad
+z_E(t),\qquad
+z_\Theta(t).
+\]
+
+考虑如下级联过滤系统：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\tau_h\dot z_h
+&=
+x-z_h,
+\\[4pt]
+\tau_E\dot z_E
+&=
+z_h-z_E,
+\\[4pt]
+\tau_\Theta\dot z_\Theta
+&=
+z_E-z_\Theta.
+\end{aligned}
+}
+\label{eq:tvhs-linear-cascade-reference}
+\end{equation}
+
+其中
+
+\[
+0<\tau_h\ll\tau_E\ll\tau_\Theta.
+\]
+
+在线性时不变、
+零初始条件等相应假设下，
+三个过滤状态相对于原始输入的传递函数分别为
+
+\begin{equation}
+G_h(s)
+=
+\frac{1}{1+s\tau_h},
+\end{equation}
+
+\begin{equation}
+G_E(s)
+=
+\frac{1}{
+(1+s\tau_h)(1+s\tau_E)
+},
+\end{equation}
+
+\begin{equation}
+G_\Theta(s)
+=
+\frac{1}{
+(1+s\tau_h)
+(1+s\tau_E)
+(1+s\tau_\Theta)
+}.
+\end{equation}
+
+因此，在任意固定非零角频率 $\omega$ 下，
+
+\begin{equation}
+|G_\Theta(\mathrm i\omega)|
+\leq
+|G_E(\mathrm i\omega)|
+\leq
+|G_h(\mathrm i\omega)|.
+\end{equation}
+
+随着认知结构在级联过滤系统中
+进入更长时间尺度的状态空间，
+快速变化成分被进一步抑制。
+
+当不同时间常数之间存在充分尺度分离时，
+不同状态可以分别承担
+不同时间范围的结构持续化功能。
+
+工作状态保留较丰富的快速变化信息；
+
+中间状态主要保留较缓慢的历史变化结构；
+
+长期状态则进一步保留更加低频的持续变化信息。
+
+需要注意，
+这一线性模型仅仅是用于说明
+时间尺度分离与逐级过滤性质的数学参照。
+
+实际三相记忆中的
+
+\[
+h,\qquad E,\qquad\Theta
+\]
+
+不必位于相同的向量空间之中。
+
+情景记忆需要保持独立历史身份；
+
+结构记忆需要获得长期生成功能；
+
+工作记忆则需要持续参与当前认知动力学。
+
+因此，不能直接令
+
+\[
+h=z_h,\qquad
+E=z_E,\qquad
+\Theta=z_\Theta
+\]
+
+而忽略不同记忆相的本体性质。
+
+真实三相记忆动力学
+需要将上述简单数值过滤过程
+进一步扩展为异构结构空间之间的非线性变换。
+
+
+% =====================================================================
+% 图二：
+% 多时间尺度低通过滤的频率响应参照
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small
+]
+
+% 频率坐标采用对数频率参数 x
+% 示例参数：
+% tau_h = 1
+% tau_E = 10
+% tau_Theta = 100
+%
+% 为便于阅读，纵坐标采用相对幅值而非 dB。
+% 图中频率为归一化频率，不对应实际工程时间单位。
+
+\draw[->,thick]
+    (0,0)--(11.7,0)
+    node[below left]{归一化变化频率 $\omega$};
+
+\draw[->,thick]
+    (0,0)--(0,5.7)
+    node[above right]{相对幅值};
+
+\foreach \y/\v in {0/0,1.25/0.25,2.5/0.5,3.75/0.75,5/1}{
+    \draw[gray!25]
+        (0,\y)--(11,\y);
+    \node[anchor=east,font=\scriptsize]
+        at (-.1,\y){\v};
+}
+
+% x 对应 log10(omega) 从 -4 到 2
+% omega = 10^(-4+6*x/11)
+% z = log10(omega*tau). This equivalent form keeps both powers bounded by 1.
+\tikzset{declare function={
+    stagegain(\z)=pow(10,-max(\z,0))/sqrt(1+pow(10,-2*abs(\z)));
+}}
+
+\draw[
+    purple!75!black,
+    very thick,
+    domain=0:11,
+    samples=180,
+    smooth
+]
+    plot
+    (
+        \x,
+        {
+          5*stagegain(-4+6*\x/11)
+        }
+    );
+
+\draw[
+    orange!85!black,
+    very thick,
+    domain=0:11,
+    samples=180,
+    smooth
+]
+    plot
+    (
+        \x,
+        {
+          5*stagegain(-4+6*\x/11)*stagegain(-3+6*\x/11)
+        }
+    );
+
+\draw[
+    teal!75!black,
+    very thick,
+    domain=0:11,
+    samples=180,
+    smooth
+]
+    plot
+    (
+        \x,
+        {
+          5*stagegain(-4+6*\x/11)*stagegain(-3+6*\x/11)*stagegain(-2+6*\x/11)
+        }
+    );
+
+% 频率刻度
+
+\foreach \x/\v in {
+    0/{10^{-4}},
+    1.8333/{10^{-3}},
+    3.6667/{10^{-2}},
+    5.5/{10^{-1}},
+    7.3333/{10^{0}},
+    9.1667/{10^{1}},
+    11/{10^{2}}
+}{
+    \draw (\x,0)--(\x,-.1);
+    \node[below,font=\scriptsize]
+        at (\x,-.12){$\v$};
+}
+
+% 各频率尺度标记
+
+\draw[teal!65!black,dashed]
+    (3.6667,0)--(3.6667,5.25);
+
+\draw[orange!75!black,dashed]
+    (5.5,0)--(5.5,5.25);
+
+\draw[purple!65!black,dashed]
+    (7.3333,0)--(7.3333,5.25);
+
+\node[
+    text=teal!75!black,
+    font=\scriptsize,
+    above
+]
+    at (3.6667,5.3)
+    {$1/\tau_\Theta$};
+
+\node[
+    text=orange!85!black,
+    font=\scriptsize,
+    above
+]
+    at (5.5,5.3)
+    {$1/\tau_E$};
+
+\node[
+    text=purple!75!black,
+    font=\scriptsize,
+    above
+]
+    at (7.3333,5.3)
+    {$1/\tau_h$};
+
+% 曲线说明
+
+\draw[purple!75!black,very thick]
+    (8.0,4.8)--(8.65,4.8);
+
+\node[anchor=west,font=\scriptsize]
+    at (8.8,4.8)
+    {$|G_h|$};
+
+\draw[orange!85!black,very thick]
+    (8.0,4.3)--(8.65,4.3);
+
+\node[anchor=west,font=\scriptsize]
+    at (8.8,4.3)
+    {$|G_E|$};
+
+\draw[teal!75!black,very thick]
+    (8.0,3.8)--(8.65,3.8);
+
+\node[anchor=west,font=\scriptsize]
+    at (8.8,3.8)
+    {$|G_\Theta|$};
+
+\node[
+    align=center,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (5.5,-1.2)
+    {示例时间常数比例为
+    $\tau_h:\tau_E:\tau_\Theta=1:10:100$。\\
+    该图为线性数学参照，
+    不表示实际三相记忆具有固定传递函数。};
+
+\end{tikzpicture}
+}
+
+\caption{
+多时间尺度级联低通系统的频率响应参照。
+随着过滤时间尺度增加，
+高频变化成分在较慢状态中的相对幅值逐渐减小。
+这一数学参照说明时间尺度分离如何产生
+逐级低频信息提取效果。
+真实三相记忆还包含语义变换、历史身份保持、
+事件触发、知识验证及非线性结构生成，
+因此不能直接等同于该线性系统。
+}
+\label{fig:tvhs-linear-filter-frequency-response}
+
+\end{figure}
+
+
+% =====================================================================
+\subsubsection{低频结构信息不等于低频数值成分}
+
+上述线性过滤模型虽然能够解释
+为什么较长时间尺度的状态
+通常保留较少快速变化信息，
+但真实认知结构具有一个更加深层的性质：
+
+长期有效的结构
+不一定直接表现为原始信息流中的低频数值成分。
+
+例如，主体观察一个物体在不同时间的运动状态：
+
+\begin{equation}
+x_1,x_2,\ldots,x_N.
+\end{equation}
+
+这些位置状态可能始终处于快速变化之中。
+
+如果直接对位置进行低通滤波，
+可以得到较为平滑的运动轨迹。
+
+然而，主体真正需要形成的长期结构，
+可能是位置变化所遵循的运动规律。
+
+例如，在适当条件下，
+
+\begin{equation}
+x_{k+1}
+=
+F_\sigma(x_k,u_k).
+\end{equation}
+
+其中 $\sigma$ 表示相对稳定的运动生成结构。
+
+尽管 $x_k$ 本身发生快速变化，
+但生成这些状态变化的规律
+可能在较长时间范围内保持稳定。
+
+因此，长期结构信息的提取
+并不必然表现为对原始状态的平滑。
+
+它可能表现为对状态变化规律的识别。
+
+设现实观测状态为
+
+\[
+x(t),
+\]
+
+其背后的生成结构为
+
+\[
+\sigma(t).
+\]
+
+在一种具有尺度分离的模型中，
+
+\begin{equation}
+\begin{aligned}
+\dot x
+&=
+F(x,u;\sigma),
+\\[4pt]
+\dot\sigma
+&=
+\epsilon G(\sigma,x,u),
+\qquad
+0<\epsilon\ll1.
+\end{aligned}
+\label{eq:tvhs-fast-state-slow-generator}
+\end{equation}
+
+这里快速状态 $x$
+可以包含丰富的高频变化。
+
+而生成结构 $\sigma$
+则在较慢时间尺度上发生变化。
+
+主体的学习目标
+并不是简单保存所有 $x(t)$，
+也不是只保留 $x(t)$ 的时间平均值。
+
+它还需要从状态轨迹中估计
+具有长期生成作用的结构 $\sigma$。
+
+例如，
+
+\begin{equation}
+\widehat\sigma
+=
+\arg\min_{\sigma\in\mathcal S}
+\left\{
+\sum_{k=1}^{N}
+\ell
+\left(
+x_{k+1},
+F_\sigma(x_k,u_k)
+\right)
++
+\lambda\Omega(\sigma)
+\right\}.
+\label{eq:tvhs-generative-structure-identification}
+\end{equation}
+
+其中：
+
+$\ell$ 表示生成预测与现实观测之间的误差；
+
+$\Omega(\sigma)$ 表示结构复杂度、
+容量占用或者其他长期维护代价；
+
+$\lambda$ 表示相应资源权衡条件。
+
+这一过程可以从大量高频变化的状态实例中，
+学习得到相对稳定的低频生成规律。
+
+因此，结构记忆的低频性
+主要体现为生成机制的慢变化性质，
+而不只是原始信号自身的慢变化性质。
+
+这一点可以概括为：
+
+\begin{statementbox}
+Low-frequency structure is not necessarily
+a low-frequency component of observation.
+
+It may be the slowly changing generator
+of rapidly changing observations.
+\end{statementbox}
+
+低频认知结构不必然等同于观测信号的低频分量。
+
+它还可能是大量高频观测变化背后
+相对缓慢变化的生成规律。
+
+这一区分对于 AgentOS 的结构记忆理论尤其重要。
+
+因为主体需要学习的不只是现实状态本身，
+还包括：
+
+现实状态如何变化；
+
+不同状态之间存在哪些稳定关系；
+
+什么条件会产生怎样的结果；
+
+以及哪些功能过程能够被重复利用。
+
+这些结构正是此前定义的 Generator 的核心内容。
+
+
+% =====================================================================
+% 图三：
+% 状态平滑与生成结构提取之间的区别
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small
+]
+
+% 顶部现实观测
+
+\node[
+    draw=gray!65,
+    fill=gray!5,
+    rounded corners=4pt,
+    minimum width=11.5cm,
+    minimum height=1.0cm,
+    align=center
+] (X) at (0,7)
+    {\textbf{快速变化的现实状态轨迹}
+     \quad $x_1,x_2,\ldots,x_N$};
+
+% 左侧：信号平滑
+
+\node[
+    draw=blue!65!black,
+    fill=blue!6,
+    rounded corners=4pt,
+    minimum width=5.3cm,
+    minimum height=1.2cm,
+    align=center
+] (L) at (-3.1,4.9)
+    {数值低通滤波\\
+     $\bar x=k_\tau*x$};
+
+% 右侧：生成结构学习
+
+\node[
+    draw=teal!75!black,
+    fill=teal!7,
+    rounded corners=4pt,
+    minimum width=5.3cm,
+    minimum height=1.2cm,
+    align=center
+] (R) at (3.1,4.9)
+    {非线性结构抽象与系统辨识\\
+     $\widehat\sigma=\mathcal A(E)$};
+
+\draw[->,very thick]
+    ([xshift=-3.1cm]X.south)--(L.north);
+
+\draw[->,very thick]
+    ([xshift=3.1cm]X.south)--(R.north);
+
+% 左侧曲线
+
+\begin{scope}[shift={(-5.5,2.1)}]
+
+\draw[->,gray!65]
+    (0,0)--(4.8,0);
+
+\draw[->,gray!65]
+    (0,0)--(0,1.7);
+
+\draw[
+    gray!50,
+    thin,
+    domain=0:4.6,
+    samples=150
+]
+    plot
+    (
+        \x,
+        {
+          .85+.25*sin(600*\x)
+          +.35*sin(75*\x)
+        }
+    );
+
+\draw[
+    blue!70!black,
+    very thick,
+    domain=0:4.6,
+    samples=80
+]
+    plot
+    (
+        \x,
+        {.85+.35*sin(75*\x)}
+    );
+
+\end{scope}
+
+% 右侧生成模型
+
+\node[
+    draw=teal!70!black,
+    fill=teal!7,
+    rounded corners=3pt,
+    minimum width=4.7cm,
+    minimum height=1.35cm,
+    align=center
+] (G) at (3.1,2.85)
+    {$\displaystyle x_{k+1}=F_{\widehat\sigma}(x_k,u_k)$};
+
+\draw[->,thick,blue!65!black]
+    (L.south)--(-3.1,3.95);
+
+\draw[->,thick,teal!75!black]
+    (R)--(G);
+
+% 输出解释
+
+\node[
+    align=center,
+    text=blue!70!black,
+    font=\bfseries
+]
+    at (-3.1,1.25)
+    {得到较平滑的状态轨迹};
+
+\node[
+    align=center,
+    text=teal!75!black,
+    font=\bfseries
+]
+    at (3.1,1.25)
+    {得到能够生成新轨迹的规律};
+
+\node[
+    align=center,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (-3.1,.55)
+    {主要减少原始观测中的快速变化};
+
+\node[
+    align=center,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (3.1,.55)
+    {主要提取跨时间稳定的生成关系};
+
+\node[
+    draw=gray!65,
+    fill=gray!4,
+    rounded corners=4pt,
+    align=center,
+    text width=11.2cm
+] at (0,-.65)
+    {结构记忆需要的不只是状态平滑，
+    而是从快速变化的现实状态及历史经历中，
+    提取能够持续塑造未来状态的生成结构。};
+
+\end{tikzpicture}
+}
+
+\caption{
+数值低通滤波与低频生成结构提取之间的区别。
+前者主要获得相对平滑的状态变化，
+后者尝试识别不同状态变化背后的稳定生成规律。
+情景沉淀与结构固化可以使用信号过滤作为局部工具，
+但完整的结构记忆学习需要进一步包含
+关系抽象、系统辨识、功能验证与生成模型形成。
+}
+\label{fig:tvhs-filtering-versus-generator-extraction}
+
+\end{figure}
+
+
+% =====================================================================
+\subsubsection{高频事件如何改变低频结构}
+
+在建立低频结构提取概念之后，
+还必须避免一种重要误解：
+
+不能因为某个事件发生时间很短，
+就认为该事件只具有高频认知意义。
+
+一个瞬时发生的事件，
+可能对主体长期知识、
+技能、关系或者现实安全约束
+产生极其重要的影响。
+
+例如，
+一次具有充分证据的预测失败，
+可能否定主体长期使用的生成规律。
+
+一次具有重大主体意义的经历，
+可能长期改变主体对某个对象的认知关系。
+
+一次关键知识的获得，
+也可能立即改变主体未来处理一类问题的方式。
+
+因此，原始事件的持续时间
+与其所引起的认知结构变化持续时间
+并不相同。
+
+在传统线性系统中，
+对于一阶低通系统
+
+\begin{equation}
+\tau\dot z+z=x(t),
+\end{equation}
+
+如果输入为短时脉冲，
+系统状态会产生相应的瞬态响应，
+并按照其动力学逐渐衰减。
+
+而对于具有结构可塑性的认知系统，
+某个事件还可以触发生成结构自身的变化。
+
+例如，
+
+\begin{equation}
+\Theta(t_k^+)
+=
+\mathcal J_{\Theta,e_k}
+\left(
+\Theta(t_k^-),u_k^L
+\right).
+\end{equation}
+
+此时事件虽然只在较短时间内发生，
+但其所引起的长期生成条件变化
+可能在事件结束之后继续存在。
+
+因此，更加一般的记忆动力学
+应当包含连续缓慢演化与事件触发结构修改：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\dot\Theta
+&=
+F_\Theta
+\left(
+\Theta,E,h,u^L
+\right),
+\qquad t\notin\mathcal T_L,
+\\[5pt]
+\Theta(t_k^+)
+&=
+\mathcal J_{\Theta,e_k}
+\left(
+\Theta(t_k^-),u_k^L
+\right),
+\qquad t_k\in\mathcal T_L.
+\end{aligned}
+}
+\label{eq:tvhs-hybrid-low-frequency-structure}
+\end{equation}
+
+其中 $\mathcal T_L$
+表示获得合法学习资格的离散结构更新事件集合。
+
+由此可见，
+低频结构并不要求自身在所有时刻都只能缓慢变化。
+
+它可以在大部分时间保持相对稳定，
+但在具有充分现实证据的事件作用下
+发生较快的局部结构重组。
+
+这与此前结构记忆晶态动力学中的
+局部可塑性、结构缺陷修复与再结晶机制一致。
+
+因此，三相记忆的过滤过程
+不能被理解为对所有高频信息进行简单抑制。
+
+更加准确的定义是：
+
+\begin{statementbox}
+三相记忆是由语义价值、现实反馈与学习信用共同调制的
+非线性多尺度结构过滤系统。
+
+它既能够从持续变化中提取稳定规律，
+也能够识别具有长期结构影响的瞬时重要事件。
+\end{statementbox}
+
+这也是三相记忆与普通线性滤波器
+之间的根本区别之一。
+
+
+% =====================================================================
+% 图四：
+% 瞬时事件引起长期结构变化
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.93\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small
+]
+
+% 时间轴
+
+\draw[->,gray!75,thick]
+    (0,0)--(11.8,0)
+    node[right] {$t$};
+
+% 事件轴
+
+\node[
+    anchor=east,
+    align=right,
+    font=\scriptsize
+]
+    at (-.2,6.7)
+    {现实事件};
+
+\draw[gray!45,dashed]
+    (0,6.7)--(11,6.7);
+
+\draw[
+    orange!85!black,
+    very thick
+]
+    (0,6.7)--(4.1,6.7)
+    --(4.3,8.0)--(4.5,6.7)--(11,6.7);
+
+\node[
+    text=orange!85!black,
+    font=\scriptsize,
+    above
+]
+    at (4.3,8.05)
+    {短时重要事件 $e_k$};
+
+% 线性过滤响应
+
+\node[
+    anchor=east,
+    align=right,
+    font=\scriptsize
+]
+    at (-.2,4.25)
+    {普通线性\\过滤响应};
+
+\draw[gray!45,dashed]
+    (0,4.25)--(11,4.25);
+
+\draw[
+    blue!75!black,
+    very thick
+]
+    (0,4.25)--(4.1,4.25)
+    .. controls (4.3,4.25) and (4.5,5.25) ..
+    (4.8,5.25)
+    .. controls (5.5,5.0) and (6.2,4.55) ..
+    (7.2,4.4)
+    .. controls (8.6,4.29) and (9.7,4.25) ..
+    (11,4.25);
+
+\node[
+    text=blue!75!black,
+    font=\scriptsize
+]
+    at (8.4,5.05)
+    {事件响应逐渐衰减};
+
+% 结构学习响应
+
+\node[
+    anchor=east,
+    align=right,
+    font=\scriptsize
+]
+    at (-.2,1.55)
+    {长期生成\\结构状态};
+
+\draw[gray!45,dashed]
+    (0,1.55)--(11,1.55);
+
+\draw[
+    teal!75!black,
+    very thick
+]
+    (0,1.55)--(5.5,1.55)
+    --(5.5,2.7)--(11,2.7);
+
+\draw[
+    gray!65,
+    dashed
+]
+    (4.3,.1)--(4.3,6.5);
+
+\draw[
+    teal!65!black,
+    dashed
+]
+    (5.5,.1)--(5.5,3.1);
+
+\node[
+    text=teal!75!black,
+    font=\scriptsize,
+    align=center,
+    above
+]
+    at (5.5,3.05)
+    {学习信用、验证\\与结构提交};
+
+\node[
+    text=teal!75!black,
+    font=\scriptsize
+]
+    at (8.5,2.95)
+    {长期生成条件发生改变};
+
+\node[below,font=\scriptsize]
+    at (4.3,-.05)
+    {$t_k$};
+
+\node[below,font=\scriptsize]
+    at (5.5,-.05)
+    {$t_k^L$};
+
+\draw[<->,gray!75]
+    (4.3,.7)--(5.5,.7);
+
+\node[
+    align=center,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (5.0,-.8)
+    {证据组织与治理延迟};
+
+\end{tikzpicture}
+}
+
+\caption{
+高频瞬时事件引起低频生成结构变化的概念示意。
+传统线性过滤响应通常随事件结束而逐渐衰减。
+具有学习可塑性的认知系统则可以在证据验证、
+学习信用分配及结构提交之后，
+使长期生成条件发生持续改变。
+因此，事件的发生时间尺度
+不能直接决定其应当归属的记忆时间尺度。
+}
+\label{fig:tvhs-transient-event-longterm-structure}
+
+\end{figure}
+
+
+% =====================================================================
+\subsubsection{沉淀与固化是认知结构的逐级时间压缩}
+
+从信息保留角度观察，
+三个记忆相之间存在明显的选择性。
+
+大量现实信息进入主体的可认知范围。
+
+其中只有部分信息获得当前认知准入，
+形成工作记忆中的活动结构。
+
+工作记忆中的活动结构
+又只有部分具有历史持续价值，
+能够形成情景记忆。
+
+而情景记忆中的历史经历
+也只有部分能够经过长期学习，
+形成具有未来生成价值的结构记忆。
+
+这一过程具有类似多级过滤漏斗的性质。
+
+但是，过滤后的认知结构
+并不是原始信息的简单子集。
+
+例如，多个不同的历史经历
+可能共同形成一个新的生成规律。
+
+这一生成规律可能在任何单个经历中
+都没有以完整形式显式出现。
+
+因此，跨相转换可以同时包含：
+
+信息选择；
+
+历史关系绑定；
+
+语义压缩；
+
+结构抽象；
+
+跨实例规律提取；
+
+适用条件形成；
+
+以及新的生成结构构造。
+
+设现实认知材料集合为
+
+\[
+\mathcal C_0.
+\]
+
+工作记忆形成的有效认知材料集合为
+
+\[
+\mathcal C_h.
+\]
+
+具有进一步历史持续价值的候选材料为
+
+\[
+\mathcal C_E^{\mathrm{src}}.
+\]
+
+具有长期生成学习价值的候选经历为
+
+\[
+\mathcal C_\Theta^{\mathrm{src}}.
+\]
+
+在某个具体选择过程的来源索引层面，
+可以具有类似关系：
+
+\begin{equation}
+\mathcal C_\Theta^{\mathrm{src}}
+\subseteq
+\mathcal C_E^{\mathrm{src}}
+\subseteq
+\mathcal C_h
+\subseteq
+\mathcal C_0.
+\end{equation}
+
+但这里的包含关系仅适用于
+经过统一来源索引定义的候选材料集合。
+
+对于实际生成的异构记忆结构，
+
+\[
+h,\qquad E,\qquad\Theta,
+\]
+
+一般不能直接建立相同的集合包含关系。
+
+因为情景记忆可以形成新的历史关系结构，
+而结构记忆可以形成新的概念、
+生成规则与可复用技能。
+
+因此，三相记忆的逐级筛选
+应该被理解为：
+
+\begin{equation}
+\boxed{
+\text{Selection of Sources}
++
+\text{Transformation of Structures}.
+}
+\end{equation}
+
+即材料来源的选择与认知结构的变换。
+
+其最终结果不是使每一条原始信息
+获得更长的保存期限。
+
+而是使原始信息中具有长期价值的部分
+通过新的结构组织形式，
+获得更加适合未来认知的存在方式。
+
+
+% =====================================================================
+% 图五：
+% 三相记忆时间有效性筛选漏斗
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    line cap=round,
+    line join=round
+]
+
+\definecolor{TVFpurple}{RGB}{137,99,218}
+\definecolor{TVForange}{RGB}{215,137,53}
+\definecolor{TVFteal}{RGB}{15,137,126}
+\definecolor{TVFblue}{RGB}{53,108,182}
+
+% 持续现实输入
+
+\node[font=\bfseries]
+    at (0,10.8)
+    {持续进入的现实信息与认知材料};
+
+\foreach \i in {0,...,14}{
+    \foreach \j in {0,1}{
+        \fill[
+            gray!65,
+            opacity={.4+.2*mod(\i+\j,3)}
+        ]
+            ({-5.25+.75*\i},{9.95+.3*\j})
+            circle ({(1.5+mod(\i+\j,3))*1pt});
+    }
+}
+
+% 工作记忆层
+
+\path[
+    draw=TVFpurple,
+    fill=TVFpurple!9,
+    thick
+]
+    (-5.5,9.3)--(5.5,9.3)
+    --(4.55,7.0)--(-4.55,7.0)--cycle;
+
+\node[
+    font=\large\bfseries,
+    text=TVFpurple
+]
+    at (0,8.88)
+    {工作记忆 $h$};
+
+\node[align=center]
+    at (0,8.32)
+    {当前与近期功能有效性\\
+     瞬时、小时至数天};
+
+\foreach \i in {0,...,11}{
+    \fill[
+        TVFpurple,
+        opacity={.45+.22*mod(\i,3)}
+    ]
+        ({-3.85+.7*\i},7.45)
+        circle ({(2+mod(\i,3))*1pt});
+}
+
+% 第一阶段筛选
+
+\draw[->,very thick,TVFpurple]
+    (0,6.98)--(0,6.0);
+
+\node[
+    anchor=west,
+    align=left,
+    font=\scriptsize
+]
+    at (.25,6.5)
+    {情景沉淀：\\
+     提取中期历史价值};
+
+\draw[
+    ->,
+    dashed,
+    gray!70,
+    thick
+]
+    (-4.55,7.1)--(-6.0,6.3);
+
+\node[
+    align=right,
+    anchor=east,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (-6.05,6.3)
+    {临时结构\\消散或释放};
+
+% 情景记忆层
+
+\path[
+    draw=TVForange,
+    fill=TVForange!10,
+    thick
+]
+    (-4.25,5.9)--(4.25,5.9)
+    --(3.35,3.5)--(-3.35,3.5)--cycle;
+
+\node[
+    font=\large\bfseries,
+    text=TVForange
+]
+    at (0,5.47)
+    {情景记忆 $E$};
+
+\node[align=center]
+    at (0,4.92)
+    {历史关系与经历有效性\\
+     数周至数月};
+
+\foreach \x/\y in {
+    -2.2/4.0,-1.35/4.25,-.5/3.95,
+    .45/4.25,1.4/3.95,2.25/4.2
+}{
+    \fill[TVForange]
+        (\x,\y) circle (3.3pt);
+}
+
+\draw[TVForange!75,thick]
+    (-2.2,4.0)--(-1.35,4.25)--(-.5,3.95)
+    --(.45,4.25)--(1.4,3.95)--(2.25,4.2);
+
+\draw[TVForange!65]
+    (-1.35,4.25)--(.45,4.25);
+
+% 第二阶段筛选
+
+\draw[->,very thick,TVForange]
+    (0,3.48)--(0,2.45);
+
+\node[
+    anchor=west,
+    align=left,
+    font=\scriptsize
+]
+    at (.25,2.96)
+    {结构固化：\\
+     提取长期生成价值};
+
+\draw[
+    ->,
+    dashed,
+    gray!70,
+    thick
+]
+    (-3.35,3.65)--(-5.2,2.85);
+
+\node[
+    align=right,
+    anchor=east,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (-5.25,2.85)
+    {蒸发、遗忘\\或外部归档};
+
+% 结构记忆层
+
+\draw[
+    draw=TVFteal,
+    fill=TVFteal!9,
+    thick,
+    rounded corners=4pt
+]
+    (-3.0,.05) rectangle (3.0,2.35);
+
+\node[
+    font=\large\bfseries,
+    text=TVFteal
+]
+    at (0,1.93)
+    {结构记忆 $\Theta$};
+
+\node[align=center]
+    at (0,1.37)
+    {长期生成有效性\\
+     季度、年度及更长期};
+
+\foreach \i in {0,...,5}{
+    \draw[TVFteal!55]
+        ({-1.8+.72*\i},.28)
+        --
+        ({-1.8+.72*\i},.72);
+
+    \fill[TVFteal]
+        ({-1.8+.72*\i},.28)
+        circle (2.7pt);
+
+    \fill[TVFteal]
+        ({-1.8+.72*\i},.72)
+        circle (2.7pt);
+}
+
+\draw[TVFteal!60]
+    (-1.8,.28)--(1.8,.28);
+
+\draw[TVFteal!60]
+    (-1.8,.72)--(1.8,.72);
+
+% 公共记忆
+
+\node[
+    draw=TVFblue,
+    fill=TVFblue!7,
+    rounded corners=4pt,
+    align=center,
+    minimum width=5.9cm,
+    minimum height=.85cm
+] (P) at (0,-1.35)
+    {代际公共参数记忆 $\vartheta$};
+
+\draw[<->,very thick,TVFblue]
+    (0,.04)--(P.north);
+
+\node[
+    text=TVFblue,
+    anchor=west,
+    font=\scriptsize
+]
+    at (.25,-.4)
+    {公共继承与受治理代际学习};
+
+% 右侧时间尺度箭头
+
+\draw[
+    ->,
+    very thick,
+    gray!75
+]
+    (6.4,9.3)--(6.4,.05);
+
+\node[
+    rotate=90,
+    font=\bfseries,
+    text=gray!80
+]
+    at (6.8,4.7)
+    {目标有效时间尺度逐级延长};
+
+% 左侧说明
+
+\node[
+    align=center,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (0,-2.35)
+    {漏斗表示来源材料的选择性，
+    不表示异构记忆结构的信息量必然单调减少。};
+
+\end{tikzpicture}
+}
+
+\caption{
+三相记忆的时间有效性匹配与逐级筛选机制。
+工作记忆选择当前与近期相关结构，
+情景沉淀提取具有中期历史价值的经历，
+结构固化进一步形成具有长期生成价值的知识、
+技能与稳定关系。
+不同阶段的筛选分别受到认知界面与带宽、
+有效历史时间以及生成结构容量的限制。
+图中的典型时间范围是 AgentOS 的候选工程尺度，
+并非固定过期规则。
+}
+\label{fig:tvhs-temporal-selection-funnel}
+
+\end{figure}
+
+
+% =====================================================================
+\subsubsection{面向不同未来时间尺度的认知价值评价}
+
+三相记忆的逐级筛选
+不能仅仅根据某项认知结构的过去重要性进行。
+
+主体真正需要判断的是：
+
+该结构是否能够在目标记忆相所对应的未来时间尺度上，
+继续产生足以支持其保留成本的功能价值。
+
+设记忆相为
+
+\[
+p\in\{h,E,\Theta\}.
+\]
+
+其目标未来评价窗口为
+
+\[
+\mathcal W_p(t)
+=
+[t,t+T_p].
+\]
+
+对于候选认知结构 $c$，
+定义其在目标时间尺度上的预期功能价值：
+
+\begin{equation}
+V_p(c,t)
+=
+\mathbb E
+\left[
+\int_0^{T_p}
+w_p(s)
+\Delta U_p(c,t+s)
+\,\mathrm ds
+\;\middle|\;
+\mathcal I_t
+\right].
+\label{eq:tvhs-phase-specific-temporal-value}
+\end{equation}
+
+其中 $w_p(s)$
+表示相应记忆相的时间评价权重。
+
+$\Delta U_p(c,t+s)$
+表示该结构相对于适当比较条件所带来的
+增量功能价值。
+
+为了避免不同评价窗口长度
+造成不可直接比较的数值尺度，
+可以根据具体需要对权重函数进行归一化：
+
+\begin{equation}
+w_p(s)\geq0,
+\qquad
+\int_0^{T_p}w_p(s)\,\mathrm ds=1.
+\end{equation}
+
+也可以在需要评价累计功能收益时，
+使用具有明确量纲的未归一化权重。
+
+对于工作记忆，
+其时间权重通常更加集中于当前与近期条件。
+
+对于情景记忆，
+需要进一步考虑未来历史解释、
+经验参考与主体连续性价值。
+
+对于结构记忆，
+则需要重点评价长期知识生成、
+跨情境泛化及技能复用价值。
+
+但是，仅仅扩大未来价值积分窗口
+还不足以严格区分中期结构与长期结构。
+
+因为某项信息虽然具有很高的瞬时价值，
+却可能在未来绝大部分时间内失去作用。
+
+因此，还需要对目标时间尺度内的
+持续有效性进行独立评价。
+
+例如，对于一类要求在多个未来情境中
+保持功能有效性的生成结构，
+可以定义远期有效性指标：
+
+\begin{equation}
+P_p^{\mathrm{late}}(c,t)
+=
+\mathbb E
+\left[
+\int_{\alpha_pT_p}^{T_p}
+\widetilde w_p(s)
+\mathbf 1
+\left[
+c\text{ remains functionally applicable}
+\right]
+\,\mathrm ds
+\;\middle|\;
+\mathcal I_t
+\right],
+\end{equation}
+
+其中 $0<\alpha_p<1$，
+且远期权重 $\widetilde w_p$ 在相应区间归一化。
+
+该指标用于判断候选结构
+是否在目标评价窗口的较后时间区域
+仍然具有实际适用价值。
+
+对于低频触发但高重要性的技能，
+则可以进一步在其适用条件下进行条件评价，
+而不要求其在全部时间内持续激活。
+
+因此，长期生成价值需要同时考虑：
+
+生成结构是否正确；
+
+生成结构在什么条件下有效；
+
+这些适用条件是否具有长期持续性；
+
+未来相应条件出现的可能性；
+
+以及结构被使用时能够产生怎样的功能收益。
+
+由此，本书所强调的时间有效性
+不是信息长期处于活动状态的时间，
+而是结构在相应未来时间尺度上
+仍然能够发挥有效功能的性质。
+
+
+% =====================================================================
+% 图六：
+% 不同未来时间尺度的结构价值分布
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small
+]
+
+% 时间尺度背景
+% 横轴采用 log(1+t) 的归一化显示方式
+
+\fill[purple!6]
+    (0,0) rectangle (3.2,5.8);
+
+\fill[orange!6]
+    (3.2,0) rectangle (7.2,5.8);
+
+\fill[teal!6]
+    (7.2,0) rectangle (11.5,5.8);
+
+\draw[->,thick]
+    (0,0)--(12.0,0)
+    node[below left]{未来时间尺度（示意）};
+
+\draw[->,thick]
+    (0,0)--(0,6.15)
+    node[above right]{预期功能有效性};
+
+\draw[gray!55,dashed]
+    (0,1.15)--(11.5,1.15);
+
+\node[
+    anchor=west,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (.2,.88)
+    {候选功能有效性阈值};
+
+% 短期结构
+
+\draw[
+    purple!75!black,
+    very thick,
+    domain=0:11.5,
+    samples=160,
+    smooth
+]
+    plot
+    (
+        \x,
+        {5.3*exp(-.7*\x)}
+    );
+
+% 中期结构
+
+\draw[
+    orange!85!black,
+    very thick,
+    domain=0:11.5,
+    samples=160,
+    smooth
+]
+    plot
+    (
+        \x,
+        {4.75*exp(-pow(\x/5.7,2))}
+    );
+
+% 长期结构
+
+\draw[
+    teal!75!black,
+    very thick,
+    domain=0:11.5,
+    samples=160,
+    smooth
+]
+    plot
+    (
+        \x,
+        {5.05*exp(-.035*\x)}
+    );
+
+% 特定条件下复用的间歇性结构
+
+\draw[
+    teal!65!black,
+    dashed,
+    thick,
+    domain=0:11.5,
+    samples=220,
+    smooth
+]
+    plot
+    (
+        \x,
+        {
+          .15
+          +2.8*exp(-pow((\x-1.6)/.55,2))
+          +2.7*exp(-pow((\x-6.1)/.55,2))
+          +3.0*exp(-pow((\x-10.3)/.65,2))
+        }
+    );
+
+% 区域说明
+
+\node[
+    text=purple!75!black,
+    font=\bfseries
+]
+    at (1.6,5.55)
+    {近期};
+
+\node[
+    text=orange!85!black,
+    font=\bfseries
+]
+    at (5.2,5.55)
+    {中期};
+
+\node[
+    text=teal!75!black,
+    font=\bfseries
+]
+    at (9.35,5.55)
+    {长期};
+
+\node[
+    below,
+    align=center,
+    font=\scriptsize
+]
+    at (1.6,-.15)
+    {瞬时至数天};
+
+\node[
+    below,
+    align=center,
+    font=\scriptsize
+]
+    at (5.2,-.15)
+    {数周至数月};
+
+\node[
+    below,
+    align=center,
+    font=\scriptsize
+]
+    at (9.35,-.15)
+    {季度以上};
+
+% 曲线说明
+
+\node[
+    text=purple!75!black,
+    font=\scriptsize
+]
+    at (1.25,3.25)
+    {近期活动信息};
+
+\node[
+    text=orange!85!black,
+    font=\scriptsize
+]
+    at (5.2,3.35)
+    {历史经历结构};
+
+\node[
+    text=teal!75!black,
+    font=\scriptsize
+]
+    at (9.1,4.25)
+    {稳定生成结构};
+
+\node[
+    text=teal!65!black,
+    align=center,
+    font=\scriptsize
+]
+    at (9.45,2.3)
+    {条件性复用\\或周期性技能};
+
+\node[
+    align=center,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (5.75,-1.0)
+    {不同结构可以具有连续、衰减或者间歇性的未来价值。
+    曲线不表示实际记忆测量数据。};
+
+\end{tikzpicture}
+}
+
+\caption{
+认知结构在不同未来时间尺度上的功能有效性。
+当前信息通常具有较短的情境有效期，
+情景经历能够在中期时间尺度保持历史价值，
+长期生成结构则可以跨越更长时间范围。
+部分结构虽然只在特定条件下被调用，
+仍然可以具有长期保留价值。
+因此，不能仅凭最近使用时间或者连续激活时长
+判断结构是否应当被遗忘。
+}
+\label{fig:tvhs-temporal-value-distributions}
+
+\end{figure}
+
+
+% =====================================================================
+\subsubsection{时间有效性匹配与记忆相准入条件}
+
+上述多时间尺度价值评价
+为认知结构的跨相转换提供了更加明确的准入标准。
+
+设当前结构属于记忆相 $p$，
+经过结构转换之后，
+候选进入目标记忆相 $q$：
+
+\begin{equation}
+\widehat c_q
+=
+\mathcal T_{p\rightarrow q}(c_p).
+\end{equation}
+
+候选结构 $\widehat c_q$
+必须满足目标记忆相所要求的功能性质。
+
+例如，
+由工作记忆进入情景记忆的候选结构
+需要能够保持独立经历身份及历史关系。
+
+由情景记忆进入结构记忆的候选结构
+则需要具有长期生成作用。
+
+定义目标记忆相的功能适配条件：
+
+\begin{equation}
+\mathcal A_q^{\mathrm{role}}(\widehat c_q)
+\in\{0,1\}.
+\end{equation}
+
+同时，定义目标时间尺度的有效性适配条件：
+
+\begin{equation}
+\mathcal A_q^{\mathrm{time}}(\widehat c_q)
+=
+\mathbf 1
+\left[
+\mathcal V_q(\widehat c_q)
+\geq\gamma_q^{\mathrm{time}}
+\right].
+\end{equation}
+
+其中 $\mathcal V_q$
+可以由前述未来价值分布、
+远期适用性、条件复用价值及其不确定性共同确定。
+
+进一步考虑结构保留、维护及应用成本。
+
+定义候选结构的净长期功能价值：
+
+\begin{equation}
+J_q(\widehat c_q,t)
+=
+V_q(\widehat c_q,t)
+-
+\boldsymbol\lambda_q^{\mathsf T}
+\mathbf C_q(\widehat c_q,t).
+\label{eq:tvhs-net-temporal-memory-value}
+\end{equation}
+
+其中 $\mathbf C_q$
+表示在相应评价时间范围内的
+结构转换、保留、维护、验证及使用成本。
+
+由此，可以建立跨相准入条件：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\Gamma_{p\rightarrow q}(c_p,t)
+={}&
+\mathcal A_q^{\mathrm{role}}(\widehat c_q)
+\\
+&\cdot
+\mathcal A_q^{\mathrm{time}}(\widehat c_q)
+\\
+&\cdot
+\mathbf 1
+\left[
+J_q(\widehat c_q,t)
+\geq\gamma_q^V
+\right]
+\\
+&\cdot
+\mathcal A_q^{\mathrm{evidence}}(\widehat c_q)
+\\
+&\cdot
+\mathcal A_q^{\mathrm{resource}}(\widehat c_q)
+\\
+&\cdot
+\mathcal A_q^{\mathrm{boundary}}(\widehat c_q).
+\end{aligned}
+}
+\label{eq:tvhs-phase-admission-gate}
+\end{equation}
+
+这里的多个准入条件分别表示：
+
+目标记忆相的功能本体匹配；
+
+目标时间尺度的持续有效性匹配；
+
+预期功能价值与资源成本权衡；
+
+证据及现实验证条件；
+
+目标记忆相的实际资源可行性；
+
+以及主体权限与其他硬约束。
+
+只有在相应治理条件满足时，
+候选结构才获得目标记忆相的准入资格。
+
+这一机制可以防止两类重要的结构失配。
+
+第一类是短期信息的长期化。
+
+例如，主体将只在某一临时环境中成立的状态信息，
+错误地固化为长期生成规律。
+
+第二类是长期知识的短期化。
+
+例如，主体未能识别某个具有长期复用价值的结构，
+使其随着工作记忆释放或者情景记忆蒸发而消失。
+
+前者可能导致结构记忆膨胀、
+错误知识固化与长期认知偏差。
+
+后者则可能导致主体重复进行相同认知计算，
+无法从持续经历中形成长期适应能力。
+
+因此，主体不仅需要学习如何形成记忆，
+还需要学习如何预测认知结构的有效时间尺度。
+
+
+% =====================================================================
+\subsubsection{时间有效性失配及其治理}
+
+记忆相位与认知结构时间有效性之间的失配，
+是有限资源主体可能面临的重要认知问题。
+
+设结构 $c$ 被组织于记忆相 $p$ 中。
+
+如果其实际功能有效性
+显著短于主体为其分配的长期承载尺度，
+则可能形成过度保留。
+
+如果结构具有较长的潜在功能价值，
+却被安排于过短的保留与学习窗口中，
+则可能形成过早消散。
+
+在具有可比较持续性度量的条件下，
+可以考虑一种简化的时间尺度失配指标：
+
+\begin{equation}
+D_{\mathrm{time}}(c,p)
+=
+\left|
+\log
+\frac{
+T_{\mathrm{valid}}(c)+\epsilon_T
+}{
+T_p+\epsilon_T
+}
+\right|,
+\end{equation}
+
+其中 $\epsilon_T>0$
+为具有相同时间量纲的小正数。
+
+然而，这一指标不能直接作为
+所有认知结构的记忆分配损失。
+
+因为长期有效的结构
+也可以通过暂时激活进入工作记忆。
+
+同一个结构还可以同时具有
+工作记忆中的活动表示、
+情景记忆中的历史表示，
+以及结构记忆中的生成表示。
+
+因此，真正需要评价的
+不是认知结构是否只存在于某一个时间尺度，
+而是主体是否为其配置了
+与实际功能职责相匹配的持续机制。
+
+例如，长期知识进入当前工作记忆
+属于正常的生成与重新激活过程。
+
+只有当主体试图以持续占用有限工作空间的方式
+保存全部长期知识时，
+才形成相应的资源组织失配。
+
+同样，一个具有重大历史身份价值的情景，
+可以长期存在于情景记忆中。
+
+它并不因为保留时间超过数月，
+就必须被无条件转换为结构记忆。
+
+因此，时间有效性匹配理论
+需要允许同一来源的认知结构
+在不同记忆相中形成不同功能表示。
+
+设某个来源认知结构的语义身份为 $\iota_c$，
+则可以存在
+
+\begin{equation}
+\begin{aligned}
+c_h&=\Pi_h(\iota_c;\kappa_h),
+\\
+c_E&=\Pi_E(\iota_c;\kappa_E),
+\\
+c_\Theta&=\Pi_\Theta(\iota_c;\kappa_\Theta).
+\end{aligned}
+\end{equation}
+
+这些表示可以通过此前建立的 Agent-CSO
+身份绑定与异构结构引用机制保持功能关联，
+但不要求物理数据完全重复。
+
+由此，时间有效性匹配的目标
+不是对全部认知对象建立唯一固定的存储层级。
+
+其目标是为认知结构的不同功能部分
+提供与其未来作用尺度相匹配的组织方式。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabularx}{\linewidth}{
+    p{.23\linewidth}
+    X
+    X
+}
+\hline
+
+\textbf{失配类型}
+&
+\textbf{可能结果}
+&
+\textbf{治理方式}
+\\
+\hline
+
+短期信息长期固化
+&
+将临时状态误认为长期规律，
+产生知识污染及结构膨胀。
+&
+加强适用条件识别、
+长期证据验证与候选结构准入。
+\\[5pt]
+
+长期价值过早消散
+&
+重复处理相同问题，
+无法形成经验沉淀与可复用能力。
+&
+改善重要性识别、
+远期价值预测与学习信用分配。
+\\[5pt]
+
+长期结构持续占据工作空间
+&
+ 当前认知界面过载，
+ 无关知识参与大量重复计算。
+&
+选择性激活、引用承载、
+有限认知界面治理。
+\\[5pt]
+
+历史实例与生成规律混淆
+&
+将单次经历过度泛化为普遍知识，
+或者将生成预测误认为真实历史。
+&
+保持历史身份、生成结构及证据来源的区别。
+\\[5pt]
+
+生成结构长期不再适用
+&
+稳定但失效的知识持续影响未来认知。
+&
+现实校准、适用条件修正、
+结构撤销与重新学习。
+\\
+
+\hline
+\end{tabularx}
+
+\caption{
+认知结构与记忆相时间尺度失配的主要类型。
+长期有效性不意味着持续激活，
+低频稳定性也不意味着现实正确性。
+时间匹配必须与功能分类、
+现实证据及资源治理联合进行。
+}
+\label{tab:tvhs-temporal-mismatch-governance}
+
+\end{table}
+
+
+% =====================================================================
+\subsubsection{不同记忆相的生命周期治理机制}
+
+在传统数据系统中，
+信息的生命周期管理
+可以通过统一的生存时间机制实现。
+
+例如，为每项信息设置一个固定 TTL，
+到期后自动删除。
+
+但是，对于三相记忆，
+固定 TTL 只能作为部分工程实现的资源治理手段，
+不能作为完整的记忆动力学定义。
+
+原因在于，
+不同记忆相中的结构具有不同的时间持续机制。
+
+工作记忆中的结构
+主要根据当前与近期认知需求获得激活资格。
+
+当相应结构不再参与当前认知，
+或者其功能已由其他结构承接时，
+主体可以释放相应活动空间。
+
+情景记忆中的结构
+主要根据历史价值、关系关联、
+未来学习潜力及主体连续性需求得到保留。
+
+它可以通过强化、凝聚、压缩及蒸发机制
+改变自身的有效持续时间。
+
+结构记忆中的生成结构
+则主要根据长期生成有效性、
+适用条件、现实验证结果及维护成本
+获得持续存在的资格。
+
+其退出机制通常不应仅由时间年龄决定，
+而应由结构失效、功能替代、
+知识冲突或者长期资源价值变化共同决定。
+
+因此，三相记忆需要分别具有
+与其功能时间尺度相匹配的生命周期机制。
+
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabularx}{\linewidth}{
+    p{.17\linewidth}
+    X
+    X
+    X
+}
+\hline
+
+\textbf{治理操作}
+&
+\textbf{工作记忆}
+&
+\textbf{情景记忆}
+&
+\textbf{结构记忆}
+\\
+
+\hline
+
+准入
+&
+当前与近期相关性
+&
+历史价值及经历身份
+&
+长期生成价值及证据支持
+\\[4pt]
+
+强化
+&
+目标持续、认知关联与注意分配
+&
+召回、经历复用与历史关系强化
+&
+功能验证、技能复用与结构支持
+\\[4pt]
+
+衰减
+&
+焦点变化、任务条件改变
+&
+历史关联减弱及情景蒸发
+&
+适用范围变化与生成结构失效
+\\[4pt]
+
+结构转换
+&
+情景形成、直接受治理学习
+&
+经历抽象、结构固化
+&
+生成、组合及公共经验提取
+\\[4pt]
+
+退出
+&
+释放活动空间
+&
+遗忘、压缩或外部归档
+&
+重组、替换、外化或撤销生成权
+\\[4pt]
+
+重新激活
+&
+恢复近期认知焦点
+&
+历史召回与模式补全
+&
+知识生成与技能应用
+\\
+
+\hline
+\end{tabularx}
+
+\caption{
+三相记忆的生命周期治理机制。
+不同记忆相的结构保留与退出条件
+应当与其功能性质及典型时间有效性相匹配，
+而不应被统一的固定过期时间完全替代。
+}
+\label{tab:tvhs-memory-lifecycle-governance}
+
+\end{table}
+
+特别是，对于某一具有长期生成作用的认知结构，
+即使其已经很长时间没有被使用，
+也不能据此直接断言其已经失效。
+
+一个用于低概率但高重要性环境条件的技能，
+可能具有很低的激活频率，
+但具有很高的长期保留价值。
+
+因此，记忆结构的使用频率、
+变化频率和功能价值
+必须进行分别评价。
+
+低使用频率不等于低功能价值；
+
+低变化频率不等于高真实性；
+
+高历史访问频率也不等于高长期生成价值。
+
+这些性质共同决定主体应当如何治理
+不同记忆相中的认知结构。
+
+
+% =====================================================================
+\subsubsection{从信息瓶颈理解逐级时间尺度压缩}
+
+除了信号过滤理论之外，
+三相记忆的逐级筛选
+还可以借助信息瓶颈与率失真思想获得解释。
+
+有限资源主体并不需要完整保留全部过去。
+
+它需要保留的是过去中
+能够对未来认知与行为产生有效作用的结构。
+
+设主体在当前时刻之前获得的历史信息为
+
+\[
+X_{\mathrm{past}}.
+\]
+
+记忆相 $p$ 所形成的表示为
+
+\[
+M_p.
+\]
+
+相应未来时间窗口中的功能相关变量为
+
+\[
+Y_p
+=
+Y\big|_{[t,t+T_p]}.
+\]
+
+则可以构造如下候选信息瓶颈目标：
+
+\begin{equation}
+\boxed{
+\max_{P(M_p\mid X_{\mathrm{past}})}
+\left[
+I(M_p;Y_p)
+-
+\beta_p I(M_p;X_{\mathrm{past}})
+\right].
+}
+\label{eq:tvhs-multiscale-information-bottleneck}
+\end{equation}
+
+其中：
+
+$I(M_p;Y_p)$
+表示记忆表示所具有的未来功能相关信息；
+
+$I(M_p;X_{\mathrm{past}})$
+表示记忆表示所承载的原始历史信息；
+
+$\beta_p$ 表示压缩与未来相关信息之间的权衡。
+
+对于工作记忆，
+
+\[
+Y_h
+=
+Y\big|_{[t,t+T_h]}
+\]
+
+主要对应当前及近期功能需求。
+
+对于情景记忆，
+
+\[
+Y_E
+=
+Y\big|_{[t,t+T_E]}
+\]
+
+主要对应中期历史解释、
+经历参考与后续学习需求。
+
+对于结构记忆，
+
+\[
+Y_\Theta
+=
+Y\big|_{[t,t+T_\Theta]}
+\]
+
+主要对应长期生成、预测、
+功能复用与适应性需求。
+
+因此，三个记忆相可以具有
+面向不同未来时间尺度的信息筛选目标。
+
+但是，信息瓶颈模型中的预测相关性
+并不等价于完整的现实功能价值。
+
+一个记忆结构可能高度预测某些未来观测，
+却无法帮助主体形成有效行为。
+
+另一方面，
+某些对主体具有重大约束价值的结构，
+也不应仅根据统计互信息大小决定其保留资格。
+
+因此，更加完整的优化形式
+还需要考虑现实任务评价及记忆资源成本。
+
+例如，
+
+\begin{equation}
+\begin{aligned}
+\max_{P(M_p\mid X_{\mathrm{past}})}
+\quad
+&
+\mathbb E[U_p(M_p,Y_p)]
+\\
+&
+-\beta_p I(M_p;X_{\mathrm{past}})
+\\
+&
+-\boldsymbol\lambda_p^{\mathsf T}
+\mathbf C_p(M_p),
+\\
+\mathrm{s.t.}\quad
+&
+M_p\in\mathcal K_p^{\mathrm{adm}}.
+\end{aligned}
+\end{equation}
+
+其中 $\mathcal K_p^{\mathrm{adm}}$
+表示该记忆相需要满足的
+功能、证据、资源与权限约束。
+
+这种表达说明，
+三相记忆可以被理解为一种
+面向不同未来时间尺度的功能性信息压缩机制。
+
+但其最终目标不是最大化统计压缩率，
+而是提高有限资源主体的长期功能有效性。
+
+特别是在结构记忆层，
+生成规律可以具有远远超过其描述长度的
+组合生成能力。
+
+因此，从有限历史实例中学习生成结构，
+不仅是在压缩过去的信息，
+还可能是在形成未来认知的可复用生成条件。
+
+
+% =====================================================================
+\subsubsection{低频生成结构对高频认知的反向塑造}
+
+此前关于多频智能频谱的讨论已经指出，
+不同频率的认知过程
+并不只是单向地从高频活动向低频结构沉降。
+
+低频结构还会对高频活动产生反向约束。
+
+三相记忆同样具有这一性质。
+
+设广义结构记忆为
+
+\[
+\overline{\Theta}
+=
+\vartheta\bowtie\Theta.
+\]
+
+当前 FWLT 的活动认知动力学可以表示为
+
+\begin{equation}
+\dot H
+=
+\mathcal M_u
+\left[
+F_{\overline{\Theta}}
+\left(
+H,\widehat E,I_{\mathrm{env}}
+\right)
+\right].
+\end{equation}
+
+其中 $\overline{\Theta}$
+提供相对缓慢变化的长期生成条件。
+
+情景记忆提供具有中期时间持续性的历史结构。
+
+FWLT 则在当前现实输入与认知控制条件下
+持续形成快速变化的活动状态。
+
+因此，低频生成结构可以通过如下方式
+塑造高频活动认知：
+
+限制当前认知中的无效解释空间；
+
+为当前问题提供已有生成规律；
+
+提供具有长期稳定性的对象关系；
+
+形成快速预测与技能调用条件；
+
+缩短重新组织工作记忆所需的时间；
+
+降低重复认知探索与结构搜索成本。
+
+这可以通过一个快慢耦合动力学模型进一步说明：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\dot H
+&=
+F_h
+\left(
+H,E,\overline{\Theta},u,x
+\right),
+\\[4pt]
+\dot E
+&=
+\epsilon_E F_E
+\left(
+E,H,\overline{\Theta},\mathcal F
+\right),
+\\[4pt]
+\dot\Theta
+&=
+\epsilon_\Theta F_\Theta
+\left(
+\Theta,E,H,\mathbf c^L,u^L
+\right).
+\end{aligned}
+}
+\label{eq:tvhs-fast-slow-memory-feedback}
+\end{equation}
+
+在适当归一化时间尺度的连续近似中，
+
+\[
+0<\epsilon_\Theta\ll\epsilon_E\ll1.
+\]
+
+对于离散事件形成与结构更新，
+还需要进一步加入相应跳变算子。
+
+这一系统具有两条相互耦合的典型结构作用方向。
+
+第一条方向是：
+
+\begin{equation}
+h
+\longrightarrow
+E
+\longrightarrow
+\Theta.
+\end{equation}
+
+即高频活动经过选择、历史组织与长期学习，
+形成更加低频的认知结构。
+
+第二条方向是：
+
+\begin{equation}
+\overline{\Theta}
+\longrightarrow
+E,h.
+\end{equation}
+
+即长期生成结构通过知识激活、
+历史解释、预测与技能复用，
+反向塑造更加快速的认知活动。
+
+这意味着，
+三相记忆不是一个从输入端到输出端的
+单向过滤器组。
+
+它是一个具有多尺度反馈的
+生成性认知结构过滤系统。
+
+这种反馈关系可以概括为：
+
+\begin{statementbox}
+High-frequency experience shapes low-frequency structures.
+
+Low-frequency structures organize high-frequency cognition.
+\end{statementbox}
+
+高频经历通过持续学习塑造低频生成结构；
+
+低频生成结构通过预测、解释、
+约束与技能复用组织高频认知活动。
+
+这正是三相记忆与多频闭环智能理论
+之间最重要的连接关系之一。
+
+
+% =====================================================================
+% 图七：
+% 三相记忆中的双向频谱组织
+% =====================================================================
+
+\begin{figure}[htbp]
+\centering
+
+\adjustbox{max width=.97\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    mem/.style={
+        draw,
+        rounded corners=5pt,
+        minimum width=7.1cm,
+        minimum height=1.35cm,
+        align=center
+    }
+]
+
+% 工作记忆
+
+\node[
+    mem,
+    draw=purple!75!black,
+    fill=purple!8
+] (H) at (0,7.6)
+    {\textbf{工作记忆 $h$}\\
+     高频认知活动、当前状态与近期组织};
+
+% 情景记忆
+
+\node[
+    mem,
+    draw=orange!85!black,
+    fill=orange!8
+] (E) at (0,4.8)
+    {\textbf{情景记忆 $E$}\\
+     中频历史关系、经历身份与时间组织};
+
+% 结构记忆
+
+\node[
+    mem,
+    draw=teal!75!black,
+    fill=teal!8
+] (S) at (0,2.0)
+    {\textbf{广义结构记忆 $\overline{\Theta}$}\\
+     低频生成规律、知识、技能与稳定约束};
+
+% 左侧向下：过滤与沉淀
+
+\draw[->,very thick,purple!75!black]
+    ([xshift=-2.2cm]H.south)
+    --
+    ([xshift=-2.2cm]E.north);
+
+\node[
+    anchor=east,
+    align=right,
+    font=\scriptsize
+]
+    at (-2.45,6.2)
+    {情景沉淀\\
+     历史身份与关系提取};
+
+\draw[->,very thick,orange!85!black]
+    ([xshift=-2.2cm]E.south)
+    --
+    ([xshift=-2.2cm]S.north);
+
+\node[
+    anchor=east,
+    align=right,
+    font=\scriptsize
+]
+    at (-2.45,3.4)
+    {结构固化\\
+     长期生成规律提取};
+
+% 右侧向上：召回、生成
+
+\draw[->,very thick,orange!85!black]
+    ([xshift=2.2cm]E.north)
+    --
+    ([xshift=2.2cm]H.south);
+
+\node[
+    anchor=west,
+    align=left,
+    font=\scriptsize
+]
+    at (2.45,6.2)
+    {经历召回\\
+     历史证据与模式补全};
+
+\draw[->,very thick,teal!75!black]
+    ([xshift=2.2cm]S.north)
+    --
+    ([xshift=2.2cm]E.south);
+
+\node[
+    anchor=west,
+    align=left,
+    font=\scriptsize
+]
+    at (2.45,3.4)
+    {历史解释\\
+     结构条件化与证据需求};
+
+% 结构记忆到工作记忆的直接作用
+
+\draw[
+    ->,
+    very thick,
+    teal!75!black
+]
+    (S.east)--++(3.7,0)
+    |- (H.east);
+
+\node[
+    rotate=90,
+    text=teal!75!black,
+    font=\scriptsize
+]
+    at (7.7,4.8)
+    {长期生成条件直接塑造当前认知};
+
+% 工作记忆到结构记忆的受治理直接学习
+
+\draw[
+    ->,
+    thick,
+    purple!70!black,
+    dashed
+]
+    (H.west)--++(-3.7,0)
+    |- (S.west);
+
+\node[
+    rotate=90,
+    text=purple!70!black,
+    font=\scriptsize
+]
+    at (-7.7,4.8)
+    {重大事件与受治理的直接结构学习};
+
+% 公共参数内核
+
+\node[
+    draw=blue!65!black,
+    fill=blue!7,
+    rounded corners=4pt,
+    minimum width=7.1cm,
+    minimum height=.8cm,
+    align=center
+] (P) at (0,.05)
+    {公共参数内核 $\vartheta$：跨主体与代际继承};
+
+\draw[->,thick,blue!70!black]
+    (P.north)--(S.south);
+
+% 现实输入
+
+\node[
+    draw=gray!65,
+    fill=gray!5,
+    rounded corners=4pt,
+    minimum width=10.8cm,
+    minimum height=.8cm,
+    align=center
+] (W) at (0,9.6)
+    {现实输入、行为结果及持续环境变化};
+
+\draw[<->,very thick]
+    (W.south)--(H.north);
+
+% 底部说明
+
+\node[
+    align=center,
+    font=\scriptsize,
+    text=gray!80
+]
+    at (0,-1.15)
+    {高频活动提供低频结构形成的经验材料；\\
+     低频生成结构为高频活动提供生成条件与稳定约束。};
+
+\end{tikzpicture}
+}
+
+\caption{
+三相记忆中的双向多频结构组织。
+从高频工作记忆到中频情景记忆，
+再到低频结构记忆，
+认知结构经过逐级选择、历史组织与生成学习。
+反向过程中，
+长期生成结构与情景历史通过条件化、
+召回、预测及知识应用参与当前认知。
+系统还允许经过治理的直接结构学习，
+因此并非单向线性过滤系统，
+而是多尺度生成性反馈系统。
+}
+\label{fig:tvhs-bidirectional-memory-spectrum}
+
+\end{figure}
+
+
+% =====================================================================
+\subsubsection{有限性推动低频结构提取的必要性}
+
+现在可以进一步回答：
+
+为什么有限资源主体
+需要从高频活动认知中不断提取
+更加低频的历史结构与生成结构？
+
+其根本原因，
+正是此前建立的三相记忆有限性。
+
+首先，工作记忆的界面与带宽有限。
+
+主体不能将全部快速变化的认知内容
+永久维持在活动工作空间之中。
+
+因此，它需要将具有跨时间价值的部分结构
+转换为情景记忆，
+同时释放大量已经失去当前作用的活动状态。
+
+这一过程缓解了瞬时认知容量压力。
+
+其次，情景记忆的有效历史时间有限。
+
+主体不能始终以完整历史身份及高保真形式
+保留全部过去经历。
+
+因此，它需要在历史结构发生蒸发、
+压缩或者访问困难之前，
+从经历中提取能够继续发挥作用的生成规律。
+
+这一过程缓解了长期历史保留压力。
+
+最后，结构记忆的生成容量有限。
+
+主体也不能为每一个具体经历
+分别建立一个独立的长期生成结构。
+
+因此，它必须进一步学习
+具有跨实例、跨情境及跨时间复用能力的
+知识、关系与技能结构。
+
+这一过程缓解了长期结构容量及维护压力。
+
+由此，可以建立三种有限性与
+多尺度结构过滤之间的对应关系：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\text{Interface Finitude}
+&\longrightarrow
+\text{Cognitive Selection},
+\\[4pt]
+\text{Temporal Finitude}
+&\longrightarrow
+\text{Experiential Abstraction},
+\\[4pt]
+\text{Capacity Finitude}
+&\longrightarrow
+\text{Generative Generalization}.
+\end{aligned}
+}
+\end{equation}
+
+工作记忆有限性推动当前认知选择；
+
+情景记忆有限性推动经验提炼与历史抽象；
+
+结构记忆有限性推动生成规律泛化与复用。
+
+因此，三相记忆的逐级低频结构提取
+并不是一种任意选择的记忆工程方案。
+
+在存在可复用结构、
+现实变化具有可学习规律、
+且主体具有适当认知与学习机制的条件下，
+它可以成为缓解多种有限性压力的
+一种有效认知组织方式。
+
+但需要强调，
+这一过程的功能收益具有条件性。
+
+如果现实环境完全不可预测，
+则可能不存在足够稳定的长期生成规律。
+
+如果长期结构的抽象成本过高，
+则形成结构记忆可能不具有净资源收益。
+
+如果主体错误识别现实规律，
+则低频结构甚至可能成为长期认知偏差的来源。
+
+因此，有限性推动结构提取的选择压力
+并不能代替现实规律的存在条件、
+结构学习机制及功能验证过程。
+
+
+% =====================================================================
+\subsubsection{逐级筛选应当由可学习的控制机制实现}
+
+时间有效性匹配并不是一个
+能够仅通过静态参数配置完成的过程。
+
+主体在不断变化的现实环境中，
+很难预先知道某项认知结构
+在未来究竟能够保持多久的功能价值。
+
+因此，记忆有效期本身
+也是主体需要通过经验学习的对象。
+
+设认知控制面维护的时间价值预测模型为
+
+\begin{equation}
+\widehat V_p
+=
+\mathcal P_{\Phi_T}
+\left(
+c,p,h,E,\Theta,\kappa
+\right).
+\end{equation}
+
+其中 $\Phi_T$
+表示主体用于时间有效性预测、
+经历保留与结构选择的控制参数或策略结构。
+
+该模型根据当前认知条件
+预测候选结构在不同未来时间尺度上的价值。
+
+当主体实际使用或者遗忘某项结构之后，
+相应现实反馈可以形成时间价值预测残差。
+
+例如，
+
+\begin{equation}
+\varepsilon_p^T
+=
+V_p^{\mathrm{obs}}
+-
+\widehat V_p.
+\end{equation}
+
+其中 $V_p^{\mathrm{obs}}$
+表示在相应评价条件下
+能够获得的后续功能价值观测。
+
+需要注意，
+主体已经遗忘的结构
+通常无法直接获得其完整反事实价值。
+
+因此，对于过早遗忘与错误长期保留的评价，
+可能需要依赖事件日志、
+比较主体、保留样本、
+受控干预或者其他适当的证据机制。
+
+不能假设所有结构的真实未来价值
+都能够被主体直接观察。
+
+在存在足够学习证据时，
+时间价值残差可以参与
+此前自指学习调度原理中的学习信号：
+
+\begin{equation}
+\mathbf s_t^L
+=
+\left(
+\varepsilon_{\mathrm{pred}},
+\varepsilon_{\mathrm{goal}},
+\varepsilon_{\mathrm{resource}},
+\varepsilon_{\mathrm{memory}},
+\varepsilon_{\mathrm{time}},
+\ldots
+\right).
+\end{equation}
+
+进一步形成与记忆选择机制有关的结构信用：
+
+\begin{equation}
+\mathbf c_{\Phi_T}^L
+=
+g_{\Phi_T}^L
+\mathcal Q_{\Phi_T}
+\left(
+\mathbf s_t^L,\mathcal X_A,\mathcal H_L
+\right).
+\end{equation}
+
+经过相应治理之后，
+
+\begin{equation}
+\Phi_T^+
+=
+\mathcal J_{\Phi_T}
+\left(
+\Phi_T^-,
+\mathbf c_{\Phi_T}^L,u^L
+\right).
+\end{equation}
+
+因此，一个成熟的 AgentOS
+不仅能够通过经历学习新的知识与技能，
+还能够通过持续反馈学习：
+
+什么类型的信息通常只具有近期价值；
+
+什么类型的经历值得进行中期保留；
+
+什么类型的关系可以形成长期生成结构；
+
+哪些知识需要周期性重新验证；
+
+哪些历史结构具有低频但高重要性的复用价值；
+
+以及哪些认知结构应该在适当时刻退出当前组织体系。
+
+这是一种针对记忆选择机制自身的学习。
+
+它使三相记忆从具有固定时间配置的记忆系统，
+逐渐发展为能够根据自身生命周期经验
+调整时间价值筛选方式的自适应认知系统。
+
+因此，时间有效性匹配机制
+属于 AgentOS 自指学习的重要组成部分。
+
+
+% =====================================================================
+\subsubsection{时间有效性匹配与逐级筛选原理}
+
+基于上述讨论，
+本书现在可以进一步提出：
+
+\begin{statementbox}
+
+\textbf{三相记忆的时间有效性匹配与逐级筛选原理}
+
+Temporal Validity Matching and Hierarchical Selection Principle
+
+（TVHS）
+
+\medskip
+
+对于具有有限认知资源与持续状态演化的智能主体，
+认知结构具有不同的功能有效时间尺度。
+
+主体应当根据认知结构的功能本体、
+未来时间价值、现实证据及资源维护条件，
+将其组织于具有相应时间持续方式的记忆相中。
+
+工作记忆主要承担高频活动认知及近期有效结构的组织；
+
+情景记忆通过选择性沉淀，
+从活动认知轨迹中提取具有中期持续价值的历史关系结构；
+
+结构记忆通过进一步抽象、验证与固化，
+从历史经历中提取具有长期生成价值的低频结构信息。
+
+上述逐级转换具有多尺度信号过滤的性质，
+但其过滤对象并非单纯的数值频率成分，
+而是具有语义、历史身份、功能关系与生成作用的认知结构。
+
+长期生成结构还可以通过预测、解释、约束、
+知识激活与技能复用，
+反向塑造更加快速的活动认知过程。
+
+在有限认知界面、有限历史承载时间
+与有限生成结构容量的共同约束下，
+主体通过受治理的非线性结构过滤、
+跨相沉淀与生成性反馈，
+使具有相应持续功能价值的认知结构
+获得与其未来有效期相匹配的存在方式，
+并将历史学习结果转化为持续适应能力。
+
+\end{statementbox}
+
+该原理进一步明确了
+三相记忆理论的三个共同性质。
+
+第一，时间组织性。
+
+三相记忆分别承担不同时间尺度上的
+认知结构持续化职责。
+
+第二，结构过滤性。
+
+三相之间的迁移不是原始信息的无条件复制，
+而是经过语义、关系、功能及时间价值筛选的结构转换。
+
+第三，生成反馈性。
+
+已经形成的低频结构
+不仅继续存在于长期记忆中，
+还会作为生成条件反向塑造
+未来的高频认知活动。
+
+由此，三相记忆可以被理解为：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathscr D_{\mathrm{Mem}}
+={}&
+\mathscr D_{\mathrm{Temporal\ Selection}}
+\\
+&\bowtie
+\mathscr D_{\mathrm{Structural\ Filtering}}
+\\
+&\bowtie
+\mathscr D_{\mathrm{Generative\ Feedback}}.
+\end{aligned}
+}
+\end{equation}
+
+这里的 $\bowtie$ 表示功能动力学耦合关系。
+
+上述表达不是对三相记忆物理组成的重新分类，
+而是对三相记忆整体工作性质的一种统一描述。
+
+
+% =====================================================================
+\subsubsection{时间有效性匹配原理的条件性命题}
+
+为了明确上述原理的理论适用范围，
+可以建立以下条件性命题。
+
+
+\paragraph{命题一：多时间尺度过滤具有逐级结构选择价值。}
+
+\begin{bookproposition}
+如果现实认知材料包含具有不同时间持续性的功能结构，
+并且主体具有能够区分这些结构的选择与变换机制，
+
+则针对不同未来时间尺度实施差异化记忆组织，
+可以避免将全部认知材料
+按照相同的保留及维护方式进行处理。
+
+在相应资源竞争条件下，
+这种差异化组织可以形成资源效率优势。
+\end{bookproposition}
+
+该命题依赖主体能够识别不同结构的功能时间性质。
+
+仅仅设置不同的物理保存期限，
+并不能保证产生有效结构选择。
+
+
+\paragraph{命题二：低频生成结构可以由高频状态轨迹形成。}
+
+\begin{bookproposition}
+如果一组快速变化的现实状态轨迹
+由相对稳定且可辨识的生成规律产生，
+并且主体具有适当的结构学习与现实验证机制，
+
+则主体可以通过学习相应生成规律，
+形成比具体状态实例具有更长时间有效性的
+长期生成结构。
+\end{bookproposition}
+
+\begin{proofidea}
+
+设状态转移满足
+
+\[
+x_{k+1}=F_\sigma(x_k,u_k),
+\]
+
+其中 $\sigma$ 在相应评价时间范围内保持相对稳定。
+
+如果给定历史轨迹能够提供
+足以辨识相关功能规律的证据，
+则主体可以形成能够近似实现
+相应生成关系的结构 $\widehat\sigma$。
+
+当未来状态实例发生变化时，
+只要生成规律与适用条件仍然有效，
+$\widehat\sigma$ 便可以继续参与新的状态生成。
+
+因此，其功能有效时间
+可以超过任意单个状态实例的有效时间。
+
+这一结论依赖生成规律的可辨识性、
+适用条件持续性及学习结果的实际有效性。
+
+\end{proofidea}
+
+
+\paragraph{命题三：原始事件的频率不能独立决定记忆归属。}
+
+\begin{bookproposition}
+如果某个短时事件能够通过受治理的学习机制
+改变具有长期生成作用的认知结构，
+
+则该事件的短时发生性质
+不能作为否定其长期结构学习价值的充分依据。
+\end{bookproposition}
+
+因此，三相记忆的结构过滤
+不能被实现为仅依据事件发生频率
+进行固定截止的线性过滤。
+
+
+\paragraph{命题四：低频结构能够有条件地降低高频认知成本。}
+
+\begin{bookproposition}
+如果长期生成结构能够在适当条件下
+提供正确的认知约束、有效预测或可复用技能，
+
+则它可以减少主体在当前工作记忆中
+重新发现相应关系所需的计算与探索成本。
+
+这种资源效率改善不要求扩大工作记忆容量。
+\end{bookproposition}
+
+但生成结构的实际激活、
+匹配、调用与验证成本仍然需要计入。
+
+低频生成结构并不必然具有正向净资源收益。
+
+
+\paragraph{命题五：长期保留不等于长期功能有效。}
+
+\begin{bookproposition}
+认知结构具有较长实际保留时间
+并不能直接推出该结构具有相同长度的功能有效期。
+
+同样，结构具有较低变化频率，
+也不能直接推出该结构符合现实条件。
+
+因此，记忆持续机制必须与
+现实验证、适用条件及长期功能评价联合使用。
+\end{bookproposition}
+
+
+% =====================================================================
+\subsubsection{时间结构过滤与有限资源认知最优化}
+
+通过上述时间有效性匹配机制，
+三相记忆的逐级过滤过程
+最终需要服从 BCRO 的整体资源治理目标。
+
+设主体在给定评价窗口内的
+整体认知与行为轨迹为
+
+\[
+\Gamma_A\big|_{\mathcal W}.
+\]
+
+记忆组织策略可以表示为
+
+\begin{equation}
+\pi_M
+=
+\left(
+\pi_h,
+\pi_E,
+\pi_\Theta,
+\pi_{\mathrm{transition}}
+\right).
+\end{equation}
+
+其中：
+
+$\pi_h$ 表示当前认知结构的选择与活动组织；
+
+$\pi_E$ 表示情景记忆的历史保留与关系重组；
+
+$\pi_\Theta$ 表示长期生成结构的形成、
+维持、组合与退出；
+
+$\pi_{\mathrm{transition}}$
+表示跨记忆相的结构转换策略。
+
+记忆系统需要在有限资源条件下
+选择能够改善主体未来功能轨迹的组织方式。
+
+其候选规范性目标可以表示为
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\sup_{\pi_M,\pi_\Phi,\pi_L}
+\quad
+&
+\mathbb E
+\left[
+J_{\mathrm{functional}}
+\left(
+\Gamma_A\big|_{\mathcal W}
+\right)
+\right]
+\\
+&
+-
+\mathbb E
+\left[
+\boldsymbol\lambda^{\mathsf T}
+\mathbf C_A(\mathcal W)
+\right],
+\\[4pt]
+\mathrm{s.t.}\quad
+&
+I(h)\leq I_{\max},
+\\
+&
+C(h)\leq C_{\max},
+\\
+&
+B_A(t)\leq B_{\max}^{\mathrm{physical}},
+\\
+&
+T_E^{\mathrm{eff}}
+\leq T_{E,\max}^{\mathrm{eff}},
+\\
+&
+L_\Theta(\Theta)
+\leq L_{\Theta,\max},
+\\
+&
+\mathcal X_A(t)\in\mathcal K_A(t).
+\end{aligned}
+}
+\label{eq:tvhs-bcro-memory-filtering}
+\end{equation}
+
+其中 $\mathbf C_A(\mathcal W)$
+需要包含相应评价窗口内的实际认知计算、
+记忆维护、结构学习、转换及应用成本，
+并避免不同模块之间的重复核算。
+
+这一目标说明，
+主体不应该单独追求最大信息保留量，
+也不应该单独追求最大压缩率。
+
+它需要在现实功能质量、
+结构稳定性、时间持续性及资源成本之间
+建立受治理的整体关系。
+
+某些短期信息需要立即消散，
+因为它们已经失去当前功能价值。
+
+某些历史经历需要继续保留，
+因为其历史身份不能被生成规律完全替代。
+
+某些结构则需要进行抽象与固化，
+因为其长期生成价值能够超越具体经历的时间范围。
+
+因此，记忆系统真正需要优化的，
+是有限资源在不同时间尺度上的组织方式。
+
+在此意义上，
+三相记忆所建立的是一种
+面向未来功能的认知结构时间分配机制。
+
+
+% =====================================================================
+\subsubsection{与多频智能频谱及三元耦合动力学的统一}
+
+上述时间结构过滤机制
+与第一编的多频闭环智能频谱理论
+具有直接的对应关系。
+
+此前本书已经指出，
+快速认知活动通常受到较慢生成结构的约束，
+而快速活动中的现实残差
+又能够通过持续学习改变较慢结构。
+
+三相记忆为这种跨频率耦合
+提供了具体的结构持续化机制。
+
+工作记忆主要承载快速变化的活动认知结构；
+
+情景记忆通过经历身份与历史组织，
+将部分高频活动结果转化为中期结构；
+
+结构记忆进一步通过经验内化与生成学习，
+将部分历史关系转化为低频生成条件。
+
+公共参数记忆则使跨主体、跨代际的学习结果
+能够以更加缓慢的生成结构形式
+参与个体认知。
+
+由此形成典型的时间尺度关系：
+
+\begin{equation}
+\boxed{
+f_h
+\gg
+f_E
+\gg
+f_\Theta
+\gtrsim
+f_\vartheta.
+}
+\end{equation}
+
+或者等价地，在相应特征时间定义下，
+
+\begin{equation}
+\boxed{
+\tau_h
+\ll
+\tau_E
+\ll
+\tau_\Theta
+\lesssim
+\tau_\vartheta.
+}
+\end{equation}
+
+这里的关系表示具有明确尺度分离条件下的
+典型主导演化谱，
+并不要求不同记忆相的所有结构频率
+都具有严格的非重叠支持区间。
+
+三个记忆相可以包含彼此交叉的时间频率。
+
+工作记忆也可以维持相对缓慢的近期状态；
+
+情景记忆可以因重要事件发生快速更新；
+
+结构记忆也可以通过离散学习事件发生局部变化。
+
+但这些机制在整体上
+仍然分别承担不同时间尺度的主要认知职责。
+
+这一认识进一步说明，
+此前建立的三元耦合动力学
+
+\[
+\mathscr D_{\mathrm{AgentOS}}
+=
+\mathscr D_{\mathrm{FWLT}}
+\bowtie
+\mathscr D_{\mathrm{Mem}}
+\bowtie
+\mathscr D_{\mathrm{Ctrl}}
+\]
+
+可以从时间频谱角度得到解释。
+
+FWLT 主要提供持续活动认知的微观状态演化；
+
+三相记忆提供活动结构、历史结构与生成结构之间的
+多尺度时间持续化与结构过滤机制；
+
+AgentOS 控制面则根据主体目标、
+现实反馈与资源边界，
+组织不同频率上的认知活动、
+记忆转换与学习可塑性。
+
+因此，控制面不仅需要调节
+主体当前使用多少认知资源，
+还需要决定：
+
+哪些快速变化应当被即时处理；
+
+哪些活动结构应当获得历史身份；
+
+哪些经历应当进入长期学习；
+
+哪些低频生成结构应当继续保持；
+
+以及哪些已经形成的生成结构
+需要由于现实变化而被重新组织。
+
+由此，认知控制的一个重要职责
+就是治理主体内部的多尺度认知结构频谱。
+
+这一职责与此前 CPAR 中
+工作记忆相态的形成、动态维持与功能恢复
+具有直接联系。
+
+因为长期生成结构经过有效学习之后，
+可以改变当前工作记忆的有效动力场。
+
+主体面对相似现实扰动时，
+可能不再需要进行同等强度的高频关系重组。
+
+这种变化并不是高频认知活动的消失。
+
+它意味着部分原本需要通过快速认知活动
+反复解决的问题，
+已经被转化为更加稳定的低频生成条件。
+
+因此，学习可以改变主体内部
+认知活动的时间尺度分布。
+
+这正是有限资源主体
+能够通过学习提高认知效率的重要动力学机制。
+
+
+% =====================================================================
+\subsubsection{本节小结：从高频经历到低频智慧}
+
+通过上述分析，
+三相记忆可以获得一种更加统一的时间结构解释。
+
+它不再只是三个具有不同保存期限的存储层。
+
+它是一个有限资源持续主体
+从现实变化中不断提取长期有效结构的
+多时间尺度认知动力学系统。
+
+这一系统首先通过工作记忆，
+对当前现实进行有限认知选择。
+
+随后通过情景记忆，
+使部分活动认知获得独立历史身份，
+并在中期时间尺度上继续存在。
+
+再通过结构记忆，
+从多个历史实例中提取更加稳定的关系、
+生成规律与可复用技能，
+使个体过去的学习结果
+成为未来认知的长期生成条件。
+
+其典型演化方向为：
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+\text{High-frequency Observations}
+&\longrightarrow
+\text{Active Structures},
+\\[4pt]
+\text{Active Structures}
+&\longrightarrow
+\text{Historical Structures},
+\\[4pt]
+\text{Historical Structures}
+&\longrightarrow
+\text{Low-frequency Generators}.
+\end{aligned}
+}
+\end{equation}
+
+而其反向作用为：
+
+\begin{equation}
+\boxed{
+\text{Low-frequency Generators}
+\longrightarrow
+\text{Effective High-frequency Cognition}.
+}
+\end{equation}
+
+即高频现实变化不断提供长期结构学习材料，
+低频生成结构则不断改善主体对新现实的认知组织方式。
+
+在这一过程中，
+原始事件可以逐渐失去当前活动性；
+
+具体历史经历可以逐渐失去部分细节；
+
+但其中具有长期功能价值的生成规律，
+可以通过认知结构转换继续存在于主体未来之中。
+
+因此，记忆的真正价值
+并不在于所有过去信息都得到完整保留。
+
+而在于过去中具有未来价值的部分，
+能够通过适当结构形式，
+在相应时间尺度上继续发挥作用。
+
+这一认识可以概括为：
+
+\begin{statementbox}
+
+\begin{center}
+
+\textbf{Working memory selects what matters now.}
+
+\medskip
+
+\textbf{Episodic memory preserves what matters across time.}
+
+\medskip
+
+\textbf{Structural memory extracts what can generate the future.}
+
+\end{center}
+
+工作记忆选择当前值得认知的结构；
+
+情景记忆保留跨越当前时间仍然具有历史价值的结构；
+
+结构记忆提取能够长期塑造未来认知的生成规律。
+
+\medskip
+
+三相记忆的逐级转换，
+是认知结构的逐级时间价值筛选，
+也是从高频活动信息中
+提取低频生成结构的过程。
+
+\end{statementbox}
+
+因此，在 AgentOS 中，
+
+时间规定记忆结构的组织坐标；
+
+有限性规定记忆结构的选择压力；
+
+沉淀与固化规定认知结构的跨尺度转换机制；
+
+低频生成结构规定未来认知的长期生成条件；
+
+而认知控制与知识应用
+则使这些结构能够在变化的现实中获得实际功能价值。
+
+由此可见，
+有限主体需要学习的，
+不仅是如何获得新的认知内容。
+
+它还必须学习：
+
+如何判断信息在未来能够有效存在多久；
+
+如何选择值得进入不同记忆相的认知结构；
+
+如何从快速变化的具体经历中
+提取更加稳定的低频生成规律；
+
+以及如何通过已有长期生成结构，
+更加有效地组织未来的快速认知与现实行为。
+
+这进一步解释了为什么有限性
+能够成为认知选择与结构学习的选择压力。
+
+因为在有限资源条件下，
+主体无法永久保留所有高频变化。
+
+它需要从高频变化中提取具有长期价值的结构；
+
+但又不能完全抛弃高频现实信息，
+
+因为新的低频生成规律
+仍然需要通过持续现实经历得到形成、
+验证、修正与重组。
+
+这构成了一个持续开放的时间尺度学习闭环：
+
+\begin{equation}
+\boxed{
+\text{Reality}
+\longrightarrow
+\text{High-frequency Cognition}
+\longrightarrow
+\text{Historical Sedimentation}
+\longrightarrow
+\text{Low-frequency Generators}
+\longrightarrow
+\text{Adaptive Cognition}.
+}
+\end{equation}
+
+这一闭环既连接了三相记忆理论
+与多频智能频谱理论，
+
+也连接了时间有效性匹配原理（TVHS）
+与有限性驱动的认知选择与适应原理（FCSA）。
+
+接下来，本书将进一步从资源可行域
+与机会成本出发，
+形式化说明有限性如何使不同认知组织方式
+产生可区分的长期功能后果，
+并最终形成持续适应性学习的选择压力。
+
+
+% =====================================================================
+% End of Subsection
+% 认知结构的时间有效性匹配与逐级筛选
+% =====================================================================
+
+% =====================================================================
 \subsection{有限性如何产生选择压力：一个形式化解释}
 
 为了避免将有限性与智能增长之间的关系
@@ -9532,520 +18185,175 @@ CPAR 的认知恢复评价以及
 
 
 % =====================================================================
-\subsection{第二编的理论收束：有限主体如何形成持续智能}
 
-至此，本书第二编关于固定核心功能拓扑 AgentOS 的讨论，
-已经能够形成一个具有明确内部逻辑的理论整体。
+% =====================================================================
+% File: chapters/ch_principle_048g.tex
+% Replacement of the final conclusion
+% =====================================================================
 
-第一编首先限定了本书所研究的狭义智能：
+\subsection{结语：CSO 的时间组织与长期生成}
+\label{sec:structural-memory-final-conclusion}
 
-有限资源条件下，
-具有持续状态演化、
-多时间尺度组织及反馈适应性质的智能过程。
-
-第二编进一步研究，
-这种持续适应性智能
-是否能够在核心功能拓扑保持相对固定的条件下得到实现。
-
-为了回答这一问题，
-本书首先引入三相记忆最小模型：
-
-\begin{equation}
-\mathcal M=(h,E,\Theta).
-\end{equation}
-
-工作记忆负责当前认知状态承接；
-
-情景记忆负责历史经历身份保持；
-
-结构记忆负责未来认知生成条件。
-
-随后，生命周期记忆体、
-自我结构及发展方向结构
-为主体的长期因果连续性提供了进一步理论描述。
-
-有限认知界面及三相记忆有限性理论
-则明确规定了认知活动、
-历史保留与生成结构的资源边界。
-
-液态情景记忆理论进一步解释了
-经历如何形成、凝聚、重组与蒸发。
-
-FWLT 理论解释了当前认知
-如何在有限工作空间内持续演化，
-并在必要时产生有效输出事件。
-
-本章结构记忆理论进一步解释了
-公共认知内核与个体生成结构
-如何共同塑造未来认知动力学。
-
-自指学习调度回答了
-现实反馈如何获得修改内部结构的资格。
-
-认知控制面则回答了
-不同认知过程如何在有限资源条件下
-获得协调、调制与治理。
-
-由此，本书可以将完整主体记忆表示为
+至此，本章关于结构记忆的讨论，已经与此前工作记忆及情景记忆理论形成完整的三相记忆体系。三相记忆并不是三种彼此独立的认知信息本体，
+而是认知结构对象 CSO 在有限资源主体中，分别承担当前活动、历史持续及长期生成职责的三种主要时间组织形式。
 
 \begin{equation}
 \boxed{
 \begin{aligned}
-\overline{\mathcal M}_i(t)
-&=
-\left(
-h_i(t),
-E_i(t),
-\overline{\Theta}_i(t)
-\right),
-\\[5pt]
-\overline{\Theta}_i(t)
-&=
+h
+&:\quad \text{Active CSO Organization},
+\\[4pt]
+E
+&:\quad \text{Historical CSO Organization},
+\\[4pt]
+\overline{\Theta}
+&:\quad \text{Generative CSO Organization}.
+\end{aligned}
+}
+\end{equation}
+
+其中，广义结构记忆仍然满足
+
+\begin{equation}
+\overline{\Theta}_i^{(g)}
+=
 \vartheta_f^{(g)}
 \bowtie
-\Theta_i(t).
-\end{aligned}
-}
+\Theta_i.
 \end{equation}
 
-将其整体内部动力学表示为
+公共参数记忆提供代际继承的公共生成条件，
+狭义结构记忆提供个体生命周期形成的生成结构。二者共同塑造主体未来认知动力学，
+但具有不同的学习权限、承载方式及更新时间尺度。
+
+三个记忆相分别受到不同的主导有限性约束：
 
 \begin{equation}
 \boxed{
-\mathscr D_{\mathrm{AgentOS}}
-=
-\mathscr D_{\mathrm{FWLT}}
-\bowtie
-\mathscr D_{\mathrm{Mem}}
-\bowtie
-\mathscr D_{\mathrm{Ctrl}}.
-}
-\end{equation}
-
-这里的三元耦合表示三种功能动力学
-之间的相互塑造关系，
-而不意味着 FWLT 工作空间、
-主体工作记忆及其他控制状态
-必须处于相互独立的物理状态空间。
-
-其中，FWLT 为主体提供活动认知演化机制；
-
-三相记忆使认知结构能够跨越当前时间，
-保持历史身份或者形成未来生成规律；
-
-AgentOS 控制面使主体能够在有限资源与现实约束下，
-组织这些认知动力学的实际活动方式。
-
-有限性驱动的认知选择与适应原理，
-则进一步解释了这一整体
-为什么必须具有选择、记忆迁移、
-结构学习及知识应用能力。
-
-由此，第二编的主要理论
-可以归纳为表 \ref{tab:fcsa-second-part-theory-unification}。
-
-
-\begin{table}[htbp]
-\centering
-\small
-
-\renewcommand{\arraystretch}{1.35}
-
-\begin{tabularx}{\linewidth}{
-    p{.30\linewidth}
-    X
-}
-\hline
-
-\textbf{理论组成}
-&
-\textbf{在持续适应性智能中的职责}
-\\
-
-\hline
-
-有限认知界面
-&
-规定当前认知活动的输入容量、
-结构复杂度与认知带宽边界。
-\\[4pt]
-
-三相记忆有限性
-&
-规定当前活动、历史承接及长期生成结构
-各自具有的主导资源约束。
-\\[4pt]
-
-FWLT
-&
-提供有限工作空间内持续进行的
-认知微观状态演化机制。
-\\[4pt]
-
-液态情景记忆
-&
-提供经历身份保持、
-历史关系组织与经验学习材料。
-\\[4pt]
-
-广义结构记忆
-&
-将代际公共认知能力与个体学习结果
-统一为长期生成条件。
-\\[4pt]
-
-自我与生命周期方向
-&
-为持续主体提供跨时间连续性、
-主体约束及长期发展方向。
-\\[4pt]
-
-认知控制面
-&
-组织有限资源下的认知选择、
-活动调制、复杂度治理及功能调度。
-\\[4pt]
-
-自指学习调度
-&
-将现实反馈转换为具有结构归因关系的
-受治理学习过程。
-\\[4pt]
-
-CPAR
-&
-描述工作记忆认知相态的自适应形成、
-动态维持、转换及功能恢复。
-\\[4pt]
-
-BCRO
-&
-提供有限资源下主体整体认知动力学的
-持续功能有效性优化目标。
-\\[4pt]
-
-FCSA
-&
-解释有限性如何产生认知选择、
-经历提炼、结构泛化与知识应用的选择压力。
-\\
-
-\hline
-
-\end{tabularx}
-
-\caption{
-第二编固定核心功能拓扑 AgentOS 原理论的整体分工。
-不同理论从资源边界、认知计算、
-记忆结构、主体连续性、动态控制与学习机制
-等不同层次，共同描述有限资源持续适应性智能。
-}
-\label{tab:fcsa-second-part-theory-unification}
-
-\end{table}
-
-
-这些理论最终可以收束为一个统一的认识：
-
-智能主体的持续成长，
-不只是认知内容的不断积累。
-
-它是主体在有限资源与现实变化条件下，
-不断重新组织自身认知动力学的过程。
-
-工作记忆选择什么进入现在；
-
-情景记忆决定什么能够继续作为过去存在；
-
-结构记忆决定什么能够成为未来的生成规律；
-
-认知控制面决定这些过程
-如何在现实需求与资源边界之内相互协调。
-
-因此，持续主体的成长
-不仅表现为知道更多，
-还表现为能够更好地决定：
-
-什么值得认知；
-
-什么值得保留；
-
-什么值得内化；
-
-什么应当被遗忘；
-
-以及如何有效使用已经拥有的认知结构。
-
-本书最终将这种认识概括为：
-
-\begin{statementbox}
-
-\begin{center}
-
-\textbf{Because cognition is bounded,\\
-the subject must learn to select.}
-
-\medskip
-
-\textbf{Because history cannot be retained without limit,\\
-the subject must learn from experience.}
-
-\medskip
-
-\textbf{Because generative capacity is bounded,\\
-the subject must learn to generalize and apply.}
-
-\end{center}
-
-因为无法同时认知一切，
-所以主体必须学会选择。
-
-因为无法永久保留一切经历，
-所以主体必须学会提炼经验。
-
-因为无法无限形成与维护生成结构，
-所以主体必须学会泛化、组合与应用已有知识。
-
-\end{statementbox}
-
-这并不是对有限性的浪漫化理解。
-
-有限性始终是真实的资源约束，
-它可以限制功能、造成损失，
-甚至导致主体无法继续有效运行。
-
-但对于具有适当认知计算、
-记忆动力学、现实反馈与学习治理机制的主体，
-有限性也可以成为推动其持续改善认知组织方式的选择压力。
-
-因此，本书所追求的持续适应性智能，
-并不是一种最终摆脱所有有限性的智能。
-
-它是一种能够认识自身有限性、
-适应自身有限性，
-并在有限性之内持续改善自身功能的智能。
-
-
-% =====================================================================
-\subsection{从内部认知有限性走向现实具身有限性}
-
-截至目前，
-本书主要从主体内部出发，
-研究固定核心功能拓扑上的认知动力学。
-
-我们已经建立了有限认知界面、
-三相记忆、结构生成、认知控制与持续学习
-之间的统一理论关系。
-
-但是，一个持续主体所面对的有限性，
-并不只来自其内部认知资源。
-
-真实环境还具有自身的时间尺度、
-空间结构、物理规律、行动限制、
-观测不确定性及资源供给条件。
-
-一个主体即使具有有效的内部认知组织，
-也必须面对现实世界所提出的进一步约束。
-
-主体不能仅仅根据自身长期生成结构，
-确定现实中实际发生了什么。
-
-它不能仅仅根据工作记忆中的行动方案，
-断言相应行动已经成功。
-
-它也不能仅仅根据情景记忆中的历史经验，
-保证当前现实仍然遵循相同条件。
-
-因此，内部认知动力学必须进一步与
-外部现实动力学发生稳定耦合。
-
-设主体内部状态为 $\mathcal X_A$，
-身体运行状态为 $x_B$，
-现实环境状态为 $x_W$。
-
-完整的现实适应过程
-需要在联合状态空间
-
-\begin{equation}
-\mathcal X_{\mathrm{joint}}
-=
-\left(
-\mathcal X_A,
-x_B,
-x_W
-\right)
-\end{equation}
-
-中进行研究。
-
-内部认知结构通过身体接口
-获得有限现实观测；
-
-认知活动通过行动生成
-对身体与环境施加实际影响；
-
-现实结果则通过反馈、
-预测误差与功能评价
-重新进入主体认知及学习过程。
-
-由此形成持续的开放动力学闭环：
-
-\begin{equation}
-\boxed{
-\mathrm{Reality}
-\longrightarrow
-\mathrm{Cognition}
-\longrightarrow
-\mathrm{Action}
-\longrightarrow
-\mathrm{Feedback}
-\longrightarrow
-\mathrm{Adaptation}.
-}
-\end{equation}
-
-这个闭环不能被理解为
-一次任务完成之后才重新开始的串行计算流程。
-
-它应当被理解为
-多个时间尺度上的持续感知、
-认知、行动、反馈与学习活动
-相互嵌套形成的开放过程。
-
-FWLT 的认知演化可以在输出之后继续存在；
-
-身体可以在中央认知过程之外
-承担较快的局部预测与控制；
-
-情景记忆可以异步形成新的经历结构；
-
-长期生成结构可以在受治理条件下
-发生相对独立的慢速学习。
-
-因此，真实具身智能
-需要研究的不只是中央认知能力，
-还包括认知系统与身体之间的功能分工，
-以及不同现实时间尺度上的反馈闭环。
-
-这使本书从内部认知有限性
-自然走向现实具身有限性。
-
-从第三编开始，
-我们将进一步研究 Body Runtime、
-现实感知、语义空间坐标、
-局部功能场、预测控制与功能对齐等机制，
-使第二编所建立的持续认知动力学
-获得可以作用于现实的工程承载结构。
-
-这一转变并不改变本书的基本研究目标。
-
-无论主体是在内部进行认知演化，
-还是通过身体参与现实活动，
-其主要研究问题始终是：
-
-\begin{statementbox}
-
-\begin{center}
-
-\textbf{How can a bounded subject remain effective,
-adaptive, and continuous in a changing reality?}
-
-\end{center}
-
-一个具有明确资源边界的持续主体，
-如何在不断变化的现实之中，
-维持自身功能有效性，
-形成新的适应能力，
-并保持生命周期的因果连续性？
-
-\end{statementbox}
-
-这既是第二编原理论的最终问题，
-也是第三编具身工程理论的出发点。
-
-
-% =====================================================================
-% 第二编最终理论凝结
-% =====================================================================
-
-\begin{statementbox}
-
-\begin{center}
-
-\textbf{\large Finitude, Selection, Learning and Adaptation}
-
-\medskip
-
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
 \begin{aligned}
-\text{Finitude}
-&:\quad
-\text{Defines the boundaries of cognition},
-\\[5pt]
-\text{Selection}
-&:\quad
-\text{Organizes limited cognitive resources},
-\\[5pt]
-\text{Memory}
-&:\quad
-\text{Preserves structure across time},
-\\[5pt]
-\text{Learning}
-&:\quad
-\text{Reshapes future cognitive dynamics},
-\\[5pt]
-\text{Application}
-&:\quad
-\text{Realizes the value of acquired structure},
-\\[5pt]
-\text{Adaptation}
-&:\quad
-\text{Sustains effectiveness in reality}.
+h
+&:\quad \text{Interface and Bandwidth Finitude},
+\\[4pt]
+E
+&:\quad \text{Temporal Finitude},
+\\[4pt]
+\overline{\Theta}
+&:\quad \text{Generative Capacity Finitude}.
 \end{aligned}
-\)}
+}
+\end{equation}
 
-\medskip
+工作记忆的有限性使主体必须选择当前认知结构；
+情景记忆的有限性使主体必须选择值得持续保留的经历；
+结构记忆的有限性使主体必须学习生成结构的抽象、
+泛化、组合与有效应用。
 
-有限性规定认知的边界；
+时间有效性匹配与逐级筛选原理（TVHS）
+进一步说明，进入不同记忆相的认知结构，
+应当具有与相应功能职责及目标时间尺度
+相匹配的持续有效性。
 
-选择性组织有限的认知资源；
+CSO 多尺度过滤与结构凝聚原理（MFSC）
+则进一步明确了这一过程的操作本体：
+主体通过对 Agent-CSO 进行选择、绑定、
+合并、抽象、重组及消散，
+从短期活动认知中提取具有中期历史价值的结构，
+再从历史结构中提取具有长期生成价值的结构。
 
-记忆使认知结构能够跨越时间；
+这一过程可以表示为
 
-学习使历史能够塑造未来认知动力学；
+\begin{equation}
+\boxed{
+\mathcal C_h
+\xrightarrow{\mathfrak F_{h\rightarrow E}^{\mathrm{CSO}}}
+\mathcal C_E
+\xrightarrow{\mathfrak F_{E\rightarrow\Theta}^{\mathrm{CSO}}}
+\mathcal C_\Theta.
+}
+\end{equation}
 
-应用使已有生成结构获得现实功能价值；
+这里的结构沉淀不是对原始信息的机械复制，
+也不是通过人为延长存储期限形成长期记忆。
+它是通过 CSO 的重新实现与组织，
+使原有认知材料中具有更长期功能价值的部分
+获得新的时间存在方式。
 
-适应使持续主体能够在变化的现实中保持有效。
+因此，成功的记忆沉淀可以从高频活动结构中
+提取中频历史结构，
+再进一步提取低频生成结构。
+而长期生成结构又可以通过选择性激活、
+预测、约束与技能应用，
+反向塑造未来的高频认知活动。
+这种双向结构作用使三相记忆成为
+具有多时间尺度反馈的认知结构持续化系统。
 
-\end{center}
+有限性驱动的认知选择与适应原理（FCSA）
+进一步解释了这一组织方式的功能来源。
+有限性并不自动产生智能，
+但它使不同认知结构及不同组织方式之间
+产生真实的资源竞争与机会成本。
+在具有适当认知计算、现实反馈、
+结构可塑性及学习治理机制的条件下，
+这种选择压力可以推动主体不断改善
+认知结构的保留、转换与应用方式。
+
+由此，本章得到如下统一认识：
+
+\begin{statementbox}
+
+\textbf{三相记忆是有限资源主体对 CSO 的多时间尺度组织机制。}
+
+工作记忆决定哪些结构值得进入现在；
+
+情景记忆决定哪些结构值得继续作为过去存在；
+
+结构记忆决定哪些结构值得成为未来的生成条件。
+
+时间提供组织坐标，
+有限性提供选择压力，
+筛选与合并提供结构沉淀机制，
+生成与应用实现记忆的未来功能价值。
 
 \end{statementbox}
 
-因此，AgentOS 所研究的智能，
-不是无限资源条件下对所有问题的无条件求解能力。
+然而，CSO 的时间组织并不是整个持续主体
+所面对的唯一结构组织问题。
+一个具有有限操作时空的 Agent，
+还需要决定认知结构应当由什么功能区域承载，
+采用怎样的表示方式，
+占用多少认知计算资源，
+是否应当形成局部技能，
+以及是否适合迁移至身体或外部功能载体。
 
-它是一个具有有限认知界面、
-有限历史承载能力、
-有限长期生成容量及有限现实行动资源的主体，
-如何通过持续认知演化、三相记忆、
-结构学习与自适应控制，
-不断改善自身在现实中的功能有效性。
+因此，三相记忆理论所揭示的
+选择、凝聚、沉淀与固化机制，
+实际上属于一个更加一般的问题：
 
-有限性不是这一理论需要回避的前提。
+\begin{statementbox}
 
-有限性正是这一理论的出发点。
+一个具有有限操作时空与有限资源的持续主体，
+如何使认知结构以适当的实现方式，
+存在于适当的时间、空间、功能位置及承载结构中，
+从而在变化的现实中维持长期功能有效性？
 
+\end{statementbox}
+
+下一章将从这一问题出发，
+把第一编的 CSO 本体、
+智能频谱及结构迁移理论，
+与第二编的有限认知界面、三相记忆、
+FWLT、认知控制、自指学习及 BCRO
+统一为有限时空中的认知结构组织与演化原理。
+
+三相记忆将在这一更一般的理论中，
+被理解为 CSO 在时间维度上的主要组织机制。
 
 % =====================================================================
-% End of Section
-% 有限性驱动的认知选择与适应原理：
-% 从三相记忆到持续智能
-%
 % End of Chapter 048g
 % 结构记忆动力学：
 % 从公共认知内核到个体生成结构的持续演化
 %
-% End of Part II
-% 原理论：固定拓扑 AgentOS 如何形成持续主体
+% Continue with Chapter 048h:
+% AgentOS 的统一原理：
+% 有限时空中的认知结构组织与演化
 % =====================================================================
