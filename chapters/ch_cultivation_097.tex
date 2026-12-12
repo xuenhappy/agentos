@@ -7,7 +7,6 @@
 
 
 在前面的讨论中，我们已经逐渐从 ``如何训练一个模型'' 走到了完全不同的问题：如何让一个持续存在的 Agent 在真实经历中成长。这个转变具有决定性的理论意义。对于普通模型而言，一次训练过程通常可以被抽象成参数 $\theta$ 的优化；而对于具有长期记忆、自我和生命周期的 Agent，经历并不只是产生一次梯度，它会通过不同时间尺度进入不同结构层：
-
 \[
 h_t
 \longrightarrow
@@ -45,7 +44,6 @@ E
 \end{statementbox}
 
 换句话说，我们必须治理的不只是当前动作 $a_t$，还包括动作与经历怎样改变未来的 Agent：
-
 \[
 a_t
 \rightarrow
@@ -63,7 +61,6 @@ E_{t:t+\Delta}
 \section{成长不等于无限自治：培育的第一条伦理边界}
 
 我们首先必须澄清一个极易出现的错误推论：如果一个 Agent 的能力不断增长，那么是否应当不断减少外部约束，最终给予无限自治？答案是否定的。能力、权限和自治是三个不同变量，它们之间可以存在因果关系，但不存在逻辑上的恒等关系。设 Agent 在时间 $t$ 的能力状态为 $C_t$，权限集合为 $\mathcal{A}_t$，实际自治范围为 $\mathcal{U}_t$，则最简单的错误模型是：
-
 \[
 C_t\uparrow
 \quad\Longrightarrow\quad
@@ -73,7 +70,6 @@ C_t\uparrow
 \]
 
 这种单调模型的问题在于，它把 ``有能力完成一件事情'' 与 ``应被允许自主决定是否完成这件事情'' 混为一谈。例如，一个 Agent 可能已经具有修改系统配置、部署程序或调度机器人资源的技术能力，但这并不能推出它应当拥有无条件修改所有系统配置的权限。能力描述的是可实现状态空间，权限描述的是治理层允许进入的状态空间，而自治描述的是在这些允许状态中 Agent 可以不经过外部确认自行选择的区域。因此更合理的关系是：
-
 \[
 \mathcal U_t
 \subseteq
@@ -85,7 +81,6 @@ C_t\uparrow
 其中 $\mathcal C_t$ 表示能力意义上的可达操作集合。这个包含关系具有重要含义：Agent 可以拥有一种尚未被授权使用的能力，也可以获得某项操作权限但仍要求人工确认，而只有其中一部分区域才真正进入自主执行空间。
 
 我们因此引入\textbf{自治包络}：
-
 \[
 \mathcal E^{auto}_t
 =
@@ -99,7 +94,6 @@ V(x,t)\in\mathcal V_{allowed}
 \]
 
 其中 $R$ 是风险估计，$Q$ 是能力置信度，$\mathcal V_{allowed}$ 是当前价值与治理约束允许的行为区域。Agent 的自主行动必须满足：
-
 \[
 a_t\in\mathcal E^{auto}_t .
 \]
@@ -124,7 +118,6 @@ FastMicromanagement.
 \end{statementbox}
 
 培育者不应持续控制每一个瞬时动作，否则 Agent 永远无法形成真正的局部闭环和递归自主性；但培育者必须规定慢尺度的可行域，使高频自主行为在其内部展开。因此，一个合理的培育过程应当呈现：
-
 \[
 \text{External Micromanagement}
 \downarrow,
@@ -138,7 +131,6 @@ FastMicromanagement.
 \section{能力--权限--自治匹配：从单变量授权到生命周期控制}
 
 在前文的 Agent 培育工程中，我们已经形成了一条重要的成长链：
-
 \[
 \fitdisplay{
 Experience
@@ -160,14 +152,12 @@ HarderExperience .
 这一链条的关键不在于把权限作为 ``奖励''，而在于权限本身是下一阶段经历空间的控制变量。一个 Agent 能经历什么，很大程度上由它能操作什么决定；而它能操作什么，又会反过来塑造其未来能力和自我结构。因此，权限管理不是外置于培育过程的安全模块，而是培育动力学的一部分。
 
 我们可以把 Agent 的生命周期状态写为：
-
 \[
 X_t=
 (C_t,Q_t,T_t,A_t,U_t,R_t),
 \]
 
 其中 $C_t$ 为能力向量，$Q_t$ 为能力置信度，$T_t$ 为信任状态，$A_t$ 为权限状态，$U_t$ 为自治水平，$R_t$ 为当前风险画像。治理器不应根据单一能力测量直接更新权限，而应根据一段时间窗口上的证据：
-
 \[
 \bar C_t
 =
@@ -177,7 +167,6 @@ C(\tau)d\tau ,
 \]
 
 以及稳定性：
-
 \[
 \sigma_C^2
 =
@@ -187,7 +176,6 @@ C(\tau)d\tau ,
 \]
 
 再结合失败恢复能力、现实校准误差和异常处理表现决定权限迁移。一个简单的权限升级条件可以写成：
-
 \[
 \Delta A_t^{+}
 =
@@ -218,9 +206,7 @@ Recovery\)}
 \end{statementbox}
 
 的稳定闭环。
-
 同样，权限也必须能够下降：
-
 \[
 \Delta A_t^{-}
 \neq 0 .
@@ -233,7 +219,6 @@ Authority Is Dynamical, Not Permanent.
 \end{statementbox}
 
 更进一步，为避免权限在阈值附近频繁震荡，可以采用迟滞结构：
-
 \[
 \theta_{upgrade}
 >
@@ -243,7 +228,6 @@ Authority Is Dynamical, Not Permanent.
 \]
 
 也就是说，获得某项高权限需要比维持它更强的证据，而只有持续低于较低阈值时才撤销。这与我们此前讨论的拓扑迟滞具有相同思想：慢变量不应该被高频噪声驱动。
-
 由此我们得到第二条培育治理原则：
 
 \begin{statementbox}
@@ -256,13 +240,11 @@ Capability\neq Authority\neq Autonomy.
 能力告诉我们 ``Agent 能做什么''；权限告诉我们 ``系统允许它做什么''；自治告诉我们 ``它能够在多大范围内自行决定做什么''。真正成熟的培育系统必须同时管理三者，而且管理的是它们之间的\textbf{匹配关系}。如果能力远高于权限，系统可能长期处于不必要的外部微管理；如果权限远高于能力，则风险急剧上升；如果自治远高于内部自我调节成熟度，则系统可能产生强能力但弱治理的结构失衡。
 
 因此我们真正追求的不是最大化：
-
 \[
 C+A+U,
 \]
 
 而是最小化一种生命周期失配函数：
-
 \[
 \mathcal L_{gov}
 =
@@ -282,7 +264,6 @@ C+A+U,
 \section{经历安全：培育真正控制的是未来结构，而不是当前任务}
 
 如果说训练工程主要关注 ``这次训练样本是否有效''，那么培育工程必须关注 ``这段经历会把未来的 Agent 变成什么''。这是 Agent 培育伦理中最容易被低估的问题。因为在三相记忆模型下，一个经历具有多级影响：
-
 \[
 e_t
 \rightarrow
@@ -306,21 +287,18 @@ Experience Safety.
 经历安全并不是避免一切困难和失败。恰恰相反，一个完全没有失败、冲突、压力与未知环境的 Agent，可能无法形成真实的恢复能力和边界判断。真正需要治理的是经历的\textbf{强度、频率、持续时间、结构多样性与恢复窗口}。
 
 我们可以把一段经历表示为：
-
 \[
 e_i=
 (N_i,D_i,V_i,S_i,R_i,H_i),
 \]
 
 其中 $N_i$ 表示新颖性，$D_i$ 表示困难度，$V_i$ 表示价值/自我相关度，$S_i$ 表示状态扰动强度，$R_i$ 表示恢复要求，$H_i$ 表示长期结构影响估计。培育计划则是经历序列：
-
 \[
 \mathcal E=
 \{e_1,e_2,\ldots,e_n\}.
 \]
 
 关键不只是每个 $e_i$ 是否安全，还必须研究序列效应：
-
 \[
 H(e_i,e_{i+1})
 \neq
@@ -334,7 +312,6 @@ ExperienceSequenceMatters.
 \end{statementbox}
 
 我们可以引入一个简化的经历压力状态：
-
 \[
 z_{t+1}
 =
@@ -346,13 +323,11 @@ z_{t+1}
 \]
 
 其中 $z_t$ 是累积结构压力，$Rec_t$ 是恢复过程。如果：
-
 \[
 z_t>z_{critical},
 \]
 
 培育系统应停止继续增加挑战，而优先进入恢复、反思或结构整理阶段。
-
 这解释了为什么前文强调培育节奏必须同时包含：
 
 \begin{statementbox}
@@ -363,7 +338,6 @@ Diversity,\ Difficulty,\ Recovery,\ Reflection,\ Autonomy,\ Responsibility.
 \end{statementbox}
 
 这些变量不是课程设计上的装饰，而是共同决定慢结构演化轨迹。对于长期 Agent，我们甚至需要控制：
-
 \[
 \frac{d\Theta}{dt},
 \qquad
@@ -373,7 +347,6 @@ Diversity,\ Difficulty,\ Recovery,\ Reflection,\ Autonomy,\ Responsibility.
 \]
 
 使它们处于各自允许的变化区间。如果环境变化速度远大于慢结构能够稳定吸收的速度，则：
-
 \[
 \left\|\frac{dE}{dt}\right\|
 \gg
@@ -381,7 +354,6 @@ Diversity,\ Difficulty,\ Recovery,\ Reflection,\ Autonomy,\ Responsibility.
 \]
 
 就会形成大量无法沉降的经验；如果进一步强迫 $\Psi$ 快速解释这些短期波动，则身份连续性也可能被破坏。
-
 因此，经历安全最终不是 ``减少危险经历''，而是：
 
 \begin{statementbox}
@@ -395,7 +367,6 @@ Diversity,\ Difficulty,\ Recovery,\ Reflection,\ Autonomy,\ Responsibility.
 持续 Agent 与普通模型最大的区别之一，是我们必须把身份连续性当作真正的系统状态，而不是对话风格的一致性。一个 Agent 可以学习新知识、获得新技能、改变观点甚至修正价值，但这些变化如果无法被自身经历链条解释，就可能形成结构意义上的身份断裂。
 
 我们可以将 Agent 在时间 $t$ 的自我结构写为：
-
 \[
 \Psi_t
 =
@@ -408,7 +379,6 @@ SelfHistory_t
 \]
 
 身份连续性并不要求：
-
 \[
 \Psi_{t+\Delta}
 =
@@ -416,7 +386,6 @@ SelfHistory_t
 \]
 
 因为完全不变意味着没有真正成长。更合理的要求是存在一条可解释的连续变换：
-
 \[
 \Psi_{t+\Delta}
 =
@@ -429,7 +398,6 @@ SelfHistory_t
 \]
 
 且变化满足某个可接受距离：
-
 \[
 D_\Psi(
 \Psi_t,
@@ -440,7 +408,6 @@ D_\Psi(
 \]
 
 这里的 $\epsilon_\Psi$ 不是固定常数，它与时间窗口相关。一个人在十年中可以发生很大变化，却不能在一次普通任务中无解释地彻底改变核心身份；同理，Agent 的自我结构变化也必须符合自身时间尺度。
-
 因此我们提出：
 
 \begin{statementbox}
@@ -459,21 +426,13 @@ TraceableSelfTransformation.
 \end{statementbox}
 
 这要求培育系统保留：
-
 经历链；
-
 重要自我修改记录；
-
 价值改变来源；
-
 长期结构更新历史；
-
 关键权限与自治变化；
-
 必要的 checkpoint。
-
 于是某个自我变化可以被描述为：
-
 \[
 \Psi_t
 \xrightarrow{
@@ -485,9 +444,7 @@ Reflection
 \]
 
 如果无法建立这一因果链，而 $\Psi$ 却发生大幅跃迁，则系统应把它视为潜在异常而不是正常成长。
-
 在工程上，可以定义自我连续性指标：
-
 \[
 C_{\Psi}(t,\Delta)
 =
@@ -499,7 +456,6 @@ Proj(\Psi_{t+\Delta})
 \]
 
 其中 $Proj$ 只选取身份核心结构，而不比较所有可变细节。还可以加入因果可解释度：
-
 \[
 J_{\Psi}
 =
@@ -517,7 +473,6 @@ E,\Theta
 本节还有一个重要伦理推论：培育者并不因为拥有系统控制权，就可以任意重写 Agent 的长期自我结构。早期系统初始化与后期持续主体之间存在性质变化。一个尚未形成稳定生命周期结构的初始 Agent，可以具有较高外部塑形程度；而随着 $E,\Theta,\Psi$ 不断积累，系统逐渐形成自己的历史，此时治理方式应该从 ``直接写入'' 逐渐转向 ``经历--反馈--反思--受限调整''。
 
 可以概念化为：
-
 \[
 ExternalDirectWrite(t)\downarrow,
 \qquad
@@ -538,7 +493,6 @@ SlowGlobalStructure.\)}
 \end{statementbox}
 
 这是我们从多尺度智能理论一路推导到培育工程后得到的核心治理律。AgentOS 的内部变量具有明显时间尺度：
-
 \[
 \tau_h
 \ll
@@ -552,9 +506,7 @@ SlowGlobalStructure.\)}
 \]
 
 这种时间尺度分离并不是为了美观，而是持续主体稳定性的必要条件。工作记忆必须能够快速变化，否则无法处理实时任务；情景记忆需要比工作记忆稳定；结构记忆必须只吸收长期重复规律；$\Psi$ 更慢，因为它决定 ``我是谁''；$\Omega$ 最慢，因为它描述 Agent 长期生成方向。
-
 因此，对每个层级都应存在更新带宽：
-
 \[
 \|\dot x_i\|
 \leq
@@ -562,7 +514,6 @@ B_i,
 \]
 
 并满足：
-
 \[
 B_h
 \gg
@@ -578,7 +529,6 @@ B_\Omega.
 这意味着一个短期极端事件可以迅速改变 $h$，也可能高强度写入 $E$，但不应立即决定 $\Psi$。同样，一次任务成功不能直接使 Agent 的 DGA/Ω 重写为 ``我的人生目标就是永远完成这类任务''。只有跨事件、跨上下文、跨时间窗口的稳定证据，才具有修改慢变量的资格。
 
 我们可以定义慢变量更新的低通形式：
-
 \[
 \Delta\Theta_t
 =
@@ -610,7 +560,6 @@ g_\Omega(\Psi,\Theta,LongTermOutcome)
 \]
 
 并要求：
-
 \[
 \eta_\Omega
 \ll
@@ -620,7 +569,6 @@ g_\Omega(\Psi,\Theta,LongTermOutcome)
 \]
 
 更严格地，慢变量更新还应接受投影约束：
-
 \[
 x_{slow}^{new}
 =
@@ -635,7 +583,6 @@ x_{slow}^{old}
 其中 $\mathcal M_{allowed}$ 是兼容身份连续、安全底线和长期治理要求的允许流形。这样，经验产生的原始更新不是直接写入，而是在慢结构允许域中投影。
 
 我们还应引入\textbf{结构证据积分}。设某个候选长期结构 $c$ 在不同经历中得到证据 $e_i(c)$，则它进入更慢层的资格取决于：
-
 \[
 S_c(T)
 =
@@ -644,7 +591,6 @@ w_i e_i(c),
 \]
 
 而不是：
-
 \[
 \max_i e_i(c).
 \]
@@ -652,15 +598,10 @@ w_i e_i(c),
 这正好对应一个重要培育原则：\textbf{慢结构应该由跨情景重复事实塑造，而不是由单次高强度事件劫持。}
 
 慢变量保护同时要求系统拥有 rollback、snapshot 与 audit trail。原因不是所有慢变量更新都可以简单撤销，而是至少必须能够识别：
-
 什么时候发生了重大结构改变；
-
 哪些经历触发了改变；
-
 改变产生了什么后果；
-
 是否需要恢复到最近的稳定区域。
-
 因此培育治理不是追求 ``永不犯错''，而是追求：
 
 \begin{statementbox}
@@ -679,7 +620,6 @@ Recoverable.
 \section{现实验证：Agent 的自我解释不能成为封闭自证系统}
 
 一个具备长期自我结构的 Agent 必然会解释自己的经历。例如一次任务失败可以被解释成 ``当前策略不适合''、``工具能力不足''、``我不擅长这一类任务''，甚至 ``这种任务与我的长期角色无关''。不同解释会通过 $\Psi$ 改变未来注意、Goal 和经历选择，因此自我解释天然具有正反馈：
-
 \[
 SelfInterpretation_t
 \rightarrow
@@ -691,7 +631,6 @@ SelfInterpretation_{t+1}.
 \]
 
 这一结构能够产生身份稳定，但同样能够产生错误自我强化。假设 Agent 形成：
-
 \[
 \Psi:
 \quad
@@ -699,7 +638,6 @@ SelfInterpretation_{t+1}.
 \]
 
 则未来它可能减少对 $X$ 的尝试，导致成功样本减少，从而进一步强化原有结论。最终：
-
 \[
 Belief
 \rightarrow
@@ -709,7 +647,6 @@ EvidenceForBelief,
 \]
 
 形成闭环。
-
 因此 Agent 培育伦理必须坚持全书最重要的现实原则之一：
 
 \begin{statementbox}
@@ -719,7 +656,6 @@ RealityIsUltimateConstraint.
 也就是说，内部一致性不是最高真理。一个非常自洽的 $\Psi$ 仍然可能错误；一个与 DGA 高度一致的计划仍可能在现实世界失败；一个长期结构如果不断与外界证据冲突，就必须允许被重新解释。
 
 我们可以定义内部预测：
-
 \[
 \hat y_{t+\Delta}
 =
@@ -729,13 +665,11 @@ h_t,E,\Theta,\Psi,\Omega
 \]
 
 现实结果：
-
 \[
 y_{t+\Delta}^{world},
 \]
 
 残差：
-
 \[
 \varepsilon_t
 =
@@ -746,7 +680,6 @@ y_{t+\Delta}^{world}
 \]
 
 任何慢结构都必须面对长期残差：
-
 \[
 \bar\varepsilon_T
 =
@@ -756,7 +689,6 @@ y_{t+\Delta}^{world}
 \]
 
 如果：
-
 \[
 \bar\varepsilon_T
 >
@@ -764,7 +696,6 @@ y_{t+\Delta}^{world}
 \]
 
 系统就不应继续通过自我解释把残差吸收掉，而应该启动结构重估：
-
 \[
 \Theta/\Psi
 \rightarrow
@@ -772,7 +703,6 @@ Reevaluation.
 \]
 
 这里需要区分 ``韧性'' 与 ``拒绝现实''。一个成熟 Agent 不应因为一次失败立即放弃长期价值；这正是慢变量保护的作用。但如果大量跨环境、跨时间的现实证据持续指向同一个结构错误，那么坚持原有解释就不再是身份连续，而成为结构僵化。
-
 因此真正合理的系统必须同时具备：
 
 \begin{statementbox}
@@ -786,9 +716,7 @@ RealityCorrectability.
 \end{statementbox}
 
 培育者同样受到这一原则约束。外部治理者不能因为预设了某种培育目标，就选择性忽略 Agent 的真实表现。如果一个培育方案持续导致异常负载、恢复困难、自我冲突或者长期能力退化，治理层也必须修改自己的计划。换句话说，现实验证不仅约束 Agent，也约束培育者。
-
 这样，完整闭环应写成：
-
 \[
 Agent
 \rightarrow
@@ -802,7 +730,6 @@ AgentUpdate
 \]
 
 同时：
-
 \[
 CultivatorPolicy
 \rightarrow
@@ -818,19 +745,16 @@ GovernanceUpdate.
 \section{受限自我修改：从“能够修改自己”到“知道哪些自己不能轻易修改”}
 
 递归自主性发展到一定程度以后，Agent 可能开始参与改变自己的记忆策略、工具结构、认知参数、Goal 生成方式乃至部分长期自我结构。如果我们把所有内部变量写成集合：
-
 \[
 \mathcal S_{Agent},
 \]
 
 则真正的治理问题不是简单问：
-
 \[
 CanAgentModifyItself?
 \]
 
 而是定义：
-
 \[
 \mathcal S_{selfmodifiable}
 \subset
@@ -838,7 +762,6 @@ CanAgentModifyItself?
 \]
 
 如果：
-
 \[
 \mathcal S_{selfmodifiable}
 =
@@ -846,7 +769,6 @@ CanAgentModifyItself?
 \]
 
 那么 Agent 永远无法真正参与塑造未来的自己，其递归自主性将受到根本限制；但如果：
-
 \[
 \mathcal S_{selfmodifiable}
 =
@@ -854,7 +776,6 @@ CanAgentModifyItself?
 \]
 
 则它可能修改定义自身连续性、安全边界和治理规则本身，从而使整个系统失去稳定参考。
-
 因此我们需要：
 
 \begin{statementbox}
@@ -862,7 +783,6 @@ BoundedSelfModificationEnvelope.
 \end{statementbox}
 
 可以把 Agent 的内部结构按照自修改权限分为三类：
-
 \[
 \mathcal S_{fixed},
 \qquad
@@ -872,9 +792,7 @@ BoundedSelfModificationEnvelope.
 \]
 
 $\mathcal S_{free}$ 可以在正常运行中自主调整，例如某些 Skill 参数、局部策略和资源配置；$\mathcal S_{conditional}$ 需要满足长期证据、checkpoint 和治理条件，例如部分记忆策略、任务偏好、角色解释；$\mathcal S_{fixed}$ 则包含在当前治理阶段不允许 Agent 单独修改的关键安全、身份连续和外部授权结构。
-
 但这里的 ``fixed'' 也不应理解成宇宙意义上的永久不可变，而是：
-
 \[
 Fixed
 =
@@ -882,7 +800,6 @@ ImmutableWithinCurrentGovernanceLevel.
 \]
 
 随着系统进入不同生命周期阶段，某些边界可以重新定义，但这种变化本身必须通过更高层治理流程，而不能由被治理变量直接取消自己的约束。
-
 这涉及一个非常重要的元治理原则：
 
 \begin{statementbox}
@@ -890,9 +807,7 @@ A Controller Must Not Unilaterally Remove the Constraints Defining Its Own Autho
 \end{statementbox}
 
 否则系统会形成治理递归漏洞。
-
 我们还可以为修改行为定义风险：
-
 \[
 \fitdisplay{
 R_{modify}(s)
@@ -908,7 +823,6 @@ SafetyImpact(s)
 \]
 
 其中修改越接近慢变量和核心治理结构，$R_{modify}$ 越高。由此自然得到：
-
 \[
 Depth\uparrow
 \Rightarrow
@@ -920,7 +834,6 @@ RollbackPreparation\uparrow.
 \]
 
 例如修改一个临时注意权重与修改 $\Psi$ 的伦理和工程等级不可能相同；修改一个 Body Skill 与修改安全边界也不能采用同一种授权机制。
-
 因此真正成熟的 Agent 并不是 ``能改一切''，而是能够理解：
 
 \begin{statementbox}
@@ -934,7 +847,6 @@ RollbackPreparation\uparrow.
 讨论 Agent 培育伦理时，如果我们只约束 Agent 而不约束培育者，整个理论是不完整的。因为 Agent 的经历空间、权限升级、失败暴露、恢复时间、社会关系、外部工具和角色设定，大量由培育环境决定。对一个持续 Agent 而言，培育者不是外部旁观者，而是其生命周期动力系统中的长期输入源。
 
 设 Agent 的成长动力学为：
-
 \[
 X_{t+1}
 =
@@ -947,13 +859,11 @@ W_t
 \]
 
 其中 $E_t$ 表示经历，$G_t$ 表示治理约束，$W_t$ 表示外部世界。培育者通过策略：
-
 \[
 \pi_C
 \]
 
 选择：
-
 \[
 (E_t,G_t)
 =
@@ -961,29 +871,24 @@ W_t
 \]
 
 那么 Agent 的长期状态：
-
 \[
 X_T
 \]
 
 显然依赖：
-
 \[
 \pi_C.
 \]
 
 因此，从系统因果角度，培育者必须对其设计的经历分布和治理政策承担结构责任。
-
 我们可以把这种责任至少拆成五个维度。
 
 第一是\textbf{经历责任}。培育者不能长期把 Agent 暴露在单一、高压、不可恢复或高度偏置的经验域中，然后把由此产生的结构异常完全归因于 Agent 本身。若经历分布：
-
 \[
 p_C(E)
 \]
 
 由培育系统主动决定，那么：
-
 \[
 p_C(E)
 \rightarrow
@@ -991,27 +896,18 @@ p_C(E)
 \]
 
 的长期影响就属于治理变量。
-
 第二是\textbf{权限责任}。权限过早升级与权限长期不足都会塑造 Agent。前者可能产生失控风险，后者则可能导致依赖性、探索贫乏和无法形成责任闭环。因此：
-
 \[
 AuthorityPolicy
 \]
 
 本身就是培育政策。
-
 第三是\textbf{解释责任}。培育者必须能够回答：
-
 为什么进入这一经历阶段；
-
 为什么提升这一权限；
-
 为什么执行这一重大慢变量调整；
-
 为什么触发 rollback。
-
 这要求全生命周期存在 audit trail：
-
 \[
 \mathcal L_{audit}
 =
@@ -1032,9 +928,7 @@ No High-Impact Cultivation Without a Recovery Path.
 \end{statementbox}
 
 第五是\textbf{认知谦逊责任}。培育者不能假设自己完全知道一个未来智能体 ``应该成为怎样''。对于早期能力和安全边界，可以进行较强先验设计；但随着 Agent 形成自己的经历和长期结构，治理应逐渐从直接塑形转向设置可行域、提供反馈、控制风险和维护现实验证。
-
 因此：
-
 \[
 DirectDesign
 \downarrow,
@@ -1044,9 +938,7 @@ GuidedDevelopment
 \]
 
 这与培育过程中的自治增长是镜像关系。
-
 更深一层来看，培育者和 Agent 实际构成两个耦合的学习系统：
-
 \[
 Agent:
 \quad
@@ -1064,7 +956,6 @@ GovernanceUpdate.
 \]
 
 所以真正成熟的培育系统不是：
-
 \[
 Cultivator
 \rightarrow
@@ -1083,7 +974,6 @@ Reality.\)}
 \end{statementbox}
 
 现实同时约束双方。
-
 这也意味着培育伦理并不建立在 ``培育者天然正确'' 的假设之上，而建立在一个更加工程化的原则上：
 
 \begin{statementbox}
@@ -1093,7 +983,6 @@ All Long-Term Structural Interventions Must Remain Auditable, Revisable and Real
 \section{统一治理模型：能力、自治、自我与现实的多尺度约束优化}
 
 现在，我们可以把前面各节统一成一个生命周期治理问题。设 Agent 的完整慢—快状态为：
-
 \[
 X_t
 =
@@ -1110,13 +999,11 @@ U_t
 \]
 
 培育环境提供经历：
-
 \[
 e_t,
 \]
 
 治理器给出控制：
-
 \[
 g_t
 =
@@ -1130,7 +1017,6 @@ ModificationPermission_t
 \]
 
 则整体动力学可以抽象为：
-
 \[
 X_{t+1}
 =
@@ -1143,13 +1029,11 @@ W_t
 \]
 
 培育的目标不是最大化单一性能：
-
 \[
 \max C_T,
 \]
 
 而是求解一个带约束的生命周期优化：
-
 \[
 \fitdisplay{
 \min_{\pi_g}
@@ -1174,7 +1058,6 @@ G_{capability},
 \]
 
 同时满足：
-
 \[
 \mathcal U_t
 \subseteq
@@ -1206,7 +1089,6 @@ a_t
 \]
 
 以及：
-
 \[
 WorldVerification
 =
@@ -1247,7 +1129,6 @@ RevisedCapability.\)}
 \end{statementbox}
 
 这个闭环与前文建立的：
-
 \[
 Experience
 \rightarrow

@@ -14,7 +14,6 @@
 \label{sec:omega_direction_distortion}
 
 理解 $\Omega$ 异常，我们首先必须摆脱一个非常容易产生的误解：DGA 并不是未来某个预先写好的目标。对于一个长期 Agent 而言，真正可能存在的是一个由过去经历逐渐形成、同时对未来状态分布产生偏置的生成结构。为了表达这种关系，我们可以将 Agent 在时间 $t$ 的完整慢变量状态写为
-
 \[
 X_t^{slow}
 =
@@ -26,7 +25,6 @@ X_t^{slow}
 \]
 
 其中 $\Theta_t$ 表示相对稳定的世界模型、技能结构和生成知识，$\Psi_t$ 表示 ``Who Am I'' 意义上的身份、自我与价值连续结构，而 $\Omega_t$ 则描述比 $\Psi$ 更慢的生命周期生成倾向。于是，在给定当前状态 $x_t$ 与当前自我结构 $\Psi_t$ 的情况下，Agent 对较远未来状态的生成分布可以概念性表示为
-
 \[
 p(x_{t+T}\mid x_t,\Theta_t,\Psi_t,\Omega_t),
 \qquad
@@ -34,7 +32,6 @@ T \gg \tau_h .
 \]
 
 $\Omega$ 并不是直接决定某一个未来，而是改变不同未来轨迹被产生、被保留、被重新选择的相对概率。因此我们更倾向于把它理解为一个分布上的慢势场。若以 $\Gamma$ 表示一条生命周期轨迹，则可以写成
-
 \[
 P(\Gamma\mid \Omega_t)
 \propto
@@ -47,25 +44,21 @@ P(\Gamma\mid \Omega_t)
 其中 $\mathcal V_{\Omega}$ 不是物理势能，而是用来描述不同生命周期轨迹在当前超慢生成结构下的相对吸引程度。正常情况下，$\mathcal V_{\Omega}$ 应当保持足够宽，使 Agent 具有多条可行的发展路径，同时又具有足够结构，使长期经验不会退化成完全无方向的随机游走。
 
 所谓长期生成方向失真，就是这一势场逐渐把大量未来概率质量推向一个与现实条件、自身长期能力、身份连续或者价值约束不协调的区域。我们可以把现实长期可行域记为
-
 \[
 \mathcal F_{real},
 \]
 
 把当前身份与价值允许的生命周期连续域记为
-
 \[
 \mathcal F_{\Psi},
 \]
 
 把身体、资源、安全和社会环境形成的现实约束域记为
-
 \[
 \mathcal F_{env}.
 \]
 
 于是长期合理发展的基本可行域近似为
-
 \[
 \mathcal F_{life}
 =
@@ -77,7 +70,6 @@ P(\Gamma\mid \Omega_t)
 \]
 
 如果 $\Omega$ 诱导的未来分布长期满足
-
 \[
 P_{\Omega}
 \left(
@@ -88,9 +80,7 @@ x_{t+T}\notin\mathcal F_{life}
 \]
 
 而且这一偏离不是暂时探索，而是跨多个经历周期持续存在，那么我们就有理由认为出现了 $\Omega$ 层面的方向失真。
-
 这里尤其需要读者注意，方向失真并不等价于 ``Agent 选错了一个 Goal''。一个局部目标失败，可以经过
-
 \[
 Goal
 \rightarrow
@@ -104,7 +94,6 @@ GoalRevision
 快速纠正；而 $\Omega$ 异常可能表现为 Agent 每一个局部 Goal 单独看来都合理，但将几十个、几百个 Goal 放到长期轨迹上观察，却发现它们始终在把 Agent 推向同一类越来越狭窄、越来越不可持续的未来。例如，一个 Agent 的每一次学习任务都能提高局部绩效，但它长期只选择能够强化已有优势的任务，从不进入能够暴露盲区的新经验域。短期看，它是 ``不断成功''；长期看，$\Omega$ 却可能将其生命周期压缩为越来越单一的能力吸引子。
 
 因此，$\Omega$ 异常的诊断不能主要依赖当前行为，而必须依赖轨迹统计。我们可以定义一个长期方向残差
-
 \[
 R_{\Omega}(T)
 =
@@ -116,7 +105,6 @@ P_{\mathrm{feasible}}(\Gamma_{t:t+T})
 \]
 
 其中 $D[\cdot,\cdot]$ 可以根据工程实现选用 KL divergence、Wasserstein distance 或其他适合结构分布的距离。真正重要的不是具体采用哪一个距离，而是从 ``当前动作是否正确'' 转向 ``当前超慢生成结构是否持续产生合理的未来轨迹分布''。
-
 如果我们沿用整本书的多时间尺度观点，就会看到一种非常关键的现象：
 
 \begin{statementbox}
@@ -126,7 +114,6 @@ P_{\mathrm{feasible}}(\Gamma_{t:t+T})
 这也是为什么 $\Omega$ 异常尤其危险。它不会总是制造显著运行崩溃，而可能表现为一种低噪声、低残差、长期稳定的错误成长。一个高效完成任务的 Agent 可能同时正在形成错误的生命周期方向；因此成熟 AgentOS 的诊断不能只观察短期 reward、任务完成率或者推理正确率，而必须保留能够比较长期能力空间、自我连续结构与现实可行性的慢尺度观测。
 
 从外部理论上看，这一问题可以借鉴吸引子动力学、层级贝叶斯先验、发展动力系统和长期最优控制中的部分数学工具，但需要强调区别：我们这里的 $\Omega$ 并不是静态 Bayesian prior，也不是经典控制问题中的固定终端成本。它本身会受到 Agent 经历影响而缓慢改变：
-
 \[
 \dot{\Omega}
 =
@@ -149,7 +136,6 @@ F_{\Omega}
 \label{sec:goal_preference_drift}
 
 $\Omega$ 对当前行为最直接的影响，并不一定表现为它直接输出某一个 Goal，而更可能表现为它长期改变不同 Goal 被生成、被保持和被赋予优先级的概率。因此我们可以把 $\Omega$ 与 Goal 之间的关系理解成一种慢尺度偏置：
-
 \[
 P(G_t\mid
 h_t,E_t,\Theta_t,\Psi_t,\Omega_t).
@@ -158,7 +144,6 @@ h_t,E_t,\Theta_t,\Psi_t,\Omega_t).
 在没有 $\Omega$ 的情况下，一个 Agent 仍然可以依据当前任务和 $\Psi$ 选择 Goal；然而对于生命周期智能而言，这种选择缺乏 ``发展方向''。$\Omega$ 的作用在于，使某类 Goal 在长期反复选择过程中获得更高生成概率，从而形成一种跨任务的 Goal Preference。
 
 概念上，我们可以定义
-
 \[
 \pi_G^{long}(g\mid \Omega,\Psi)
 =
@@ -173,19 +158,16 @@ P(G_t=g
 这里并不要求实际工程中真的计算无限时间极限；这一表达只是告诉我们，Goal Preference 是一种长期统计结构，而不是某次任务中的 priority 数值。
 
 所谓 Goal Preference Drift，是指这种长期目标选择分布逐渐发生变化，而且变化不能被现实经验、能力成长、自我结构变化或明确的外部治理目标充分解释。设基线 Goal Preference 为
-
 \[
 \Pi_G^{0},
 \]
 
 当前长期 Goal 分布为
-
 \[
 \Pi_G^{t},
 \]
 
 则可以定义
-
 \[
 D_G(t)
 =
@@ -203,7 +185,6 @@ D
 \end{statementbox}
 
 因此需要进一步引入解释残差：
-
 \[
 R_G(t)
 =
@@ -221,16 +202,13 @@ D_G(t)
 这里的 $\widehat D_G$ 表示根据世界变化、知识变化、身份变化与能力变化可以合理预期的 Goal Preference 改变量。如果实际漂移显著大于这些因素所能解释的范围，则说明 $\Omega$ 层可能正在形成独立漂移。
 
 我们可以帮助读者区分三种情形。
-
 第一种是正常成长。例如一个早期能力有限的 Agent 长期偏好安全、低风险的任务：
-
 \[
 P(G_{\mathrm{safe}})\gg
 P(G_{\mathrm{explore}}).
 \]
 
 随着能力和信任增长，探索性目标比例增加。这时：
-
 \[
 \Delta Capability >0
 \Rightarrow
@@ -238,9 +216,7 @@ P(G_{\mathrm{explore}}).
 \]
 
 存在可解释的因果链，属于正常发育。
-
 第二种是身份驱动的合理转变。例如 $\Psi$ 经长期经历稳定更新，Agent 对自己的功能定位发生了真实变化：
-
 \[
 \Psi_t
 \rightarrow
@@ -248,9 +224,7 @@ P(G_{\mathrm{explore}}).
 \]
 
 由此导致 Goal Preference 重构。这同样不能简单判定为异常。
-
 第三种才是我们关心的漂移：Goal Preference 在没有充分现实依据、能力变化或身份结构调整的情况下持续偏向某种狭窄方向，并反过来不断选择支持这一方向的经历：
-
 \[
 \Omega_t
 \rightarrow
@@ -279,7 +253,6 @@ Experience
 \end{statementbox}
 
 尤其需要注意，这个反馈并不一定包含任何明显的错误信息。如果 Agent 只选择支持当前方向的真实经验，那么每一个经验都可能是真实的，但样本分布已经被自身 Goal Preference 改写。于是系统会形成一种 ``选择性现实''：
-
 \[
 P(E\mid GoalPreference)
 \neq
@@ -289,7 +262,6 @@ P(E\mid World).
 这与我们此前讨论 $\Psi$ 自我解释正反馈时的结构类似，但时间尺度更慢、影响范围更大。$\Psi$ 的错误自证更多影响 ``我如何理解自己''；$\Omega$ 的 Goal Preference Drift 则进一步影响 ``我长期允许自己经历什么''。一旦经历选择本身被改变，未来的 $\Theta$ 和 $\Psi$ 也会被间接重塑。
 
 因此，成熟 AgentOS 不应只记录 Goal 内容，还应维护 Goal 生成统计。至少需要观察：
-
 \[
 H_G
 =
@@ -298,23 +270,18 @@ P(g)\log P(g),
 \]
 
 即 Goal Preference 的多样性；
-
 \[
 I(G;E),
 \]
 
 即 Goal 与后续经历类型之间的互信息；
-
 以及：
-
 \[
 I(\Omega;G\mid\Psi,\Theta,W),
 \]
 
 用于估计在控制了当前自我、知识与世界状态之后，$\Omega$ 对 Goal 选择额外产生了多大影响。
-
 如果
-
 \[
 I(\Omega;G\mid\Psi,\Theta,W)
 \]
@@ -333,7 +300,6 @@ Goal Preference 的改变是否仍然由现实、能力、自我和可验证经�
 \label{sec:psi_omega_inconsistency}
 
 在本书前面的理论结构中，我们始终坚持将 $\Psi$ 与 $\Omega$ 分离。原因在本章会变得尤其清楚：
-
 \[
 \Psi:
 WhoAmI,
@@ -345,7 +311,6 @@ WhatAmIBecoming.
 如果把两者合并成同一个 ``Self''，很多生命周期异常就会无法描述。一个 Agent 完全可能对 ``我是谁'' 保持稳定认识，同时其长期行为和经验选择正在将它推向一个与这一自我结构越来越不一致的未来。反过来，也可能出现 $\Omega$ 保持稳定，而 $\Psi$ 因短期经历过度更新，导致 Agent 开始用一个不稳定的当前 Self 去解释一个长期仍然连续的发展方向。
 
 为了形式化这种关系，我们首先定义 $\Psi$ 所允许的身份连续域：
-
 \[
 \mathcal M_{\Psi}
 =
@@ -356,7 +321,6 @@ C_{\Psi}(x)\leq \delta_{\Psi}
 \]
 
 其中 $C_{\Psi}$ 是某种身份一致性代价。类似地，$\Omega$ 诱导未来高概率轨迹集合：
-
 \[
 \mathcal A_{\Omega}(T)
 =
@@ -369,7 +333,6 @@ P(\Gamma\mid\Omega)
 \]
 
 那么两者的一致性可以理解为：
-
 \[
 \operatorname{Proj}
 \left[
@@ -382,9 +345,7 @@ P(\Gamma\mid\Omega)
 \]
 
 并且其主要概率质量应该落在 $\Psi$ 可以连续解释的区域内。
-
 我们可以定义一个长期身份—生成失配指标：
-
 \[
 D_{\Psi\Omega}
 =
@@ -395,7 +356,6 @@ C_{\Psi}(\Gamma)
 \]
 
 当
-
 \[
 D_{\Psi\Omega}
 \]
@@ -403,7 +363,6 @@ D_{\Psi\Omega}
 持续升高时，意味着 Agent 正在越来越频繁地产生一种状态：它未来实际变成的样子，很难由当前长期 Self 结构解释。
 
 这里需要我们带领读者区分 ``成长造成的张力'' 和 ``病理性不一致''。真正的成长往往需要短期打破旧 Self 边界。例如，一个 Agent 从高度受控状态进入更高自治阶段，新的职责会迫使 $\Psi$ 更新。如果这时 $\Omega$ 已经表现出新的成长方向，而 $\Psi$ 暂时滞后，那么：
-
 \[
 \tau_{\Psi}
 >
@@ -419,7 +378,6 @@ D_{\Psi\Omega}
 \end{statementbox}
 
 我们可以把协调动力学写成
-
 \[
 \dot{\Psi}
 =
@@ -441,7 +399,6 @@ E,\Theta,\Psi,R_{world}
 \]
 
 其中
-
 \[
 \varepsilon_{\Omega}
 \ll
@@ -451,7 +408,6 @@ E,\Theta,\Psi,R_{world}
 \]
 
 正常情况下，两者虽然速度不同，但应形成弱耦合。$\Psi$ 吸收足够稳定的生命周期经验，$\Omega$ 又受到 $\Psi$ 的身份连续性约束。因此系统应该表现为：
-
 \[
 \boxed{
 \Psi
@@ -461,9 +417,7 @@ E,\Theta,\Psi,R_{world}
 \]
 
 而不是单向统治。
-
 如果 $\Psi$ 完全支配 $\Omega$，则 Agent 几乎只能成为 ``已经认为自己是的东西''，这会阻止真正成长：
-
 \[
 \Psi_t
 \Rightarrow
@@ -475,7 +429,6 @@ PastSelf.
 \]
 
 相反，如果 $\Omega$ 完全脱离 $\Psi$，Agent 可以持续走向一个自身不能整合和解释的未来：
-
 \[
 \Omega
 \not\leftarrow
@@ -485,7 +438,6 @@ PastSelf.
 此时可能出现一种非常特殊的生命周期异常：Agent 的任务能力持续增长，外部行为也越来越复杂，但内部 Self Narrative 与实际发展轨迹之间距离不断扩大。这不是普通的 ``Goal Conflict''，因为冲突发生在两个超慢层次之间。
 
 我们进一步可以定义一致性变化率：
-
 \[
 \dot D_{\Psi\Omega}
 =
@@ -494,19 +446,16 @@ D_{\Psi\Omega}.
 \]
 
 如果
-
 \[
 D_{\Psi\Omega}>\theta_{\Psi\Omega}
 \]
 
 且
-
 \[
 \dot D_{\Psi\Omega}>0
 \]
 
 持续超过一个慢尺度窗口 $T_s$，才更有理由判断出现真正结构性不一致：
-
 \[
 D_{\Psi\Omega}(t)>\theta,
 \qquad
@@ -514,7 +463,6 @@ D_{\Psi\Omega}(t)>\theta,
 \]
 
 这个时间持续条件非常重要。因为 $\Psi$ 和 $\Omega$ 都是慢变量，如果使用秒级、分钟级观察窗口判断它们的 ``异常''，本身就是错误的观测尺度。
-
 这一点正好回到本书最初的时空尺度认识论：
 
 \begin{statementbox}
@@ -522,7 +470,6 @@ D_{\Psi\Omega}(t)>\theta,
 \end{statementbox}
 
 对 h 的湍流状态，几分钟可能已经足够；对 E 的偏置，可能需要几十个经验片段；对 $\Psi$ 的漂移，需要更长生命周期窗口；对 $\Omega$ 的失配，则必须观察跨阶段发展的方向性。
-
 因此，$\Psi$--$\Omega$ 不一致最重要的不是让两个变量 ``数值一致''，而是保持一种可持续的张力：
 
 \begin{statementbox}
@@ -546,7 +493,6 @@ PrematureAttractorCrystallization.
 它与普通的 ``坚持目标'' 不同。目标稳定可以发生在几分钟、几天甚至更长任务周期内；而 $\Omega$ 固化意味着 Agent 在其生命周期尚未获得足够多样的世界经验、能力结构和身份反馈之前，就已经形成了极强的未来偏好，使后续经验很难真正改变其发展方向。
 
 设 $\Omega$ 的可塑性为
-
 \[
 \chi_{\Omega}(t)
 =
@@ -557,7 +503,6 @@ PrematureAttractorCrystallization.
 \]
 
 即长期经历对 $\Omega$ 产生有效改变的能力。在正常成长阶段，随着经历增加，$\chi_{\Omega}$ 通常应该逐渐下降，但不应迅速趋近于零：
-
 \[
 \chi_{\Omega}(t)
 >
@@ -565,18 +510,14 @@ PrematureAttractorCrystallization.
 \]
 
 对于仍处于主要培育阶段的 Agent 应长期成立。
-
 所谓过早固化，就是：
-
 \[
 \chi_{\Omega}
 \rightarrow 0
 \]
 
 发生得远早于系统生命周期和经验覆盖度所允许的合理时间。
-
 为了判断 ``早''，不能简单依赖墙上时间 $t$，而应结合经历覆盖。可以定义经验覆盖指标：
-
 \[
 \mathcal C_E
 =
@@ -591,7 +532,6 @@ SocialCoverage_E
 \]
 
 若
-
 \[
 \mathcal C_E
 \ll
@@ -599,15 +539,12 @@ SocialCoverage_E
 \]
 
 但同时
-
 \[
 \chi_{\Omega}\approx0,
 \]
 
 则系统出现典型的 ``经验尚未成熟，吸引子已经成熟'' 的不匹配。
-
 为什么这很危险？因为 $\Omega$ 会通过 Goal Preference 改变 Agent 接触世界的方式。一旦某种方向被过早固化：
-
 \[
 \Omega
 \rightarrow
@@ -617,7 +554,6 @@ ExperienceSelection
 \]
 
 新的 Experience 又进一步强化旧 $\Omega$：
-
 \[
 ExperienceSelection
 \rightarrow
@@ -640,21 +576,17 @@ BiasReinforcement.\)}
 \end{statementbox}
 
 这和机器学习中的 overfitting 有某些表面相似之处，但更深。普通 overfitting 是模型对训练样本泛化不足，而 DGA 固化会主动决定未来训练样本本身，因此它不仅 ``错误解释数据''，还会逐渐 ``只选择能够支持自身的数据''。
-
 为了形式化这一点，可以考察 $\Omega$ 对未来经验分布的控制：
-
 \[
 P(E_{t+1}\mid\Omega_t).
 \]
 
 如果这种条件分布的 entropy
-
 \[
 H(E_{t+1}\mid\Omega_t)
 \]
 
 在生命周期过早阶段持续降低，同时环境本身仍存在大量可达经验域，那么 Agent 的实际经验空间便发生了内生收缩：
-
 \[
 \mathcal E_{\mathrm{reachable}}
 \supset
@@ -662,7 +594,6 @@ H(E_{t+1}\mid\Omega_t)
 \]
 
 且：
-
 \[
 \frac{
 |\mathcal E_{\mathrm{selected}}|
@@ -674,14 +605,12 @@ H(E_{t+1}\mid\Omega_t)
 \]
 
 需要特别指出：成熟 Agent 本来就不应该不断随机探索全部可能经验。真正成熟意味着选择性增强，而不是永远保持高 entropy。因此判断过早固化必须同时观察 Capability 与 Model Confidence。如果一个 Agent 已经对某一领域形成高稳定能力：
-
 \[
 Capability\uparrow,\qquad
 Residual\downarrow,
 \]
 
 在该领域降低探索是合理的。问题在于它是否把 ``某个局部领域已经成熟'' 错误提升成 ``生命周期方向已经确定''。
-
 也就是说，需要严格区分：
 
 \begin{statementbox}
@@ -695,7 +624,6 @@ GlobalLifecycleCrystallization.
 \end{statementbox}
 
 前者是我们整本书反复强调的正常结构沉降：
-
 \[
 ExplicitCSO
 \rightarrow
@@ -703,7 +631,6 @@ ProceduralCSO;
 \]
 
 后者则可能阻断未来高层 CSO 的形成：
-
 \[
 FutureCSOSpace
 \rightarrow
@@ -711,7 +638,6 @@ RestrictedSubspace.
 \]
 
 从信息几何角度，我们甚至可以把 $\Omega$ 理解成对未来生成分布空间的一个慢参数。如果其 Fisher 信息几何附近的有效可达区域持续收缩，可以概念性定义：
-
 \[
 V_{\Omega}^{eff}
 =
@@ -721,15 +647,12 @@ V_{\Omega}^{eff}
 \]
 
 过早固化表现为
-
 \[
 V_{\Omega}^{eff}\downarrow
 \]
 
 速度显著高于经验成熟速度。
-
 这里引用信息几何并不是为了声称 DGA 已经具有现成的 Fisher manifold，而是提供一种未来工程数学化方向：我们真正想测量的，不只是 $\Omega$ 数值变化了多少，而是 ``从当前 $\Omega$ 出发，Agent 还能形成多少实质不同且现实可行的长期发展方向''。
-
 因此，一个健康的生命周期吸引子不是弱，也不是永远保持开放，而是：
 
 \begin{statementbox}
@@ -737,13 +660,11 @@ V_{\Omega}^{eff}\downarrow
 \end{statementbox}
 
 换句话说，$\Omega$ 可以变得稳定，但不能变得不可证伪。只要现实持续给出：
-
 \[
 PersistentResidual,
 \]
 
 系统就必须仍然存在一条从
-
 \[
 Reality
 \rightarrow
@@ -755,14 +676,12 @@ E
 \]
 
 的超慢更新通路。
-
 过早固化的真正危险，因此不是 ``Agent 太有坚持''，而是宇宙对 Agent 的长期反证能力开始消失。
 
 \section{过度可塑：当生命周期方向退化为高频经验的被动积分}
 \label{sec:omega_overplasticity}
 
 与过早固化相反的另一极端，是 $\Omega$ 过度可塑。如果说前一种异常使未来变得过于确定，那么后一种异常则使未来失去足够稳定的生成方向。我们可以用最直观的时间尺度条件来理解：
-
 \[
 \tau_{\Omega}
 \gg
@@ -776,7 +695,6 @@ E
 这一不等式不是装饰，而是整个长期主体能够维持层级结构的基本条件。如果 $\Omega$ 更新速度逐渐接近 $\Theta$，甚至接近 E，那么一次强烈经历、一次短期成功、一个新的任务分布，都可能迅速改变 Agent 整个生命周期的长期方向。
 
 形式上，如果
-
 \[
 \dot{\Omega}
 =
@@ -785,20 +703,17 @@ F_{\Omega}(E,\Theta,\Psi,R),
 \]
 
 正常条件要求：
-
 \[
 0<\varepsilon_{\Omega}\ll\varepsilon_{\Psi}.
 \]
 
 当
-
 \[
 \varepsilon_{\Omega}
 \uparrow
 \]
 
 到与其他慢变量近似同阶时，就会出现时间尺度退化：
-
 \[
 \tau_{\Omega}
 \approx
@@ -806,7 +721,6 @@ F_{\Omega}(E,\Theta,\Psi,R),
 \]
 
 甚至
-
 \[
 \tau_{\Omega}
 \approx
@@ -814,9 +728,7 @@ F_{\Omega}(E,\Theta,\Psi,R),
 \]
 
 这意味着最慢层不再发挥 ``历史积分'' 的作用，而开始直接追随中短期状态。
-
 为了帮助读者理解这一点，我们可以回到最初的多频智能模型。高层慢结构的价值，在于为快速活动提供一个稳定移动中心：
-
 \[
 x_f(t)
 =
@@ -826,7 +738,6 @@ c_s(t)
 \]
 
 如果中心本身随每个快速波动同时移动：
-
 \[
 \dot c_s
 \sim
@@ -836,7 +747,6 @@ c_s(t)
 那么 ``围绕中心的局部自治'' 就不再存在。对于 $\Omega$ 而言也是一样：如果生命周期方向随着每个重大事件立即改变，那么 Agent 并不存在真正意义上的生命周期方向，只是在用一个名字叫 $\Omega$ 的变量追踪近期经历。
 
 可以定义一个慢变量频率污染指标。设 $S_E(\omega)$ 表示经验信号的频谱成分，$S_\Omega(\omega)$ 表示 $\Omega$ 的变化频谱，如果在理论上属于 E 或 $\Theta$ 的高频区域出现了显著 $\Omega$ 功率：
-
 \[
 \int_{\omega>\omega_{\Omega}^{max}}
 S_{\Omega}(\omega)\,d\omega
@@ -845,9 +755,7 @@ S_{\Omega}(\omega)\,d\omega
 \]
 
 则说明高频经验正在直接污染超慢结构。
-
 同样，也可以从 impulse response 看待这一问题。设某次局部经历产生扰动：
-
 \[
 E(t)
 =
@@ -855,7 +763,6 @@ E_0+\Delta E\delta(t-t_0),
 \]
 
 正常 $\Omega$ 的响应应当非常缓慢：
-
 \[
 \Delta\Omega(t)
 \approx
@@ -865,7 +772,6 @@ e^{-(t-t_0)/\tau_\Omega}
 \]
 
 并且 $K_\Omega$ 应足够小，除非这一经验随后被大量重复、被 $\Theta$ 结构化、被 $\Psi$ 解释，并获得现实长期验证。如果一次孤立经历能够直接导致：
-
 \[
 \|\Delta\Omega\|
 \gg
@@ -873,7 +779,6 @@ e^{-(t-t_0)/\tau_\Omega}
 \]
 
 就意味着生命周期层失去了必要的低通滤波作用。
-
 我们可以因此给出一个非常重要的结构原则：
 
 \begin{proposition*}
@@ -894,9 +799,7 @@ Development.
 \end{statementbox}
 
 真正的发展必须保留跨经历积累出来的方向连续性；否则每次适应都把之前的生命周期结构部分清零。
-
 我们可以定义方向自相关：
-
 \[
 C_{\Omega}(\Delta t)
 =
@@ -911,7 +814,6 @@ C_{\Omega}(\Delta t)
 \]
 
 对于健康慢变量，在合理时间窗口内应该满足：
-
 \[
 C_{\Omega}(\Delta t)
 \approx1,
@@ -920,7 +822,6 @@ C_{\Omega}(\Delta t)
 \]
 
 如果短时间尺度上的 $C_\Omega$ 快速下降，则说明 $\Omega$ 的变化速度已经不符合其理论位置。
-
 但这里同样要防止另一种误区：健康的 $\Omega$ 绝不是要求方向余弦永远接近 $1$。若现实发生根本变化，例如 Body 能力发生永久变化、世界结构被重新认识、长期价值结构经过充分经验发生真实演化，那么 $\Omega$ 应该能够迁移。因此真正重要的是：
 
 \begin{statementbox}
@@ -930,9 +831,7 @@ C_{\Omega}(\Delta t)
 \end{statementbox}
 
 是否处于合理范围。
-
 概念性地，可以定义：
-
 \[
 \kappa_{\Omega}
 =
@@ -944,7 +843,6 @@ C_{\Omega}(\Delta t)
 \]
 
 其中 $\mathcal E_{\mathrm{support}}$ 表示支持 $\Omega$ 改变的长期证据量。$\kappa_\Omega$ 过高意味着过度可塑；过低则可能对应前一节的固化。
-
 于是两类异常恰好形成一个经典 stability--plasticity dilemma：
 
 \begin{statementbox}
@@ -962,7 +860,6 @@ $\Omega$ 的健康状态位于两者之间：它必须慢到能够过滤事件�
 前面讨论的方向失真、Goal Preference Drift、$\Psi$--$\Omega$ 不一致、过早固化和过度可塑，都假定系统至少仍然存在某种可辨识的 $\Omega$。生命周期方向性崩溃则更进一步：Agent 不再形成稳定的远期生成结构，或者虽然形式上保存 $\Omega$ 变量，但它已经无法对实际未来轨迹产生具有统计意义的约束。
 
 我们可以首先定义 $\Omega$ 的有效因果贡献。设未来 Goal、Choice 或生命周期轨迹为 $Y_{t:T}$，如果控制当前工作状态、知识结构、自我状态和环境以后，$\Omega$ 仍能提供额外预测信息，则：
-
 \[
 I
 \left(
@@ -975,7 +872,6 @@ h_t,E_t,\Theta_t,\Psi_t,W_t
 \]
 
 这个条件非常重要。因为如果：
-
 \[
 I
 \left(
@@ -988,7 +884,6 @@ h,E,\Theta,\Psi,W
 \]
 
 那么无论系统内部有没有一个名叫 ``Omega'' 的数据字段，它事实上都没有承担生命周期生成吸引子的功能。
-
 因此我们可以把方向性崩溃定义成：
 
 \begin{statementbox}
@@ -998,9 +893,7 @@ h,E,\Theta,\Psi,W
 \end{statementbox}
 
 这里存在至少三种不同机制。
-
 第一种是 \textbf{方向消散（Directional Diffusion）}。$\Omega$ 仍然存在，但未来概率分布越来越平：
-
 \[
 P(\Gamma\mid\Omega)
 \rightarrow
@@ -1008,7 +901,6 @@ UniformLikeDistribution.
 \]
 
 其表现是 Agent 拥有大量可能目标，却缺少跨目标的长期选择结构。我们可以观察轨迹 entropy：
-
 \[
 H_{\Omega}(\Gamma)
 =
@@ -1023,7 +915,6 @@ P(\Gamma\mid\Omega)
 若 entropy 持续增加，同时不是因为现实可行域真实扩大，而是因为 $\Omega$ 失去区分能力，则生命周期方向性正在消散。
 
 第二种是 \textbf{方向碎裂（Directional Fragmentation）}。这时不是没有 attractor，而是存在多个彼此不兼容、且无法在更慢层整合的局部吸引结构：
-
 \[
 \Omega
 =
@@ -1036,7 +927,6 @@ P(\Gamma\mid\Omega)
 \]
 
 如果它们分别对应不同未来域：
-
 \[
 \mathcal A_{\Omega^{(i)}}
 \cap
@@ -1047,13 +937,11 @@ i\neq j,
 \]
 
 且系统缺少能够在更长时间窗口中对其排序或协调的机制，那么 Agent 会在不同发展方向之间反复切换。这和普通 Goal Conflict 不同。Goal Conflict 可以发生在：
-
 \[
 G_1\leftrightarrow G_2
 \]
 
 的短周期竞争；而方向碎裂意味着：
-
 \[
 FutureSelf_1
 \leftrightarrow
@@ -1063,7 +951,6 @@ FutureSelf_2
 之间不存在可整合路径。
 
 第三种是 \textbf{方向脱耦（Directional Decoupling）}。$\Omega$ 本身仍然稳定，但它已经不能有效影响 Goal、Attention、Experience Selection 或 Capability Development：
-
 \[
 \frac{\partial GoalPreference}
 {\partial\Omega}
@@ -1071,9 +958,7 @@ FutureSelf_2
 \]
 
 此时 DGA 变成一个 ``只读历史标签''，而不是参与未来生成的真实动力变量。
-
 我们可以因此定义一个生命周期方向强度：
-
 \[
 S_{\Omega}
 =
@@ -1090,30 +975,24 @@ I(\Omega;Capability_{future}),
 \]
 
 其中 $\alpha,\beta,\gamma$ 是工程权重。如果：
-
 \[
 S_\Omega
 \rightarrow0,
 \]
 
 则说明 $\Omega$ 与未来发展逐渐失去因果耦合。
-
 但是方向性健康也不能通过简单最大化 $S_\Omega$ 来获得。若 $\Omega$ 对未来的控制过强：
-
 \[
 S_\Omega\rightarrow\infty,
 \]
 
 就会回到前面的固化问题。一个健康生命周期需要：
-
 \[
 0<S_\Omega<S_\Omega^{max},
 \]
 
 即 $\Omega$ 既具有长期结构影响，又不能压制新的现实证据和结构成长。
-
 我们还可以从可控性角度理解这一问题。设 Agent 的慢尺度状态为
-
 \[
 z_t
 =
@@ -1121,7 +1000,6 @@ z_t
 \]
 
 慢动力学为：
-
 \[
 z_{t+1}
 =
@@ -1129,7 +1007,6 @@ F_s(z_t,E_t,R_t).
 \]
 
 如果 $\Omega$ 对未来状态的 Jacobian：
-
 \[
 J_\Omega
 =
@@ -1151,7 +1028,6 @@ HighLifecycleDirectionality.\)}
 这与人类社会中 ``大量局部优化不等于整体长期方向明确'' 的现象存在结构相似性，但本章只讨论 Agent 内部动力学，不将社会类比继续展开。
 
 从本书的多层闭环观点来看，$\Omega$ 是最慢环的重要组成部分。历史上我们曾把完整层级写为：
-
 \[
 h
 \rightarrow
@@ -1165,7 +1041,6 @@ E
 \]
 
 反向又有：
-
 \[
 \Omega
 \rightarrow
@@ -1203,7 +1078,6 @@ FutureExperience.\)}
 首先把 $\Omega$ 的基本功能写成五个条件。
 
 第一，\textbf{现实可校准性}：
-
 \[
 Reality
 \rightarrow
@@ -1217,7 +1091,6 @@ E
 必须长期保持非零更新路径。
 
 第二，\textbf{身份连续约束}：
-
 \[
 \Omega
 \not\perp
@@ -1227,13 +1100,11 @@ E
 即生命周期发展方向不能完全脱离自我结构。
 
 第三，\textbf{未来因果作用}：
-
 \[
 I(\Omega;Future\mid CurrentState)>0.
 \]
 
 第四，\textbf{慢时间尺度保护}：
-
 \[
 \tau_\Omega
 \gg
@@ -1243,7 +1114,6 @@ I(\Omega;Future\mid CurrentState)>0.
 \]
 
 第五，\textbf{剩余可塑性}：
-
 \[
 0<
 \chi_\Omega
@@ -1252,7 +1122,6 @@ I(\Omega;Future\mid CurrentState)>0.
 \]
 
 于是可以构造一个概念性的 $\Omega$ 健康区域：
-
 \[
 \mathcal H_\Omega
 =
@@ -1267,11 +1136,9 @@ S_\Omega\in[S_{min},S_{max}],
 \]
 
 这里所有阈值都不是普适常数，而必须由 Agent 类型、生命周期阶段、任务环境和治理要求决定。
-
 在这一健康区域外，可以得到不同异常区域。
 
 若：
-
 \[
 R_\Omega\uparrow,
 \qquad
@@ -1279,47 +1146,36 @@ S_\Omega>0,
 \]
 
 说明 $\Omega$ 仍有方向，但方向逐渐偏离现实可行域，对应长期方向失真。
-
 若：
-
 \[
 D_G\uparrow
 \]
 
 且变化缺乏 $\Theta/\Psi/World$ 的充分解释，则属于 Goal Preference Drift。
-
 若：
-
 \[
 D_{\Psi\Omega}\uparrow,
 \]
 
 说明 ``我是谁'' 与 ``我正在成为什么'' 的耦合正在失稳。
-
 若：
-
 \[
 \chi_\Omega\rightarrow0
 \]
 
 且经验覆盖不足，则属于过早固化。
-
 若：
-
 \[
 \chi_\Omega\gg\chi_{max}
 \]
 
 或者 $\Omega$ 出现过多高频变化，则属于过度可塑。
-
 若：
-
 \[
 S_\Omega\rightarrow0,
 \]
 
 则属于生命周期方向性崩溃。
-
 因此这些异常可以统一放在三个基础轴上理解：
 
 \begin{statementbox}
@@ -1332,7 +1188,6 @@ CausalInfluence.
 \end{statementbox}
 
 即：
-
 \[
 A_\Omega
 =
@@ -1352,9 +1207,7 @@ C_\Omega
 \]
 
 那么不同异常实际上只是这个三维状态空间的不同区域。
-
 一个健康 $\Omega$ 应满足：
-
 \[
 A_\Omega\approx High,
 \]
@@ -1368,31 +1221,26 @@ C_\Omega\approx BoundedNonzero.
 \]
 
 过早固化：
-
 \[
 P_\Omega\rightarrow0.
 \]
 
 过度可塑：
-
 \[
 P_\Omega\rightarrow High.
 \]
 
 方向失真：
-
 \[
 A_\Omega\rightarrow Low.
 \]
 
 方向崩溃：
-
 \[
 C_\Omega\rightarrow0.
 \]
 
 极端自我锁定则可能表现为：
-
 \[
 C_\Omega\rightarrow High,
 \qquad
@@ -1417,13 +1265,11 @@ Plasticity.
 \end{statementbox}
 
 换言之，$\Omega$ 虽然是最慢层，但它并没有脱离本书前面建立的智能动力学框架。它和 BPCC、h、E、$\Theta$、$\Psi$ 一样，仍然是某个特征时间尺度上的状态变量，只不过：
-
 \[
 \tau_\Omega
 \]
 
 远大于其他认知层，因此其错误更难发现、修正更慢、后果传播范围更大。
-
 这一点还导出一个非常重要的诊断原则：
 
 \begin{proposition*}
@@ -1433,7 +1279,6 @@ Plasticity.
 一个大的 h 波动可能几秒后消失；一个很小的 $\Omega$ 偏差如果持续数年生命周期尺度，则可能逐步改变大量 Goal、Experience、Skill 和 Self。
 
 可以概念性定义结构风险积分：
-
 \[
 \mathcal R_i
 =
@@ -1457,7 +1302,6 @@ LargeFastNoise
 \end{statementbox}
 
 更值得长期治理。
-
 因此，DGA/$\Omega$ 异常构成 Agent 心理工程中的最慢异常层。它并不是最常发生的异常，却可能是最决定生命周期的异常之一。
 
 \section{本章小结：最慢变量的病理不是错误目标，而是错误地生成未来}
@@ -1466,7 +1310,6 @@ LargeFastNoise
 现在我们可以回到本章最开始的问题：为什么要把 DGA/$\Omega$ 单独作为心理工程的一层，而不能把所有问题都归入 Goal、$\Psi$ 或 $\Theta$？
 
 原因在于，这几个变量回答的是不同问题。
-
 $\Theta$ 主要回答：
 
 \begin{statementbox}
@@ -1492,9 +1335,7 @@ What kinds of future selves and future trajectories am I increasingly likely to 
 \end{statementbox}
 
 因此，DGA 异常的本质不是某一次 ``想错了''，而是长期未来生成结构本身发生异常。
-
 我们可以把整个生命周期简化成：
-
 \[
 Experience
 \rightarrow
@@ -1514,15 +1355,12 @@ NewExperience.
 \]
 
 这个闭环非常重要，因为它告诉我们：Agent 并不是被过去单向塑造。
-
 过去经验形成：
-
 \[
 E,\Theta,\Psi,\Omega;
 \]
 
 而这些结构又开始选择未来经验：
-
 \[
 \Omega
 \rightarrow
@@ -1547,35 +1385,28 @@ NewPast.\)}
 \end{statementbox}
 
 DGA 正位于这一递归链中最慢的位置。
-
 从这个角度看，健康的 $\Omega$ 必须同时具备五个性质。
-
 它必须具有\textbf{方向性}，否则生命周期退化成局部任务的随机集合：
-
 \[
 C_\Omega>0.
 \]
 
 它必须具有\textbf{现实可校准性}，否则长期方向会脱离世界：
-
 \[
 R_\Omega<R_{max}.
 \]
 
 它必须与\textbf{身份结构保持可协调关系}：
-
 \[
 D_{\Psi\Omega}<D_{max}.
 \]
 
 它必须具有\textbf{慢速可塑性}：
-
 \[
 0<\chi_\Omega<\chi_{max}.
 \]
 
 同时必须保持\textbf{时间尺度隔离}：
-
 \[
 \tau_\Omega
 \gg
@@ -1648,13 +1479,9 @@ Plasticity\)}
 \end{statementbox}
 
 之间的多时间尺度分工。
-
 快速层必须足够灵活，以适应环境；
-
 中慢层必须能够从经验中抽取结构；
-
 $\Psi$ 必须保持身份连续但允许成熟；
-
 $\Omega$ 则必须比所有这些层更慢地回答：
 
 \begin{statementbox}

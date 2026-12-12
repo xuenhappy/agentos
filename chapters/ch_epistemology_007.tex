@@ -28,7 +28,6 @@
 例如，一个系统可以由一个强大的中央推理器处理绝大部分任务，也可以由大量局部闭环在没有统一中央求解器参与的情况下完成同样的行为。二者也许在某个 benchmark 上表现相近，但它们并不是同一种组织形态。类似地，两个系统即使都具有明确的中央认知核心，其中一个系统的功能组织关系从设计完成后基本不再变化，而另一个系统却可以根据长期经验重新形成新的功能连接、技能闭环和职责分工，那么二者在生命周期意义上的智能性质同样存在根本差别。仅仅用“性能高低”无法表达这种差异。
 
 因此，我们引入“智能相”（Intelligence Phase）的概念。所谓智能相，是指在一个明确的观察空间尺度 $S$ 与观察时间窗口 $\Delta T$ 下，一个智能系统在\textbf{认知活动分布、控制权分布、功能拓扑及其可塑性}方面所表现出的宏观组织形态。它不是某一时刻完整微观状态的记录，而是对大量微观活动进行粗粒化以后得到的宏观序参量集合。形式上，可以将智能系统在时间 $t$ 附近的相表示为
-
 \begin{equation}
 \mathcal{P}_{I}(t;\Delta T,S)
 =
@@ -45,7 +44,6 @@
 其中，$\mathcal{C}_{I}$ 表示认知与控制的集中程度，$\mathcal{P}_{T}$ 表示功能拓扑的可塑程度，$\mathcal{R}_{I}$ 表示认知结构在不同功能与时间尺度上的分布，$\mathcal{J}_{I}$ 表示这些结构之间的典型迁移流，而 $[\mathcal{T}]$ 则表示系统当前所处的功能拓扑等价类。
 
 本章首先只选取其中最具有解释力的两个变量：
-
 \begin{equation}
 \boxed{
 \Phi_{I}
@@ -62,7 +60,6 @@
 这里借用了物理学中“相”和“序参量”的思想，但必须明确理论边界。我们并不是声称智能系统已经被证明存在与水的固—液—气相变完全相同的热力学相变。我们借用的是一种更一般的方法论：当系统包含大量微观自由度时，与其记录每一个局部变量，不如寻找能够区分宏观组织形态的低维变量。从这个意义上说，智能相理论与统计物理中的 order parameter、动力系统中的 phase space、网络科学中的 topology class 以及复杂系统中的 regime classification 具有方法上的亲缘关系，而不是本体上的等同。
 
 更重要的是，引入智能相以后，我们就不再需要预设“智能的发展必然等于中央模型越来越大”。一个系统完全可能沿着另一条方向成长：中央认知占比逐渐降低，而大量稳定结构下沉到局部闭环；或者核心功能图不断重新组织，使新的能力成为新的拓扑结构。于是，智能的发展第一次能够被描述成在某个组织相空间中的轨迹：
-
 \begin{equation}
 \Gamma_I:
 t
@@ -81,13 +78,11 @@ t
 所谓认知集中度，并不是简单询问“系统中有没有中央模块”，而是测量在给定时间尺度上，系统中多少关键的认知处理、决策影响和控制权集中于少数功能位置。一个系统完全可能在物理上拥有大量处理单元，却仍然在功能上高度集中；反过来，一个在单台计算机中运行的软件系统，也可能通过大量相对自治的局部闭环表现出低集中度。因此，本章所说的集中，是\textbf{功能因果集中}而不是物理位置集中。
 
 设一个智能系统具有 $N$ 个有效功能节点
-
 \begin{equation}
 V_F=\{F_1,F_2,\ldots,F_N\}.
 \end{equation}
 
 在观察窗口 $\Delta T$ 内，我们定义第 $i$ 个功能节点承担的有效认知活动权重为 $a_i$，满足
-
 \begin{equation}
 a_i\geq 0,
 \qquad
@@ -95,7 +90,6 @@ a_i\geq 0,
 \end{equation}
 
 如果认知活动均匀分散在大量节点上，则分布 $\{a_i\}$ 的熵较高；如果绝大多数有效处理都集中在极少数节点，则熵较低。因此，可以定义一个归一化活动集中度
-
 \begin{equation}
 \mathcal{C}_{A}
 =
@@ -108,13 +102,11 @@ a_i\geq 0,
 \end{equation}
 
 当所有节点承担近似相同认知负载时，
-
 \begin{equation}
 \mathcal{C}_{A}\rightarrow 0,
 \end{equation}
 
 而当几乎全部认知活动集中于单一节点时，
-
 \begin{equation}
 \mathcal{C}_{A}\rightarrow 1.
 \end{equation}
@@ -122,7 +114,6 @@ a_i\geq 0,
 但是，单纯统计活动量仍然不够。一个节点可能承担大量局部计算，却并没有决定其他节点怎样行动；另一个节点本身计算量很小，却具有极强的控制权。例如在一个层级系统中，最高层可能只输出很少的目标约束，却显著改变大量下层闭环的可行域。因此还需要定义\textbf{控制集中度}。
 
 设 $q_i$ 表示功能节点 $F_i$ 对系统未来状态转移的归一化因果影响权重，同样满足
-
 \begin{equation}
 q_i\geq 0,
 \qquad
@@ -130,7 +121,6 @@ q_i\geq 0,
 \end{equation}
 
 则可定义
-
 \begin{equation}
 \mathcal{C}_{Q}
 =
@@ -143,7 +133,6 @@ q_i\geq 0,
 \end{equation}
 
 进一步，我们把智能集中度定义为活动集中与控制集中之间的组合：
-
 \begin{equation}
 \boxed{
 \mathcal{C}_{I}
@@ -159,7 +148,6 @@ q_i\geq 0,
 这里的 $\alpha$ 并不是一个普适常数，而应由具体研究目的决定。如果我们研究的是计算负载，应给予 $\mathcal{C}_{A}$ 更高权重；如果研究的是组织控制结构，则 $\mathcal{C}_{Q}$ 更重要。
 
 这一形式化还揭示出一个重要问题：\textbf{集中度是时间尺度相关的。}一个机器人在毫秒尺度上可能表现为高度分布式，因为每个关节控制器独立闭合自己的 servo loop；但在分钟尺度的任务规划中，同一个系统可能具有一个高度集中的 Agent Kernel。因而应当严格写成
-
 \begin{equation}
 \mathcal{C}_{I}
 =
@@ -199,7 +187,6 @@ MostAgentDynamics\notin h(t)
 这就是功能拓扑可塑度。它描述的不是某个神经网络参数是否可以训练，也不是软件是否允许改变 routing table，而是系统中\textbf{稳定功能节点、功能连接、闭环归属、职责分工以及认知结构承载关系}在生命周期中发生持续变化的能力。
 
 设系统在时间 $t$ 的功能拓扑为
-
 \begin{equation}
 \mathcal{G}_{F}(t)
 =
@@ -212,11 +199,9 @@ W(t)
 \end{equation}
 
 其中 $V_F$ 是功能节点集合，$E_F$ 是功能耦合关系，$\mathcal{L}$ 表示稳定闭环集合，而 $W$ 描述连接权重、权限或耦合强度。我们不应把一次短暂的节点激活变化看成拓扑变化，因为即使一个系统在两个任务之间切换不同模块，只要潜在的功能关系保持不变，其拓扑仍然可以视为同一拓扑类。
-
 因此，功能拓扑变化至少包含三层。
 
 第一层是\textbf{连接权重的长期改变}：
-
 \begin{equation}
 W_{ij}(t)
 \rightarrow
@@ -224,7 +209,6 @@ W'_{ij}(t+\Delta T).
 \end{equation}
 
 第二层是\textbf{稳定功能边的形成和消失}：
-
 \begin{equation}
 e_{ij}:0\rightarrow1,
 \qquad
@@ -232,7 +216,6 @@ e_{kl}:1\rightarrow0.
 \end{equation}
 
 第三层是更深的\textbf{功能节点与闭环结构重组}：
-
 \begin{equation}
 \mathcal{L}_{a}
 +
@@ -242,7 +225,6 @@ e_{kl}:1\rightarrow0.
 \end{equation}
 
 或者
-
 \begin{equation}
 F_i
 \rightarrow
@@ -250,7 +232,6 @@ F_i
 \end{equation}
 
 我们可以定义某个时间窗口内的拓扑距离
-
 \begin{equation}
 D_T
 \left(
@@ -260,7 +241,6 @@ D_T
 \end{equation}
 
 并进一步定义归一化拓扑变化率
-
 \begin{equation}
 R_T(t;\Delta T)
 =
@@ -275,9 +255,7 @@ D_T\left(
 \end{equation}
 
 但“变化快”仍然不能完全等于“可塑性高”。一个结构可能频繁随机变化，却没有形成任何有效学习。因此拓扑可塑度还应包含\textbf{经验依赖性}与\textbf{功能保留性}。如果结构改变与长期经验无关，它只是噪声；如果改变以后系统完全失去旧能力，则更接近损坏而不是学习。
-
 因此可以概念性定义
-
 \begin{equation}
 \boxed{
 \mathcal{P}_T
@@ -291,7 +269,6 @@ R_T
 \end{equation}
 
 其中 $\Gamma_E$ 表示拓扑改变与经验历史之间的依赖程度，$\Gamma_F$ 表示改变后功能连续性、能力保持和结构收益。于是，一个真正高拓扑可塑系统应满足：
-
 \begin{equation}
 Experience
 \rightarrow
@@ -301,7 +278,6 @@ ImprovedFutureDynamics.
 \end{equation}
 
 这一概念后来在我们的 CSO 理论中获得了更明确的机制基础。认知结构对象并不是永远固定在同一功能位置，而可能发生
-
 \begin{equation}
 AgentCSO@F_i
 \rightarrow
@@ -331,7 +307,6 @@ StructuralSedimentationOfPersistentCSOFlow
 \end{statementbox}
 
 这里尤其需要避免一个常见误解：拓扑可塑度越高并不意味着智能越先进。一个高可塑系统如果缺少迟滞、慢变量保护和现实验证，可能产生持续结构漂移，使今天形成的能力明天又被重写。真正成熟的高可塑性必须和稳定性同时存在。这也是为什么后续理论会引入
-
 \begin{equation}
 \theta_{\mathrm{on}}
 >
@@ -339,7 +314,6 @@ StructuralSedimentationOfPersistentCSOFlow
 \end{equation}
 
 这样的拓扑迟滞机制，并提出“最小必要重组原则”：只要状态调节能够解决问题，就不应修改表示；只要表示调整足够，就不应进行功能迁移；只有长期结构失配持续存在时，才允许真正的拓扑重组。
-
 所以，拓扑可塑度真正测量的不是“系统有多容易变化”，而是：
 
 \begin{quote}
@@ -350,7 +324,6 @@ StructuralSedimentationOfPersistentCSOFlow
 \label{sec:centralized_fixed_phase}
 
 当
-
 \begin{equation}
 \mathcal{C}_{I}\rightarrow1,
 \qquad
@@ -362,7 +335,6 @@ StructuralSedimentationOfPersistentCSOFlow
 这种系统的主要特征是，大多数需要跨域整合的认知活动最终汇聚到一个或少数几个中心功能结构，而承载这些功能的总体关系在生命周期中基本由设计者预先确定。系统当然仍然可以学习：参数可以更新，数据库可以增加内容，工作记忆可以改变，甚至可以形成新的内部表征；但是这些变化通常发生在固定功能框架之内。例如，“感知模块—规划模块—记忆模块—执行模块”之间的职责关系长期保持稳定，新的知识只是不断进入已有容器。
 
 形式上，可以写成：
-
 \begin{equation}
 \mathcal{G}_{F}(t)
 \approx
@@ -370,7 +342,6 @@ StructuralSedimentationOfPersistentCSOFlow
 \end{equation}
 
 而内部状态和参数仍然允许：
-
 \begin{equation}
 X(t)\neq X(0).
 \end{equation}
@@ -389,11 +360,9 @@ NearlyFixedFunctionalTopology
 \end{statementbox}
 
 构成该相的典型特征。
-
 这一结构具有非常强的工程吸引力。首先，它容易验证。功能模块和权限关系由工程师提前定义，因此安全边界相对清晰。其次，它有利于形成统一身份，因为长期自我 $\Psi$、目标体系、工作记忆 $h$ 和结构记忆 $\Theta$ 可以围绕同一个持续内核组织。第三，它便于集中解决跨领域问题。当不同技能、工具和记忆发生冲突时，一个中央认知层能够将多个局部状态提升到统一的工作表面。
 
 但是，这种相也具有内在扩展极限。如果所有新任务都持续提升到中央认知层，那么随着环境和技能空间扩大，会出现
-
 \begin{equation}
 N_{\mathrm{task}}\uparrow
 \Rightarrow
@@ -401,7 +370,6 @@ L_{\mathrm{central}}\uparrow,
 \end{equation}
 
 其中 $L_{\mathrm{central}}$ 表示中央认知负载。由于工作记忆容量和全局协调带宽有限，系统最终容易进入：
-
 \begin{equation}
 C_{\mathrm{run}}
 >
@@ -409,13 +377,11 @@ C_{\max}.
 \end{equation}
 
 这正是我们后来提出 CCM、Boundary 与 Offloading 的原因。第一代 AgentOS 实际上有意从这一智能相开始：我们暂时固定核心功能拓扑，不允许 Agent 任意重写自身结构，而通过
-
 \begin{equation}
 h/E/\Theta/\Psi/\Omega
 \end{equation}
 
 以及
-
 \begin{equation}
 SPC,\quad AHC,\quad TCE,\quad CCM,\quad Scheduler
 \end{equation}
@@ -436,7 +402,6 @@ SPC,\quad AHC,\quad TCE,\quad CCM,\quad Scheduler
 \label{sec:distributed_fixed_phase}
 
 第二种理想智能相满足
-
 \begin{equation}
 \mathcal{C}_{I}\rightarrow0,
 \qquad
@@ -444,9 +409,7 @@ SPC,\quad AHC,\quad TCE,\quad CCM,\quad Scheduler
 \end{equation}
 
 我们称其为分布固定型智能（Distributed Fixed-Topology Intelligence）。这种系统没有一个持续承担绝大多数认知任务的中央处理点，而是由大量预先定义的局部闭环共同维持行为。每个局部单元只处理与自身相关的状态，并通过固定协议与相邻单元交互。
-
 如果将系统写成
-
 \begin{equation}
 \mathcal{G}_{F}
 =
@@ -454,7 +417,6 @@ SPC,\quad AHC,\quad TCE,\quad CCM,\quad Scheduler
 \end{equation}
 
 那么其典型特征是：
-
 \begin{equation}
 |\mathcal{N}(F_i)|
 \ll
@@ -462,7 +424,6 @@ SPC,\quad AHC,\quad TCE,\quad CCM,\quad Scheduler
 \end{equation}
 
 也就是说，多数功能节点只与有限邻域直接交换信息，而不存在一个持续收集全部状态的全局节点。同时：
-
 \begin{equation}
 \frac{d\mathcal{G}_{F}}{dt}
 \approx0.
@@ -477,7 +438,6 @@ NormalDynamicsStayLocal
 从全书后续理论看，这一原则实际上非常重要。成熟 AgentOS 虽然并不属于纯粹的低集中固定相，但其 Body Runtime、BPCC、技能控制器和大量工具闭环都会有意采用这一结构。原因很简单：如果一个机器人每一次姿态微调、鼠标移动、API 重试甚至传感器噪声都必须进入中央工作记忆，那么智能系统将立即被大量微观事件淹没。
 
 分布固定结构的第二个优势是并行性。假设系统存在 $N$ 个互相弱耦合的局部闭环，每个闭环处理成本为 $c_i$，则在理想情况下总体实时延迟不再近似所有任务成本之和，而更多由关键路径决定：
-
 \begin{equation}
 T_{\mathrm{sys}}
 \approx
@@ -488,9 +448,7 @@ T_{\mathrm{coord}}.
 \end{equation}
 
 这使其特别适合需要高速局部反应的大尺度系统。
-
 然而，低集中固定型智能同样存在根本限制。由于缺少高带宽全局整合层，系统可能难以处理需要同时跨多个局部域建立新关系的问题。更重要的是，当环境长期改变，使原有固定分工不再合理时，系统只能在原有结构中不断调整局部参数：
-
 \begin{equation}
 \theta_i
 \rightarrow
@@ -498,15 +456,12 @@ T_{\mathrm{coord}}.
 \end{equation}
 
 却不能轻易改变：
-
 \begin{equation}
 F_i\leftrightarrow F_j.
 \end{equation}
 
 于是容易出现一种典型结构失配：每个局部组件都“正常工作”，但整个组织方式已经不再适合新的问题。
-
 这一现象也可以从 CSO 流角度理解。假设某类新的 Agent-CSO 长期需要在原本相距较远的功能节点之间来回传递：
-
 \begin{equation}
 F_a
 \rightarrow
@@ -529,7 +484,6 @@ F_a.
 \label{sec:centralized_plastic_phase}
 
 当
-
 \begin{equation}
 \mathcal{C}_{I}\rightarrow1,
 \qquad
@@ -539,15 +493,12 @@ F_a.
 系统进入第三种理想相：高集中度—高拓扑可塑度。可以将其称为自重构中央智能（Centralized Self-Reorganizing Intelligence）。
 
 这种结构保留了明确的全局认知中心。关键目标、身份、跨域冲突和长期决策仍主要汇聚到少数核心功能节点，但与高集中固定相不同的是，中央系统不仅能够改变自己的内部状态和表示，还能够在长期经验作用下修改支持自身运行的功能组织。
-
 因此，系统状态不再只写成
-
 \begin{equation}
 X(t),
 \end{equation}
 
 而必须同时包含功能拓扑：
-
 \begin{equation}
 \mathfrak{I}(t)
 =
@@ -558,7 +509,6 @@ X(t),
 \end{equation}
 
 系统动力学也相应成为：
-
 \begin{align}
 \dot{X}
 &=
@@ -592,9 +542,7 @@ DynamicsOfTopology.
 \end{statementbox}
 
 前者是系统在当前结构上如何运行，后者是长期运行历史如何改变结构本身。
-
 这一相具有非常强的自我优化能力。如果中央认知层反复发现某一类任务需要执行固定流程，那么它可以逐渐把该流程封装成新的技能或功能闭环：
-
 \begin{equation}
 ExplicitReasoning
 \rightarrow
@@ -604,19 +552,16 @@ StableProcedure.
 \end{equation}
 
 如果两个原本独立的功能节点长期存在高价值的信息交换，则可以形成新的稳定连接：
-
 \begin{equation}
 e_{ij}:0\rightarrow1.
 \end{equation}
 
 如果某个旧模块长期失去作用，则连接甚至可以逐渐衰减：
-
 \begin{equation}
 w_{ij}\rightarrow0.
 \end{equation}
 
 于是，认知中心开始不仅解决任务，还能够修改“以后怎样解决任务”。
-
 这类智能在理论上非常接近我们后期提出的 Developmental Architecture：
 
 \begin{statementbox}
@@ -627,7 +572,6 @@ ArchitectureDevelopment.\)}
 \end{statementbox}
 
 然而，它也提出了极其严重的稳定性问题。高度集中的系统意味着少数中央结构对整体拥有极大因果影响，而高拓扑可塑性又意味着这些中央结构能够改变自身的承载关系。两者结合之后，一次错误重构可能影响整个系统。因此，该相必须比任何其他相更严格地区分：
-
 \begin{equation}
 FastStateChange,
 \end{equation}
@@ -637,13 +581,11 @@ SlowRepresentationChange,
 \end{equation}
 
 以及
-
 \begin{equation}
 VerySlowTopologyChange.
 \end{equation}
 
 合理的时间尺度应满足：
-
 \begin{equation}
 \tau_{\mathrm{state}}
 \ll
@@ -664,7 +606,6 @@ SlowGlobalStructure.\)}
 \end{statementbox}
 
 进一步，拓扑学习必须建立进入和退出阈值：
-
 \begin{equation}
 \theta_{\mathrm{on}}
 >
@@ -672,9 +613,7 @@ SlowGlobalStructure.\)}
 \end{equation}
 
 形成迟滞。新结构的形成需要长期证据，而已经形成的稳定结构不应因为短暂不活跃立即消失。
-
 这一相也直接提出未来 AgentOS 的一个重要方向。第一代 AgentOS 原理论刻意固定核心拓扑，只允许 h、E、$\Theta$、$\Psi$、$\Omega$ 等状态逐渐变化。但如果系统长期运行之后发现某些 CSO 迁移模式具有高度稳定性，那么未来版本有可能允许：
-
 \begin{equation}
 PersistentM_F
 \rightarrow
@@ -682,7 +621,6 @@ PersistentM_F
 \end{equation}
 
 换言之，认知结构的长期功能迁移可以真正改变系统结构。
-
 需要强调，这并不意味着“自修改代码”本身就等于高拓扑可塑智能。修改源代码只是实现手段之一。真正重要的是因果层面：
 
 \begin{quote}
@@ -695,7 +633,6 @@ PersistentM_F
 \label{sec:distributed_plastic_phase}
 
 第四种理想相满足
-
 \begin{equation}
 \mathcal{C}_{I}\rightarrow0,
 \qquad
@@ -703,7 +640,6 @@ PersistentM_F
 \end{equation}
 
 我们将其称为分布发育型智能（Distributed Developmental Intelligence）。在这种结构中，没有一个长期垄断全部认知活动的中央核心，而大量局部功能单元不仅具有自治能力，其相互关系还能够在长期交互中重新形成。
-
 如果说上一节描述的是“一个中心不断重构围绕自己的认知结构”，那么本节描述的是：
 
 \begin{statementbox}
@@ -716,9 +652,7 @@ AdaptiveRelations
 \end{statementbox}
 
 共同产生新的整体组织。
-
 从功能图角度，节点的状态和连接同时演化：
-
 \begin{align}
 \dot{x}_i
 &=
@@ -741,7 +675,6 @@ R_{ij}
 \end{align}
 
 其中 $A_{ij}$ 表示局部功能关系，$J^{CSO}_{ij}$ 表示 CSO 在两个功能节点之间的长期迁移流，$U_{ij}$ 表示形成该连接的长期效用，$C_{ij}$ 表示协调成本，而 $R_{ij}$ 表示风险。由于
-
 \begin{equation}
 \tau_T
 \gg
@@ -753,7 +686,6 @@ R_{ij}
 这一结构最显著的潜力是可扩展性。系统不要求所有局部变化都进入一个全局认知核心，而是允许结构在局部重复互动中逐渐形成。例如，原本没有固定协作关系的两个功能区域如果长期互相调用，可能逐渐形成稳定协议；多个相互作用频繁的功能节点可以形成模块；更大尺度上，多个 Agent 之间反复稳定的 CSO 流甚至可能形成角色、制度和组织结构。
 
 因此，从个体 Agent 推广到社会系统以后，我们得到：
-
 \begin{equation}
 RepeatedInterAgentCSOFlow
 \rightarrow
@@ -765,9 +697,7 @@ Institution.
 \end{equation}
 
 这正是后面组织智能和文明尺度理论的重要来源。
-
 然而，分布发育型智能也面临比中央型结构更困难的身份与一致性问题。由于没有一个天然单点维护全局状态，系统如何保持长期目标、价值与边界成为核心问题。如果每个局部节点都可以自主修改连接，那么很容易产生多个局部最优结构，而整体行为逐渐漂移。
-
 因此，一个真正成熟的分布发育型智能并不是“完全没有高层约束”，而更可能体现我们之前提出的原则：
 
 \begin{statementbox}
@@ -780,7 +710,6 @@ FastMicromanagement.
 \end{statementbox}
 
 也就是说，高层不需要逐步控制每一个局部动作，却必须定义可行域、边界条件、价值约束、结构修改权限和拓扑变化速度。例如可以写成：
-
 \begin{equation}
 x_{\mathrm{local}}(t)
 \in
@@ -793,7 +722,6 @@ Safety
 \end{equation}
 
 局部系统在这一约束区域内自行优化，而只有当长期残差持续突破约束时，才向更慢、更大的尺度升级。
-
 这说明“低集中”不能被误解成“无中心”或“无治理”。真正的低集中智能更准确地说是：
 
 \begin{statementbox}
@@ -826,7 +754,6 @@ GlobalConstraint.\)}
 建立智能相理论以后，一个非常容易发生的概念混淆是把本章的“智能相”与后文 AgentOS 中的“工作记忆运行相态”混在一起。两者虽然都借用了“相”这一词汇，而且都属于动力系统的宏观描述，但它们的状态变量、时间尺度、研究对象和变化机制完全不同。
 
 后文将定义工作记忆 $h(t)$ 的若干运行相态，例如基态、心流态、湍流态、临界态和气态。它们主要由当前认知负载、结构相干性、冲突程度、注意分布、TCE 温度和控制强度等变量决定。可以抽象写成：
-
 \begin{equation}
 \mathcal{S}_{h}(t)
 =
@@ -841,9 +768,7 @@ G_{\mathrm{TCE}}
 \end{equation}
 
 这种状态可能在分钟甚至秒级发生改变。同一个 Agent 上午可能处于认知基态，面对一个高难度问题以后进入心流态，再因支线过多而进入湍流状态。只要问题解决、CCM 清理工作记忆、TCE 降低探索强度，系统又可能返回基态。
-
 而本章智能相的核心变量是：
-
 \begin{equation}
 \mathcal{P}_{I}
 =
@@ -854,7 +779,6 @@ G_{\mathrm{TCE}}
 \end{equation}
 
 其中集中度通常需要跨大量任务观察才能稳定估计，而拓扑可塑度甚至可能需要跨月、跨年或者跨生命周期测量。因此：
-
 \begin{equation}
 \tau_{\mathrm{runtime}}
 \ll
@@ -864,13 +788,11 @@ G_{\mathrm{TCE}}
 一个高集中固定型 Agent 可以在基态、心流态和湍流态之间不断转换，但只要其功能组织关系仍然由同一个固定 Kernel 承担，其智能相没有发生改变。类似地，一个分布式系统即使某一时刻大量任务都暂时汇聚到某个节点，也不能立即说它发生了从分布相到集中相的结构转变，因为那可能只是一个瞬时流量峰值。
 
 从数学上，我们可以把这种区别描述为对时间的两级粗粒化。微观运行状态为：
-
 \begin{equation}
 x(t).
 \end{equation}
 
 在较短窗口 $\Delta t_r$ 上，我们得到运行相：
-
 \begin{equation}
 R(t)
 =
@@ -881,7 +803,6 @@ x_{[t-\Delta t_r,t]}
 \end{equation}
 
 而智能相需要更大的窗口 $\Delta t_I$：
-
 \begin{equation}
 P_I(t)
 =
@@ -894,7 +815,6 @@ R_{[t-\Delta t_I,t]},
 \end{equation}
 
 并且通常满足
-
 \begin{equation}
 \Delta t_I
 \gg
@@ -902,9 +822,7 @@ R_{[t-\Delta t_I,t]},
 \end{equation}
 
 这种区分还具有重要的工程意义。如果我们把瞬时认知湍流误认为结构性问题，就可能过度修改系统架构；如果把长期结构失配误认为暂时负载问题，又可能不断依靠 TCE 和 CCM 缓解症状，却永远无法解决根本原因。
-
 因此后续理论会提出一条非常重要的升级路径：
-
 \begin{equation}
 \fitdisplay{
 StateAdjustment
@@ -922,7 +840,6 @@ TopologicalReorganization.
 也就是说，面对异常时首先调整运行状态；只有低层机制长期无法解决问题，才允许问题逐渐升级到更加缓慢、代价更高的结构修改层。这就是“最小必要重组原则”。
 
 同样需要区分的是三相记忆中的“气态、液态、晶态”。那一组“相”描述信息结构在 $h$、$E$、$\Theta$ 中的组织明确程度和变化速度：
-
 \begin{equation}
 h:\mathrm{GasLike},
 \qquad
@@ -932,7 +849,6 @@ E:\mathrm{LiquidLike},
 \end{equation}
 
 它与本章集中度—拓扑可塑度坐标更不是同一个维度。
-
 因此，全书应始终保持以下概念边界：
 
 \begin{statementbox}
@@ -954,13 +870,11 @@ IntelligenceOrganizationalPhase.
 为了进一步提高理论精度，我们还必须在“智能相”内部再区分三个层级：\textbf{瞬时状态变化、频谱组织变化与真正的拓扑相变}。这是本章最终的收束，也是连接前面智能频谱理论与后面功能拓扑理论的关键。
 
 首先，设智能系统完整微观状态为
-
 \begin{equation}
 X(t).
 \end{equation}
 
 它包括当前感知、工作记忆、激活结构、身体状态、目标、局部控制器状态等。绝大多数日常行为只导致：
-
 \begin{equation}
 X(t)
 \rightarrow
@@ -968,9 +882,7 @@ X(t+\Delta t),
 \end{equation}
 
 而不改变更深层组织结构。这属于\textbf{状态运动}。
-
 第二个层级是频谱组织变化。前一章已经指出，智能可以理解成多个不同特征时间尺度的闭环共同作用。我们可以用
-
 \begin{equation}
 \rho_I(\omega,t)
 \end{equation}
@@ -978,7 +890,6 @@ X(t+\Delta t),
 表示认知活动在不同时间尺度上的有效分布。这里的 $\rho_I$ 并不是经典信号功率谱，而是抽象表示：系统当前有多少认知结构主要由快层、中层和慢层承担。
 
 当大量原本需要快速显式认知的结构逐渐被稳定到较慢结构中时，例如
-
 \begin{equation}
 h
 \rightarrow
@@ -988,7 +899,6 @@ E
 \end{equation}
 
 系统的认知频谱会发生迁移。反过来，当长期结构被召回进入当前工作状态，则出现：
-
 \begin{equation}
 \Theta
 \rightarrow
@@ -996,7 +906,6 @@ h.
 \end{equation}
 
 这些变化可能显著改变系统的认知组织方式，但只要功能拓扑本身没有改变，我们仍然可以认为系统处在同一个拓扑相中。因此频谱状态可以写成：
-
 \begin{equation}
 \mathcal{R}_{\omega}
 =
@@ -1007,15 +916,12 @@ J_I(\omega)
 \end{equation}
 
 更进一步，在 CSO 理论中我们会把它扩展成：
-
 \begin{equation}
 \rho_{CSO}(f,\omega,t),
 \end{equation}
 
 即同时描述认知结构在功能位置 $f$ 和时间尺度 $\omega$ 上的分布。
-
 第三个层级才是真正意义上的\textbf{拓扑相}。如果系统长期经验导致稳定功能图发生结构变化，使得原来属于不同功能关系的系统变成新的闭环组织，那么可以写成：
-
 \begin{equation}
 [\mathcal{T}_i]
 \rightarrow
@@ -1027,7 +933,6 @@ J_I(\omega)
 \end{equation}
 
 这里的 $[\mathcal{T}]$ 表示拓扑等价类，而不是某一瞬间边权细微变化。两个功能图即使参数不同，只要主要功能节点、闭环结构和因果可达关系保持同构，它们仍然可以属于同一拓扑相。
-
 于是，本书可以建立一个三级结构：
 
 \begin{statementbox}
@@ -1042,7 +947,6 @@ TopologicalPhase.
 \end{statementbox}
 
 状态变化最快，频谱重组较慢，拓扑变化最慢。其典型时间尺度满足：
-
 \begin{equation}
 \tau_{\mathrm{state}}
 \ll
@@ -1052,16 +956,13 @@ TopologicalPhase.
 \end{equation}
 
 这一时间尺度分离极其重要，因为它决定系统什么时候应该“调节自己”，什么时候应该“重新学习”，以及什么时候才真正需要“重新组织自己”。
-
 例如，当一个 Agent 第一次学习驾驶时，大量结构进入显式认知：
-
 \begin{equation}
 \rho_{CSO}(h)
 \uparrow.
 \end{equation}
 
 随着熟练度提高，这些结构逐渐向经验、技能和局部控制器迁移：
-
 \begin{equation}
 h
 \rightarrow
@@ -1073,7 +974,6 @@ BodySkill.
 \end{equation}
 
 这首先是一次跨尺度频谱迁移。只有当这一过程进一步形成了新的稳定功能闭环，使原本需要中央推理器和身体控制器频繁交互的流程被封装成一个新的直接结构时，才发生更深的拓扑沉降：
-
 \begin{equation}
 RepeatedCSOFlow
 \rightarrow
@@ -1081,7 +981,6 @@ StableLoop.
 \end{equation}
 
 所以“学习”“熟练”和“发育”不再是同义词：
-
 \begin{align}
 Learning
 &\approx
@@ -1097,7 +996,6 @@ PersistentMigrationChangingFunctionalTopology.
 \end{align}
 
 在此基础上，我们可以给本章智能相一个更加完整的形式表达：
-
 \begin{equation}
 \boxed{
 \mathfrak{P}_I
@@ -1113,7 +1011,6 @@ PersistentMigrationChangingFunctionalTopology.
 \end{equation}
 
 二维的集中度—拓扑可塑度图是这个高维相空间的第一阶投影：
-
 \begin{equation}
 \Pi_{2D}:
 \mathfrak{P}_I
@@ -1122,7 +1019,6 @@ PersistentMigrationChangingFunctionalTopology.
 \end{equation}
 
 它之所以重要，不是因为两个变量已经足够描述全部智能，而是因为它第一次使我们能够在不依赖具体材料的情况下区分四种根本不同的组织战略：
-
 \begin{equation}
 \begin{array}{c|c|c}
  & \mathcal{P}_T\ \mathrm{Low} & \mathcal{P}_T\ \mathrm{High}
@@ -1143,7 +1039,6 @@ PersistentMigrationChangingFunctionalTopology.
 \end{equation}
 
 需要特别强调，这四个区域之间没有天然价值排序。一个安全关键实时系统可能主动保持低拓扑可塑；一个生命周期学习系统则需要在某些层级拥有较高拓扑可塑；一个身体控制器可能低集中，而同一 Agent 的长期身份层可能高度集中。因此，一个真实智能体更准确的表示不是空间中一个永久固定的点，而是不同尺度上的一组位置：
-
 \begin{equation}
 \mathcal{M}_{I}
 =
@@ -1153,7 +1048,6 @@ PersistentMigrationChangingFunctionalTopology.
 \end{equation}
 
 换句话说，一个成熟智能本身可以是\textbf{多相嵌套结构}。其快速身体层可能表现为分布固定相，当前认知层可能表现为相对集中固定相，长期学习层可能逐渐具有拓扑可塑性，而社会尺度又可能重新表现为分布发育相。
-
 这正好回到本书最初的第一性命题：
 
 \begin{statementbox}

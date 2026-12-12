@@ -72,13 +72,13 @@ CSO（认知结构对象）为这套动力学提供结构语言：对象、关�
 
 ## 全书结构
 
-全书按“序论 → 第一至第八编 → 终编”组织。当前 `includes.tex` 实际编入 **134 章正文**，另有 **25 个附录**；文件名中的编号及字母后缀用于源码组织，实际章节顺序以 PDF 目录为准。
+全书按“序论 → 第一至第八编 → 终编”组织。当前 `includes.tex` 实际编入 **138 章正文**，另有 **25 个附录**；文件名中的编号及字母后缀用于源码组织，实际章节顺序以 PDF 目录为准。
 
 | 分编 | 正文章数 | 主要内容 |
 | --- | ---: | --- |
 | 序论 | 1 | 为什么需要智能动力学 |
-| 第一编：认识论 | 21 | 智能的时空尺度、智能相、CSO、Agent-CSO、迁移与功能拓扑 |
-| 第二编：原理论 | 40 | 固定拓扑持续主体、三相记忆、自我慢变量、认知控制与学习调度 |
+| 第一编：认识论 | 22 | 智能的时空尺度、智能相、CSO、Agent-CSO、迁移与功能拓扑 |
+| 第二编：原理论 | 43 | 固定拓扑持续主体、三相记忆、自我慢变量、认知控制与学习调度 |
 | 第三编：工程设计论 | 27 | 数字与物理身体、SGC/FCS、群体具身协同、BPCC、KRA 与现实权限 |
 | 第四编：工程路线论 | 14 | 分阶段研发、三相记忆的物理几何实现与 GPU 软件验证 |
 | 第五编：三大衍生工程 | 1 | 控制、培育与心理工程的总体关系 |
@@ -102,7 +102,9 @@ CSO（认知结构对象）为这套动力学提供结构语言：对象、关�
 .
 ├── main.tex              # 全书入口、字体、版式与封面配置
 ├── includes.tex          # 分编导读及正文编排，以此为编译目录依据
-├── chapters/             # 135 个正文源文件，其中 134 个被 includes.tex 编入
+├── chapters/             # 140 个源文件，编入 139 个（138 章及 1 篇不编号的导读）
+├── CSO.lean              # CSO 基础结构的 Lean 4 形式化
+├── formal/IVHL.lean      # 信息有效半衰期的离散阈值与全窗口准入
 ├── preface.tex           # 前言与理论总图
 ├── appendices.tex        # 25 个附录
 ├── references.tex        # 参考文献与理论锚点
@@ -122,12 +124,10 @@ CSO（认知结构对象）为这套动力学提供结构语言：对象、关�
 ### 环境要求
 
 - GNU Make 与 XeLaTeX；建议使用包含中文支持及常用宏包的完整 TeX Live 环境。
-- 中文正文使用 `Noto Serif CJK SC`（思源宋体的 Noto 版本），强调文字用楷体；楷体与仿宋均由 TeX Live 的 Fandol 提供。Debian/Ubuntu 可通过 `fonts-noto-cjk` 安装所需的 Noto 中文字体。
-- 中文无衬线与等宽字体：`Noto Sans CJK SC`、`Noto Sans Mono CJK SC`。
-- 西文字体：`TeX Gyre Pagella`、`TeX Gyre Heros`。
+- 全书使用 TeX Live 提供的开源字体，无需在操作系统中另装字体。中文由 CTeX 的 Fandol 字库排印，正文用宋体，标题和强调文字配合黑体与楷体。
+- ElegantBook 使用 TeX Gyre Termes X 和 TeX Gyre Heros 排印西文，公式使用 Computer Modern 与 AMS 数学字体。代码和树形图使用 DejaVu Sans Mono。
+- 若使用精简 TeX Live，请检查 `fandol`、`newtx`、`tex-gyre`、`amsfonts` 和 `dejavu` 等字体包。可用 `kpsewhich DejaVuSansMono.ttf` 等命令确认 TeX 能找到字体文件。
 - `make check` 另需 Poppler 提供的 `pdfinfo`。
-
-字体名称需与 `main.tex` 一致；缺少字体时应安装对应字体或调整配置。书稿包含大量插图与公式，完整编译需要一定时间。
 
 ### 常用命令
 

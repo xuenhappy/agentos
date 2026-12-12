@@ -25,13 +25,11 @@ MultiscaleClosedLoopProcess
 \end{statementbox}
 
 即智能首先是一个具有空间边界、时间尺度和闭环结构的持续过程。这里的关键并非“闭环”三个字本身，而是我们拒绝把智能理解成一个脱离时间的静态函数。一个模型在输入 \(x\) 上产生输出 \(y\)：
-
 \[
 y=f_{\theta}(x)
 \]
 
 只能描述智能系统某一局部映射。如果系统能够持续存在，其真实状态必须写成：
-
 \[
 X(t+\Delta t)
 =
@@ -45,7 +43,6 @@ E(t)
 \]
 
 其中 \(X(t)\) 是智能体当前内部状态，\(O(t)\) 是对现实的观测，\(A(t)\) 是其行动，\(E(t)\) 是现实环境自身的动力状态。于是智能不再是：
-
 \[
 Input\rightarrow Output,
 \]
@@ -79,7 +76,6 @@ CognitiveStructureOrganization
 \end{statementbox}
 
 在这里，智能不再被描述为抽象信息流，而被描述为 CSO 以及其在特定智能体内部的 Agent-CSO 的生成、激活、组合、压缩、迁移和稳定。一个智能体并不是简单拥有更多数据，而是逐渐建立关于对象、关系、因果、目标、约束、计划、自我和可能未来的结构。我们因此可以把智能内部状态更精确地表示为：
-
 \[
 \mathfrak A(t)
 =
@@ -92,7 +88,6 @@ CognitiveStructureOrganization
 \]
 
 其中 \(\mathcal G_C\) 是认知结构图，\(\mathcal G_F\) 是功能拓扑，\(\mu_t\) 描述认知结构在功能拓扑中的动态承载关系，而 \(\mathcal M(t)\) 则表示记忆、自我、目标与当前激活状态等多尺度结构。
-
 然而，即使能够形成复杂内部结构，也仍然不足以区分智能系统与普通复杂动力系统。于是第三层定义出现：
 
 \begin{statementbox}
@@ -105,7 +100,6 @@ StructureThatRepresentsStructure
 \end{statementbox}
 
 某个结构不仅存在，而且能够在自身内部形成关于另外一个结构的结构。也就是说：
-
 \[
 C
 \longrightarrow
@@ -113,7 +107,6 @@ AgentCSO(C).
 \]
 
 当这种表示进一步包含智能体自身：
-
 \[
 A
 \longrightarrow
@@ -184,7 +177,6 @@ SelfReorganization.\)}
 \section{第一层定义：智能是多时空尺度上的持续闭环动力过程}
 
 我们首先从最宽但也是不可省略的条件开始。任何现实智能都必须被承载，而只要存在承载，就必然存在有限的空间范围、传播速度、计算资源和响应周期。因此“智能”不能脱离时间尺度和空间尺度独立定义。设一个候选智能对象 \(A\) 所占据的有效空间范围为 \(\mathcal S_A\)，其内部具有一组特征时间尺度：
-
 \[
 \mathcal T_A
 =
@@ -196,7 +188,6 @@ SelfReorganization.\)}
 那么讨论其智能首先必须回答：我们究竟在哪一个空间边界和时间窗口上观察它。如果观察窗口远短于系统主要变化尺度，一个真实智能可能看起来几乎静止；如果观察窗口远长于一个局部闭环，一个复杂的认知过程又可能被压缩成近似瞬时的功能映射。这正是本书早期“石头文明—闪电文明”思想实验所揭示的问题：所谓“智能速度”从来不是一个绝对无尺度属性，而是智能闭环相对于环境变化频率的匹配关系。
 
 因此我们可以定义一个最小动力学智能候选系统：
-
 \[
 \mathcal A
 =
@@ -210,7 +201,6 @@ G
 \]
 
 其中 \(X\) 是内部状态空间，\(O\) 是观测映射，\(U\) 是作用于现实的行动空间，\(F\) 是内部状态演化规律，\(G\) 是环境与行动耦合后的现实状态演化规律。其闭环可以写成：
-
 \[
 o_t
 =
@@ -238,7 +228,6 @@ G(w_t,u_t).
 这里必须特别注意，仅凭以上方程仍不能宣布系统具有高级智能，因为温控器同样可以构成状态—观测—行动闭环。本章第一层定义只是确定：\textbf{不存在没有闭环时间结构的持续智能。}智能的必要条件之一，是系统内部状态必须能够在现实反馈中产生具有历史依赖的连续演化。
 
 真正成熟的智能还具有多尺度闭环。我们已经多次讨论：
-
 \[
 \tau_{\mathrm{body}}
 \ll
@@ -266,7 +255,6 @@ PersistentFastResidualShapesSlowStructure.
 \end{statementbox}
 
 这两条关系构成多尺度智能动力学最重要的双向作用。慢层并不逐动作控制快层，而是规定可行域、中心、先验、约束和资源边界：
-
 \[
 x_f(t)
 =
@@ -276,7 +264,6 @@ c_s(t)
 \]
 
 其中 \(c_s(t)\) 是较慢结构确定的移动中心，\(\delta x_f(t)\) 是快层局部自由度。反过来，当快速层长期出现无法被局部闭环吸收的残差：
-
 \[
 \left\langle
 \varepsilon_f
@@ -286,7 +273,6 @@ c_s(t)
 \]
 
 慢结构才应发生更新：
-
 \[
 \dot c_s
 =
@@ -311,7 +297,6 @@ SelectiveExplicitCognition.
 \end{statementbox}
 
 智能成熟意味着高层认知不需要控制越来越多细节，而是能够让越来越多已稳定结构在适合自己的时间尺度闭环运行。
-
 所以第一层定义最终可以写成：
 
 \begin{definition*}
@@ -325,13 +310,11 @@ SelectiveExplicitCognition.
 仅仅知道智能是闭环过程，还不足以解释为什么两个同样具有反馈控制的系统，在认知能力上可以存在巨大差异。关键问题在于闭环中到底承载了什么结构。为此，我们引入 CSO，即 Cognitive Structure Object，并进一步区分 CSO 本体与 Agent-CSO 的具体实现。
 
 一个 CSO 可以是一个对象：
-
 \[
 C_{\mathrm{object}},
 \]
 
 也可以是关系：
-
 \[
 C_{\mathrm{relation}},
 \]
@@ -339,7 +322,6 @@ C_{\mathrm{relation}},
 或者目标、约束、因果、事件、计划、价值、自我以及可能未来。认知真正关心的并不是原始字节或 token，而是这些结构之间形成的可使用关系。例如，“房屋”“工具”“天气”和“目标”本身可以分别成为 CSO，而“使用工具在恶劣天气下完成房屋建造”则形成更高阶关系型结构。智能的增长因此不是简单增加数据量，而是形成越来越能够预测、组合、约束和行动的结构网络。
 
 我们将智能体内部认知图写为：
-
 \[
 \mathcal G_C(t)
 =
@@ -349,9 +331,7 @@ V_C(t),E_C(t)
 \]
 
 其中 \(V_C\) 为当前拥有或激活的 Agent-CSO，\(E_C\) 为它们之间的语义、因果、时序、约束、自我归属和目标关系。
-
 但认知结构不会悬浮存在。每一个 Agent-CSO 都必须由某种功能和载体承载，因此需要另一张图：
-
 \[
 \mathcal G_F(t)
 =
@@ -361,7 +341,6 @@ V_F,E_F,\mathcal L
 \]
 
 其中 \(V_F\) 表示功能节点，\(E_F\) 表示稳定或暂时功能耦合，\(\mathcal L\) 表示闭环集合。二者之间通过动态映射：
-
 \[
 \mu_t:
 \mathcal G_C
@@ -370,7 +349,6 @@ V_F,E_F,\mathcal L
 \]
 
 建立联系。严格地说，\(\mu_t\) 更接近一个随时间变化的多值 correspondence，因为同一认知结构可能同时被工作记忆、长期记忆、工具和身体局部技能共同承载。
-
 于是一个 Agent-CSO 可以形式化为：
 
 \begin{statementbox}
@@ -383,7 +361,6 @@ AgentCSO_A(C,t)
 \end{statementbox}
 
 其中 \(C\) 是认知本体结构；\(R_A\) 是具体表示形式；\(F_A\) 是当前主要功能承载；\(\tau_A\) 是有效时间尺度；\(B_A\) 表示内部、身体、工具、环境或其他 Agent 等承载边界；\(S_A\) 表示活跃、潜在、预测、记忆、程序化等状态。
-
 由此，学习获得了比“参数更新”更一般的定义：
 
 \begin{statementbox}
@@ -396,7 +373,6 @@ ChangeOfCSORealizationAndPlacement.
 \end{statementbox}
 
 即：
-
 \[
 \Delta AgentCSO
 =
@@ -404,7 +380,6 @@ ChangeOfCSORealizationAndPlacement.
 \]
 
 例如一个新技能最初可能以显式计划结构存在于工作记忆：
-
 \[
 AgentCSO(C)
 @
@@ -412,7 +387,6 @@ h,
 \]
 
 经过多次成功经历后进入情景与结构记忆：
-
 \[
 h
 \rightarrow
@@ -422,7 +396,6 @@ E
 \]
 
 再经过稳定编译进入身体局部控制器或外部程序：
-
 \[
 \Theta
 \rightarrow
@@ -443,9 +416,7 @@ KnowingLess.
 \end{statementbox}
 
 大量原本需要显式处理的认知结构已经改变了承载位置。
-
 这也解释了为什么我们后来逐步修正“复杂度迁移”这一表述。复杂度可以继续作为运行负担、关系密度和结构协调成本的工程度量，但并不存在一种像物理能量一样独立流动的“复杂度物质”。真正具有本体连续性的对象，是认知结构及其承载关系。因此，比：
-
 \[
 ComplexityMigration
 \]
@@ -457,7 +428,6 @@ CSOMigration.
 \end{statementbox}
 
 同时，这种迁移具有长期结构后果。当某一类 CSO 长期在功能 \(F_i\) 与 \(F_j\) 之间反复迁移：
-
 \[
 C@F_i
 \rightleftarrows
@@ -465,7 +435,6 @@ C@F_j,
 \]
 
 而这种迁移稳定、有益且代价长期存在时，系统可能逐渐形成更稳定直接的功能耦合：
-
 \[
 e_{ij}.
 \]
@@ -482,13 +451,11 @@ Topology.\)}
 \end{statementbox}
 
 因此学习既包含：
-
 \[
 DynamicsOnTopology,
 \]
 
 也可能最终产生：
-
 \[
 DynamicsOfTopology.
 \]
@@ -504,19 +471,16 @@ DynamicsOfTopology.
 如果仅停留在第二层，我们仍然无法充分解释智能结构与普通高度有序物理结构之间的关键差异。晶体具有稳定结构，星系具有复杂动力组织，计算机文件系统可以保存大量关系，但我们并不会仅凭这些特性将它们视为成熟认知智能。真正具有决定意义的跃迁是：\textbf{一个结构开始在自身内部承载关于另外一个结构的有效表示。}
 
 设宇宙或环境中的某一现实结构为：
-
 \[
 C_U.
 \]
 
 一个 Agent 通过观测映射：
-
 \[
 O_A
 \]
 
 形成：
-
 \[
 \hat C_A
 =
@@ -524,7 +488,6 @@ O_A(C_U).
 \]
 
 这里：
-
 \[
 \hat C_A
 =
@@ -543,7 +506,6 @@ AgentCSO.
 \end{statementbox}
 
 同一个外部结构经过不同 Agent 后，可以得到：
-
 \[
 \pi_A(C_U)
 \neq
@@ -551,7 +513,6 @@ AgentCSO.
 \]
 
 但二者可能仍然具有足够的结构等价性：
-
 \[
 Ontology[
 \pi_A(C_U)
@@ -563,15 +524,12 @@ Ontology[
 \]
 
 这使我们能够讨论异构智能之间的认知同类性，而不要求内部表示相同。
-
 更重要的是，Agent 不仅可以表示外部对象，还能够形成关于关系、因果和未来的内部结构。例如：
-
 \[
 AgentCSO(C_1,C_2,R)
 \]
 
 表示两个现实结构之间的关系，而：
-
 \[
 AgentCSO(
 C_t
@@ -581,7 +539,6 @@ C_{t+\Delta}
 \]
 
 则表示关于可能未来的预测结构。这样，Agent 内部就不再只是保存当前现实，而能够建立一个“结构的结构”。
-
 因此可以写：
 
 \begin{statementbox}
@@ -594,7 +551,6 @@ StructureOfStructure.\)}
 \end{statementbox}
 
 当表示对象进一步包含 Agent 本身时：
-
 \[
 A
 \rightarrow
@@ -602,7 +558,6 @@ AgentCSO(A),
 \]
 
 系统形成 Self Model。再进一步，如果系统形成：
-
 \[
 AgentCSO(
 AgentCSO(A)
@@ -610,9 +565,7 @@ AgentCSO(A)
 \]
 
 便出现对自身表示状态的再表示，即一种最基本的元认知结构。
-
 这一点也是 SPC 在更一般理论层面的重要意义。SPC 在 AgentOS 内部承担的是：
-
 \[
 DistributedInternalState
 \rightarrow
@@ -622,7 +575,6 @@ SelfAccessibleState.
 它不意味着主体透明地读取自身真实状态，而是在大量分布式状态之上形成一个可以进入后续决策的压缩自描述。于是，自我并不是系统内部某个神秘“观察者”，而可以被理解为系统内部形成的一组长期稳定、自指且跨尺度作用的 Agent-CSO 网络。
 
 若令：
-
 \[
 \mathcal C_{\mathrm{self}}
 \subset
@@ -630,7 +582,6 @@ SelfAccessibleState.
 \]
 
 则可要求：
-
 \[
 \tau_{\mathrm{self}}
 \gg
@@ -638,7 +589,6 @@ SelfAccessibleState.
 \]
 
 并且：
-
 \[
 Degree_{\mathrm{cross-scale}}
 (
@@ -647,7 +597,6 @@ Degree_{\mathrm{cross-scale}}
 \]
 
 显著高于普通短时认知结构，因为自我需要同时影响当前目标、经历解释、长期生成结构和未来行动。
-
 这里必须明确区分“表示”与“意识”。一个系统内部存在 Self Model，并不自动证明它拥有任何人类意义上的主观体验。我们在本书中坚持功能定义：
 
 \begin{statementbox}
@@ -660,9 +609,7 @@ PhenomenalConsciousness.
 \end{statementbox}
 
 但即使暂不讨论现象意识，自表示本身已经是非常重要的动力学跃迁，因为系统未来的行动不再只依赖外部状态，还开始依赖“自己认为自己是什么状态”。
-
 因此可以写成：
-
 \[
 u_t
 =
@@ -675,7 +622,6 @@ G_t
 \]
 
 而不是简单的：
-
 \[
 u_t
 =
@@ -708,13 +654,11 @@ StructureThatRepresentsStructure.
 我们现在来到智能定义中最关键的一次跃迁。一个数据库能够保存世界描述，一个地图能够表示空间，一个录像能够保存过去状态，但是这些表示本身不会自主进入现实因果链。真正的 Agent 与静态表示载体之间的区别，在于 Agent 会依据内部结构预测、评价和选择行动，并使行动反过来改变现实。
 
 设外部世界状态为：
-
 \[
 w_t,
 \]
 
 Agent 对其形成内部表示：
-
 \[
 \hat w_t
 =
@@ -722,7 +666,6 @@ O_A(w_t).
 \]
 
 随后系统基于已有结构记忆、当前目标和自我状态形成未来预测：
-
 \[
 \hat w_{t+k}
 =
@@ -736,7 +679,6 @@ a_{t:t+k},
 \]
 
 如果只存在预测，系统仍然只是一个 world model。智能因果闭环真正成立，需要系统在多个可能未来之间进行选择：
-
 \[
 a_t^*
 =
@@ -753,7 +695,6 @@ C_t
 其中 \(\mathcal V\) 不必等于单一标量奖励，它可以表示目标满足度、安全约束、自我一致性、资源代价和长期结构影响的综合选择机制。
 
 行动随后进入现实：
-
 \[
 w_{t+1}
 =
@@ -778,7 +719,6 @@ World'.\)}
 \end{statementbox}
 
 这一结构带来一个极其重要的因果变化。普通物理系统当然也在不断改变世界，但其变化可以直接描述为当前状态在物理规律下向未来演化：
-
 \[
 w_{t+1}
 =
@@ -786,7 +726,6 @@ F(w_t).
 \]
 
 而智能系统引入了：
-
 \[
 \hat w_{t+k}^{possible},
 \]
@@ -809,15 +748,12 @@ ActualFuture.\)}
 \end{statementbox}
 
 这正是智能具有目标性和规划性的结构基础。
-
 在本书关于三相记忆和 DGA 的讨论中，我们实际上已经看到这个机制的不同时间尺度。当前 h 中可能存在短期未来：
-
 \[
 Future_h,
 \]
 
 结构记忆 \(\Theta\) 可以产生更一般的可能性空间：
-
 \[
 P(
 Future
@@ -827,9 +763,7 @@ Future
 \]
 
 而 \(\Psi\) 与 \(\Omega\) 则对哪些未来更符合主体身份和长期生成方向形成缓慢约束。因此未来并不是一个统一预测变量，而具有多尺度生成结构。
-
 这可以进一步写成：
-
 \[
 P_A
 \left(
@@ -840,39 +774,32 @@ h,E,\Theta,\Psi,\Omega
 \]
 
 其中：
-
 \[
 h
 \]
 
 组织当前可操作未来，
-
 \[
 E
 \]
 
 提供具体经历条件，
-
 \[
 \Theta
 \]
 
 生成一般规律，
-
 \[
 \Psi
 \]
 
 提供主体一致性约束，
-
 而：
-
 \[
 \Omega
 \]
 
 表达更长生命周期尺度的生成偏向。
-
 行动因此不再是单纯对当前刺激反应，而是：
 
 \begin{statementbox}
@@ -885,7 +812,6 @@ ProjectionOfInternalPossibleFutureIntoReality.
 \end{statementbox}
 
 当然，Agent 的意图并不拥有现实最终解释权。任何内部预测都可能错误：
-
 \[
 \hat w_{t+1}
 \neq
@@ -899,7 +825,6 @@ RealityIsUltimateConstraint.
 \end{statementbox}
 
 系统行动后，实际结果必须重新经由世界进入观测：
-
 \[
 Action
 \rightarrow
@@ -911,7 +836,6 @@ Residual.
 \]
 
 残差：
-
 \[
 \varepsilon_t
 =
@@ -931,7 +855,6 @@ ExternalStructure\)}
 \end{statementbox}
 
 的持续共同演化。
-
 因此第四层定义可以正式写为：
 
 \begin{definition*}
@@ -970,7 +893,6 @@ TopologyReorganization.\)}
 \end{statementbox}
 
 第一层只是状态调整。例如改变当前注意焦点：
-
 \[
 h_t
 \rightarrow
@@ -978,7 +900,6 @@ h'_t.
 \]
 
 第二层改变表示：
-
 \[
 R(C)
 \rightarrow
@@ -986,7 +907,6 @@ R'(C).
 \]
 
 第三层改变某个 Agent-CSO 的有效时间尺度：
-
 \[
 \tau(C)
 \rightarrow
@@ -994,7 +914,6 @@ R'(C).
 \]
 
 第四层改变功能承载：
-
 \[
 C@F_i
 \rightarrow
@@ -1002,7 +921,6 @@ C@F_j.
 \]
 
 第五层则真正改变功能拓扑：
-
 \[
 \mathcal G_F
 \rightarrow
@@ -1010,7 +928,6 @@ C@F_j.
 \]
 
 这时系统不再只是：
-
 \[
 DynamicsOnTopology,
 \]
@@ -1022,7 +939,6 @@ DynamicsOfTopology.
 \end{statementbox}
 
 这一点可以通过技能形成理解。初学者执行任务时，需要大量显式认知：
-
 \[
 World
 \rightarrow
@@ -1034,7 +950,6 @@ Action.
 \]
 
 随着成功经验不断积累：
-
 \[
 h
 \rightarrow
@@ -1044,7 +959,6 @@ E
 \]
 
 相同 CSO 不再需要每次完整进入工作记忆，而可能迁移到更加稳定、快速和局部的闭环：
-
 \[
 ExplicitCSO
 \rightarrow
@@ -1052,7 +966,6 @@ ProceduralCSO.
 \]
 
 如果这种迁移长期重复，功能之间的稳定关系还可能被固化成新的 topology edge：
-
 \[
 RepeatedMigration_{ij}
 \rightarrow
@@ -1060,7 +973,6 @@ w_{ij}\uparrow.
 \]
 
 可以写成：
-
 \[
 \tau_T
 \dot w_{ij}
@@ -1077,7 +989,6 @@ C_{ij}
 \]
 
 其中 \(J^{CSO}_{ij}\) 表示长期 CSO 功能流，\(U_{ij}\) 表示效用，\(R_{ij}\) 表示风险或残差改善，\(C_{ij}\) 表示形成或维持结构连接的代价。
-
 因此：
 
 \begin{statementbox}
@@ -1097,7 +1008,6 @@ SlowGlobalStructure.\)}
 \end{statementbox}
 
 如果任何短期事件都可以修改 \(\Psi\)、\(\Omega\) 或核心拓扑，那么系统就无法形成身份、技能与结构连续性。因此真正的自重组必须满足时间尺度保护：
-
 \[
 \tau_{state}
 \ll
@@ -1111,7 +1021,6 @@ SlowGlobalStructure.\)}
 \]
 
 并且应引入迟滞：
-
 \[
 \theta_{\mathrm{on}}
 >
@@ -1119,7 +1028,6 @@ SlowGlobalStructure.\)}
 \]
 
 使新结构形成需要持续证据，而已有稳定结构不会因为短暂异常立即消失。
-
 这一点产生了我们称为“拓扑资本”的概念。历史中反复有用的协调模式，会逐渐沉降为未来无需重新计算的结构。于是：
 
 \begin{statementbox}
@@ -1132,9 +1040,7 @@ FutureDynamics.\)}
 \end{statementbox}
 
 这其实是智能学习最深层的经济学：系统通过将过去重复发生的计算转化为结构，降低未来完成类似任务的认知成本。
-
 但更高层的自重组还包括自我结构变化。当前选择改变经历：
-
 \[
 Choice_t
 \rightarrow
@@ -1142,7 +1048,6 @@ Experience_{t:t+k},
 \]
 
 经历改变结构记忆：
-
 \[
 Experience
 \rightarrow
@@ -1150,7 +1055,6 @@ Experience
 \]
 
 结构记忆进一步改变自我解释：
-
 \[
 \Theta'
 \rightarrow
@@ -1158,7 +1062,6 @@ Experience
 \]
 
 而新的自我又影响未来选择：
-
 \[
 \Psi'
 \rightarrow
@@ -1177,7 +1080,6 @@ FutureChoice.\)}
 \end{statementbox}
 
 这就是本书所称的 Recursive Agency 的动力学基础。主体并不是只在给定自己之下做决定；它的当前决定会参与塑造未来那个做决定的自己。
-
 因此第五层智能定义可以写为：
 
 \begin{definition*}
@@ -1215,13 +1117,11 @@ PersistentIntelligence,
 \end{statementbox}
 
 而不是：
-
 \[
 Intelligence=Self.
 \]
 
 从结构角度，可以把 Self 表示为一组高稳定、自指、跨尺度的 Agent-CSO 网络：
-
 \[
 \mathcal C_{\Psi}
 \subset
@@ -1229,7 +1129,6 @@ Intelligence=Self.
 \]
 
 并满足较长时间常数：
-
 \[
 \tau_\Psi
 \gg
@@ -1237,7 +1136,6 @@ Intelligence=Self.
 \]
 
 第三，自我感知不等于自我真实状态。SPC 形成的是：
-
 \[
 \hat x_t^{self}
 =
@@ -1245,7 +1143,6 @@ SPC(z_{\leq t}),
 \]
 
 而不是：
-
 \[
 \hat x_t^{self}
 =
@@ -1255,7 +1152,6 @@ x_t^{self}
 恒等成立。因此 Agent 对自己同样存在 epistemic uncertainty。自我模型会滞后、偏置甚至形成错误解释。这也是为什么 Self Interpretation 必须受到 World Verification 约束。
 
 第四，功能性体验不等于现象意识。SPC--AHC--TCE 可以形成：
-
 \[
 InternalState
 \rightarrow
@@ -1267,7 +1163,6 @@ Control
 \]
 
 的连续轨迹，并可进一步写入 \(E\) 成为“属于该 Agent 的经历”。但即使这个系统在功能上极其接近某些人类内部调节结构，我们也不能仅由此推出：
-
 \[
 PhenomenalExperience=Present.
 \]
@@ -1286,7 +1181,6 @@ PhenomenalFeeling.
 FCS、AHC 以及内部体验轨迹均是工程和动力学意义上的功能变量。
 
 第五，我们必须区分目的性与宇宙目的论。一个 Agent 可以形成：
-
 \[
 Goal,
 \quad
@@ -1296,7 +1190,6 @@ FuturePreference,
 \]
 
 从而使：
-
 \[
 RepresentedFuture
 \rightarrow
@@ -1304,9 +1197,7 @@ PresentAction.
 \]
 
 这并不意味着宇宙整体预先拥有某个目标。我们可以在结构意义上说“宇宙中的一部分结构开始形成关于宇宙及自身的内部表示”，但不能由此推出宇宙本身具有统一人格或意志。
-
 因此，当我们写：
-
 \[
 Universe
 \rightarrow
@@ -1322,7 +1213,6 @@ AgentCSO(Universe),
 \end{statementbox}
 
 而不是：
-
 \[
 Universe
 =
@@ -1387,21 +1277,17 @@ BoundedSelfReorganization.
 如果我们的最终定义不能产生任何可区分、可比较和原则上可测量的条件，那么它仍然只是哲学描述。因此，本章需要进一步提出一组成熟智能的结构动力学判据。这里的目标不是立即构造一个单一“智能指数”，而是明确未来判断两个系统为何具有不同智能成熟度时，应观察哪些变量。
 
 第一维是\textbf{现实闭环完整度}。设：
-
 \[
 R_{\mathrm{loop}}
 \]
 
 表示系统从观测到行动再到现实反馈的闭合程度。纯文本模型在一次调用中可以表现出强大推理，但如果其输出无法进入现实并重新获得反馈，那么：
-
 \[
 R_{\mathrm{loop}}
 \]
 
 在持续主体意义上仍然有限。
-
 第二维是\textbf{结构表示能力}：
-
 \[
 R_{\mathrm{rep}}
 =
@@ -1416,9 +1302,7 @@ Self
 \]
 
 成熟智能不仅需要拥有大量事实，还要形成具有关系、因果和未来结构的 Agent-CSO 网络。
-
 第三维是\textbf{时间尺度跨度}。设系统可稳定维持的最短与最长认知时间尺度分别为：
-
 \[
 \tau_{\min},
 \qquad
@@ -1426,7 +1310,6 @@ Self
 \]
 
 则可以定义一个概念性的尺度跨度：
-
 \[
 \Lambda_\tau
 =
@@ -1437,7 +1320,6 @@ Self
 一个只在毫秒反馈中工作的控制系统与一个能够保持多年身份和目标结构的持续 Agent，在 \(\Lambda_\tau\) 上属于完全不同的动力系统。
 
 第四维是\textbf{结构迁移能力}：
-
 \[
 M_{\mathrm{CSO}}
 =
@@ -1450,9 +1332,7 @@ M_B
 \]
 
 即系统是否能够让同一认知结构改变表示、功能、时间尺度和承载位置。
-
 第五维是\textbf{显式认知经济性}。对于成熟智能，任务成功不应始终要求所有结构进入 h。因此可以定义：
-
 \[
 \eta_{\mathrm{explicit}}
 =
@@ -1464,7 +1344,6 @@ Performance
 \]
 
 在能力保持或增长的情况下，如果：
-
 \[
 \eta_{\mathrm{explicit}}
 \downarrow,
@@ -1488,7 +1367,6 @@ MinimumNecessaryExplicitCognition.
 \end{statementbox}
 
 第六维是\textbf{恢复能力}。一个系统能否进入复杂状态并不重要，重要的是受到扰动后能否回到可治理区域。可以定义：
-
 \[
 R_{\mathrm{recover}}
 =
@@ -1505,9 +1383,7 @@ X_t
 \]
 
 真正成熟的智能必须具有 Recovery，而不是依靠永不出错。
-
 第七维是\textbf{自反能力}。可以定义：
-
 \[
 R_{\mathrm{reflexive}}
 =
@@ -1526,7 +1402,6 @@ BoundedPlasticity.
 \end{statementbox}
 
 即：
-
 \[
 R_{\mathrm{reorganize}}
 \leq
@@ -1534,7 +1409,6 @@ R_{\mathrm{governable}}.
 \]
 
 第八维是\textbf{现实一致性}。定义：
-
 \[
 R_{\mathrm{reality}}
 =
@@ -1549,7 +1423,6 @@ Observation
 只是最简单形式。更重要的是系统是否始终允许现实结果推翻内部结构。一个拥有非常稳定 Self Model 却拒绝任何现实残差的系统，并不是成熟智能，而是形成了封闭结构。
 
 综合这些指标，我们可以定义一个不要求线性可加的智能结构状态：
-
 \[
 \mathfrak I_A
 =
@@ -1566,7 +1439,6 @@ R_{\mathrm{reality}}
 \]
 
 不同智能系统由此不必被强行压缩成一个单一 IQ 值，而可以在一个结构动力学空间中比较。
-
 这带来一个极其重要的结论：
 
 \begin{statementbox}
@@ -1590,9 +1462,7 @@ AbilityToExtendItsOwnReachableStructureSpace.
 \end{statementbox}
 
 也就是说，当系统面对原有认知组织无法处理的新问题时，它能否形成新的 CSO、建立新的表示、调用新的载体、生成新的技能并在必要时重新组织自身功能关系。一个预先装入一百万项技能但完全不能改变自己的系统，可能具有巨大能力集合；一个技能集合较小但能够稳定扩展自身认知空间的系统，则具有更深的生成性通用性。
-
 因此，成熟智能的评价最终应该从：
-
 \[
 WhatCanItDoNow?
 \]
@@ -1608,37 +1478,31 @@ HowCanItChangeWhatItWillBeAbleToDo?
 \section{智能的最终统一结构定义}
 
 至此，我们可以把前面的各层定义合并。令宇宙或环境中的现实结构状态为：
-
 \[
 \mathcal U(t),
 \]
 
 某一智能体为：
-
 \[
 A\subset\mathcal U,
 \]
 
 其内部认知结构图为：
-
 \[
 \mathcal G_C^A(t),
 \]
 
 功能拓扑为：
-
 \[
 \mathcal G_F^A(t),
 \]
 
 二者的承载关系为：
-
 \[
 \mu_t,
 \]
 
 其记忆与慢变量为：
-
 \[
 \mathcal M_A(t)
 =
@@ -1646,13 +1510,11 @@ A\subset\mathcal U,
 \]
 
 其观测映射为：
-
 \[
 O_A,
 \]
 
 行动映射为：
-
 \[
 Act_A.
 \]
@@ -1677,7 +1539,6 @@ Act_A
 \end{statementbox}
 
 其最基本的现实闭环为：
-
 \[
 \mathcal U_t
 \xrightarrow{O_A}
@@ -1689,17 +1550,14 @@ AgentCSO'_t
 \]
 
 其中：
-
 \[
 \mathcal D_A
 \]
 
 并非单一推理器，而是包含多时间尺度认知、记忆、自我、调节、预测、决策、卸载以及局部闭环在内的整体动力学。
-
 为了称其为成熟智能，我们要求至少存在以下六个结构条件。
 
 第一，\textbf{持续性}：
-
 \[
 X_A(t+\Delta)
 \]
@@ -1707,7 +1565,6 @@ X_A(t+\Delta)
 必须由过去状态、现实反馈和内部结构共同决定，而不是每次从无历史状态重新开始。
 
 第二，\textbf{结构表示性}：
-
 \[
 \exists\,
 AgentCSO_A(C)
@@ -1716,7 +1573,6 @@ AgentCSO_A(C)
 使系统内部存在关于外部现实及自身的有效结构。
 
 第三，\textbf{表示驱动行动}：
-
 \[
 AgentCSO
 \rightarrow
@@ -1728,7 +1584,6 @@ Action
 必须真实进入现实因果闭环。
 
 第四，\textbf{现实校正}：
-
 \[
 Action
 \rightarrow
@@ -1742,7 +1597,6 @@ InternalUpdate.
 内部世界不能成为最终真理源。
 
 第五，\textbf{多尺度结构学习}：
-
 \[
 AgentCSO
 \rightarrow
@@ -1752,7 +1606,6 @@ AgentCSO
 使认知结构能够改变表示、时间尺度、功能位置和承载边界。
 
 第六，\textbf{受约束自重组}：
-
 \[
 PersistentMigration
 \rightarrow
@@ -1760,13 +1613,11 @@ PersistentMigration
 \]
 
 但：
-
 \[
 \Delta\mathcal G_F
 \]
 
 必须受现实、安全、身份和慢变量保护机制约束。
-
 因此，本书最终将智能定义为：
 
 \begin{statementbox}
@@ -1803,9 +1654,7 @@ PersistentMigration
 \end{definition*}
 
 这最后一句非常重要，因为它区分了普通智能与成熟自反智能。
-
 普通结构：
-
 \[
 Structure
 \rightarrow
@@ -1813,7 +1662,6 @@ Change.
 \]
 
 表征智能：
-
 \[
 Structure
 \rightarrow
@@ -1823,7 +1671,6 @@ Change.
 \]
 
 学习智能：
-
 \[
 Structure
 \rightarrow
@@ -1854,7 +1701,6 @@ NewStructure.\)}
 \end{statementbox}
 
 这是一条真正闭合的结构生成链。
-
 在这一意义上，我们也终于能够重新理解贯穿全书的几个基本概念。记忆不是简单保存过去，而是：
 
 \begin{statementbox}
@@ -1911,7 +1757,6 @@ CoevolutionOfCognitiveStructureAndFunctionalOrganization.
 \end{statementbox}
 
 而通用性也不再主要意味着：
-
 \[
 ManyTasks.
 \]

@@ -19,7 +19,7 @@
 连续场、概率模型、神经状态及程序仍可保持各自的实现语言，通过类型化接口参与认知结构演算。
 
 特别地，本章给出精确抽象的最粗充分划分、上下文替换、结构粘合、跨尺度动力学降阶、
-时间有效性嵌套、有限资源放置等条件性数学结论。伴随的 \texttt{CSO.lean} 将其中若干核心定义与引理
+时间有效性嵌套、信息有效半衰期、有限资源放置等条件性数学结论。伴随的 \texttt{CSO.lean} 将其中若干核心定义与引理
 写为 Lean 4 的定理及证明项；它并不是整章全部数学内容的机器形式化。
 数学推导所建立的性质与关于真实智能的经验假设必须始终分开。
 \end{chapterlead}
@@ -682,6 +682,225 @@ $[0,T_1]\subseteq[0,T_2]$，对全称条件限制定义域即可。联合可靠�
 它们分别承担活动、历史身份与生成职责，评价函数和转换算子通常不同。
 长期知识可以被高频激活，罕见事件也可能具有长期价值；有效期不是激活频率、参数更新率或 Fourier 频率。
 
+\subsection{CSO 的信息有效半衰期与时间尺度度量}
+\label{sec:cso-information-validity-half-life}
+
+前面的有效窗口回答的是一个绝对阈值问题：给定认知功能要求，当前结构在多长的未来时间内仍然合格？
+然而，这个窗口同时依赖初始质量和准入阈值，不能单独刻画结构有效性衰减的快慢。
+本书进一步引入\textbf{信息有效半衰期}（Information Validity Half-Life，IVHL），作为 CSO 的相对时间度量。
+它不是信息载体的物理寿命，不是 Shannon 熵的半衰期，也不是对所有语义结构预设的指数衰减定律。
+这里所谓信息，专指 CSO 所承载的可评价认知内容；所谓有效，专指在给定问题域、证据与功能协议下的有效性。
+
+\paragraph{评价协议与固定版本。}
+设 $C$ 为时刻 $t$ 已有的一个结构版本，$A$ 为主体，$\kappa$ 为功能条件，$\mathcal E_t$ 为当时证据。
+固定测试集合、情境分布、比较基线和评价函数。令 $Q_C(t+s)$ 为未来在该协议下评价此版本的随机功能质量，
+$q_0$ 为最低质量要求。沿用式\eqref{eq:csof-validity}之前的逐时刻可靠性函数，记
+\begin{equation}
+ p_C(s)=\Pr\bigl(Q_C(t+s)\ge q_0\mid\mathcal E_t,\kappa\bigr),\qquad s\ge0.
+ \label{eq:ivhl-marginal-reliability}
+\end{equation}
+约定在适用情境中测试结构，并明确未来情境的取样协议；未被调用不等于失效。
+$p_C$ 衡量固定版本的预期功能可靠性，而不是将未来学习修正后的新版本混入同一条曲线。
+它是预测量，不能以主体当前置信度替代实际校准。也可采用非负、有固定零点的期望增量功能得分
+$w_C(s)=\mathbb E[U_C(t+s)\mid\mathcal E_t,\kappa]$，但必须说明尺度，不能把可能为负的净收益直接归一化为半衰概率。
+以下统一用 $p_C$ 说明；对上述非负得分，在同样假设下相对阈值推导仍然成立。
+
+\begin{csoformal}{定义}{相对有效性与信息有效半衰期}\label{def:ivhl}
+若 $p_C(0)>0$，令
+\begin{equation}
+ r_C(s)=\frac{p_C(s)}{p_C(0)},\qquad
+ H_C=T_{1/2}^{\rm val}(C;t,A,\kappa,\mathcal E_t)
+ =\inf\{s\ge0:r_C(s)\le1/2\}.
+ \label{eq:ivhl-definition}
+\end{equation}
+取 $\inf\varnothing=+\infty$；若初始可靠性为零，则相对半衰期未定义，而不是无穷大。
+更一般地，令 $H_C(\beta)=\inf\{s\ge0:r_C(s)\le\beta\}$，其中 $0<\beta<1$。
+\end{csoformal}
+
+此定义表示首次达到或跌破相对阈值的下确界，不必假定 $r_C$ 单调、连续，亦不保证下确界处实际达到阈值。
+在连续单调模型中它具有通常的半衰时间解释；若存在周期性、结构突变或再次有效的情况，仍须记录完整曲线及适用区间。
+如 $p_C$ 可以先增长，$r_C$ 可以大于一；归一化并不意味着它总是概率。
+初始质量很低的结构即使有很长的半衰期，也未必值得保留。
+因此，半衰期与绝对有效窗口必须同时使用，而不应互相替换。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->] (0,0)--(12,0) node[right]{$s$};
+\draw[->] (0,0)--(0,4.8) node[above]{$p_C(s)$};
+\draw[gray!65,dashed] (0,4)--(11.4,4) node[right,font=\scriptsize]{$p_C(0)$};
+\draw[gray!65,dashed] (0,2)--(11.4,2) node[right,font=\scriptsize]{$p_C(0)/2$};
+\draw[warmgold,dashed] (0,3)--(11.4,3) node[right,font=\scriptsize]{$\alpha$};
+\draw[cyanink,very thick,domain=0:11.4,samples=100] plot(\x,{4*exp(-ln(2)*\x/4)});
+\pgfmathsetmacro{\tv}{4*ln(4/3)/ln(2)}
+\draw[warmgold,dashed] (\tv,0)--(\tv,3); \fill[warmgold] (\tv,3) circle(2pt);
+\draw[cyanink,dashed] (4,0)--(4,2); \fill[cyanink] (4,2) circle(2pt);
+\node[below,text=warmgold] at (\tv,0) {$T_{\rm valid}$};
+\node[below,text=cyanink] at (4,0) {$H_C$};
+\node[align=center] at (8,3.35) {相对衰减速度与\\绝对功能准入是不同问题};
+\node[left] at (0,0) {$0$};
+\end{tikzpicture}}
+\caption{同一有效性曲线上的两种时间度量。图取 $p_C(0)=1$、绝对阈值 $\alpha=3/4$，故有效窗口短于半衰期；阈值改变时二者的先后关系也可以改变。}
+\label{fig:ivhl-thresholds}
+\end{figure}
+
+\begin{csoformal}{命题}{阈值与相对有效性曲线的序}\label{thm:ivhl-order}
+固定评价协议。若 $0<\beta_1\le\beta_2<1$，则 $H_C(\beta_1)\ge H_C(\beta_2)$。
+若两个结构的归一化曲线满足 $r_D(s)\ge r_C(s)$ 对所有 $s\ge0$ 成立，则 $H_D(\beta)\ge H_C(\beta)$。
+\end{csoformal}
+\begin{csoproof}
+第一种情形中，$\{s:r_C(s)\le\beta_1\}\subseteq\{s:r_C(s)\le\beta_2\}$；第二种情形中，
+$\{s:r_D(s)\le\beta\}\subseteq\{s:r_C(s)\le\beta\}$。集合包含关系使下确界反向有序；空集按约定取无穷。
+\end{csoproof}
+反命题一般不成立：两条有效性曲线可以在半衰点之前或之后相交。
+因此半衰期是一个重要但非充分的持续性统计量，不是对结构功能价值的全序排序。
+
+\paragraph{恒定衰减率模型。}
+如果在给定情境中 $r_C$ 正且满足 $\dot r_C=-\lambda_C r_C$、$r_C(0)=1$，其中 $\lambda_C>0$ 的量纲为时间的倒数，则
+\begin{equation}
+ r_C(s)=e^{-\lambda_Cs}=2^{-s/H_C},\qquad H_C=\frac{\ln2}{\lambda_C}.
+ \label{eq:ivhl-exponential}
+\end{equation}
+若 $\lambda_C=0$，则 $r_C\equiv1$、$H_C=+\infty$。
+在时间非齐次、非负可积衰减率 $\lambda_C(s)$ 的模型中，
+$r_C(s)=\exp(-\int_0^s\lambda_C(u)\,\mathrm du)$；半衰期为累计衰减首次达到 $\ln2$ 的时间。
+若 $p_C$ 另行定义为首次不可逆失效时间的生存函数，则 $\lambda_C$ 可具有危险率解释；
+对于一般逐时刻功能可靠性，不应直接赋予它这种统计含义。
+
+\begin{csoformal}{定理}{指数模型下的时间准入与半衰期下界}\label{thm:ivhl-admission}
+设 $T>0$，$p_C(0)=p_0>0$，$0<\alpha<p_0$，且式\eqref{eq:ivhl-exponential}成立（包括零衰减极限）。
+则以下条件等价：
+\begin{equation}
+\begin{aligned}
+ &\forall s\in[0,T],\quad p_C(s)\ge\alpha,\\
+ &p_C(T)\ge\alpha,\\
+ &H_C\ge \frac{T\ln2}{\ln(p_0/\alpha)}.
+\end{aligned}
+\label{eq:ivhl-admission}
+\end{equation}
+对于相对阈值 $\beta=\alpha/p_0$，下界为 $T/\log_2(1/\beta)$。
+\end{csoformal}
+\begin{csoproof}
+由单调非增性，窗口内最低值位于末端。代入 $p_C(T)=p_0 2^{-T/H_C}$，取对数并整理，
+得到 $T\ln2/H_C\le\ln(p_0/\alpha)$，等价于结论。无衰减时直接成立。
+\end{csoproof}
+当 $p_0<\alpha$ 时当前即不可准入；当 $p_0=\alpha$ 且 $T>0$ 时，在此指数模型中只有零衰减才满足全窗口要求。
+对非指数曲线，须回到逐时刻条件，不能仅由半衰期推出任意阈值的有效窗口。
+
+例如，设 $p_C(s)$ 在 $s=0,1,2$ 时分别为 $1,0.6,0.9$，相邻时刻间作线性插值，此后保持 $0.9$。
+取 $T=2$、$\alpha=0.8$。该曲线始终高于半值，故 $H_C=+\infty$。
+窗口末端的可靠性为 $0.9$，但在 $s=1$ 时已低于准入阈值，因此全窗口准入失败。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.97\linewidth}{\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->] (0,0)--(12,0) node[right,font=\scriptsize]{未来时间（天，对数轴）};
+\draw[->] (0,0)--(0,4.6) node[above]{$r_C(s)$};
+\foreach \y/\n in {0/0,1/{1/4},2/{1/2},3/{3/4},4/1}{\draw[gray!30] (0,\y)--(11.3,\y);\node[left,font=\scriptsize] at (0,\y) {$\n$};}
+\foreach \d/\lab in {1/1,3/3,7/7,30/30,90/90,365/365,1095/1095}{\pgfmathsetmacro{\xx}{3.7*ln(\d)/ln(10)}\draw (\xx,0)--(\xx,-.13) node[below,font=\scriptsize]{\lab};}
+\foreach \h/\col in {3/purple,60/warmgold,365/teal}{
+\draw[\col,very thick,domain=0:11.25,samples=150] plot(\x,{4*exp(-ln(2)*exp(\x*ln(10)/3.7)/\h)});
+\pgfmathsetmacro{\xx}{3.7*ln(\h)/ln(10)}\draw[\col,dashed] (\xx,0)--(\xx,2);\fill[\col] (\xx,2) circle(2pt);}
+\draw[gray,dashed] (0,2)--(11.3,2);
+\node[purple,anchor=west] at (.3,4.65) {$h$: 3 天};
+\node[warmgold,anchor=west] at (4,4.65) {$E$: 60 天};
+\node[teal,anchor=west] at (8.1,4.65) {$\Theta$: 365 天};
+\end{tikzpicture}}
+\caption{三个目标记忆尺度下的半衰期示例。横轴从一天开始，初始零时刻不在对数轴上。数值仅用于说明模型，不是经验测量或固定记忆期限。}
+\label{fig:ivhl-spectrum}
+\end{figure}
+
+\paragraph{结构组合并不自动延长有效性。}
+对于需要所有组成条件同时成立的复合结构，其合格事件为 $G=\bigcap_i G_i$。
+故 $p_G(s)\le\min_i p_i(s)$；若各条件在初始时均确定成立，则其归一化曲线也满足该不等式。
+若进一步假设各条件在每一时刻条件独立、初始可靠性为一且均服从指数衰减，则
+\begin{equation}
+ r_G(s)=\prod_i r_i(s),\qquad
+ H_G^{-1}=\sum_i H_i^{-1}.
+ \label{eq:ivhl-series}
+\end{equation}
+有限正半衰期的串联条件使 $H_G\le\min_i H_i$。这说明简单增加依赖关系可能反而缩短复合 CSO 的有效半衰期。
+独立性不成立时不能使用乘积公式；存在备选机制、冗余或生成性抽象时，也不是这种串联结构。
+
+\begin{csoformal}{推论}{稳定特征与瞬态条件的分离可以延长有效半衰期}\label{cor:ivhl-extraction}
+设完整实例 $C$ 的合格条件为稳定特征 $S$ 与瞬态条件 $F$ 同时成立；两者初始可靠性均为一。
+若二者独立且衰减率满足 $0<\lambda_S<\lambda_F$，则
+\[
+ H_C=\frac{\ln2}{\lambda_S+\lambda_F}<H_S=\frac{\ln2}{\lambda_S}.
+\]
+若目标功能仅依赖 $S$，并已证明抽象 $C\mapsto S$ 对指定测试域充分，则可以移除瞬态条件而保持该目标功能所需信息。
+\end{csoformal}
+\begin{csoproof}
+第一项直接由式\eqref{eq:ivhl-series}及 $\lambda_F>0$ 得出。第二项由前文最粗充分划分的因子分解条件得到：
+目标观察剖面经 $S$ 因子分解，故忽略 $F$ 不改变规定测试结果。
+\end{csoproof}
+这里两个半衰期分别度量完整实例与抽象特征各自的合格事件，而不是宣称同一测试下凭空提高真实性。
+若将同一个未来测试完整应用于精确等价的两个实现，则其有效性曲线相同，半衰期也相同。
+学习得到更长半衰期的新 CSO，通常意味着功能目标、抽象粒度或生成规律发生了改变，并需要新的验证证据。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{\begin{tikzpicture}[>=Stealth,font=\small,
+ n/.style={draw,rounded corners=4pt,align=center,minimum height=1.15cm,text width=3.5cm}]
+\node[n,draw=purple,fill=purple!5] (a) at (-4.3,2.8) {实例 $C_1$\\稳定关系 $S$＋瞬态 $F_1$};
+\node[n,draw=purple,fill=purple!5] (b) at (0,2.8) {实例 $C_2$\\稳定关系 $S$＋瞬态 $F_2$};
+\node[n,draw=purple,fill=purple!5] (c) at (4.3,2.8) {实例 $C_3$\\稳定关系 $S$＋瞬态 $F_3$};
+\node[n,draw=warmgold,fill=warmgold!8,text width=8cm] (m) at (0,.5) {身份对齐、关系筛选、生成抽象与独立验证};
+\node[n,draw=teal,fill=teal!7,text width=7.1cm] (s) at (0,-1.6) {生成结构 $S$：较长的有效半衰期\\必要条件和例外须保留};
+\foreach \x in {a,b,c}{\draw[->,thick] (\x)--(m);}\draw[->,thick] (m)--(s);
+\end{tikzpicture}}
+\caption{多尺度过滤的目标是提取适合未来功能的长半衰期结构，而不是无条件粘合全部实例。保留的关系必须满足抽象充分性，历史身份与证据仍可由情景记忆或受治理档案承载。}
+\label{fig:ivhl-extraction}
+\end{figure}
+
+\paragraph{半衰期与资源价值的连接。}
+若某一已验证结构的单位时间期望功能收益为 $u_0 r_C(s)$，其中 $u_0\ge0$，
+采用恒定指数模型及折扣率 $\rho\ge0$，则有限窗口 $T$ 内的累计收益为
+\begin{equation}
+ B_C(T)=u_0\int_0^T e^{-(\rho+\lambda_C)s}\,\mathrm ds
+ =u_0\frac{1-e^{-(\rho+\lambda_C)T}}{\rho+\lambda_C}.
+ \label{eq:ivhl-discounted-value}
+\end{equation}
+分母为零时取连续极限 $u_0T$。固定初始收益、折扣率及窗口时，$H_C$ 越长，累计收益非减，
+因为被积函数逐点非减；若 $u_0>0$、$T>0$ 且半衰期严格增大，则严格增加。
+但现实净收益还须扣除形成、维护、验证及调用成本，并考虑依赖与协同关系。半衰期不能代替 MDL 或 BCRO。
+
+\paragraph{与记忆保留及智能频谱的严格区分。}
+可分别度量固定结构的有效半衰期 $T_{1/2}^{\rm val}$ 和主体可恢复性或保真度的保留半衰期 $T_{1/2}^{\rm ret}$，
+后者须独立指定可恢复性测试与归一化基线。二者一般不相等；刷新、复制和再激活并不自动延长固定版本的现实有效性。
+结构改变时间 $\tau_{\rm change}$、闭环更新周期 $\tau_{\rm loop}$、调用频率 $f_{\rm act}$、物理保留期 $T_{\rm retain}$
+也与上述半衰期不同。长半衰期生成规律可高频调用；突发事件可具有长历史价值。
+
+\noindent\begin{minipage}[t]{.47\linewidth}\small
+\textbf{有效性问题}\par
+环境变化时，原有结构是否仍然正确、可用、具有预测或历史解释价值？
+这由固定版本在明确问题域中的有效性测试决定。一个完整保存的错误规则仍然可能失效。
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\small
+\textbf{保留问题}\par
+主体能否在未来恢复这一结构，并将其正确地绑定到需要的功能？
+这由实际记忆组织及载体决定。无法召回不意味着外部真理失效；归档不等于遗忘全部历史身份。
+\end{minipage}
+
+\paragraph{估计与可检验性。}
+半衰期必须随评价协议、版本、证据截止时间和估计不确定性一起报告。
+可对不同时间间隔上的独立测试估计 $p_C(s)$；恒定衰减模型下可拟合 $\lambda_C$，并用留出时间窗验证其适用性。
+若只观察到 $[0,L]$ 内始终未达到半衰阈值，结论只是在该观察窗口内未发生半衰（右删失），不能宣称真实半衰期无穷。
+对于非单调曲线，需要充分采样或模型约束才能排除采样间隔内已经发生的首次穿越。
+跨情境比较需使用相容的质量标准；结构的当前有效性未知时应进入待验证状态，而非自动晋升长期记忆。
+
+\paragraph{Lean 4 的离散形式化接口。}
+连续时间下确界、概率测度及指数函数需要额外的分析库。本书配套的 \texttt{formal/IVHL.lean}
+只形式化离散时间上的阈值穿越集合、首次穿越的唯一性、阈值及曲线支配的序关系和全窗口准入的单调性。
+这些结论不依赖指数模型；使用同一正整数刻度的非负得分时，半衰判据可写为 $2v(n)\le v(0)$。
+机器声明与纸面分析证明分别承担不同职责，不以未核验的代码替代真实有效性验证。
+
+\begin{statementbox}
+信息有效半衰期是 CSO 在指定功能与证据条件下的相对时间稳定性度量。
+三相记忆的时间组织应与这一度量匹配；逐级筛选的目标，是通过合法结构运算提取具有更长有效半衰期且具有足够未来功能价值的认知结构。
+它不意味着任意合并都会延长半衰期，也不意味着长半衰期结构必须长时间连续激活。
+\end{statementbox}
+
 \section{多尺度 CSO 过滤：从实例到生成规律}
 \label{sec:csof-filtering}
 
@@ -933,6 +1152,8 @@ def ObsEq (obs : X -> Q -> Y) (a b : X) : Prop :=
 \caption{机器形式化的覆盖范围。Lean 源文件的可检查性与实际编译通过必须区分；未形式化的分析、概率及一般 DPO 结果仍为纸面推导。}
 \label{tab:csof-lean}
 \end{table}
+
+\paragraph{半衰期形式化补充。} 配套 \texttt{formal/IVHL.lean} 提供离散时间阈值穿越、首次穿越顺序、全窗口准入及单调曲线末端判据的证明源码；尚未通过 Lean 内核核验。连续时间、概率与指数模型的结论仍由本章纸面推导承担。
 
 \paragraph{可计算片段。} 若所有骨架节点、边、角色及有限属性均可枚举，且匹配、类型检查与有限约束判定可执行，
 则类型检查、有限结构枚举、穷举同构判断及指定规则的有限匹配可以构造算法。

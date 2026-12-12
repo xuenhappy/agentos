@@ -23,7 +23,6 @@
 \section{完整现实状态与认知现实输入必须分离}
 
 在早期设计中，可以简单写成：
-
 \[
 World
 \rightarrow
@@ -46,7 +45,6 @@ AgentKernel.
 其中包含 Body Runtime 当前有能力维护的实体、场、几何、关系和状态。这里所谓 ``full'' 并不意味着宇宙真实状态的完整副本，而只是相对于当前身体感知和局部世界模型而言的最大可用 SGC。
 
 第二层是认知观察状态：
-
 \[
 \boxed{
 A_t=
@@ -57,7 +55,6 @@ A_t=
 其中 $c_t$ 表示当前关注中心，$\Omega_t$ 表示关注区域，$s_t$ 表示观察尺度，$q_t$ 表示分辨率分布，$\chi_t$ 表示任务或语义筛选条件。
 
 第三层才是真正进入 Agent Kernel 的 SGC：
-
 \[
 \boxed{
 SGC_{view}(t)
@@ -70,7 +67,6 @@ SGC_{full}(t),A_t
 \]
 
 其中 $\mathcal R$ 是 SGC Cognitive Projection 或 SGC Foveated Rendering 算子。
-
 因此必须建立：
 
 \begin{statementbox}
@@ -81,7 +77,6 @@ SGC_{full}\neq SGC_{view}
 \end{statementbox}
 
 这一工程原则。Body Runtime 可以持续拥有较广泛的现实，但认知内核不应永久拥有同等分辨率的整个现实。
-
 这种区分实际上把 Body Runtime 从单纯的感知编码器提升成了一个主动认知前端。它不仅回答 ``现实里有什么''，还需要回答：
 
 \begin{statementbox}
@@ -95,7 +90,6 @@ SGC_{full}\neq SGC_{view}
 如果 SGC 只是 RGB 图像，那么 ``中央高清、边缘模糊'' 可以通过传统视觉分辨率直接理解。但 SGC 是结构化的世界表示，因此其中央凹机制必须发生在语义结构层，而不能仅仅作用于像素。
 
 设当前注意中心为 $c_t$，可以定义空间分辨率函数：
-
 \[
 q(x\mid c_t)
 =
@@ -106,7 +100,6 @@ q_{\min},
 \]
 
 其中 $d(x,c_t)$ 表示某个空间位置或实体相对于当前关注中心的距离。随着距离增大，空间与结构表示精度逐渐下降：
-
 \[
 d(x,c_t)\uparrow
 \Rightarrow
@@ -114,7 +107,6 @@ q(x\mid c_t)\downarrow.
 \]
 
 但这种下降不仅意味着几何坐标精度降低，也意味着实体属性、语义关系和预测细节逐渐被压缩。例如一个中央区域中的杯子可以被表示为：
-
 \[
 \{
 Identity,
@@ -129,7 +121,6 @@ Prediction
 \]
 
 而在外围只保留：
-
 \[
 \{
 ObjectClass,
@@ -140,7 +131,6 @@ Risk
 \]
 
 更远处甚至可以压缩为：
-
 \[
 \{
 Occupancy,
@@ -150,7 +140,6 @@ Saliency
 \]
 
 因此可以建立结构分辨率层级：
-
 \[
 L_0: Occupancy,
 \]
@@ -175,23 +164,18 @@ ResolutionOfAgentCSOStructure
 \end{statementbox}
 
 而不只是感知像素数量。
-
 这种结构分辨率机制使 SGC 比生物视觉中央凹更加一般，因为它可以同时控制空间、时间和语义三个方向的分辨率，而不是只有二维视网膜上的空间清晰度变化。
 
 \section{三维认知分辨率：空间、语义与时间}
 
 SGC 的认知孔径至少应同时作用于三个维度。
-
 第一是空间分辨率：
-
 \[
 R_x(o_i),
 \]
 
 决定对象 $o_i$ 的几何坐标、形状、姿态和局部环境以多大精度进入 Kernel。
-
 第二是语义分辨率：
-
 \[
 R_s(o_i),
 \]
@@ -199,13 +183,11 @@ R_s(o_i),
 决定对象保留多少属性、关系和高层语义。一个离当前视线很远但与当前 Goal 强相关的对象，仍然可以保持高语义分辨率，因此语义分辨率不能简单由空间距离决定。
 
 第三是时间分辨率：
-
 \[
 R_t(o_i),
 \]
 
 决定对象状态以多高频率更新。高速运动物体、快速变化风险或短时间内可能影响当前任务的实体，即使位于认知外围，也可能需要保持较高的时间更新频率。
-
 因此一个更加一般的分辨率控制律可以写成：
 
 \begin{statementbox}
@@ -225,7 +207,6 @@ C_h
 \end{statementbox}
 
 其中 $D_i$ 表示空间距离，$G_i$ 表示目标相关度，$V_i$ 表示动态变化速度，$Risk_i$ 表示风险，$U_i$ 表示预测不确定性，而 $C_h$ 表示当前工作记忆可用容量。
-
 由此，SGC 中央凹不是固定圆形区域，而是一个根据任务与动力学不断变化的：
 
 \begin{statementbox}
@@ -245,13 +226,11 @@ SGC\ Epistemic\ Aperture.
 \end{statementbox}
 
 SEA 接收：
-
 \[
 SGC_{full},
 \]
 
 以及：
-
 \[
 AttentionReference,
 Goal,
@@ -261,13 +240,11 @@ Capacity,
 \]
 
 输出：
-
 \[
 SGC_{view}.
 \]
 
 形式上：
-
 \[
 \boxed{
 SGC_{view}
@@ -285,7 +262,6 @@ C_h
 \]
 
 并要求：
-
 \[
 InformationDensity(SGC_{view})
 \ll
@@ -293,7 +269,6 @@ InformationDensity(SGC_{full}),
 \]
 
 但同时尽量保持：
-
 \[
 TaskRelevantInformation(SGC_{view})
 \approx
@@ -318,7 +293,6 @@ Principle\ of\ Productive\ Perceptual\ Scarcity
 该原则认为，对于高层智能而言，最优输入并不一定是最大信息输入。高层认知应获得足以支持当前任务，却不足以让其完全依赖即时输入的现实表示。这样才能迫使内部状态承担记忆、预测和结构抽象职责。
 
 可以概念性写成：
-
 \[
 \min_{I_K}
 \left[
@@ -329,13 +303,11 @@ CognitiveLoad(I_K)
 \]
 
 约束：
-
 \[
 Performance(I_K)\ge P_{\min},
 \]
 
 其中 $D_{input}$ 表示 Kernel 对即时外部输入的依赖程度。
-
 因此：
 
 \begin{statementbox}
@@ -350,7 +322,6 @@ BetterHighLevelIntelligence.\)}
 \section{局部高清输入强迫h形成真正的世界模型}
 
 如果 Kernel 每个周期都可以读取完整 SGC，那么最容易形成的行为模式是：
-
 \[
 Observation_t
 \rightarrow
@@ -362,7 +333,6 @@ Action_t.
 系统可以不断依靠重新观察现实解决当前问题，而没有足够压力去维护持续世界状态。此时 $h(t)$ 很容易退化成一个实时输入缓存和临时推理工作区。
 
 引入局部高清 SGC 后：
-
 \[
 SGC_{view,t}
 \subset
@@ -370,7 +340,6 @@ SGC_{full,t},
 \]
 
 高层若要保持任务连续，就必须构造：
-
 \[
 \boxed{
 \hat W_t
@@ -386,7 +355,6 @@ E_t,
 \]
 
 其中 $\hat W_t$ 表示 Agent 当前内部维持的世界估计。
-
 此时系统开始出现一个非常重要的区分：
 
 \begin{statementbox}
@@ -407,7 +375,6 @@ WorldContinuesInsideAgentWhenNotObserved.
 \end{statementbox}
 
 例如，一个杯子离开当前中央高清区域以后，并不意味着它从 Agent 世界中消失。系统应保持：
-
 \[
 P(
 CupPosition_{t+\Delta}
@@ -432,15 +399,12 @@ Visible\neq Exists.
 \section{有限观测使预测误差成为真正的学习信号}
 
 局部高清机制还有一个更深的作用：它人为创造了预测必须承担责任的区域。
-
 在当前注意区域之外，Kernel 不能直接读取完整真实状态，因此只能产生：
-
 \[
 \hat{SGC}_{t+\Delta}^{K}.
 \]
 
 当稍后重新观察该区域时，真实观测可以与此前预测比较：
-
 \[
 \boxed{
 \varepsilon_t^{K}
@@ -452,21 +416,13 @@ SGC_{observed,t}
 \]
 
 这里的减法是结构意义上的差异，并不要求所有 SGC 内容都具有线性数值形式。误差可以包括：
-
 位置误差；
-
 实体身份误差；
-
 关系误差；
-
 事件发展误差；
-
 属性变化误差；
-
 对象出现/消失误差；
-
 风险预测误差。
-
 因此高层形成与 BPCC 类似的基本预测循环：
 
 \begin{statementbox}
@@ -483,7 +439,6 @@ Update.\)}
 不同的是，BPCC 处理的是高速局部物理状态，而 Kernel 处理的是更慢、更广泛的语义与任务状态。
 
 可以写成：
-
 \[
 BPCC:
 \quad
@@ -495,7 +450,6 @@ x_{t+\delta}
 \]
 
 而：
-
 \[
 Kernel:
 \quad
@@ -507,7 +461,6 @@ Kernel:
 \]
 
 其中：
-
 \[
 \delta\ll\Delta.
 \]
@@ -517,9 +470,7 @@ Kernel:
 \section{有限感知迫使h寻找跨时间稳定结构}
 
 如果所有低层细节都能够长期稳定地进入 $h$，那么 Kernel 没有充分动力进行抽象。它可以直接利用大量精确坐标、瞬时属性和当前传感器状态完成推理。
-
 但当 SGC 的局部高清区域不断移动时，高频细节变得暂时和不可靠，而只有某些更稳定的变量能够跨多个注意窗口维持：
-
 \[
 ObjectIdentity,
 \]
@@ -555,19 +506,16 @@ StructuralAbstractionPressure.
 \end{statementbox}
 
 系统如果希望保持跨时间一致性，就必须逐渐从：
-
 \[
 ExactState
 \]
 
 转向：
-
 \[
 InvariantStructure.
 \]
 
 例如 BPCC 可以持续维护杯子的精确姿态：
-
 \[
 p_t,\theta_t,\dot p_t,
 \]
@@ -582,13 +530,11 @@ Cup\ is\ stably\ located\ on\ the\ target\ table.
 \end{statementbox}
 
 这种结构才适合继续进入：
-
 \[
 E
 \]
 
 并最终沉降到：
-
 \[
 \Theta.
 \]
@@ -598,7 +544,6 @@ E
 \section{SGC局部高清与三相记忆世界模型}
 
 局部观测约束能够直接推动：
-
 \[
 h
 \rightarrow
@@ -608,9 +553,7 @@ E
 \]
 
 的结构形成。
-
 在 $h$ 中，Agent 维护当前世界假设：
-
 \[
 h_t:
 \quad
@@ -618,7 +561,6 @@ CurrentEstimatedWorld.
 \]
 
 当这些预测在多次观测中得到验证，它们进入 E：
-
 \[
 E:
 \quad
@@ -626,7 +568,6 @@ ExperiencedWorldTrajectories.
 \]
 
 重复经验进一步形成 $\Theta$ 中稳定的世界生成结构，例如：
-
 \[
 \text{物体离开当前视野后通常仍持续存在},
 \]
@@ -697,19 +638,16 @@ ControlReference.
 \end{statementbox}
 
 其中：
-
 \[
 SGC_{control}
 \]
 
 表示局部控制所需要的高频现实结构，
-
 \[
 z_{BPCC}
 \]
 
 表示 BPCC 的私有 latent 状态。
-
 Kernel 的输入则是：
 
 \begin{statementbox}
@@ -741,7 +679,6 @@ ControlAttention.
 \end{statementbox}
 
 例如机器人正在端一杯水并与用户交谈。Kernel 的认知焦点可能位于：
-
 \[
 UserFace,
 Conversation,
@@ -750,7 +687,6 @@ CupDelivery,
 \]
 
 而 BPCC 的控制焦点则位于：
-
 \[
 JointState,
 GripperForce,
@@ -760,7 +696,6 @@ NearbyObstacle.
 \]
 
 高层当前没有 ``关注'' 某个关节，并不意味着身体控制器可以停止监控该关节。
-
 因此必须遵循：
 
 \begin{statementbox}
@@ -786,7 +721,6 @@ HowIsRealityAffectingMe?
 \end{statementbox}
 
 二者功能不同，因此不能简单把 SGC 的中央凹机制复制到 FCS。
-
 例如 Agent 当前认知焦点在用户面部，但机器人腿部发生：
 
 ThermalPressure；
@@ -798,7 +732,6 @@ MotorOverload；
 CollisionRisk。
 
 这些 FCS 信号必须继续进入：
-
 \[
 BPCC,
 \]
@@ -808,13 +741,11 @@ AHC,
 \]
 
 甚至：
-
 \[
 SafetyChannel,
 \]
 
 而不能因为 Kernel 当前没有注意该身体区域而被降低到不可用程度。
-
 因此：
 
 \begin{statementbox}
@@ -835,9 +766,7 @@ AttentionBypass.
 \section{高层预测不应输出低层动作，而应输出Predictive Envelope}
 
 有限 SGC 输入最重要的控制意义，在于它迫使 Kernel 形成适合传递给 BPCC 的高层未来结构。
-
 如果 Kernel 拥有完整、高频、低层控制信息，它很容易开始输出：
-
 \[
 LowLevelState
 \rightarrow
@@ -845,7 +774,6 @@ LowLevelCommand.
 \]
 
 例如直接规定：
-
 \[
 Joint_1(t+\delta),
 \quad
@@ -855,7 +783,6 @@ GripForce(t+\delta).
 \]
 
 这会使 BPCC 退化成执行器，并破坏大小脑之间的时间尺度分工。
-
 正确关系应当是：
 
 \begin{statementbox}
@@ -868,7 +795,6 @@ BPCC.\)}
 \end{statementbox}
 
 Kernel 预测：
-
 \[
 \hat{\mathcal G}_{t:t+H}^{K},
 \]
@@ -893,7 +819,6 @@ Confidence
 \end{statementbox}
 
 BPCC 则在该约束面内求自己的局部最优控制：
-
 \[
 u_{t:t+H}^{*}
 =
@@ -910,7 +835,6 @@ x_{t:t+H}
 \]
 
 因此高层真正控制的不是：
-
 \[
 \text{动作轨迹本身},
 \]
@@ -993,7 +917,6 @@ SGCInputRestriction
 \end{statementbox}
 
 首先减少高层即时现实暴露；
-
 然后：
 
 \begin{statementbox}
@@ -1001,7 +924,6 @@ ForcedInternalWorldModeling
 \end{statementbox}
 
 迫使 $h/E/\Theta$ 维持当前不可见状态；
-
 进一步：
 
 \begin{statementbox}
@@ -1009,7 +931,6 @@ HighLevelStructuralPrediction
 \end{statementbox}
 
 形成对象、关系、任务和未来事件级预测；
-
 随后压缩为：
 
 \begin{statementbox}
@@ -1042,7 +963,6 @@ BPCC\)}
 \end{statementbox}
 
 而 BPCC 行动重新作用现实：
-
 \[
 BPCC
 \rightarrow
@@ -1077,7 +997,6 @@ World'.\)}
 \section{中央高清、外围摘要与异常哨兵}
 
 有限 SGC 输入并不意味着中央高清区之外的世界完全消失。正确结构应至少包括三层。
-
 第一层是中央认知区：
 
 \begin{statementbox}
@@ -1105,19 +1024,12 @@ PeripheralSummary
 \end{statementbox}
 
 只保留：
-
 粗位置；
-
 对象类别；
-
 运动状态；
-
 风险；
-
 变化事件；
-
 当前置信度。
-
 第三层是异常哨兵：
 
 \begin{statementbox}
@@ -1125,23 +1037,14 @@ SentinelChannel.
 \end{statementbox}
 
 它持续监测：
-
 新实体；
-
 突然运动；
-
 高速接近；
-
 高风险；
-
 高 Goal 相关度；
-
 异常声源；
-
 高预测残差。
-
 因此 Kernel 输入不是：
-
 \[
 OnlyFovea,
 \]
@@ -1166,7 +1069,6 @@ SaliencyInterrupt.
 \section{外围结构的注意抢占机制}
 
 设外围对象 $o_i$ 的显著性：
-
 \[
 S_i
 =
@@ -1182,19 +1084,12 @@ w_uU_i,
 \]
 
 其中：
-
 $R_i$ 为 Risk，
-
 $N_i$ 为 Novelty，
-
 $D_i$ 为 Dynamic Change，
-
 $G_i$ 为 Goal Relevance，
-
 $U_i$ 为 Predictive Uncertainty。
-
 如果：
-
 \[
 S_i>\theta_{focus},
 \]
@@ -1206,13 +1101,11 @@ FovealCandidate.
 \end{statementbox}
 
 随后 Scheduler 或 Kernel 决定是否真正改变：
-
 \[
 AttentionReference.
 \]
 
 由此形成：
-
 \[
 PeripheralDetection
 \rightarrow
@@ -1234,21 +1127,17 @@ CCM；
 Scheduler
 
 形成新的认知控制闭环。
-
 特别是 CCM 可以根据当前 $h$ 的剩余容量动态调整 SGC 分辨率。如果：
-
 \[
 C_h\rightarrow C_{critical},
 \]
 
 则可以主动缩窄：
-
 \[
 \Omega_t,
 \]
 
 降低外围语义分辨率；反之，当认知容量充足且任务需要搜索时，可以扩大认识孔径。
-
 因此：
 
 \begin{statementbox}
@@ -1266,25 +1155,21 @@ EpistemicAction.
 \end{statementbox}
 
 普通行动改变：
-
 \[
 World.
 \]
 
 而认识行动改变：
-
 \[
 ObservationOperator.
 \]
 
 设：
-
 \[
 O_{A_t}(World_t)
 \]
 
 为当前观测算子，则：
-
 \[
 Focus,
 Zoom,
@@ -1292,19 +1177,16 @@ Select
 \]
 
 改变的是：
-
 \[
 A_t,
 \]
 
 从而改变：
-
 \[
 O_{A_t},
 \]
 
 而不是直接改变：
-
 \[
 World_t.
 \]
@@ -1340,15 +1222,12 @@ HomeostaticAction
 \end{statementbox}
 
 改变自身身体或内部资源状态。
-
 这种分类对于后续 AgentOS Action ABI、Body ABI 和权限模型都具有直接意义。
 
 \section{主动感知：从“看哪里”发展成认知实验}
 
 一旦观察具有成本和分辨率限制，下一步 ``看哪里'' 本身就成为一个决策问题。
-
 Agent 可以根据当前世界模型选择下一次 Focus：
-
 \[
 A_t^*
 =
@@ -1362,9 +1241,7 @@ IG(A)
 \]
 
 其中 $IG(A)$ 表示预期 Information Gain，$C(A)$ 表示新的观察所占用的认知资源、动作成本或时间成本。
-
 于是 Agent 的感知闭环从：
-
 \[
 LookEverywhere
 \rightarrow
@@ -1387,13 +1264,11 @@ Learn.\)}
 \end{statementbox}
 
 例如 Agent 认为杯子仍然位于桌面：
-
 \[
 P(CupOnTable)=0.92.
 \]
 
 当某个声音或外围运动使不确定性提高后，它主动把 SEA 中央区域移到桌面进行验证。如果结果与预测一致，则增强相应世界结构；如果不一致，则产生新的 semantic residual，并更新 $h/E/\Theta$。
-
 因此注意不再只是资源分配机制，还成为一种：
 
 \begin{statementbox}
@@ -1403,31 +1278,19 @@ ActiveEpistemicExperiment.
 \section{局部高清输入防止外部世界退化为外挂工作记忆}
 
 如果现实界面永远向 Kernel 提供完整高分辨率信息，那么外部世界本身就可能退化成一个巨大的 External Working Memory。Agent 无需真正维持内部世界，只需反复扫描环境。
-
 例如数字 Agent 可以每一步重新读取所有窗口、所有文本、所有按钮，而不必记住：
-
 窗口结构；
-
 用户意图；
-
 之前发生过什么；
-
 对象是否移动；
-
 事件是否连续。
 
 这种系统在传感器正常时可能表现良好，但一旦出现：
-
 遮挡；
-
 网络延迟；
-
 窗口隐藏；
-
 摄像头暂时不可用；
-
 对象离开视野；
-
 就容易失去世界连续性。
 
 局部高清机制则强迫：
@@ -1437,7 +1300,6 @@ WorldMustContinueInsideTheAgent.
 \end{statementbox}
 
 因此 Agent 才能逐步形成真正的：
-
 \[
 PersistentWorldModel.
 \]
@@ -1447,9 +1309,7 @@ PersistentWorldModel.
 \section{信息分辨率梯度与AgentOS双向结构流}
 
 结合本章机制，可以观察到整个 AgentOS 中存在一个非常清晰的信息分辨率梯度。
-
 从现实向高层认知：
-
 \[
 Reality
 \rightarrow
@@ -1497,7 +1357,6 @@ Model.\)}
 \end{statementbox}
 
 反方向则是：
-
 \[
 \Theta
 \rightarrow
@@ -1562,19 +1421,16 @@ SGC Foveation 正处在第一条流的关键入口，而 BPCC 位于第二条流
 如果进一步结合前文 CSO 与 Agent-CSO 理论，SGC 认知孔径还有一个更基础的本体意义。
 
 外部现实中存在大量：
-
 \[
 UniverseCSO.
 \]
 
 Body Runtime 根据身体当前可感知范围形成：
-
 \[
 SGC_{full}.
 \]
 
 SEA 决定其中哪些结构以较高分辨率进入 Agent Kernel：
-
 \[
 UniverseCSO
 \rightarrow
@@ -1592,13 +1448,11 @@ AgentCSOResolution.
 \end{statementbox}
 
 Agent 并不是简单处于：
-
 \[
 Seen/Unseen
 \]
 
 二值状态，而是可能以不同分辨率承载同一个现实结构：
-
 \[
 AgentCSO^{fine},
 \quad
@@ -1608,13 +1462,11 @@ AgentCSO^{predicted}.
 \]
 
 例如外围只知道：
-
 \[
 PersonExistsNearDoor,
 \]
 
 中央高清后才得到：
-
 \[
 Person=
 User_A,
@@ -1651,7 +1503,6 @@ NormalBodyDynamicsStayLocal.
 \end{statementbox}
 
 其局部闭环为：
-
 \[
 SGC_{control,t}
 +
@@ -1671,13 +1522,11 @@ SGC_{control,t+\delta}.
 \]
 
 只有当局部残差长期不能吸收，或者：
-
 \[
 Residual>\theta_{escalation},
 \]
 
 才向 Kernel 输出：
-
 \[
 Exception,
 \quad
@@ -1693,7 +1542,6 @@ KernelAttention
 \end{statementbox}
 
 不决定身体是否继续看见某个控制变量。
-
 换句话说：
 
 \begin{statementbox}
@@ -1709,7 +1557,6 @@ ControlMayNotLoseReality.
 \section{SGC认知孔径与工作记忆有限容量定理的关系}
 
 此前工作记忆有限容量定理指出：
-
 \[
 C_{run}(t)
 \le
@@ -1717,7 +1564,6 @@ C_{\max}(W).
 \]
 
 CCM 负责进入认知后的结构治理，Boundary 负责决定什么值得进入，而 SEA 则把治理进一步前移到现实表示层。
-
 因此可以建立四级输入防线：
 
 \begin{statementbox}
@@ -1736,7 +1582,6 @@ SGC\ Foveation
 \end{statementbox}
 
 控制现实的结构分辨率；
-
 \[
 \downarrow
 \]
@@ -1746,7 +1591,6 @@ Boundary
 \end{statementbox}
 
 决定哪些结构获得认知准入；
-
 \[
 \downarrow
 \]
@@ -1756,7 +1600,6 @@ CCM
 \end{statementbox}
 
 管理已进入系统的结构负载；
-
 \[
 \downarrow
 \]
@@ -1768,7 +1611,6 @@ h(t)
 \]
 
 作为有限全局认知工作区。
-
 因此：
 
 \begin{statementbox}
@@ -1801,7 +1643,6 @@ CCM.
 \section{本章的统一动力学模型}
 
 综合本章，可以把 Kernel 与 BPCC 的现实耦合写成两个并行而交互的闭环。
-
 认知闭环：
 
 \begin{statementbox}
@@ -1822,7 +1663,6 @@ SEA\)}
 \end{statementbox}
 
 其中 Kernel 根据当前内部世界模型主动决定下一步需要观察什么。
-
 身体快速闭环：
 
 \begin{statementbox}
@@ -1843,7 +1683,6 @@ SGC_{control}'.\)}
 \end{statementbox}
 
 两者之间通过高层预测和异常残差交互：
-
 \[
 Kernel
 \xrightarrow{
@@ -1901,7 +1740,6 @@ World'.
 \end{statementbox}
 
 同时：
-
 \[
 World
 \rightarrow
@@ -1911,7 +1749,6 @@ BPCC
 \]
 
 保持独立高频现实闭合。
-
 这意味着整个架构并不存在单一 ``Agent 所看到的世界''，而至少存在三个不同功能层面的现实状态：
 
 \begin{statementbox}
@@ -1940,7 +1777,6 @@ SGC_{control}
 \end{statementbox}
 
 BPCC 当前高速局部控制必须知道的现实。
-
 三者来自同一个现实，但服务不同的功能与时间尺度。
 
 \section{本章基本原则}
@@ -2057,7 +1893,6 @@ GlobalCognitiveEscalation\)}
 \section{本章结论：限制看见，才能真正学会理解}
 
 本章最容易被表面理解为一个用于降低上下文和计算量的感知优化方案，但这种理解是不完整的。局部高清 SGC 的首要工程收益当然包括降低 Kernel 输入规模、关系数量和预测空间，但它更重要的作用，是塑造 Agent Kernel 的认知方式。
-
 如果系统永远拥有完整即时现实，高层最容易学习的是：
 
 \begin{statementbox}
@@ -2083,7 +1918,6 @@ Update.\)}
 \end{statementbox}
 
 由此 $h(t)$ 才真正成为世界状态的主动维持面，$E$ 才积累跨时间事件结构，$\Theta$ 才能形成稳定世界生成规律。更重要的是，高层输出也因此自然从低层动作微操上升为：
-
 \[
 Goal,
 \quad
@@ -2099,7 +1933,6 @@ PredictiveEnvelope.
 \]
 
 BPCC 则利用自己的：
-
 \[
 SGC_{control}
 +
@@ -2109,7 +1942,6 @@ z_{BPCC}
 \]
 
 在这些高层未来约束中完成高速局部控制。
-
 因此可以用一句话概括整个设计：
 
 \begin{conclusion}

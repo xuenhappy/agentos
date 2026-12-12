@@ -1,14 +1,13 @@
 \PassOptionsToPackage{fontset=fandol}{ctex}
 \documentclass[lang=cn,11pt,scheme=chinese]{elegantbook}
 \geometry{a4paper,top=24mm,bottom=24mm,inner=23mm,outer=20mm}
-\setCJKmainfont[BoldFont=NotoSerifCJKsc-Bold,ItalicFont=FandolKai-Regular.otf]{Noto Serif CJK SC}
-\setCJKsansfont[BoldFont=NotoSansCJKsc-Bold]{Noto Sans CJK SC}
-\setCJKmonofont{Noto Sans Mono CJK SC}
-\setmainfont{TeX Gyre Pagella}
-\setsansfont{TeX Gyre Heros}
-\setmonofont{Noto Sans Mono CJK SC}
+% Use TeX Live's Fandol and ElegantBook's TeX Gyre and CM/AMS families.
+% Load by filename so no system font registration is needed.
+\setmonofont{DejaVuSansMono}[
+  Extension=.ttf, UprightFont=*, BoldFont=*-Bold,
+  ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique, Scale=MatchLowercase]
 % ElegantBook determines \citshape while loading the class, before the CJK
-% families above are configured. Keep semantic boxes in the Chinese body face
+% families are configured. Keep semantic boxes in the Chinese body face
 % instead of falling back to the Latin italic font (which drops CJK glyphs).
 \renewcommand{\citshape}{\normalfont}
 \usepackage{mathtools,eso-pic}
@@ -112,14 +111,18 @@
 \begin{document}
 \begin{titlepage}
 \AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{images/cover-front.png}}
-\color{white}\centering\vspace*{18mm}
-{\sffamily\bfseries\fontsize{30}{38}\selectfont 智能动力学与 AgentOS\par}
-\vspace{7mm}{\sffamily\fontsize{16}{24}\selectfont 从认知结构到持续人工智能生命体\par}
-\vspace{5mm}{\large 多尺度智能、认知结构动力学、具身运行时\\与生命周期工程的统一理论\par}
-\vfill
-{\sffamily\large\bfseries XuEn\par}
-\vspace{2mm}{\sffamily\small nanhangxuen@139.com\par}
-\vspace{16mm}
+\definecolor{coverink}{HTML}{173932}
+\AddToShipoutPictureFG*{\AtPageUpperLeft{%
+  \put(\LenToUnit{137mm},\LenToUnit{-62mm}){%
+    \makebox(0,0){\shortstack[c]{%
+      \color{coverink}\fontsize{51}{62}\selectfont 智能动力学\\[7mm]
+      \color{coverink}\fontsize{46}{56}\selectfont 与\,AgentOS}}}%
+  \put(\LenToUnit{137mm},\LenToUnit{-96mm}){%
+    \makebox(0,0){\color{coverink}\fontsize{17}{22}\selectfont 从认知结构到持续人工智能生命体}}%
+  \put(\LenToUnit{137mm},\LenToUnit{-109mm}){%
+    \makebox(0,0){\color{coverink}\fontsize{13}{16}\selectfont XuEn\quad 著}}%
+}}
+\null
 \end{titlepage}
 \frontmatter
 \input{preface}

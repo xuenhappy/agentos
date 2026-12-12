@@ -1060,7 +1060,6 @@ SGCReadOnlyControl.
 \end{statementbox}
 
 所谓 ``只读'' 并不意味着控制过程中没有任何物理或数字状态发生变化，而是指该操作的主要意图不是修改当前任务世界中被观察对象的语义状态，而是改变 Agent 获取、选择、组织或验证现实信息的方式。我们可以把身体控制空间划分为两个基本子空间：
-
 \[
 \boxed{
 \mathcal U_B
@@ -1072,7 +1071,6 @@ SGCReadOnlyControl.
 \]
 
 其中
-
 \[
 u_t^{act}
 \in
@@ -1080,7 +1078,6 @@ u_t^{act}
 \]
 
 表示对现实对象、身体姿态或任务环境产生直接作用的控制，而
-
 \[
 u_t^{obs}
 \in
@@ -1102,7 +1099,6 @@ TaskWorldState.
 \end{statementbox}
 
 因此，我们需要在身体状态中进一步区分
-
 \[
 x_t^B
 =
@@ -1114,13 +1110,11 @@ x_t^{world}
 \]
 
 其中 $x_t^{body}$ 表示身体自身状态，$x_t^{obs}$ 表示当前观测配置，而 $x_t^{world}$ 表示通过身体获得的当前外部世界估计。感知控制主要作用于
-
 \[
 x_t^{obs},
 \]
 
 其动力学可以写成
-
 \[
 x_{t+1}^{obs}
 =
@@ -1132,7 +1126,6 @@ u_t^{obs}
 \]
 
 随后新的观测配置产生新的感知结果：
-
 \[
 o_{t+1}
 =
@@ -1144,7 +1137,6 @@ World_{t+1}
 \]
 
 再由 Body Runtime 重新生成
-
 \[
 SGC_{t+1}.
 \]
@@ -1165,22 +1157,18 @@ SGC_{t+1}.\)}
 \end{statementbox}
 
 这条闭环极其重要，因为它使 SGC 从 ``被动生成的场景表示'' 转变成 ``可以被身体主动探索的现实语义空间''。
-
 对于数字身体，我们可以用一个非常简单的例子理解这一点。假设当前 SGC 中存在一个屏幕窗口对象
-
 \[
 O_{window},
 \]
 
 其中包含多个尚未充分解析的区域。高层 Agent 并不一定需要立即点击任何按钮，它可能只是产生一个认识论请求：
-
 \[
 q_t=
 \text{``这个区域里面当前有哪些可用操作？''}
 \]
 
 BPCC 可以把这个请求转换成只读感知控制：
-
 \[
 u_t^{obs}
 =
@@ -1188,7 +1176,6 @@ u_t^{obs}
 \]
 
 随后 Body Runtime 对区域 $R$ 进行更高精度读取，并返回
-
 \[
 SGC_{t+1}
 =
@@ -1200,20 +1187,17 @@ O_1,O_2,\ldots,O_n
 \]
 
 在这个过程中，世界的任务语义状态可能完全没有改变：
-
 \[
 \Delta World^{task}
 \approx0,
 \]
 
 但 Agent 的可观测结构明显增加：
-
 \[
 \Delta I(SGC;World)>0.
 \]
 
 因此，感知控制可以被理解为以最小现实扰动换取最大有效信息增益的问题。一个理想的局部感知策略可以写成
-
 \[
 u_{t}^{obs*}
 =
@@ -1243,7 +1227,6 @@ u^{obs}
 从 SGC 的角度看，这类操作至少包括四种基本形式。第一种是 \emph{Spatial Selection}，即对已有 SGC 中的某一区域、对象或关系进行选择，提高其感知分辨率。第二种是 \emph{Semantic Inspection}，即要求 Body Runtime 返回对象已经存在但尚未完全暴露的固定属性、可供性或功能描述。第三种是 \emph{Viewpoint Control}，即通过视口、相机、光标位置或数字身体位置改变观察原点。第四种是 \emph{Epistemic Verification}，即对一个 Predicted 或 Derived SGC 结构执行现实查询，把它重新验证为 Observed，或者发现预测错误。
 
 因此我们可以定义
-
 \[
 u_t^{obs}
 =
@@ -1256,9 +1239,7 @@ u_t^{verify}
 \]
 
 它们共同构成 BPCC 的 SGC 感知控制子空间。
-
 这一设计还使 ``数字身体的位置'' 获得了更加严格的工程含义。对于桌面 Agent，鼠标、焦点、当前窗口、viewport、selection 等并不只是 UI API 的零散状态，而构成数字身体在 SGC 中的局部姿态：
-
 \[
 Pose_{digital}
 =
@@ -1272,7 +1253,6 @@ ActiveSurface
 \]
 
 因此，选择一个区域并不是抽象软件命令，而类似于物理机器人 ``把眼睛和手的注意中心移动到某个位置''。SGC 应围绕这一数字身体位置重新组织距离、可达性和操作关系。例如某个按钮距离当前 cursor 很近，而另一个对象位于另一个窗口；这些关系都可以成为局部控制策略的一部分。
-
 这里尤其需要区分三个容易混淆的概念：
 
 \begin{statementbox}
@@ -1287,7 +1267,6 @@ WorldAction.
 \end{statementbox}
 
 Attention 是 Agent 内部决定哪些已有结构值得获得更多认知资源；Perceptual Control 是通过身体主动改变下一步获得什么现实信息；World Action 则是试图改变现实状态本身。三者可以连续连接：
-
 \[
 AttentionRequest
 \rightarrow
@@ -1301,9 +1280,7 @@ WorldAction,
 \]
 
 但不能在理论上合并成同一操作。
-
 这一区分对工作记忆有限容量理论也具有直接意义。高层不应该一次性获得整个高分辨率世界，而可以首先保持一个粗粒度 SGC，然后仅在必要时向 BPCC 发出感知查询：
-
 \[
 SGC^{coarse}
 \xrightarrow{Query}
@@ -1322,9 +1299,7 @@ ActiveAdmissionControlBeforeWorkingMemory.
 \end{statementbox}
 
 也就是说，CCM 与 Boundary 主要管理 ``什么结构进入认知''，而 BPCC 的感知控制更早一步决定 ``身体下一刻去获取什么结构''。二者共同构成从现实到工作记忆的主动信息治理链。
-
 这一点也解释了为什么真实的 SGC 不应该只是一次性的视觉编码。SGC 必须支持可查询性：
-
 \[
 Query(SGC_t,q)
 \rightarrow
@@ -1338,7 +1313,6 @@ SGC_{t+\Delta}.
 在数字环境中，Agent 可以选择一个菜单但不执行其中任何命令，只要求系统返回该菜单包含哪些现实功能；也可以询问某个 UI 对象目前是否 enabled、其操作会影响哪个对象、当前窗口是否具有写权限。这类信息属于现实对象的可供性结构，应重新进入 SGC，而不是由高层语言模型凭经验猜测。
 
 最后，感知控制和直接控制必须在 SGC 中形成不同的认识论记录。可以为每个 Body Action 加入
-
 \[
 ActionMode
 \in
@@ -1350,51 +1324,42 @@ SAFETY
 \]
 
 其中
-
 \[
 OBSERVE
 \]
 
 表示认识论型身体操作；
-
 \[
 ACT
 \]
 
 表示现实修改型控制；
-
 \[
 SAFETY
 \]
 
 表示紧急保护型控制。
-
 如果执行
-
 \[
 u_t^{obs},
 \]
 
 SGC 更新主要体现为
-
 \[
 \Delta SGC^{knowledge},
 \]
 
 而如果执行
-
 \[
 u_t^{act},
 \]
 
 则必须等待现实重新观测以后确认
-
 \[
 \Delta SGC^{world}.
 \]
 
 特别需要禁止：
-
 \[
 u_t^{act}
 \Rightarrow
@@ -1402,7 +1367,6 @@ SGC_{t+1}^{Observed}
 \]
 
 这种直接写入，因为 ``已经发出动作'' 并不等价于 ``现实已经发生变化''。正确链路必须是：
-
 \[
 u_t^{act}
 \rightarrow
@@ -1414,13 +1378,11 @@ ObservedSGC_{t+1}.
 \]
 
 相反，控制器可以暂时生成：
-
 \[
 SGC_{t+1}^{Predicted},
 \]
 
 但必须带有明确的 epistemic provenance，等待真实观测校验。
-
 因此 BPCC 的完整控制概念不应该只写成 ``身体动作控制器''，而应该写成：
 
 \begin{statementbox}

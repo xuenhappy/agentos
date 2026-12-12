@@ -867,11 +867,8 @@ B_t,
 其中：
 
 $\Omega_{external}$ 表示身体周围可行动空间；
-
 $\Omega_{body}$ 表示身体自身的拓扑结构；
-
 $\Omega_{resource}$ 则可以表示并不天然具有欧氏空间位置的资源维度。
-
 因此 ``Field'' 并不要求所有 Feeling 都必须投射到二维图片。它真正表达的是：Feeling 可以是具有位置、邻域和结构连续性的分布，而不只是一个单标量。
 
 这与机器人势场方法存在表面相似。例如障碍物可以生成排斥势。但 FCS 更一般，因为 Threat 并不等于路径规划 potential；它还可以影响注意、探索、安全裕度以及后续认知调节。此外，EnergyPressure 等通道甚至可能不适合放在物理空间。FCS 因而是一个多层 typed field，而不是一个单一几何势场。
@@ -1216,7 +1213,6 @@ U
 如果需要完成某个动作的预计响应时间已经接近或者超过允许窗口，Urgency 就迅速提高。
 
 因此可能出现四种情况：
-
 \[
 Threat\ low,\ Urgency\ low;
 \]
@@ -1964,9 +1960,7 @@ it does not define ultimate preference.
 \end{statementbox}
 
 这也是它与后续价值、自我、Goal 结构之间最重要的边界。
-
 综合本章，我们最终可以将 FCS 定义为：
-
 \[
 \boxed{
 \mathcal F_A(t)

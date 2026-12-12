@@ -27,7 +27,6 @@
 对于持续运行的 Agent，该表示并不充分。原因在于：一次经验并不必然只应修改结构记忆
 $\Theta$，而可能首先改变情景记忆 $E$，也可能改变记忆治理策略、认知控制策略、
 资源调度策略、自我结构 $\Psi$ 或生命周期方向结构 $\Omega$。
-
 因此，AgentOS 中的学习首先不是一个参数更新问题，而是一个结构修改分配问题。
 
 设 Agent 在时刻 $t$ 的全部可塑结构集合为
@@ -130,7 +129,6 @@ W_L,
 \end{equation}
 
 其中：
-
 \begin{equation}
 V_L
 =
@@ -196,7 +194,6 @@ E,
 \end{statementbox}
 
 其几何直觉为多层金字塔，但其拓扑结构允许：
-
 \begin{equation}
 \text{one-to-many},
 \qquad
@@ -225,7 +222,6 @@ s_t^{cons}
 \end{equation}
 
 其中：
-
 \begin{equation}
 s_t^{sup}
 =
@@ -511,7 +507,6 @@ R_i,
 \end{equation}
 
 分别可以控制：
-
 \begin{equation}
 \eta_i
 =
@@ -571,7 +566,6 @@ Learning Adaptation 执行真正的结构变化：
 \end{equation}
 
 这里 $\mathcal{A}_{ik}$ 可以是：
-
 \begin{equation}
 \mathcal{A}^{sup}
 \end{equation}
@@ -777,7 +771,6 @@ TemporalBridgeForDelayedCredit
 \end{statementbox}
 
 它允许过去的：
-
 \begin{equation}
 \text{记忆写入决策},
 \end{equation}
@@ -1017,7 +1010,6 @@ w_f F_i
 \end{equation}
 
 其中：
-
 \begin{equation}
 S_i
 =
@@ -1253,7 +1245,6 @@ SelfCredit.
 \section{Omega 的超慢信用积累}
 
 生命周期方向结构 $\Omega$ 的更新资格应依赖更长时间尺度：
-
 \begin{equation}
 Q^\Omega
 =
@@ -1432,7 +1423,6 @@ PlasticityBudget.
 则发生梯度冲突。
 
 更一般地，AgentOS 学习冲突包括：
-
 \begin{equation}
 GradientConflict,
 \end{equation}
@@ -1627,7 +1617,6 @@ PlasticityBudget.
 \end{equation}
 
 若过去控制策略导致：
-
 \begin{equation}
 LearningInstability\uparrow
 \end{equation}
@@ -1676,7 +1665,6 @@ J_{task}
 \end{equation}
 
 其中：
-
 \begin{equation}
 C_{learn}
 =
@@ -2000,7 +1988,6 @@ F_i(
 \end{equation}
 
 其中：
-
 \begin{equation}
 g_i(t)
 \end{equation}
@@ -2053,7 +2040,6 @@ S_c
 \end{equation}
 
 其中：
-
 \begin{equation}
 v_c
 =

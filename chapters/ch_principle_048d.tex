@@ -11,7 +11,6 @@
 \section{本章位置：从固定拓扑持续学习进入学习治理}
 
 此前的章节已经建立了固定功能拓扑条件下的持续学习统一闭环。到这里，一个持续智能体已经不再被理解为一个仅通过参数更新获得能力的静态模型，而被理解为一个具有多时间尺度状态、多层记忆结构以及持续结构变化能力的动力系统。
-
 但是，只要继续追问一个最基本的问题，就会发现前面的理论仍然缺少一个关键环节：
 
 \begin{statementbox}
@@ -22,51 +21,40 @@
 \end{statementbox}
 
 它可能只应该改变当前工作状态：
-
 \[
 h.
 \]
 
 也可能应该形成一个新的情景：
-
 \[
 E_i.
 \]
 
 也可能经过多次经历以后，最终改变慢结构：
-
 \[
 \Theta.
 \]
 
 还可能说明的不是世界规律本身，而是：
-
 \[
 \Lambda_E
 \]
 
 即系统原有的记忆治理方式存在问题。
-
 进一步，如果这种长期变化涉及：
-
 \[
 \Psi
 \]
 
 所描述的跨时间自我结构，
-
 或者：
-
 \[
 \Omega
 \]
 
 所描述的长期发展方向，
-
 那么学习的对象和允许的变化幅度又必须进一步收紧。
-
 因此，进入这一阶段以后，持续学习问题已经不能继续简化为：
-
 \[
 \Theta_{t+1}
 =
@@ -94,23 +82,18 @@ E_i.
 \end{statementbox}
 
 即学习调度。
-
 但学习调度并不是孤立出现的。
-
 三相记忆进一步表明，真正承担“当前经历如何成为长期学习证据”的关键，并不是两端的：
-
 \[
 h
 \]
 
 与：
-
 \[
 \Theta,
 \]
 
 而是位于二者之间的：
-
 \[
 \boxed{
 E.
@@ -158,7 +141,6 @@ AgentOS\text{ 如何调度整个过程中的可塑性。}
 \section{三相记忆中的真正学习核心是情景记忆}
 
 三相记忆最基本的结构为：
-
 \[
 h
 \leftrightarrow
@@ -168,25 +150,21 @@ E
 \]
 
 其中：
-
 \[
 h
 \]
 
 是当前仍然直接参与认知过程的快速状态；
-
 \[
 E
 \]
 
 是已经退出当前活动、但仍保持经历个体性的结构化过去；
-
 \[
 \Theta
 \]
 
 是由历史沉降形成、已经参与未来状态生成的慢结构。
-
 从功能上可以分别写成：
 
 \begin{statementbox}
@@ -211,9 +189,7 @@ E=\text{OrganizedHistory}
 \end{statementbox}
 
 从工程角度看，\(h\) 与 \(\Theta\) 的基本职责都相对清楚。
-
 工作记忆的核心动力学可以抽象为：
-
 \[
 \boxed{
 h_{t+1}
@@ -228,15 +204,12 @@ r_t^E
 \]
 
 其中：
-
 \[
 r_t^E
 \]
 
 是必要时从情景记忆召回的历史信息。
-
 结构记忆则可以抽象为一个慢生成结构：
-
 \[
 \boxed{
 p_{\Theta}
@@ -249,7 +222,6 @@ h_t,u_t
 \]
 
 也就是说：
-
 \[
 \Theta
 \]
@@ -273,13 +245,11 @@ h_t,u_t
 \end{statementbox}
 
 真正复杂的是中间的：
-
 \[
 E.
 \]
 
 因为 \(E\) 必须同时回答：
-
 \[
 \text{什么值得成为一次经历？}
 \]
@@ -359,7 +329,6 @@ E=\text{历史治理端},
 \section{情景记忆不是 Replay Buffer，而是可演化的历史状态}
 
 传统持续学习中经常使用经验回放：
-
 \[
 D_E
 =
@@ -369,7 +338,6 @@ x_i,y_i
 \]
 
 或者在 Agent 中使用向量检索：
-
 \[
 q
 \rightarrow
@@ -377,7 +345,6 @@ q
 \]
 
 这些机制可以作为情景记忆的一部分实现技术，但都不足以定义完整的 \(E\)。
-
 原因是：
 
 \begin{statementbox}
@@ -388,21 +355,13 @@ q
 \end{statementbox}
 
 一次真正的 Episode 必须保持：
-
 发生了什么；
-
 怎样发生；
-
 在什么上下文中发生；
-
 状态怎样变化；
-
 结果是什么；
-
 它与其他事件有什么关系。
-
 因此一个 Episode 更适合表示为：
-
 \[
 \boxed{
 e_i
@@ -420,49 +379,41 @@ m_i
 \]
 
 其中：
-
 \[
 z_i
 \]
 
 是该经历的压缩表示；
-
 \[
 \tau_i
 \]
 
 是事件时间结构；
-
 \[
 c_i
 \]
 
 是上下文；
-
 \[
 \Delta_i
 \]
 
 表示过程中的关键状态变化；
-
 \[
 o_i
 \]
 
 表示较稳定的观测核心；
-
 \[
 \rho_i
 \]
 
 表示可以随着新经验变化的解释结构；
-
 \[
 m_i
 \]
 
 表示当前记忆强度。
-
 因此：
 
 \begin{statementbox}
@@ -486,13 +437,11 @@ E_i
 \section{从工作记忆到情景记忆：事件形成是第一种学习}
 
 工作记忆是连续变化的：
-
 \[
 h(t).
 \]
 
 但是情景记忆不应该把每一个瞬时状态都永久写入。
-
 因此第一步不是“存储”，而是：
 
 \begin{statementbox}
@@ -503,7 +452,6 @@ h(t).
 \end{statementbox}
 
 定义事件边界强度：
-
 \[
 b_t
 =
@@ -521,37 +469,30 @@ g_t
 \]
 
 其中：
-
 \[
 \varepsilon_t
 \]
 
 表示预测残差；
-
 \[
 n_t
 \]
 
 表示新颖性；
-
 \[
 g_t
 \]
 
 表示当前目标相关性。
-
 当：
-
 \[
 b_t
 \]
 
 逐渐升高时，系统认为原有事件结构正在结束或者新的事件结构正在形成。
-
 但从持续动力学角度看，不需要立即进行硬切分。
 
 可以维护一个事件累积状态：
-
 \[
 c_t
 =
@@ -561,7 +502,6 @@ c_t
 \]
 
 同时维护状态变化摘要：
-
 \[
 d_t
 =
@@ -572,7 +512,6 @@ d_t
 \]
 
 当事件边界形成以后：
-
 \[
 \boxed{
 e_i
@@ -582,7 +521,6 @@ B(c_t,d_t,\tau_t,\ldots).
 \]
 
 于是：
-
 \[
 \boxed{
 h_{t_0:t_1}
@@ -592,7 +530,6 @@ E_i.
 \]
 
 这一步本身已经是一种学习。
-
 因为系统需要学会：
 
 \begin{statementbox}
@@ -603,19 +540,12 @@ E_i.
 \end{statementbox}
 
 这一过程主要可以依赖自监督信号。
-
 如果一个候选边界能够显著提高：
-
 后续状态预测；
-
 事件内部一致性；
-
 跨事件区分度；
-
 情景召回质量，
-
 那么这种边界划分就具有更高效用。
-
 因此：
 
 \begin{statementbox}
@@ -631,7 +561,6 @@ EventSegmentation
 \section{模式分离：情景必须保持“那一次”的身份}
 
 如果两个高度相似的经历最终映射成几乎完全相同的表示：
-
 \[
 z_i\approx z_j,
 \]
@@ -646,13 +575,9 @@ EpisodeIdentity.
 \end{statementbox}
 
 例如：
-
 昨天打开一扇门；
-
 今天再次打开同一扇门。
-
 两次事件在对象和行为上非常相似，但它们仍然是两次不同经历。
-
 因此 \(E\) 必须同时保留：
 
 \begin{statementbox}
@@ -672,7 +597,6 @@ EpisodeIdentity.
 \end{statementbox}
 
 可以使用可学习的模式分离映射：
-
 \[
 z_i
 =
@@ -680,7 +604,6 @@ P_{\phi}^{sep}(c_i).
 \]
 
 对应该区分的经历，可以定义：
-
 \[
 \mathcal L_{sep}
 =
@@ -694,13 +617,11 @@ m_{sep}-D(z_i,z_j)
 \]
 
 这里：
-
 \[
 y_{ij}^{diff}=1
 \]
 
 表示两个经历虽然可能语义接近，但应该保持不同的 Episode 身份。
-
 因此：
 
 \begin{statementbox}
@@ -711,7 +632,6 @@ y_{ij}^{diff}=1
 \end{statementbox}
 
 不是简单地把所有表示无限拉开。
-
 真正目标是：
 
 \begin{statementbox}
@@ -729,21 +649,13 @@ y_{ij}^{diff}=1
 \section{关系绑定：Episode 的核心不是内容，而是“这些变化属于同一次经历”}
 
 一次 Episode 中包含的不同信息通常来自不同来源：
-
 对象；
-
 位置；
-
 时间；
-
 动作；
-
 结果；
-
 上下文；
-
 状态变化。
-
 因此 E 的核心不是把这些信息简单拼接，而是建立：
 
 \begin{statementbox}
@@ -754,7 +666,6 @@ y_{ij}^{diff}=1
 \end{statementbox}
 
 可以写成：
-
 \[
 \boxed{
 e_i
@@ -772,43 +683,36 @@ O_i,
 \]
 
 其中：
-
 \[
 W_i
 \]
 
 表示发生了什么；
-
 \[
 S_i
 \]
 
 表示空间或一般上下文位置；
-
 \[
 T_i
 \]
 
 表示时间结构；
-
 \[
 A_i
 \]
 
 表示作用或行为；
-
 \[
 O_i
 \]
 
 表示结果；
-
 \[
 \Delta_i
 \]
 
 表示过程中真正发生的状态变化。
-
 因此情景记忆不是：
 
 \begin{statementbox}
@@ -845,7 +749,6 @@ WhatChanged.
 \end{statementbox}
 
 因为如果 E 最终要支持：
-
 \[
 E\rightarrow\Theta,
 \]
@@ -860,7 +763,6 @@ E\rightarrow\Theta,
 \end{statementbox}
 
 因此可以把 Episode 进一步写成：
-
 \[
 \boxed{
 E_i
@@ -875,7 +777,6 @@ E_i
 \section{模式补全：真正的召回不是检索，而是状态恢复}
 
 情景记忆必须支持：
-
 \[
 \boxed{
 E\rightarrow h.
@@ -883,7 +784,6 @@ E\rightarrow h.
 \]
 
 但真正的情景召回并不是简单地执行：
-
 \[
 q
 \rightarrow
@@ -891,7 +791,6 @@ TopK(E).
 \]
 
 因为现实中提供的线索通常是不完整的。
-
 所以真正需要的是：
 
 \begin{statementbox}
@@ -904,13 +803,11 @@ EpisodeCompletion.
 \end{statementbox}
 
 设当前查询：
-
 \[
 q_t=f_q(h_t).
 \]
 
 先计算情景匹配：
-
 \[
 a_i
 =
@@ -922,7 +819,6 @@ a_i
 \]
 
 初始召回：
-
 \[
 z^{(0)}
 =
@@ -930,7 +826,6 @@ z^{(0)}
 \]
 
 然后执行若干步内部补全：
-
 \[
 \boxed{
 z^{(l+1)}
@@ -944,13 +839,11 @@ E
 \]
 
 最终：
-
 \[
 z^{(L)}
 \]
 
 才作为完整情景状态重新进入：
-
 \[
 h.
 \]
@@ -969,21 +862,18 @@ PatternCompletion.
 \end{statementbox}
 
 训练时可以随机遮蔽 Episode 的一部分：
-
 \[
 q_i=
 Mask(e_i)
 \]
 
 并要求：
-
 \[
 \hat e_i
 \approx e_i.
 \]
 
 形成：
-
 \[
 \boxed{
 \mathcal L_{completion}
@@ -1001,21 +891,17 @@ e_i
 \section{召回不应该默认发生：E 应当保持潜伏状态}
 
 一个成熟智能体不应该在每一步认知过程中都检索过去。
-
 如果：
-
 \[
 \Theta
 \]
 
 已经能够直接支持当前状态演化，那么：
-
 \[
 \Theta\rightarrow h
 \]
 
 本身已经足够。
-
 因此 E 更合理的工作方式是：
 
 \begin{statementbox}
@@ -1026,7 +912,6 @@ e_i
 \end{statementbox}
 
 可以定义 Recall Gate：
-
 \[
 g_t^R
 =
@@ -1041,21 +926,17 @@ C_t
 \]
 
 其中：
-
 \[
 u_t
 \]
 
 表示当前不确定性；
-
 \[
 C_t
 \]
 
 表示召回成本。
-
 于是：
-
 \[
 \boxed{
 \varepsilon_t\downarrow
@@ -1065,7 +946,6 @@ g_t^R\downarrow.
 \]
 
 而：
-
 \[
 \boxed{
 \varepsilon_t\uparrow
@@ -1103,7 +983,6 @@ Recall should be residual-driven rather than continuously active.
 \section{情景记忆的液态性质：强化、流动与重构}
 
 情景记忆的一个核心特点是：
-
 \[
 \boxed{
 E_t\neq E_{t+1}.
@@ -1111,29 +990,19 @@ E_t\neq E_{t+1}.
 \]
 
 即使没有形成新的 Episode，已有历史本身也可能发生变化。
-
 这种变化至少包括：
-
 召回强化；
-
 重新解释；
-
 关系变化；
-
 相似情景聚合；
-
 复杂情景拆分；
-
 低价值情景蒸发。
-
 因此，一个 Episode 可以具有记忆质量：
-
 \[
 m_i(t)\ge0.
 \]
 
 最简单的动力学为：
-
 \[
 \boxed{
 \dot m_i
@@ -1149,27 +1018,22 @@ m_i(t)\ge0.
 \]
 
 其中：
-
 \[
 R_i
 \]
 
 表示召回强化；
-
 \[
 S_i
 \]
 
 表示惊奇；
-
 \[
 G_i
 \]
 
 表示长期目标相关性。
-
 因此一个 Episode 的长期存在不是由“年龄”单独决定，而由它在整个系统中的持续功能决定。
-
 这使 E 不再是静态存储，而成为：
 
 \begin{statementbox}
@@ -1183,11 +1047,8 @@ G_i
 \section{情景重构：事实核心与解释结构必须分离}
 
 情景记忆能够随着新的经验发生重新理解。
-
 但如果这种机制不加区分，就可能退化成任意重写历史。
-
 因此一个 Episode 最好区分：
-
 \[
 \boxed{
 e_i=(o_i,\rho_i)
@@ -1195,21 +1056,17 @@ e_i=(o_i,\rho_i)
 \]
 
 其中：
-
 \[
 o_i
 \]
 
 是较稳定的观测核心；
-
 \[
 \rho_i
 \]
 
 是解释结构。
-
 在重构过程中：
-
 \[
 o_i'
 \approx
@@ -1217,7 +1074,6 @@ o_i,
 \]
 
 而：
-
 \[
 \boxed{
 \rho_i'
@@ -1251,7 +1107,6 @@ E_t,
 \end{statementbox}
 
 必须被区分。
-
 因此情景记忆重构应满足：
 
 \begin{statementbox}
@@ -1264,7 +1119,6 @@ InterpretationPlasticity.
 \end{statementbox}
 
 这是一个十分关键的认知稳定条件。
-
 否则所谓“液态”会退化成：
 
 \begin{statementbox}
@@ -1287,7 +1141,6 @@ HistoryWithoutIdentity.
 \section{情景整合：从 Episode 集合到动态关系图}
 
 单个 Episode 不能构成完整历史。
-
 真正的历史还依赖：
 
 \begin{statementbox}
@@ -1300,9 +1153,7 @@ Episode
 \end{statementbox}
 
 之间的关系。
-
 因此可以定义：
-
 \[
 \boxed{
 \mathcal G_E(t)
@@ -1315,7 +1166,6 @@ A_E(t)
 \]
 
 其中：
-
 \[
 V_E
 =
@@ -1325,18 +1175,14 @@ e_1,\ldots,e_N
 \]
 
 为 Episode 节点，
-
 而：
-
 \[
 A_{ij}^{(r)}
 \in[0,1]
 \]
 
 表示第 \(r\) 类关系。
-
 关系可以包括：
-
 \[
 Temporal,
 \]
@@ -1358,7 +1204,6 @@ PartOf.
 \]
 
 因此：
-
 \[
 \boxed{
 A_{ij}^{(r)}
@@ -1371,7 +1216,6 @@ f_r(e_i,e_j)
 \]
 
 然后通过图上的信息传播：
-
 \[
 \boxed{
 \tilde e_i
@@ -1385,19 +1229,12 @@ W_r e_j.
 \]
 
 使过去的 Episode 不再作为孤立记录存在，而逐渐组织为：
-
 因果链；
-
 项目；
-
 任务阶段；
-
 长期经历簇；
-
 重复模式。
-
 因此：
-
 \[
 \boxed{
 E
@@ -1417,17 +1254,14 @@ E
 \section{情景合并：重复经历必须形成更高层历史对象}
 
 如果系统长期保留：
-
 \[
 E_1,E_2,\ldots,E_n
 \]
 
 但永远不能形成更高层结构，那么 E 的规模最终会随生命周期近似线性增长。
-
 因此相似 Episode 必须能够逐渐凝聚。
 
 定义：
-
 \[
 p_{ij}^{merge}
 =
@@ -1438,17 +1272,12 @@ f_m(e_i,e_j)
 \]
 
 当多个 Episode 在：
-
 语义结构；
-
 状态转移；
-
 结果；
-
 因果关系
 
 上持续相似时，可以形成 Macro Episode：
-
 \[
 \boxed{
 \bar e_k
@@ -1462,17 +1291,14 @@ f_m(e_i,e_j)
 \]
 
 其中：
-
 \[
 a_{ik}
 \]
 
 表示 Episode \(i\) 属于宏情景 \(k\) 的软权重。
-
 但宏情景的形成不应该简单删除原 Episode。
 
 更合理的是形成层级：
-
 \[
 \boxed{
 E_{macro}
@@ -1502,9 +1328,7 @@ E_1,E_2,\ldots,E_n
 \end{statementbox}
 
 可以同时存在。
-
 因此 E 内部本身就会形成：
-
 \[
 \boxed{
 h
@@ -1516,42 +1340,34 @@ E^{org}.
 \]
 
 其中：
-
 \[
 E^{fast}
 \]
 
 更加接近新鲜具体经历；
-
 \[
 E^{org}
 \]
 
 更加接近经过整理后的历史结构。
-
 但二者仍然属于同一个情景记忆相，而不是新的第四相。
 
 
 \section{情景分裂：过去也需要重新切分}
 
 情景组织不仅包括合并，也包括分裂。
-
 一个早期 Episode 可能粒度过粗：
-
 \[
 E_i.
 \]
 
 随着后来的理解增加，系统可能发现：
-
 \[
 E_i
 \]
 
 实际上包含多个不同子事件。
-
 因此可以定义：
-
 \[
 p_i^{split}
 =
@@ -1566,17 +1382,11 @@ BoundaryDensity_i
 \]
 
 当 Episode 内部：
-
 状态变化过于异质；
-
 存在多个事件边界；
-
 出现多个不同因果结构；
-
 或者召回时持续产生冲突，
-
 则：
-
 \[
 \boxed{
 E_i
@@ -1611,7 +1421,6 @@ E_i^{(2)},
 \section{情景蒸发：遗忘不是失败，而是历史功能的迁移}
 
 如果 E 具有无限存储能力，并且所有 Episode 永久存在，那么：
-
 \[
 |E(t)|
 \propto
@@ -1619,17 +1428,12 @@ t.
 \]
 
 随着生命周期增长：
-
 检索成本；
-
 组织成本；
-
 关系维护成本；
-
 重构成本
 
 都会不断增加。
-
 因此：
 
 \begin{statementbox}
@@ -1640,9 +1444,7 @@ t.
 \end{statementbox}
 
 但蒸发不应仅仅由时间决定。
-
 更合理的形式是：
-
 \[
 \boxed{
 \dot m_i
@@ -1665,45 +1467,37 @@ t.
 \]
 
 其中：
-
 \[
 \lambda_0
 \]
 
 是基础蒸发；
-
 \[
 C_E
 \]
 
 是当前记忆压力；
-
 \[
 X_i^\Theta
 \]
 
 表示该 Episode 已经被结构记忆解释或吸收的程度。
-
 而：
-
 \[
 R_i
 \]
 
 表示召回；
-
 \[
 S_i
 \]
 
 表示惊奇；
-
 \[
 G_i
 \]
 
 表示长期效用。
-
 因此：
 
 \begin{statementbox}
@@ -1731,9 +1525,7 @@ G_i
 \section{Theta 并不需要直接删除 E}
 
 这是理解三相记忆闭环的一个关键点。
-
 当：
-
 \[
 E
 \rightarrow
@@ -1741,13 +1533,11 @@ E
 \]
 
 以后，不应该立即执行：
-
 \[
 \Theta'\Rightarrow Delete(E_i).
 \]
 
 真正更自然的机制是：
-
 \[
 \boxed{
 \Theta'
@@ -1759,25 +1549,21 @@ h'
 \]
 
 新的结构记忆使系统面对相似情况时预测更准确：
-
 \[
 \varepsilon'\downarrow.
 \]
 
 于是：
-
 \[
 Recall(E_i)\downarrow.
 \]
 
 召回减少意味着：
-
 \[
 Reinforcement(E_i)\downarrow.
 \]
 
 于是 Episode 的动力学逐渐变成：
-
 \[
 \dot m_i
 \approx
@@ -1785,7 +1571,6 @@ Reinforcement(E_i)\downarrow.
 \]
 
 最终：
-
 \[
 m_i\downarrow.
 \]
@@ -1823,7 +1608,6 @@ EpisodeEvaporation.
 \end{statementbox}
 
 这也是：
-
 \[
 \boxed{
 E\rightarrow\Theta
@@ -1831,7 +1615,6 @@ E\rightarrow\Theta
 \]
 
 与：
-
 \[
 \boxed{
 E\rightarrow\varnothing
@@ -1844,9 +1627,7 @@ E\rightarrow\varnothing
 \section{从 E 到 Theta：学习的本质是从实例到生成器}
 
 结构记忆不是经过压缩以后保存得更久的 Episode。
-
 真正的：
-
 \[
 E\rightarrow\Theta
 \]
@@ -1863,7 +1644,6 @@ Generator.
 \end{statementbox}
 
 假设一个 Episode 提供一段轨迹：
-
 \[
 e_i
 =
@@ -1875,7 +1655,6 @@ h_{t+1}
 \]
 
 那么 \(\Theta\) 可以学习：
-
 \[
 \boxed{
 p_{\Theta}
@@ -1888,7 +1667,6 @@ h_t,a_t,c_t
 \]
 
 最简单的预测目标：
-
 \[
 \mathcal L_{\Theta}
 =
@@ -1903,15 +1681,12 @@ h_{t+1}
 \]
 
 但：
-
 \[
 w_i
 \]
 
 不能对所有 Episode 完全相同。
-
 它应该依赖：
-
 \[
 Support_i,
 \]
@@ -1950,7 +1725,6 @@ Utility_i
 \end{statementbox}
 
 这说明：
-
 \[
 \boxed{
 E
@@ -1970,15 +1744,12 @@ E
 \section{从具体经历到充分统计：E 的整理为 Theta 提供训练结构}
 
 如果有大量相似 Episode：
-
 \[
 E_1,E_2,\ldots,E_n,
 \]
 
 结构学习没有必要永远逐条 Replay。
-
 经过 E 的组织以后，可以形成：
-
 \[
 \boxed{
 S_k
@@ -1994,39 +1765,32 @@ P_k^{outcome}
 \]
 
 其中：
-
 \[
 \mu_k
 \]
 
 表示代表性中心；
-
 \[
 \Sigma_k
 \]
 
 表示变化范围；
-
 \[
 N_k
 \]
 
 表示支持度；
-
 \[
 R_k
 \]
 
 表示稳定关系结构；
-
 \[
 P_k^{outcome}
 \]
 
 表示结果分布。
-
 于是：
-
 \[
 \{
 E_i
@@ -2038,7 +1802,6 @@ S_k
 \]
 
 这意味着 E 的合并不是简单的数据压缩。
-
 其真正目的之一是：
 
 \begin{statementbox}
@@ -2051,7 +1814,6 @@ S_k
 \end{statementbox}
 
 因此：
-
 \[
 \boxed{
 E^{org}
@@ -2059,7 +1821,6 @@ E^{org}
 \]
 
 既仍然属于情景记忆，
-
 又已经开始承担：
 
 \begin{statementbox}
@@ -2073,25 +1834,17 @@ E^{org}
 \section{为什么 E 到 Theta 必须由学习调度控制}
 
 一个 Episode 具有高预测残差：
-
 \[
 Residual_i\gg0
 \]
 
 并不意味着它应该立刻进入 \(\Theta\)。
-
 因为高残差可能来自：
-
 新的真实规律；
-
 偶发异常；
-
 观测噪声；
-
 错误解释；
-
 一次性环境扰动。
-
 因此：
 
 \begin{statementbox}
@@ -2104,7 +1857,6 @@ StructuralTruth.
 \end{statementbox}
 
 这正是为什么需要学习调度。
-
 定义 Episode 对 \(\Theta\) 的结构学习资格：
 
 \begin{statementbox}
@@ -2124,7 +1876,6 @@ Conflict_i
 \end{statementbox}
 
 可以写成：
-
 \[
 \begin{aligned}
 Q_i^\Theta
@@ -2148,19 +1899,16 @@ w_fConflict_i
 \]
 
 当只有一次异常：
-
 \[
 Support_i\approx0,
 \]
 
 即使：
-
 \[
 Residual_i\gg0,
 \]
 
 仍可能：
-
 \[
 Q_i^\Theta\ll1.
 \]
@@ -2175,7 +1923,6 @@ Q_i^\Theta\ll1.
 \end{statementbox}
 
 随着相似 Episode 增加：
-
 \[
 Support_i\uparrow,
 \]
@@ -2189,7 +1936,6 @@ Coverage_i\uparrow,
 \]
 
 才逐渐：
-
 \[
 Q_i^\Theta\uparrow.
 \]
@@ -2211,7 +1957,6 @@ Q_i^\Theta\uparrow.
 \section{从学习算法转向学习调度}
 
 传统机器学习通常根据学习信号进行分类：
-
 \[
 SupervisedLearning,
 \]
@@ -2229,7 +1974,6 @@ MetaLearning.
 \]
 
 但在 AgentOS 中，这种分类不应该成为最高层架构。
-
 原因是：
 
 \begin{statementbox}
@@ -2242,13 +1986,11 @@ LearningTarget.
 \end{statementbox}
 
 一次监督纠正可以用于：
-
 \[
 \Theta.
 \]
 
 也可能只用于：
-
 \[
 E.
 \]
@@ -2262,17 +2004,13 @@ Recall；
 \(\Theta\) 更新；
 
 CCM 状态估计。
-
 一个 reward 可以用于：
 
 action policy；
 
 E 的保留；
-
 记忆治理参数；
-
 学习调度器自身。
-
 因此，监督、自监督和强化学习更适合作为：
 
 \begin{statementbox}
@@ -2326,7 +2064,6 @@ LearningScheduling.
 \end{statementbox}
 
 三层不是按照快、中、慢时间尺度划分，而是按照功能划分。
-
 学习调度负责：
 
 \begin{statementbox}
@@ -2355,25 +2092,17 @@ LearningScheduling.
 \end{statementbox}
 
 这个三层结构可以覆盖：
-
 监督；
-
 自监督；
-
 强化；
 
 Replay；
 
 蒸馏；
-
 局部学习；
-
 参数更新；
-
 记忆重写；
-
 图结构重组。
-
 因此：
 
 \begin{statementbox}
@@ -2396,7 +2125,6 @@ Replay；
 \section{第一层：学习调度决定谁获得可塑性}
 
 设 Agent 当前所有可学习结构组成：
-
 \[
 \boxed{
 X_t
@@ -2415,39 +2143,32 @@ E_t,
 \]
 
 其中：
-
 \[
 \Lambda_E
 \]
 
 是 E 的治理参数；
-
 \[
 \Pi
 \]
 
 代表各种可学习控制策略；
-
 \[
 \Phi_S
 \]
 
 是学习调度器自身参数；
-
 \[
 \Phi_C
 \]
 
 是学习控制器参数。
-
 定义学习信号：
-
 \[
 s_t^L.
 \]
 
 学习调度器：
-
 \[
 \boxed{
 g_t
@@ -2461,7 +2182,6 @@ s_t^L
 \]
 
 输出：
-
 \[
 g_t
 =
@@ -2478,17 +2198,13 @@ g_{\Phi_C}
 \]
 
 其中：
-
 \[
 g_i\in[0,1].
 \]
 
 它表示第 \(i\) 类结构当前获得学习权限的程度。
-
 例如：
-
 一次新颖但低置信事件：
-
 \[
 g_E\approx1,
 \]
@@ -2498,7 +2214,6 @@ g_\Theta\approx0.
 \]
 
 一次经过大量历史验证的规律变化：
-
 \[
 g_E>0,
 \qquad
@@ -2506,7 +2221,6 @@ g_\Theta\uparrow.
 \]
 
 长期发现记忆系统总是错误地忘记某一类重要 Episode：
-
 \[
 g_{\Lambda_E}\uparrow.
 \]
@@ -2526,7 +2240,6 @@ PlasticityRouting.
 \section{第二层：学习控制决定如何改变}
 
 获得学习权限并不意味着立即更新。
-
 学习控制器还要决定：
 
 \begin{statementbox}
@@ -2537,7 +2250,6 @@ PlasticityRouting.
 \end{statementbox}
 
 定义：
-
 \[
 \boxed{
 u_t^L
@@ -2552,7 +2264,6 @@ g_t
 \]
 
 输出可以包括：
-
 \[
 u_i^L
 =
@@ -2570,39 +2281,32 @@ K_i,
 \]
 
 其中：
-
 \[
 \eta_i
 \]
 
 是有效学习率；
-
 \[
 B_i
 \]
 
 是可塑性预算；
-
 \[
 M_i
 \]
 
 是允许修改的结构范围；
-
 \[
 R_i
 \]
 
 是 Replay 策略；
-
 \[
 K_i
 \]
 
 是允许的更新步数。
-
 同时：
-
 \[
 \alpha_i^{sup},
 \alpha_i^{self},
@@ -2610,9 +2314,7 @@ K_i
 \]
 
 决定不同学习算子的权重。
-
 因此：
-
 \[
 \boxed{
 \Delta\xi_i
@@ -2642,7 +2344,6 @@ A_i^{RL}
 \section{第三层：学习适应真正执行结构变化}
 
 在学习适应层：
-
 \[
 \boxed{
 X_{t+1}
@@ -2657,7 +2358,6 @@ u_t^L
 \]
 
 这里可能发生：
-
 \[
 E_t\rightarrow E_{t+1},
 \]
@@ -2679,27 +2379,18 @@ E_t\rightarrow E_{t+1},
 \]
 
 具体适应算子可以是：
-
 梯度下降；
-
 对比学习；
-
 自监督预测；
-
 强化学习；
-
 局部可塑性；
 
 Replay；
 
 蒸馏；
-
 参数冻结与解冻；
-
 图重写；
-
 Episode 合并与拆分。
-
 因此：
 
 \begin{statementbox}
@@ -2741,9 +2432,7 @@ Adaptation:
 \section{学习信号的统一来源}
 
 AgentOS 不需要假设所有学习都来自同一种损失。
-
 可以定义：
-
 \[
 \boxed{
 s_t^L
@@ -2762,57 +2451,47 @@ I_t
 \]
 
 其中：
-
 \[
 s_t^{sup}
 \]
 
 是监督信号；
-
 \[
 \varepsilon_t
 \]
 
 是预测误差；
-
 \[
 r_t
 \]
 
 是 reward；
-
 \[
 S_t
 \]
 
 是惊奇；
-
 \[
 N_t
 \]
 
 是新颖性；
-
 \[
 V_t
 \]
 
 是约束违反；
-
 \[
 C_t
 \]
 
 是资源成本；
-
 \[
 I_t
 \]
 
 是长期一致性。
-
 这些信号本身并不决定最终更新对象。
-
 真正关系是：
 
 \begin{statementbox}
@@ -2836,7 +2515,6 @@ PredictionError
 \end{statementbox}
 
 可以主要进入 E；
-
 也可以经过长期证据积累以后进入 \(\Theta\)。
 
 \begin{statementbox}
@@ -2847,16 +2525,13 @@ Reward
 \end{statementbox}
 
 可以更新行为策略；
-
 也可能最终改变 E 的治理方式。
-
 学习调度负责在这些可能性之间进行路由。
 
 
 \section{学习调度本质上是结构信用分配}
 
 传统强化学习主要解决：
-
 \[
 a_t
 \rightarrow
@@ -2864,7 +2539,6 @@ r_{t+k}
 \]
 
 之间的时间信用分配。
-
 AgentOS 还必须解决：
 
 \begin{statementbox}
@@ -2884,19 +2558,16 @@ AgentOS 还必须解决：
 \end{statementbox}
 
 设长期性能：
-
 \[
 J_{t:T}.
 \]
 
 可学习对象：
-
 \[
 \xi_i.
 \]
 
 理论上的结构责任可以写成：
-
 \[
 \boxed{
 C_i
@@ -2907,7 +2578,6 @@ C_i
 \]
 
 但对于持续生命周期系统，不可能始终对整个历史进行端到端反向传播。
-
 因此需要组合：
 
 \begin{statementbox}
@@ -2926,7 +2596,6 @@ LongTermStatistics.
 \end{statementbox}
 
 例如记录某个过去学习决策的资格痕迹：
-
 \[
 e_i^L(t)
 =
@@ -2936,13 +2605,11 @@ e_i^L(t)
 \]
 
 当未来结果到来：
-
 \[
 r_{t+k},
 \]
 
 可以估计：
-
 \[
 \Delta\xi_i
 \propto
@@ -2971,13 +2638,11 @@ e_i^L(t)r_{t+k}.
 \end{statementbox}
 
 因此学习调度器自身参数：
-
 \[
 \Phi_S
 \]
 
 也应该属于可学习状态：
-
 \[
 \boxed{
 \Phi_S\in X.
@@ -2985,29 +2650,21 @@ e_i^L(t)r_{t+k}.
 \]
 
 这带来一个关键结构。
-
 调度器：
-
 \[
 S_{\Phi_{S,t}}
 \]
 
 首先产生：
-
 \[
 g_t.
 \]
 
 它决定：
-
 哪些 Episode 被保存；
-
 哪些结构被更新；
-
 哪些策略保持冻结。
-
 这些学习决策经过一段时间以后产生真实结果：
-
 \[
 Outcome_{t:T}.
 \]
@@ -3073,7 +2730,6 @@ Scheduler_{t+1}.
 \end{statementbox}
 
 AgentOS 不需要建立：
-
 \[
 S_1
 \rightarrow
@@ -3084,7 +2740,6 @@ S_3
 \]
 
 无限多层“调度器的调度器”。
-
 真正需要的是：
 
 \begin{statementbox}
@@ -3110,9 +2765,7 @@ F(x_t,result_t).
 \end{statementbox}
 
 学习调度器把自己也视为一种可适应结构。
-
 因此不需要增加新的元层。
-
 整个系统仍然只有：
 
 \begin{statementbox}
@@ -3150,19 +2803,12 @@ Control
 \section{学习调度器的长期目标函数}
 
 调度器不能只优化当前 loss。
-
 因为“当前学得快”可能造成：
-
 灾难性遗忘；
-
 结构漂移；
-
 历史污染；
-
 未来泛化下降。
-
 所以更合理的目标是：
-
 \[
 \boxed{
 J_S
@@ -3182,45 +2828,37 @@ J_{future}
 \]
 
 其中：
-
 \[
 J_{future}
 \]
 
 是未来任务效用；
-
 \[
 C_{learn}
 \]
 
 是学习成本；
-
 \[
 C_{forget}
 \]
 
 是旧能力损失；
-
 \[
 C_{instability}
 \]
 
 是结构漂移；
-
 \[
 C_{memory}
 \]
 
 是记忆维护成本；
-
 \[
 C_{risk}
 \]
 
 是错误慢结构更新带来的风险。
-
 于是：
-
 \[
 \boxed{
 \max_{\Phi_S}J_S
@@ -3257,35 +2895,20 @@ C_{\Phi_C}
 \]
 
 决定：
-
 学习率；
-
 Replay 次数；
-
 训练步数；
-
 梯度权重；
-
 冻结范围；
-
 正则强度；
-
 更新预算。
-
 这些控制变量通常能够获得比 Scheduler 更快的反馈。
-
 例如一次结构更新后，很快可以观察：
-
 loss 是否下降；
-
 gradient 是否爆炸；
-
 旧能力是否恶化；
-
 表示是否漂移。
-
 因此：
-
 \[
 \boxed{
 \Phi_C
@@ -3308,7 +2931,6 @@ LearningOutcome_t
 \end{statementbox}
 
 通常可以认为：
-
 \[
 \boxed{
 \tau_{\Phi_C}
@@ -3318,42 +2940,30 @@ LearningOutcome_t
 \]
 
 也就是说：
-
 学习控制策略比学习调度的长期路由策略更快适应。
 
 
 \section{E 的治理参数是学习调度中的特殊学习对象}
 
 情景记忆自身具有：
-
 \[
 \Lambda_E.
 \]
 
 它包括：
-
 写入阈值；
-
 召回阈值；
-
 基础蒸发率；
-
 惊奇强化强度；
-
 合并倾向；
-
 拆分倾向；
-
 巩固门槛。
-
 这些参数并不等同于：
-
 \[
 E.
 \]
 
 也不等同于：
-
 \[
 \Theta.
 \]
@@ -3375,31 +2985,24 @@ E=\text{当前历史状态}
 \end{statementbox}
 
 因此：
-
 \[
 \Lambda_E
 \]
 
 本身也是一个学习对象。
-
 例如系统长期发现：
-
 关键异常经常被过快蒸发。
-
 那么真正需要改变的不是某个 Episode，而可能是：
-
 \[
 \lambda_{evap}
 \]
 
 或者：
-
 \[
 \beta_{surprise}.
 \]
 
 于是：
-
 \[
 \boxed{
 g_{\Lambda_E}\uparrow.
@@ -3424,7 +3027,6 @@ FalseMemoryCost.
 \end{statementbox}
 
 因此：
-
 \[
 \boxed{
 \Lambda_E
@@ -3453,19 +3055,14 @@ FalseMemoryCost.
 \section{E 的治理策略具有生命周期发育性质}
 
 在 Agent 生命周期的不同阶段，最优的情景记忆策略并不相同。
-
 早期：
-
 \[
 \Theta
 \]
 
 尚弱。
-
 大量经历仍然可能具有学习价值。
-
 因此：
-
 \[
 WriteRate\uparrow,
 \]
@@ -3488,23 +3085,18 @@ RecallCost\downarrow.
 \end{statementbox}
 
 随着：
-
 \[
 \Theta
 \]
 
 逐渐成熟，
-
 大量常规情况已经能够直接由：
-
 \[
 \Theta\rightarrow h
 \]
 
 处理。
-
 此时：
-
 \[
 RoutineWrite\downarrow,
 \]
@@ -3518,7 +3110,6 @@ RoutineEvaporation\uparrow,
 \]
 
 而：
-
 \[
 AnomalyRetention\uparrow.
 \]
@@ -3542,7 +3133,6 @@ AnomalyRetention\uparrow.
 \end{statementbox}
 
 因此：
-
 \[
 \boxed{
 \Lambda_E(t)
@@ -3555,15 +3145,12 @@ AnomalyRetention\uparrow.
 \section{E 治理与自我结构的慢尺度耦合}
 
 随着：
-
 \[
 \Psi
 \]
 
 逐渐形成，情景记忆治理不再只依赖：
-
 惊奇；
-
 新颖性；
 
 reward。
@@ -3578,7 +3165,6 @@ SelfRelevance_{\Psi}.
 \end{statementbox}
 
 可以把 Episode 的保留或写入价值写成：
-
 \[
 Q_i^E
 =
@@ -3610,15 +3196,12 @@ FutureUtility_i
 \end{statementbox}
 
 反过来，被长期保留并反复召回的情景又会参与：
-
 \[
 \Psi
 \]
 
 的慢更新。
-
 因此：
-
 \[
 \boxed{
 \Psi
@@ -3632,9 +3215,7 @@ E
 \]
 
 可以形成慢尺度耦合。
-
 但必须保持：
-
 \[
 \boxed{
 \Lambda_E\neq\Psi.
@@ -3682,19 +3263,16 @@ AgentOS 还必须调度一种特殊资源：
 \end{statementbox}
 
 定义全局学习预算：
-
 \[
 B_L(t).
 \]
 
 每个可学习对象获得：
-
 \[
 P_i^L(t).
 \]
 
 满足：
-
 \[
 \boxed{
 \sum_iP_i^L(t)
@@ -3704,17 +3282,11 @@ B_L(t).
 \]
 
 其中预算可以表示：
-
 允许修改多少参数；
-
 允许写入多少 Episode；
-
 允许执行多少 Replay；
-
 允许多少慢结构变化；
-
 允许多少治理策略更新。
-
 因此：
 
 \begin{statementbox}
@@ -3727,9 +3299,7 @@ PlasticityScheduling.
 \end{statementbox}
 
 越慢、越稳定的结构，其可塑性预算一般应该越小。
-
 例如可以采用默认关系：
-
 \[
 \boxed{
 B_E^P
@@ -3755,51 +3325,36 @@ B_{\Psi}^P.
 \end{statementbox}
 
 对于：
-
 \[
 E,
 \]
 
 一次经历即可形成：
-
 \[
 E_i.
 \]
 
 对于：
-
 \[
 \Theta,
 \]
 
 需要：
-
 重复支持；
-
 跨情景一致性；
-
 较高置信；
-
 未来价值。
-
 对于：
-
 \[
 \Psi,
 \]
 
 还应该要求：
-
 长期持续；
-
 自我相关；
-
 跨场景稳定；
-
 身份一致性。
-
 因此可以形成：
-
 \[
 \boxed{
 h
@@ -3811,7 +3366,6 @@ E
 \]
 
 越来越严格的证据沉降过程。
-
 这可以称为：
 
 \begin{statementbox}
@@ -3836,21 +3390,17 @@ E
 \section{Boundary 必须控制的不只是输入，还包括学习权限}
 
 外部信息能够进入：
-
 \[
 h
 \]
 
 不意味着它自动拥有：
-
 \[
 \Theta
 \]
 
 的写入权限。
-
 因此 Boundary 至少应该区分三种权限：
-
 \[
 P_{observe},
 \]
@@ -3864,7 +3414,6 @@ P_{consolidate}.
 \]
 
 通常：
-
 \[
 \boxed{
 P_{observe}
@@ -3876,31 +3425,24 @@ P_{consolidate}.
 \]
 
 某条未经验证的外部信息可以：
-
 \[
 Input\rightarrow h.
 \]
 
 必要时：
-
 \[
 h\rightarrow E.
 \]
 
 但默认：
-
 \[
 E\nrightarrow\Theta
 \]
 
 直到它获得足够的：
-
 来源可信度；
-
 跨经验支持；
-
 现实验证。
-
 因此：
 
 \begin{statementbox}
@@ -3929,17 +3471,13 @@ StructuralWriteAccess.
 \section{CCM 使学习本身进入复杂度治理}
 
 学习并不是零成本过程。
-
 如果当前：
-
 \[
 h
 \]
 
 已经处于高负荷状态，
-
 同时执行：
-
 大量 Episode 整理；
 
 Replay；
@@ -3947,9 +3485,7 @@ Replay；
 \(\Theta\) 更新；
 
 图关系重构，
-
 可能进一步增加认知复杂度。
-
 因此：
 
 \begin{statementbox}
@@ -3960,23 +3496,18 @@ CognitiveLoad_t
 \end{statementbox}
 
 应成为学习调度输入。
-
 当：
-
 \[
 Load_t\uparrow,
 \]
 
 可以：
-
 \[
 g_E
 \]
 
 继续保持较高，用于先记录经历；
-
 但：
-
 \[
 g_\Theta\downarrow.
 \]
@@ -4009,34 +3540,24 @@ OfflineConsolidationPhase.
 \end{statementbox}
 
 前者重点保持实时运行；
-
 后者重点执行：
-
 Episode 整理；
 
 Replay；
 
 结构巩固；
-
 学习策略评估。
-
 因此学习本身也成为 CCM 所治理的认知负载。
 
 
 \section{TCE 可以成为短时间尺度可塑性调制器}
 
 TCE 已经负责当前运行时的：
-
 探索；
-
 抑制；
-
 搜索深度；
-
 增益；
-
 认知温度。
-
 在学习调度框架下，还可以引入一个：
 
 \begin{statementbox}
@@ -4047,13 +3568,11 @@ PlasticityGain
 \end{statementbox}
 
 记为：
-
 \[
 g_P(t).
 \]
 
 使实际学习强度：
-
 \[
 \boxed{
 \eta_i^{eff}
@@ -4063,27 +3582,20 @@ g_P(t)\eta_i.
 \]
 
 在探索阶段：
-
 \[
 g_P\uparrow,
 \]
 
 系统允许：
-
 更多新情景形成；
-
 更强新颖性保留；
-
 更高策略尝试。
-
 在稳定执行阶段：
-
 \[
 g_P\downarrow,
 \]
 
 保护已有结构。
-
 因此：
 
 \begin{statementbox}
@@ -4117,17 +3629,11 @@ TCE
 \section{Scheduler 与 Learning Scheduler 的关系}
 
 普通 Agent Scheduler 负责：
-
 计算；
-
 记忆；
-
 进程；
-
 工具；
-
 资源。
-
 Learning Scheduler 则负责：
 
 \begin{statementbox}
@@ -4138,9 +3644,7 @@ Learning Scheduler 则负责：
 \end{statementbox}
 
 但学习本身又需要计算资源。
-
 因此，一个完整学习过程可以被表示为：
-
 \[
 L_i
 =
@@ -4190,7 +3694,6 @@ LearningScheduling.
 \section{自指学习调度必须是有界的}
 
 如果 Learning Scheduler 能够修改自身：
-
 \[
 \Phi_S
 \rightarrow
@@ -4198,9 +3701,7 @@ LearningScheduling.
 \]
 
 就会产生一个新的风险。
-
 错误调度器可能产生错误学习：
-
 \[
 BadScheduler
 \rightarrow
@@ -4208,7 +3709,6 @@ BadLearning
 \]
 
 错误学习导致更差结果：
-
 \[
 BadLearning
 \rightarrow
@@ -4216,7 +3716,6 @@ BadOutcome
 \]
 
 如果系统又根据这个结果进一步错误地修改 Scheduler：
-
 \[
 BadOutcome
 \rightarrow
@@ -4224,7 +3723,6 @@ WorseScheduler,
 \]
 
 就可能形成发散正反馈。
-
 因此：
 
 \begin{statementbox}
@@ -4237,19 +3735,13 @@ UnboundedSelfModification.
 \end{statementbox}
 
 学习调度器自身必须受到：
-
 可塑性预算；
-
 更新幅度限制；
-
 长期评估；
-
 保守更新
 
 约束。
-
 例如：
-
 \[
 \boxed{
 \|
@@ -4261,15 +3753,12 @@ B_S.
 \]
 
 并采用：
-
 \[
 \eta_S
 \]
 
 明显低于快速学习控制参数的更新速度。
-
 可以进一步要求：
-
 \[
 J_S^{candidate}
 >
@@ -4277,7 +3766,6 @@ J_S^{baseline}
 \]
 
 才允许新 Scheduler 获得更高权重。
-
 这使：
 
 \begin{statementbox}
@@ -4300,9 +3788,7 @@ J_S^{baseline}
 \section{学习闭环自身也必须满足稳定性要求}
 
 学习本身是一个动力系统。
-
 设：
-
 \[
 X_{t+1}
 =
@@ -4312,7 +3798,6 @@ F_L(X_t,s_t).
 如果一个小的学习策略变化会导致后续变化不断放大，那么系统即使任务模型本身稳定，也可能因为“学习机制”而失稳。
 
 局部上可以考虑：
-
 \[
 \boxed{
 \rho
@@ -4325,13 +3810,11 @@ F_L(X_t,s_t).
 \]
 
 其中：
-
 \[
 \rho
 \]
 
 为局部 Jacobian 的谱半径。
-
 这里并不是要求所有实际 AgentOS 都严格按线性系统满足这一不等式，而是提出一个基本原则：
 
 \begin{statementbox}
@@ -4361,33 +3844,25 @@ rollback；
 \section{学习系统不要求全部端到端可微}
 
 AgentOS 内部一部分学习可以完全可微：
-
 \[
 \Theta
 \]
 
 的神经网络更新；
-
 E 的 soft attention；
 
 Episode completion；
 
 可微 merge。
-
 但另一些治理行为天然可能是离散的：
-
 Episode 删除；
 
 Episode hard split；
 
 结构权限切换；
-
 模块冻结；
-
 Boundary 拒绝；
-
 学习窗口切换。
-
 因此整体更合理地写成：
 
 \begin{statementbox}
@@ -4410,7 +3885,6 @@ straight-through estimator；
 bandit；
 
 黑盒优化。
-
 所以：
 
 \begin{statementbox}
@@ -4435,9 +3909,7 @@ bandit；
 \section{三相记忆与学习调度最终形成两个嵌套闭环}
 
 到这里，可以看见两个不同但嵌套的学习循环。
-
 第一个是对象学习闭环：
-
 \[
 \boxed{
 h
@@ -4524,7 +3996,6 @@ Outcome_t
 \end{statementbox}
 
 学习调度：
-
 \[
 \boxed{
 g_t
@@ -4539,7 +4010,6 @@ B_t
 \]
 
 学习控制：
-
 \[
 \boxed{
 u_t^L
@@ -4554,7 +4024,6 @@ g_t
 \]
 
 学习适应：
-
 \[
 \boxed{
 X_{t+1}
@@ -4569,7 +4038,6 @@ u_t^L
 \]
 
 而：
-
 \[
 X_t
 =
@@ -4586,7 +4054,6 @@ E_t,
 \]
 
 由于：
-
 \[
 \Phi_S,\Phi_C\in X,
 \]
@@ -4646,7 +4113,6 @@ Schedule'.
 \section{学习调度的六条基本原则}
 
 由以上结构，可以得到六条基本原则。
-
 第一条是学习对象分离原则：
 
 \begin{statementbox}
@@ -4782,7 +4248,6 @@ MetaLearning
 \end{statementbox}
 
 不再是 AgentOS 最高层的学习分类。
-
 它们成为：
 
 \begin{statementbox}
@@ -4837,19 +4302,16 @@ LearningAdaptation.
 \section{本章结论：E 是学习证据层，Learning Scheduler 是可塑性治理层}
 
 三相记忆表明：
-
 \[
 h
 \]
 
 主要承担当前状态；
-
 \[
 \Theta
 \]
 
 主要承担慢生成结构。
-
 真正决定：
 
 \begin{statementbox}
@@ -4860,13 +4322,11 @@ h
 \end{statementbox}
 
 的是：
-
 \[
 E.
 \]
 
 因此：
-
 \[
 \boxed{
 E
@@ -4874,29 +4334,18 @@ E
 \]
 
 不应被设计成普通 Replay Buffer，而应成为具有：
-
 事件形成；
-
 模式分离；
-
 关系绑定；
-
 模式补全；
-
 召回；
-
 重构；
-
 合并；
-
 分裂；
-
 蒸发；
-
 巩固
 
 能力的动态历史系统。
-
 其核心作用可以概括为：
 
 \begin{statementbox}
@@ -4909,7 +4358,6 @@ E 把当前经历转化成经过时间组织的结构学习证据。
 \end{statementbox}
 
 而一旦系统中同时存在：
-
 \[
 E,
 \Theta,
@@ -4919,9 +4367,7 @@ E,
 \]
 
 以及各种控制策略，
-
 学习就不能再等同于单一参数更新。
-
 AgentOS 必须增加：
 
 \begin{statementbox}
@@ -4968,7 +4414,6 @@ LearningAdaptation
 \end{statementbox}
 
 真正实施结构变化。
-
 更重要的是，学习调度器与学习控制器自身也属于可学习对象，因此形成：
 
 \begin{statementbox}
@@ -4987,7 +4432,6 @@ Schedule_{t+1}.
 \end{statementbox}
 
 这使 AgentOS 获得一种有限递归的自指学习能力。
-
 因此，本章最终可以得到两个统一定义：
 
 \begin{statementbox}
@@ -5011,7 +4455,6 @@ AgentOS 的自指学习调度，是对整个智能体内部可塑性进行路由
 \end{statementbox}
 
 如果把两者合并起来，整个持续学习过程最终不再只是：
-
 \[
 Data
 \rightarrow

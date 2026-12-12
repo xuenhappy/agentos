@@ -72,13 +72,13 @@ See [information phases of three-phase memory](chapters/ch_principle_024.tex), [
 
 ## Book structure
 
-The book is organized as an introduction, Parts I–VIII, and a final part. The current `includes.tex` incorporates **134 main-text chapters**, with **25 appendices** in addition. Numbers and letter suffixes in filenames organize the sources; the PDF table of contents determines the actual chapter order.
+The book is organized as an introduction, Parts I–VIII, and a final part. The current `includes.tex` incorporates **138 main-text chapters**, with **25 appendices** in addition. Numbers and letter suffixes in filenames organize the sources; the PDF table of contents determines the actual chapter order.
 
 | Part | Chapters | Main topics |
 | --- | ---: | --- |
 | Introduction | 1 | Why intelligence dynamics is needed |
-| Part I: Epistemology | 21 | Spatiotemporal scales of intelligence, intelligence phases, CSO, Agent-CSO, migration, and functional topology |
-| Part II: Principles | 40 | Persistent agents with fixed topology, three-phase memory, self-related slow variables, cognitive control, and learning scheduling |
+| Part I: Epistemology | 22 | Spatiotemporal scales of intelligence, intelligence phases, CSO, Agent-CSO, migration, and functional topology |
+| Part II: Principles | 43 | Persistent agents with fixed topology, three-phase memory, self-related slow variables, cognitive control, and learning scheduling |
 | Part III: Engineering Design | 27 | Digital and physical bodies, SGC/FCS, collective embodied coordination, BPCC, KRA, and Reality Authority |
 | Part IV: Engineering Roadmap | 14 | Staged development, physical geometric implementations of three-phase memory, and GPU-based software validation |
 | Part V: Three Derived Engineering Disciplines | 1 | Relationships among control, cultivation, and psychological engineering |
@@ -102,7 +102,9 @@ The appendices cover notation and terminology, timescale and feedback-loop speci
 .
 ├── main.tex              # Book entry point, fonts, layout, and cover configuration
 ├── includes.tex          # Part introductions and main-text compilation order
-├── chapters/             # 135 source files; 134 are included by includes.tex
+├── chapters/             # 140 sources, 139 included (138 chapters and one unnumbered overview)
+├── CSO.lean              # Lean 4 formalization of basic CSO structures
+├── formal/IVHL.lean      # Discrete thresholds and full-window admission for information validity half-life
 ├── preface.tex           # Preface and overview of the theory
 ├── appendices.tex        # 25 appendices
 ├── references.tex        # References and theoretical foundations
@@ -122,12 +124,10 @@ The `build/` directory, the release PDF in the repository root, and intermediate
 ### Requirements
 
 - GNU Make and XeLaTeX. A full TeX Live installation with Chinese language support and commonly used packages is recommended.
-- Chinese body text uses `Noto Serif CJK SC`. Chinese emphasis and traditional type styles use Fandol from TeX Live. On Debian/Ubuntu the Noto CJK families are available in `fonts-noto-cjk`.
-- Chinese sans-serif and monospace fonts: `Noto Sans CJK SC` and `Noto Sans Mono CJK SC`.
-- Latin fonts: `TeX Gyre Pagella` and `TeX Gyre Heros`.
+- The book uses open-source fonts distributed with TeX Live. No system font installation is required. CTeX's Fandol family provides Chinese Song, Hei and Kai faces.
+- ElegantBook supplies TeX Gyre Termes X and TeX Gyre Heros for Latin text. Equations use Computer Modern and AMS math fonts. Code and directory trees use DejaVu Sans Mono.
+- For a minimal TeX Live installation, check the `fandol`, `newtx`, `tex-gyre`, `amsfonts` and `dejavu` packages. For example, `kpsewhich DejaVuSansMono.ttf` should print the path to the font file.
 - `make check` also requires `pdfinfo` from Poppler.
-
-Font names must match those in `main.tex`. Install any missing fonts or adjust the configuration. The manuscript contains many illustrations and equations, so a full build can take some time.
 
 ### Common commands
 

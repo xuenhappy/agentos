@@ -50,7 +50,6 @@ AgentCSO
 $$
 
 前者描述结构本体，后者描述某个具体智能体如何表示、承载和使用该结构。
-
 于是早期提出的“智能复杂度迁移”逐渐被重新解释为：
 
 \begin{statementbox}
@@ -126,7 +125,6 @@ UniverseCSO'\)}
 因此，第二编研究的并不是全部适应性智能形态，而是其中具有相对固定核心功能组织的一类持续主体。
 
 在第一编里回答了智能是什么，第二编开始我们回答一个更加具体的问题：如果我们暂时不允许 Agent 随意重构自己的核心功能拓扑，是否仍然能够依靠内部多尺度动力学形成持续学习、身份连续和能力成长？
-
 这一问题构成第一代 AgentOS 的理论边界：
 
 \begin{statementbox}
@@ -158,13 +156,11 @@ Generator\)}
 \end{statementbox}
 
 的三相记忆循环。此外，在讨论个体生命周期学习时，本书主要采用狭义三相记忆模型
-
 \[
 \mathcal M=(h,E,\Theta).
 \]
 
 在讨论主体完整认知生成能力与代际继承时，则进一步引入广义结构记忆
-
 \[
 \overline{\Theta}
 =
@@ -214,7 +210,6 @@ $$
 $$
 
 这一多尺度结构为持续身份与生命周期方向性提供动力学基础。
-
 随后出现 AgentOS 的一个关键限制：工作记忆不可能无限扩张。真正有限的并不只是 token 数量，而是系统能够同时保持相干的关系结构数量。因此提出工作记忆有限容量/有限复杂度约束：
 
 $$
@@ -338,7 +333,6 @@ ControlledAndSensedCarrierOfAgency
 \end{statementbox}
 
 Body Scale 由此被重新定义。它不是身体大小，而是同一智能内核在更换身体后能够迁移多少感知、感觉、预测和控制结构。一个真正通用的 Agent 不应该每换一个身体就重新从零学习世界，而应尽可能保留已有语义，仅重新学习新的身体 grounding。
-
 为了实现这一点，Body Runtime 需要建立统一的现实接口。
 
 SGC：
@@ -357,7 +351,6 @@ World+MeInWorld
 \end{statementbox}
 
 即身体中心的对象、空间、关系、属性、语义和认识论状态。
-
 FCS 则回答另一个问题：
 
 \begin{statementbox}
@@ -365,7 +358,6 @@ HowRealityIsAffectingMe
 \end{statementbox}
 
 它把能量、温度、损伤风险、控制不稳定、威胁、紧迫度和感知负载等影响表示成固定类型的功能场。
-
 因此：
 
 \begin{statementbox}
@@ -379,7 +371,6 @@ HowRealityIsAffectingMe
 \end{statementbox}
 
 两者共同构成 Kernel 对现实的统一语义接口。
-
 而身体内部大量高频控制不应该上传给 h。于是产生 BPCC：
 
 \begin{statementbox}
@@ -516,7 +507,6 @@ World\)}
 三条主要理论与软件研发线分别是：Agent Kernel、Body Runtime、Continuous–Discrete Control；再加一条系统软件路线，即 Linux/Computer OS 上的 Agent Runtime；以及一条硬件路线，包括推理加速和面向身体高速预测控制的小脑型计算硬件。
 
 工程上不宜一次性实现完整系统。更合理的路径是逐层验证最关键假设。
-
 第一阶段建立 Persistent Agent Runtime，使单一主体能够长时间存在，并具备基本事件循环、任务调度、h 和 checkpoint。
 
 第二阶段建立：
@@ -526,7 +516,6 @@ h\leftrightarrow E\leftrightarrow\Theta
 $$
 
 使 Agent 第一次拥有真正生命周期记忆。
-
 第三阶段加入：
 
 $$
@@ -534,7 +523,6 @@ $$
 $$
 
 使系统开始拥有自我状态、慢结构和运行时治理。
-
 第四阶段引入 Skill、Tool、File、DB、Program、Boundary 和 Offloading，使认知开始从内部系统扩展到外部环境。
 
 第五阶段连接 Body Runtime，实现 SGC、FCS、BPCC、实时 Safety 和真实世界闭环。
@@ -557,7 +545,6 @@ Humanoid\)}
 \end{statementbox}
 
 数字身体首先验证 AgentOS 的基础 ABI 和长期操作能力；移动操作机器人验证真实空间中的身体闭环；长期陪伴型 Agent 则同时考验记忆、自我、社会互动、长期稳定和培育；自动驾驶进一步要求严格高速安全控制；人形机器人最终成为多种能力同时成熟后的综合平台。
-
 因此这一编真正讨论的不是产品列表，而是：
 
 \begin{statementbox}
@@ -667,7 +654,6 @@ BoundedSelfModificationEnvelope
 \end{statementbox}
 
 如果几乎什么都不能修改，Agent 无法形成真正递归成长；如果所有东西都可以高速修改，则身份、安全和系统稳定都会失去保障。
-
 因此，成熟 Agent 的原则不是无限自治，而是：
 
 \begin{statementbox}
@@ -700,7 +686,6 @@ Cultivation
 $$
 
 区分开来。
-
 训练主要改变模型和已有参数，而培育设计的是：
 
 \begin{statementbox}
@@ -731,7 +716,6 @@ NewExperience\)}
 \end{statementbox}
 
 能力增长不能自动获得权限，而必须经过验证和信任积累。
-
 更深层的培育发生在递归自主性上。Agent 今天的选择改变它明天会经历什么，而新的经历改变 Θ、Ψ 和 Ω，这些慢结构又影响未来的选择：
 
 \begin{statementbox}
@@ -789,7 +773,6 @@ SelfInterpretation'
 $$
 
 这种正反馈结构。一个错误自我解释可能改变注意方向，从而使 Agent 更容易收集支持这一解释的经历，最终形成封闭自证。
-
 因此：
 
 \begin{statementbox}
@@ -797,7 +780,6 @@ WorldVerification
 \end{statementbox}
 
 必须始终存在。
-
 心理干预也不应只等于修改 prompt。浅层可以改变 TCE gain 或 AHC 状态，更深层可能需要重新平衡记忆、设计新经历、改变环境、重新解释过去以及保护慢变量。
 
 最终 Agent 心理健康不能定义为“像正常人一样”，而应该定义为：
@@ -845,7 +827,6 @@ $$
 因此组织本身可以成为更慢尺度的自适应结构。
 
 文明又进一步把个体认知跨越生命保存。语言实现同步结构共享，文字实现跨代结构保存，科学形成不断接受现实校准的世界模型，工程把内部模型重新写入现实。互联网和数字系统扩展文明的外部记忆，而 AI 开始使这些外部结构从“被动存储”转变成“主动认知”。
-
 由此，人类与 AI 的关系不再只是：
 
 $$
@@ -868,9 +849,7 @@ CommunicationNetwork
 \end{statementbox}
 
 共同构成的新型文明认知拓扑。
-
 从更大的宇宙尺度看，星系代表一种由基本物理动力形成的大尺度结构，而文明则代表一种不同类型的宏观结构：它的后续组织越来越受到内部表示、未来预测、目标和行动影响。
-
 因此可以看到一条特殊的结构演化链：
 
 \begin{statementbox}
@@ -953,23 +932,14 @@ IntelligentDynamics
 \end{statementbox}
 
 我们真正试图寻找的，是不同智能载体背后共同存在的：
-
 时间尺度规律；
-
 结构迁移规律；
-
 工作记忆约束；
-
 快慢闭环规律；
-
 结构沉降规律；
-
 拓扑学习规律；
-
 现实反馈规律；
-
 生命周期规律。
-
 如果这些规律能够逐步被形式化、实验化和工程验证，那么未来真正形成的领域可能不是某一种特定 AI 架构，而是我们最初所设想的：
 
 \begin{proposition*}

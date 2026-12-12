@@ -47,7 +47,6 @@ C_{\max}(W),
 \end{statementbox}
 
 如果答案为肯定，那么一个具有有限工作记忆的 Agent 无论拥有多少长期记忆、工具和外部环境，都无法真正面对开放世界中的复杂任务。然而，人类智能以及成熟的软件系统所展示的现象恰恰相反：局部认知容量是有限的，但系统能够通过分解、记忆、外化、程序化、工具化和时间展开处理远超过单次工作记忆容量的问题。
-
 因此，本章所研究的不是一个无限计算能力的理想主体，而是如下问题：
 
 \begin{statementbox}
@@ -180,7 +179,6 @@ C_{\max}(W),
 同时仍然具有一个可被有限步骤实现的解。
 
 问题的总复杂度大于工作记忆容量，并不等价于问题在任意时刻都要求同时维持同样大的活跃结构。
-
 这一区别是整个可解原理的出发点。
 
 \section{瞬时复杂度与生命周期复杂度的分离}
@@ -362,7 +360,6 @@ C_{\max}(W).
 \end{equation}
 
 这里的关键不是要求每个原始子问题天然很小，而是允许通过进一步分解、压缩、工具化和外部化，使当前必须同步处理的依赖前沿落入工作记忆容量。
-
 由此得到：
 
 \begin{theorem}[有限前沿可执行定理]
@@ -484,13 +481,11 @@ TemporalComplexity\)}
 \end{statementbox}
 
 并不减少问题真正需要完成的工作量，但改变了工作量对瞬时认知容量的要求。
-
 这正是此前认知复杂度治理中“时序展开”的数学本质。
 
 \section{三相记忆为何使有限主体获得长期计算能力}
 
 若只有 $h_t$ 而没有长期记忆，则一个有限容量主体很容易退化成有限状态系统。
-
 三相记忆使情况发生根本变化。
 
 $h$ 保存当前局部状态：
@@ -537,7 +532,6 @@ E_t
 \]
 
 只要长期载体可以增长，Agent 的生命周期可访问结构容量就不由 $W$ 单独决定。
-
 这一点可以形式化为：
 
 \begin{lemma}[有限工作区--非有限历史状态引理]
@@ -561,9 +555,7 @@ K^n
 \end{proof}
 
 这与通用计算中的有限控制器配合可扩展存储具有相似的结构意义。
-
 因此 Agent 的能力边界不是：
-
 \begin{equation}
 MemoryCapacity=Capacity(h),
 \end{equation}
@@ -645,7 +637,6 @@ C_{\max}(W).
 \end{equation}
 
 若约束不可满足，则 CCM 不应强行继续执行，而应依次触发：
-
 \begin{equation}
 Compression
 \rightarrow
@@ -704,7 +695,6 @@ C_{\max}(W).
 \end{equation}
 
 其余 CSO 可以存在于其他载体。
-
 由此得到：
 
 \begin{theorem}[载体扩展定理]
@@ -1073,7 +1063,6 @@ A_te_t+w_t,
 \end{equation}
 
 也就是说，在稳定反馈条件下，误差可以保持有界，而不是必然线性累积。
-
 这一结论说明：
 
 \begin{statementbox}
@@ -1249,7 +1238,6 @@ Agent-CSO 的承载映射仍然可以改变：
 \end{equation}
 
 因此在固定 $\mathcal G_F$ 情况下，仍然可以发生：
-
 \begin{equation}
 h
 \rightarrow
@@ -1438,7 +1426,6 @@ h/E/\Theta\rightarrow\mathcal M_{\mathrm{ext}}
 SPC 持续估计 Agent 的认知、负载、风险与稳定状态；AHC 对资源、威胁和内稳态变量进行时间积分；TCE 调节搜索宽度、深度、温度和控制增益；CCM 保证任何时刻活跃结构负载不超过 $C_{\max}(W)$。
 
 当一个局部步骤执行以后，Reality Verification 将真实结果重新写回系统。如果结果符合预期，则该步骤闭合；如果残差超过阈值，则该节点重新进入待处理集合，或者触发局部重规划和异常上浮。
-
 因此，错误的中间预测不能在没有现实反馈的情况下被永久当作已完成结果。
 
 由局部步骤可终止性和 Scheduler 公平性，所有必要且持续可执行的依赖节点最终都会被执行。
@@ -1493,7 +1480,6 @@ OmnipotentSolver.
 \end{statementbox}
 
 只要问题存在一个满足有限认知宽度的求解表示，并且 Agent 拥有足够的时间、外部存储、工具、现实接口和控制能力，就可以把：
-
 \begin{equation}
 \text{巨大的总体结构}
 \end{equation}
@@ -1518,9 +1504,7 @@ MakeFiniteWorkingMemorySufficientForUnboundedStructuredWork.
 \section{与通用计算理论的关系}
 
 该结构与通用计算存在重要形式相似性。
-
 一个通用计算系统并不要求 CPU 寄存器同时保存整个程序和全部数据。其能力来自：
-
 \begin{equation}
 FiniteControl
 +
@@ -1530,7 +1514,6 @@ SequentialExecution.
 \end{equation}
 
 AgentOS 对应的是：
-
 \begin{equation}
 \begin{aligned}
 &FiniteWorkingMemory + LifecycleMemory + ExternalMemory \\
@@ -1539,9 +1522,7 @@ AgentOS 对应的是：
 \end{equation}
 
 但两者仍有重要区别。
-
 传统 Turing 型计算问题通常具有完全给定的形式符号输入；Agent 面对开放世界时还必须解决：
-
 \begin{equation}
 Observation,
 Grounding,
@@ -1705,7 +1686,6 @@ Embodiment-Reachable.
 \end{statementbox}
 
 例如一个 Agent 可以知道如何搬起一块岩石，但如果其 Body 没有足够力量、工具或调用其他 Agent 的能力，则该现实任务仍然不可完成。
-
 因此完整可解性实际上由三种边界共同决定：
 
 \begin{statementbox}
@@ -1747,7 +1727,6 @@ NewObservation
 提高辨识度。
 
 因此复杂问题求解不仅是：
-
 \begin{equation}
 Think\rightarrow Act,
 \end{equation}
@@ -1764,21 +1743,17 @@ KnowToAct.
 \section{自我 \texorpdfstring{$\Psi$}{Ψ} 与 DGA \texorpdfstring{$\Omega$}{Ω} 为什么属于可解系统的一部分}
 
 对于一次性数学题，自我 $\Psi$ 似乎不是必要条件。
-
 但对于生命周期尺度复杂问题，Agent 面对的不只是：
-
 \begin{equation}
 WhichActionSolvesCurrentSubproblem?
 \end{equation}
 
 还要回答：
-
 \begin{equation}
 WhichProblemsShouldIContinueSolving?
 \end{equation}
 
 以及：
-
 \begin{equation}
 WhichSolutionsAreConsistentWithMyLongTermIdentityAndConstraints?
 \end{equation}
@@ -1801,7 +1776,6 @@ G\mid
 \end{equation}
 
 没有这些慢结构，一个 Agent 仍可能在局部任务上具有强求解能力，却无法形成长期一致的主体。
-
 因此完整 Agent 的“能力潜力”不能只用问题解答率定义，还必须包括：
 
 \begin{statementbox}
@@ -1902,7 +1876,6 @@ World\)}
 \end{statementbox}
 
 并同时运行慢循环：
-
 \begin{equation}
 h
 \rightarrow
@@ -1939,7 +1912,6 @@ E
 \end{enumerate}
 
 因此完整 Agent 不是：
-
 \begin{equation}
 Input
 \rightarrow
@@ -2002,11 +1974,8 @@ NewCapability.\)}
 \end{equation}
 
 其中 $\mathrm{Reach}$ 表示这些能力在时间中经过组合能够达到的问题状态空间。
-
 因此，完整 Agent 的能力具有明显的组合效应。
-
 如果：
-
 \begin{equation}
 f_1:
 X\rightarrow Y,
@@ -2047,27 +2016,17 @@ C_{\mathrm{total}}(\Pi)
 原则上可以远大于 $C_{\max}(W)$。
 
 因此成熟 Agent 可以处理：
-
 大型软件工程；
-
 长期科研；
-
 大型工程建设；
-
 多阶段物流；
-
 跨月计划；
-
 复杂组织任务；
-
 长期家庭管理；
-
 真实机器人施工；
-
 星际环境准备
 
 等不能在一次 Context 中完整表达的问题。
-
 核心原因不是其工作记忆巨大，而是：
 
 \begin{statementbox}
@@ -2134,7 +2093,6 @@ R(\Pi),
 \end{equation}
 
 例如：
-
 \begin{equation}
 \text{记住大量信息}
 \rightarrow
@@ -2160,7 +2118,6 @@ R(\Pi),
 \end{equation}
 
 因此成熟智能的一个高级能力不是：
-
 \begin{equation}
 Solve(\Pi),
 \end{equation}
@@ -2194,17 +2151,11 @@ A_{t+1},
 例如：
 
 学习新知识；
-
 获得新工具；
-
 编写程序；
-
 形成新技能；
-
 调用其他 Agent；
-
 改变环境；
-
 获得新的 Body Capability。
 
 于是可能出现：
@@ -2248,17 +2199,11 @@ World_t,
 \end{equation}
 
 于是一个问题不必在当前 Session 内结束，而可以：
-
 今天观测；
-
 明天实验；
-
 数周后形成 $\Theta$；
-
 数月后形成新 Skill；
-
 长期改变 Body 或工具；
-
 最终完成原始目标。
 
 因此：
@@ -2299,13 +2244,11 @@ Coordination
 \end{equation}
 
 因此一个 Agent 的 Boundary 可以把不可局部处理的结构迁移给：
-
 \begin{equation}
 OtherAgent.
 \end{equation}
 
 长期稳定关系进一步可能形成组织结构。
-
 这意味着完整 AgentOS 的最终能力上界不能仅以单个基础模型衡量，而必须考虑：
 
 \begin{statementbox}
@@ -2330,9 +2273,7 @@ Institutions.
 \section{身份连续性为何不阻碍能力增长}
 
 一个长期 Agent 如果为了提高能力可以随意重写 $\Psi$ 和 $\Omega$，则可能破坏主体连续性。
-
 因此需要区分：
-
 \begin{equation}
 \mathcal S_{\mathrm{fast}}
 \end{equation}
@@ -2425,19 +2366,13 @@ E
 天然属于同一个生命周期。
 
 这使：
-
 长期科研；
-
 持续工程；
-
 社会关系；
-
 工具成长；
-
 身份连续性
 
 可以存在于同一个因果链内。
-
 因此 Single-Agent Multi-Task 模型不仅是系统架构选择，也是长期复杂问题求解的一种结构优势。
 
 \section{复杂可解问题的四重资源转化}
@@ -2494,9 +2429,7 @@ TokensPerSecond.
 \end{equation}
 
 但完整 Agent 更应该使用至少以下能力指标。
-
 定义：
-
 \begin{equation}
 \mathcal K_A
 =
@@ -2538,7 +2471,6 @@ CapabilityRegion(\mathfrak A)
 \section{完整 Agent 的能力上界来自哪里}
 
 本理论并不认为完整 Agent 的能力无限。
-
 它至少受以下边界约束：
 
 \begin{statementbox}
@@ -2779,7 +2711,6 @@ Environment
 \end{quote}
 
 形式上：
-
 \begin{equation}
 \boxed{
 \Pi\in\mathscr P_A
@@ -2906,7 +2837,6 @@ ReachableClosureOfItsAccumulatedStructure.
 第六，本章没有证明 Scheduler、SPC、TCE、CCM 等具体工程实现必然达到理论所要求的完备性和稳定性。
 
 第七，本章的“完整 Agent”是一种功能结构定义，而不是现有任何具体系统已经达到的能力状态。
-
 因此，本章属于：
 
 \begin{statementbox}
@@ -2941,21 +2871,13 @@ TransformTheProblemSoThatOnlyAFiniteFrontierMustBeContainedAtAnyMoment.
 \end{statementbox}
 
 三相记忆把当前状态扩展成生命周期；
-
 CCM 把超载结构重新组织成可执行前沿；
-
 Scheduler 把空间上的复杂依赖展开为时间中的过程；
-
 Boundary 决定哪些结构值得进入主体；
-
 Offloading 把结构迁移到文件、程序、工具、环境和其他 Agent；
-
 技能编译把过去的显式认知转化为未来的快速闭环；
-
 SPC--AHC--TCE 使搜索过程保持在可治理区域；
-
 Body 与工具把内部结构转化为现实行动；
-
 Reality Authority 又把真实结果重新送回系统；
 
 $\Theta$、$\Psi$ 与 $\Omega$ 则使成功和失败不只是一次任务结果，而成为未来能力、自我与发展方向的一部分。
@@ -2989,7 +2911,6 @@ OpenEndedProblemSolving.\)}
 \end{statementbox}
 
 这也给出了固定拓扑 AgentOS 最深层的意义。
-
 它不是通过取消认知有限性而获得通用性，而是把有限性本身变成智能组织结构产生的原因：
 
 \begin{statementbox}
