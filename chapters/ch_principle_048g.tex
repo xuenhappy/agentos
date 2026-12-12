@@ -94,6 +94,7 @@ Base Model 与 Adapter 关系获得直观理解，
 % =====================================================================
 \section{从长期知识存储转向长期生成结构}
 
+\thinknote{撤去日志，哪种改变还能留在判断中？}%
 在此前关于记忆概念边界的讨论中，
 本书已经区分了广义记忆与狭义主体记忆，
 并明确指出：
@@ -2564,8 +2565,8 @@ $\Delta\mathbf c_j$ 表示后续使用与维护的增量资源成本。
     (4.44,3.75)--(4.44,2.85);
 
 \node[align=center,font=\scriptsize,gray!80]
-    at (2.0,.65)
-    {低复用阶段\\显式求解可能更经济};
+    at (2.79,.53)
+    {低复用阶段\\显式求解更经济};
 
 \end{tikzpicture}
 }
@@ -2579,6 +2580,39 @@ $\Delta\mathbf c_j$ 表示后续使用与维护的增量资源成本。
 
 
 % =====================================================================
+\subsection{有效期能否覆盖学习成本？}
+\label{sec:sm-ivhl-payback}
+式~\eqref{eq:sm-amortization-threshold} 中的 $N$ 指有效复用。假设从学习完成起，单位时间平均出现 $\nu$ 次调用机会，每次机会以概率 $p_0 2^{-s/H}$ 通过适用性验证，其中 $s$ 为结构年龄，$H>0$ 为该协议下的有效半衰期。这里假设调用时的条件分布与评估半衰期时一致，未通过验证时回退到原方法。设每次通过可净节约 $b>0$，固定投入为 $F>0$，暂不计折现、失败开销及额外维护。由期望的线性性，窗口 $[0,T]$ 内的期望净节约为
+\begin{equation}
+ S(T)=b\nu p_0\int_0^T 2^{-s/H}\,\mathrm ds-F
+ =\frac{b\nu p_0H}{\ln 2}(1-2^{-T/H})-F.
+ \label{eq:sm-ivhl-payback}
+\end{equation}
+由于括号中的因子从零单调趋近于一，存在有限窗口使期望净节约严格为正，当且仅当
+\[
+ b\nu p_0 H> F\ln 2 .
+\]
+等号成立时，任何有限窗口都不足以回本。若还要支付失败和维护成本，上式仍是该模型下的必要条件，充分性则要重新判断。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.85cm,y=.82cm,>=Stealth,font=\small]
+\draw[->] (0,0)--(5.8,0) node[right] {$T/H$};
+\draw[->] (0,0)--(0,5.15) node[above right]{累计期望节约（扣除固定投入前）};
+\foreach \x in {1,...,5} \draw (\x,0)--(\x,-.1) node[below] {$\x$};
+\foreach \y in {1,2,3,4} \draw (0,\y)--(-.06,\y) node[left] {$\y$};
+\draw[gray,dashed] (0,3)--(5.2,3) node[right]{投入 $F=3$};
+\draw[cyanink,very thick,domain=0:5,samples=80] plot(\x,{4*(1-exp(-ln(2)*\x))}) node[right]{上限 $4$};
+\draw[warmgold,very thick,domain=0:5,samples=80] plot(\x,{2*(1-exp(-ln(2)*\x))}) node[right]{上限 $2$};
+\draw[cyanink,dashed] (2,0)--(2,3);
+\fill[cyanink] (2,3) circle (2.3pt) node[above left]{回本};
+\end{tikzpicture}
+\caption{相同半衰期下，调用频率相差一倍的两种部署。蓝线在 $2H$ 时回本，金线即使无限等待也无法回本。数值为示例。}
+\label{fig:sm-ivhl-payback}
+\end{figure}
+
+在配送案例中，常走的路线和很少进入的园区可以共享同一条绕行规则，却未必都值得在本地部署。若验证会刷新结构、规则的使用反过来改变路线分布，或某项功能有强制保留要求，就要重新估计调用过程或直接施加约束，不能按图中的阈值自动删除结构。
+
 \section{个体学习、族群学习与代际学习}
 
 公共参数记忆与狭义结构记忆的区分，
@@ -2991,6 +3025,7 @@ F_{\overline{\Theta}_i^{(g+1)}}(\sigma)
 % =====================================================================
 \section{自指学习调度对结构记忆的治理}
 
+\thinknote{哪些证据足以允许一次长期更新？}%
 此前自指学习调度原理已经建立：
 学习信号并不直接等同于结构修改命令。
 同一个现实误差可能来自工作记忆、
@@ -5182,7 +5217,7 @@ h
 % 直接结构学习
 
 \draw[->,dashed,thick,purple!70!black]
-    (H.east)--++(4.4,0)
+    (H.east)--++(5.25,0)
     |- (S.east);
 
 \node[
@@ -5190,7 +5225,7 @@ h
     font=\scriptsize,
     purple!70!black
 ]
-    at (7.05,4.05)
+    at (7.95,4.05)
     {受治理的直接结构学习};
 
 % 控制面的三向治理
@@ -5742,6 +5777,7 @@ AgentOS 控制面提供的是主体对自身动力学的组织机制。
 % =====================================================================
 \subsection{重新认识有限性：从认知约束到智能形成的选择压力}
 
+\thinknote{若容量翻倍，选择压力会消失吗？}%
 通过此前关于工作记忆、情景记忆与结构记忆的讨论，
 本书已经分别建立了三种具有不同数学对象、
 不同时间尺度与不同功能职责的记忆动力学。上一节里我们我们也讨论了一些三相记忆里的各种有限性，这一节里我们继续深入研究这种有限性的意义；
@@ -11497,7 +11533,7 @@ E=z_E,\qquad
 
 \draw[->,thick]
     (0,0)--(11.7,0)
-    node[below left]{归一化变化频率 $\omega$};
+    node[below left,yshift=-6mm]{归一化变化频率 $\omega$};
 
 \draw[->,thick]
     (0,0)--(0,5.7)
@@ -11641,7 +11677,7 @@ E=z_E,\qquad
     font=\scriptsize,
     text=gray!80
 ]
-    at (5.5,-1.2)
+    at (5.5,-1.8)
     {示例时间常数比例为
     $\tau_h:\tau_E:\tau_\Theta=1:10:100$。\\
     该图为线性数学参照，
@@ -12740,7 +12776,7 @@ c\text{ remains functionally applicable}
 
 \draw[->,thick]
     (0,0)--(12.0,0)
-    node[below left]{未来时间尺度（示意）};
+    node[below left,yshift=-6mm]{未来时间尺度（示意）};
 
 \draw[->,thick]
     (0,0)--(0,6.15)
@@ -12754,8 +12790,8 @@ c\text{ remains functionally applicable}
     font=\scriptsize,
     text=gray!80
 ]
-    at (.2,.88)
-    {候选功能有效性阈值};
+    at (6.95,1.42)
+    {准入阈值};
 
 % 短期结构
 
@@ -12876,7 +12912,7 @@ c\text{ remains functionally applicable}
     text=purple!75!black,
     font=\scriptsize
 ]
-    at (1.25,3.25)
+    at (2.06,3.54)
     {近期活动信息};
 
 \node[
@@ -12898,7 +12934,7 @@ c\text{ remains functionally applicable}
     align=center,
     font=\scriptsize
 ]
-    at (9.45,2.3)
+    at (8.32,2.15)
     {条件性复用\\或周期性技能};
 
 \node[
@@ -12906,7 +12942,7 @@ c\text{ remains functionally applicable}
     font=\scriptsize,
     text=gray!80
 ]
-    at (5.75,-1.0)
+    at (5.75,-1.6)
     {不同结构可以具有连续、衰减或者间歇性的未来价值。
     曲线不表示实际记忆测量数据。};
 

@@ -1140,6 +1140,7 @@ z_A,Z_A,x_{\mathrm{obs}},u,\mathbf r
 \mathfrak O_A^{\mathrm{candidate}}.
 \]
 
+\thinknote{把技能移到云端，谁承担等待成本？}%
 每项结构操作 $\mathcal O$
 具有相应资源需求向量：
 \begin{equation}
@@ -1803,7 +1804,7 @@ N(c_o-c_s)>C_L.
     align=center,
     font=\scriptsize,
     text=orange!85!black
-] at (5,3.65)
+] at (4.38,3.84)
     {结构投资\\盈亏平衡点};
 
 \node[
@@ -1815,7 +1816,7 @@ N(c_o-c_s)>C_L.
 \node[
     text=teal!75!black,
     font=\bfseries
-] at (8.6,3.3)
+] at (8.2,2.52)
     {形成并复用生成结构};
 
 \draw[<->,thick,teal!75!black]
@@ -1825,7 +1826,7 @@ N(c_o-c_s)>C_L.
     align=right,
     font=\scriptsize,
     text=teal!75!black
-] at (8.8,4.7)
+] at (9.12,4.37)
     {累计成本\\节约};
 
 \draw[<->,gray!75]
@@ -2783,27 +2784,27 @@ $\mathcal H_L(t)$
         1.6/1.1/C,
         -1.5/-1/D,
         0/-.2/E,
-        1.5/-1/F
+        1.5/-1/F%
     }{
         \node[
             circle,
             draw=gray!65,
             fill=gray!8,
             minimum size=7mm
-        ] (\n) at (\x,\y){$\n$};
+        ] (v\n) at (\x,\y){$\n$};
     }
 
     \draw[gray!55]
-        (A)--(B)--(C)--(F)--(D)--(A);
+        (vA)--(vB)--(vC)--(vF)--(vD)--(vA);
 
     \draw[gray!55]
-        (A)--(E)--(C);
+        (vA)--(vE)--(vC);
 
     \draw[gray!55]
-        (B)--(E)--(D);
+        (vB)--(vE)--(vD);
 
     \draw[gray!55]
-        (E)--(F);
+        (vE)--(vF);
 
     \ifdim\sx pt<0pt
 
@@ -2812,14 +2813,14 @@ $\mathcal H_L(t)$
             dashed,
             thick
         ]
-            (A)--(B)--(E)--(F);
+            (vA)--(vB)--(vE)--(vF);
 
         \draw[
             purple!55,
             dashed,
             thick
         ]
-            (A)--(D)--(F);
+            (vA)--(vD)--(vF);
 
     \else
 
@@ -2827,7 +2828,7 @@ $\mathcal H_L(t)$
             teal!75!black,
             line width=2.5pt
         ]
-            (A)--(B)--(E)--(F);
+            (vA)--(vB)--(vE)--(vF);
 
     \fi
 
@@ -3337,6 +3338,47 @@ u_A(t)
 
 
 % =====================================================================
+\subsection{一个放置方案何时足以支持行动？}
+\label{sec:bsco-common-action}
+CSO 视图未必足以预测下一时刻的全部状态。对于一次有截止时间的决定，可以先问一个较弱且可检验的问题：这个视图保留的区别，是否足以让主体选出一个合格动作？
+
+固定一个有限的情境集 $X$，令 $A_D(x)$ 为情境 $x$ 中能按时完成、满足权限和质量要求的动作集合。若等待也算合格行动，应显式纳入。设放置方案 $P$ 使主体在决策时只能读到 $z=p_P(x)$。读出之前的检索开销须从总预算中扣除，以下把剩余时限记为 $D$。假设此后不再获得额外信息，候选动作有限，且查表策略可以在预留的计算预算内执行。
+
+\begin{bookproposition}
+存在一个只依赖 $z$ 的确定性策略，使每个情境都能得到合格动作，当且仅当每个实际出现的读数满足
+\begin{equation}
+ \bigcap_{x:\,p_P(x)=z} A_D(x)\ne\varnothing .
+ \label{eq:bsco-common-action}
+\end{equation}
+\end{bookproposition}
+\begin{proofidea}
+相同读数必然触发同一动作，故该动作必须属于整组情境的交集。反过来，从每个非空交集中选定一个动作并按读数存表，就得到所需策略。
+\end{proofidea}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \x/\lab in {0/甲,1.25/乙,2.5/丙} \node at (\x,1) {路\lab};
+\foreach \y/\lab in {0/1,-1/2,-2/3} \node[left] at (-.8,\y) {情境 $\lab$};
+\foreach \x in {0,1.25,2.5} \foreach \y in {0,-1,-2}
+ \draw[gray!45,rounded corners=2pt] (\x-.53,\y-.4) rectangle (\x+.53,\y+.4);
+\foreach \x/\y in {0/0,1.25/0,1.25/-1,2.5/-1,0/-2,2.5/-2}
+ \fill[cyanink] (\x,\y) circle (3.4pt);
+\node[draw=warmgold,rounded corners,fill=warmgold!8,align=center,minimum width=6cm,minimum height=1cm] at (7.3,.35) {三个情境共用同一读数\\没有共同可选路线};
+\node[draw=cyanink,rounded corners,fill=cyanink!5,align=center,minimum width=6cm,minimum height=1.35cm] at (7.3,-1.65) {增加一位信息：是否为情境 3？\\否：走乙路\qquad 是：走甲路};
+\draw[->,thick] (7.3,-.18)--(7.3,-.93);
+\end{tikzpicture}
+\caption{圆点表示合格动作。每两行都能找到共同路线，三行却没有共同路线。只需区分第三种情境，便可保证选路成功。}
+\label{fig:bsco-common-action}
+\end{figure}
+
+这里有两个推论。第一，行动充分性可能比精确预测要求更少的信息：情境 1 与 2 仍有差别，却可以共用乙路。第二，两个情境能共用动作的关系一般不具传递性。例如合格集合依次为 $\{a\}$、$\{a,b\}$、$\{b\}$ 时，前两者和后两者各有交集，首尾却没有。因而不能直接套用第一编的等价类划分来合并有共同动作的 CSO。
+
+\paragraph{从单步判据到适应性实验。}
+让三种情境等概率出现，且每轮独立抽取。在图~\ref{fig:bsco-common-action} 的设定下，完全看不到情境的策略至多成功 $2/3$，随机化也只能混合三条各成功 $2/3$ 的路线。若能及时、准确地取得图中那一位信息，成功率上界升至一。把同一条证据分别放入工作记忆、可检索的情景记录和外部载体，改变访问延迟，记录 FWLT 在截止前实际读到的值、动作完成时刻和全程成本。结构记忆可以学会先查询哪一位，却不能凭过去规律恢复本轮独立抽取而从未观测的事实。
+
+若无信息组稳定超过 $2/3$，首先检查是否泄漏了当前情境、抽样是否独立均匀、评价是否允许其他动作。若信息及时到达但表现仍差，则要分别检查解码、策略学习和执行。这个判据刻画一次决策的可行性；多步问题还须验证当前选择后，下一步是否仍有可行的延续策略。
+
 \section{AgentOS 的统一资源最优化问题}
 \label{sec:bsco-unified-optimization}
 
@@ -3610,6 +3652,7 @@ Q_A(C,P_2),
 
 \end{bookproposition}
 
+\thinknote{资源没变，如何排除任务变简单的影响？}%
 这一命题是第一代固定资源 AgentOS
 具有独立研究价值的重要依据。
 它不意味着主体的能力

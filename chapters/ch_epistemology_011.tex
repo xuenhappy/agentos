@@ -286,6 +286,7 @@ Currently\ Active\ AgentCSO.
 
 \section{同一 CSO 的多种实现：Same CSO, Different Carrier}
 
+\thinknote{规则被撤销，原始证据也该消失吗？}%
 当我们正式区分 CSO 与 Agent-CSO 以后，一个直接结果就是：认知结构不再被绑定于唯一材料、唯一算法甚至唯一功能模块。我们现在可以严谨表达：
 \begin{statementbox}
 \centering
@@ -418,6 +419,27 @@ Representational\ Identity.
 \)}
 \end{statementbox}
 这是后续 KRA 理论中“Functional Alignment $>$ Representation Alignment”的认识论前提，而其根源正是在本章完成的 CSO 与 Agent-CSO 分离。
+
+\paragraph{一次观察可以产生几个 CSO？}
+设配送机器人在时刻 $t_0$ 看到通道关闭。把同一条带时间戳的观测从图像标注转成地图条目时，可以用相同的查询核对通道、时刻、状态与证据来源。若再从多次通行经历中学出一条绕行规则，检验方法就变了：必须考察它在新路口能否及时给出可行选择。原事件为规则提供了证据，却不能替代对规则的检验。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ box/.style={draw=cyanink,fill=cyanink!5,rounded corners,align=center,minimum width=4cm,minimum height=1.12cm}]
+\node[box] (a) at (0,0) {图像标注\\$C_0$：$t_0$ 时通道关闭};
+\node[box] (b) at (8,0) {地图中的历史条目\\仍可核对 $C_0$};
+\node[box] (c) at (0,-2.4) {其他路口的经历\\通行条件与行动结果};
+\node[box,draw=warmgold,fill=warmgold!9] (d) at (8,-2.4) {候选规则 $C_1$\\先估计剩余决策时间};
+\draw[->,thick,cyanink] (a)--node[above]{保持型迁移} node[below,font=\footnotesize]{核对同一事件}(b);
+\draw[->,thick,warmgold] (b)--node[right]{提供证据}(d);
+\draw[->,thick,warmgold] (c)--node[above]{跨经历归纳}(d);
+\end{tikzpicture}
+\caption{两种变化的判据。上行只改变承载形式，下行产生需要独立验证的新规则。}
+\label{fig:acso-event-rule}
+\end{figure}
+
+因此，前文的 $\pi_A(C)$ 表示在给定时间与条件下选取的一种实现。讨论并存的副本时，可用关系 $\mathcal R_A(t)\subseteq\mathcal C\times\mathcal A_C$ 记录所有实际实现。某个 $C$ 可能尚无实现，也可能同时出现于多个载体。学习产生的 $C_1$ 与 $C_0$ 之间另记证据来源关系，以免把规则的撤销误作历史事件的删除。
 
 \section{Agent-CSO 的五个实现坐标：表示、功能、时间尺度、边界与状态}
 

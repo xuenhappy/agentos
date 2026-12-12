@@ -31,6 +31,23 @@
 \colorlet{main}{cyanink}
 \colorlet{second}{warmgold}
 \colorlet{third}{statementrule}
+% Place only at the start of an ordinary full-width paragraph.
+% Anchor to its first line, always at the physical right of the text block.
+\newcommand{\thinknote}[1]{%
+  \leavevmode\vadjust{\vbox to 0pt{%
+    \vskip-3.3mm
+    \hbox to 0pt{\hskip\textwidth\hskip1.75mm%
+      \begin{tikzpicture}
+        \node[anchor=north west,rounded corners=1.4mm,fill=cyanink!6,
+          text=deepblue,inner xsep=.85mm,inner ysep=1.5mm,
+          font=\normalfont\fontsize{7.6}{11}\selectfont,
+          text width=13.5mm,align=left] (q) at (0,0)
+          {{\color{cyanink}\sffamily\bfseries 想一想}\par\smallskip #1};
+        \fill[cyanink!6] ([yshift=-2mm]q.north west)
+          --(-1.1mm,-3.2mm)--([yshift=-4.4mm]q.north west)--cycle;
+        \fill[warmgold] ([xshift=.1mm,yshift=-3.2mm]q.north west) circle (.43mm);
+      \end{tikzpicture}\hss}\vss}}%
+}
 \linespread{1.06}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0pt plus .3pt}

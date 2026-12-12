@@ -57,7 +57,7 @@ C=(\mathcal I,\mathcal P,\mathcal R,\mathcal D,\mathcal A).
 \node[lev,draw=warmgold,fill=warmgold!8] (d) at (0,0) {\textbf{主体实现}\quad Agent-CSO、承载、资源与混合动力学};
 \foreach \x/\y in {a/b,b/c,c/d}{\draw[->,thick] (\x)--(\y);}
 \draw[->,dashed,thick,warmgold] (d.east)--++(.55,0)|-(b.east);
-\node[rotate=90,font=\scriptsize,anchor=south] at (6.75,1.65) {现实验证与反馈};
+\node[rotate=90,font=\scriptsize,anchor=north] at (6.76,1.65) {现实验证与反馈};
 \end{tikzpicture}
 \caption{形式语言与主体实现的分层。数学结构不是物理编码，语义也不是结构连边的同义词。}
 \label{fig:csof-levels}
@@ -105,15 +105,15 @@ $\iota_{a,r}:E_a\to V_{s(a,r)}$。我们采用函数而非无序端点集合，�
 \centering
 \begin{minipage}[t]{.48\linewidth}\centering
 \begin{tikzpicture}[font=\small,>=Stealth, every node/.style={align=center}]
-\node[draw=cyanink,rounded corners] (a) at (-1.9,1.4) {Alice};
-\node[draw=cyanink,rounded corners] (b) at (1.9,1.4) {Bob};
-\node[draw=cyanink,rounded corners] (o) at (-1.9,-1.4) {书};
-\node[draw=cyanink,rounded corners] (t) at (1.9,-1.4) {$t_1$};
+\node[draw=cyanink,rounded corners] (a) at (-2.25,1.8) {Alice};
+\node[draw=cyanink,rounded corners] (b) at (2.25,1.8) {Bob};
+\node[draw=cyanink,rounded corners] (o) at (-2.25,-1.8) {书};
+\node[draw=cyanink,rounded corners] (t) at (2.25,-1.8) {$t_1$};
 \node[draw=warmgold,fill=warmgold!12,rounded corners] (e) at (0,0) {$e_1$\\Transfer};
-\draw[->] (e)--(a) node[midway,above left,font=\scriptsize]{给予者};
-\draw[->] (e)--(b) node[midway,above right,font=\scriptsize]{接收者};
-\draw[->] (e)--(o) node[midway,below left,font=\scriptsize]{物品};
-\draw[->] (e)--(t) node[midway,below right,font=\scriptsize]{时间};
+\draw[->] (e)--(a) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{给予者};
+\draw[->] (e)--(b) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{接收者};
+\draw[->] (e)--(o) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{物品};
+\draw[->] (e)--(t) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{时间};
 \end{tikzpicture}
 \par\smallskip\textbf{(a) 角色化的多元关系}
 \end{minipage}\hfill
@@ -122,8 +122,8 @@ $\iota_{a,r}:E_a\to V_{s(a,r)}$。我们采用函数而非无序端点集合，�
 \node[draw=cyanink,rounded corners] (e) at (-1.6,1.3) {$\mathrm{ref}(e_1)$};
 \node[draw=cyanink,rounded corners] (p) at (1.6,1.3) {$\mathrm{ref}(e_2)$};
 \node[draw=warmgold,fill=warmgold!12,rounded corners] (r) at (0,-.2) {Causes};
-\draw[->] (r)--(e) node[midway,left,font=\scriptsize]{原因};
-\draw[->] (r)--(p) node[midway,right,font=\scriptsize]{结果};
+\draw[->] (r)--(e) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{原因};
+\draw[->] (r)--(p) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{结果};
 \node[font=\scriptsize,align=center] at (0,-1.45) {关系实例可以成为\\其他关系的指称对象};
 \end{tikzpicture}
 \par\smallskip\textbf{(b) 关系对象化}
@@ -466,6 +466,7 @@ $p$ 的读出是恒等映射。若 $p=d\circ a$，则 $a(x)=a(y)$ 蕴含 $p(x)=p
 任意充分抽象的纤维都是 $p$ 的纤维的子集。因而该划分最粗。
 \end{csoproof}
 
+\thinknote{换一组测试，哪些区别必须重新保留？}%
 这一定理给出了 ``合适尺度的 CSO'' 的一个可推导解释：如果两种细结构对指定认知功能永远不可区分，
 则相对于这组测试，可以把它们合并为同一粗尺度状态。反之，任何保留全部测试结果的抽象都不能进一步合并
 具有不同观察剖面的对象。最粗划分不等于最短编码，也不保证剖面可枚举或可有效计算。
@@ -595,6 +596,36 @@ $e_{k+1}\leq\epsilon+\lambda e_k$。递推展开即得有限几何级数界；�
 若误差放大，主体需要更频繁地回到高分辨率观测、显式认知或现实残差校验。
 这为后续 Body Runtime 的局部预测、异常上升及跨尺度控制提供一个非隐喻的数学解释。
 
+\paragraph{当抽象参与控制时。}
+式中“共同输入”是一项实质条件。若主体依据抽象状态行动，读出误差可能先改变动作，再改变下一次观察。把环境中会受动作影响的变量纳入细状态，并固定共同的外部扰动。设真实系统使用 $u_k=\pi(p(x_k))$，粗系统使用 $\bar u_k=\pi(z_k)$，两种动作都在共同合法域中。若 $\bar F$ 对输入的 Lipschitz 常数为 $L_u$，策略的 Lipschitz 常数为 $L_\pi$，则
+\begin{equation}
+ e_{k+1}\le\epsilon+\lambda e_k+L_u d_U(u_k,\bar u_k)
+ \le\epsilon+(\lambda+L_u L_\pi)e_k .
+ \label{eq:csof-feedback-error}
+\end{equation}
+第一步在两条轨迹之间插入 $\bar F(p(x_k),u_k)$ 与 $\bar F(z_k,u_k)$，再用三角不等式。故 $\lambda+L_uL_\pi<1$ 足以给出一致的长期误差上界。这个条件偏保守，超过一也不能据此判定失稳。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ b/.style={draw=cyanink,rounded corners,fill=cyanink!5,minimum width=2.65cm,minimum height=.93cm,align=center}]
+\node[b] (s) at (0,0) {状态偏差 $e_k$};
+\node[b] (a) at (4.6,1.03) {状态传播};
+\node[b,draw=warmgold,fill=warmgold!8] (u) at (4.6,-1.03) {动作偏差};
+\node[b] (n) at (9.4,0) {下一步 $e_{k+1}$};
+\draw[->,thick,cyanink] (s) |- (a);
+\draw[->,thick,cyanink] (a) -| node[pos=.25,above] {$\lambda e_k$} (n);
+\draw[->,thick,warmgold] (s) |- node[pos=.75,below] {$L_\pi e_k$} (u);
+\draw[->,thick,warmgold] (u) -| node[pos=.25,below] {$L_uL_\pi e_k$} (n);
+\node at (4.6,0) {单步误差 $\epsilon$};
+\draw[->,densely dashed] (6,0)--(n);
+\end{tikzpicture}
+\caption{闭环中误差沿两条路径传播。若两条轨迹始终采用相同动作，下方的动作差异项为零。}
+\label{fig:csof-feedback-error}
+\end{figure}
+
+离散提交门控通常在阈值处不连续。设提交条件为 $g(z)\ge0$，且评分函数 $g$ 的 Lipschitz 常数为 $L_g$。若 $|g(z_k)|>L_g e_k$，则两条轨迹对这道门的判断相同，因为评分偏差不足以改变符号。实践中可用已知上界替代 $e_k$。进入阈值邻域后，这一保证消失，主体可以重新观测或调用更精细的表示。判断一致仅涉及这道门，不能保证提交内容正确。
+
 \section{CSO 的度量理论：结构、信息与有限主体}
 \label{sec:csof-measures}
 
@@ -685,6 +716,7 @@ $[0,T_1]\subseteq[0,T_2]$，对全称条件限制定义域即可。联合可靠�
 \subsection{CSO 的信息有效半衰期与时间尺度度量}
 \label{sec:cso-information-validity-half-life}
 
+\thinknote{从未跌到半值，就一直够可靠吗？}%
 前面的有效窗口回答的是一个绝对阈值问题：给定认知功能要求，当前结构在多长的未来时间内仍然合格？
 然而，这个窗口同时依赖初始质量和准入阈值，不能单独刻画结构有效性衰减的快慢。
 本书进一步引入\textbf{信息有效半衰期}（Information Validity Half-Life，IVHL），作为 CSO 的相对时间度量。
@@ -737,7 +769,7 @@ $w_C(s)=\mathbb E[U_C(t+s)\mid\mathcal E_t,\kappa]$，但必须说明尺度，�
 \draw[cyanink,dashed] (4,0)--(4,2); \fill[cyanink] (4,2) circle(2pt);
 \node[below,text=warmgold] at (\tv,0) {$T_{\rm valid}$};
 \node[below,text=cyanink] at (4,0) {$H_C$};
-\node[align=center] at (8,3.35) {相对衰减速度与\\绝对功能准入是不同问题};
+\node[align=center,font=\footnotesize] at (8,3.5) {相对衰减速度与\\绝对功能准入是不同问题};
 \node[left] at (0,0) {$0$};
 \end{tikzpicture}}
 \caption{同一有效性曲线上的两种时间度量。图取 $p_C(0)=1$、绝对阈值 $\alpha=3/4$，故有效窗口短于半衰期；阈值改变时二者的先后关系也可以改变。}

@@ -260,6 +260,7 @@ LatentMuscle
 
 \section{Calibrate Functionally：不比较内部向量，而比较真实闭环中的功能后果}
 
+\thinknote{接口相通，怎样发现双方理解不同？}%
 当 Kernel 与 Body Runtime 已经通过公共语义接口连接以后，我们仍然不能认为二者已经 ``对齐''。一个字段名称相同，并不意味着两个系统对其拥有相同功能理解。例如 Kernel 将 ``可达'' 理解为成功概率高于 $0.9$，而某一新 Body Runtime 只要运动学上存在轨迹就标记为 reachable，那么接口虽然语义名称一致，Agent 在现实中仍会不断做出错误决策。因此 KRA 的第三原则不是 Semantic Matching，而是：
 \begin{statementbox}
 CalibrateFunctionally.

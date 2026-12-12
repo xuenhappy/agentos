@@ -404,6 +404,7 @@ of a particular subject.
 % =====================================================================
 \subsection{记忆的因果作用与功能归属}
 
+\thinknote{移除记忆后行为没变，能断言它无用吗？}%
 为了进一步说明上述定义，
 可以从动力系统角度考察记忆结构的作用。
 设持续智能体的状态为
@@ -1164,7 +1165,7 @@ E
     {\textbf{外部功能资源}\\
     工具、服务、其他智能体};
 
-\node[font=\bfseries,gray!80]
+\node[font=\bfseries,gray!90]
     at (0,6.65)
     {主体可利用的外部认知资源};
 
@@ -1210,12 +1211,12 @@ E
 
 \draw[->,dashed,orange!80!black,thick]
     (E.north|-B.south)--(E.north)
-    node[midway,right,font=\scriptsize]
+    node[pos=.28,right,font=\scriptsize]
     {经历组织};
 
 \draw[->,dashed,teal!70!black,thick]
     (S.north|-B.south)--(S.north)
-    node[midway,right,font=\scriptsize]
+    node[pos=.28,right,font=\scriptsize]
     {受治理导入};
 
 \draw[<->,very thick]
@@ -1243,14 +1244,14 @@ E
     inner ysep=13pt
 ] (M) {};
 
-\node[font=\bfseries,teal!70!black]
-    at (0,2.35)
+\node[font=\scriptsize,fill=white,text=teal!70!black]
+    at (-2.25,2.35)
     {狭义主体记忆的功能边界};
 
 % 说明
 
-\node[align=center,font=\scriptsize,gray!80]
-    at (0,-1.45)
+\node[align=center,font=\scriptsize,gray!90]
+    at (0,-3.1)
     {外部结构能够参与主体认知，
     但不因可访问而自动成为主体记忆。\\
     三相记忆的物理承载可以分布于不同设备与外部载体。};
@@ -1883,7 +1884,7 @@ F_E(h,E,\Theta),
 =
 F_\Theta(E,\Theta,h),
 \]
-并满足
+在典型慢学习、快响应的运行区间内，假定
 \[
 \boxed{
 \tau_h\ll\tau_E\ll\tau_\Theta.
@@ -1891,7 +1892,7 @@ F_\Theta(E,\Theta,h),
 \]
 这里的方程不是要求 $E$ 和 $\Theta$ 必然是连续变量，而是用多时间尺度系统语言表达：$h$ 必须快速响应，$E$ 需要较长时间积累，$\Theta$ 则应该对短时扰动具有更强惯性。
 
-这个时间尺度分离具有直接功能意义。如果 $\Theta$ 和 $h$ 同样快速变化，那么每一个当前错误都可能立即修改长期结构，系统会失去稳定性；如果 $E$ 与 $\Theta$ 完全没有速度差异，那么具体经历和长期规律就会混为一谈；反过来，如果 $\Theta$ 永远不变化，系统也就不存在持续学习。
+时间尺度分离可以减小短时扰动直接改写长期结构的机会，但更新速度并不能决定记忆身份。一次经过验证的快速修正可以改变生成结构，一段长期保留的经历也可以始终只作历史证据。两者能否区分，取决于它们承担的功能和允许的读写操作。
 
 因此，State--Trajectory--Generator 不只是一个好看的三分法，而是一种最小多尺度学习架构。它允许系统同时拥有三个能力：快速适应当前状态、保留具体历史、从历史中形成跨时间稳定结构。
 
@@ -2571,7 +2572,7 @@ f_E(h,E,\Theta),
 =
 f_\Theta(h,E,\Theta),
 \]
-并满足：
+若三类更新具有清晰分离的特征时间，可采用近似：
 \[
 \boxed{
 \tau_h\ll\tau_E\ll\tau_\Theta.
@@ -2647,10 +2648,35 @@ h
 
 这一闭环解释了一个持续智能体如何真正拥有自己的历史：当前状态并不是一次性计算结果，而会留下经历；经历不会永久停留为事件，而可能形成长期结构；长期结构也不是静态知识，而会参与塑造未来的当前状态。于是每一个新的 $h(t)$，都同时携带当前输入和整个过去长期学习的结构性影响。
 
-我们因此可以在本章最后给出三相记忆最小原理：
+\paragraph{“最小”的含义取决于要求主体回答的问题。}
+假设主体逐次观察通道是否关闭，用 $x_t\in\{0,1\}$ 表示观测。只保留计数 $t$ 和运行均值 $m_t=m_{t-1}+(x_t-m_{t-1})/t$，就能持续更新关闭频率。序列 $100$ 与 $010$ 的末次观测和均值相同，首次关闭的时间却不同。只要评价仅要求更新频率，主体就不必保留能逐次重识别的经历。这给“所有持续学习都需要完整三相”提供了反例。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \x/\txt in {0/经历,3.1/当前观测 $h$,6.65/事件查询 $E$,10.3/频率估计 $\Theta$}
+  \node[font=\small\bfseries] at (\x,1.05) {\txt};
+\foreach \y/\seq/\first in {0/100/1,-1.18/010/2}{
+ \node at (0,\y) {$\seq$};
+ \node[rounded corners,draw=cyanink,fill=cyanink!5,minimum width=2.75cm,minimum height=.82cm] at (3.1,\y) {当前开放};
+ \node[rounded corners,draw=warmgold,fill=warmgold!10,minimum width=3.25cm,minimum height=.82cm] at (6.65,\y) {第 $\first$ 次关闭};
+ \node[rounded corners,draw=cyanink,fill=cyanink!5,minimum width=2.75cm,minimum height=.82cm] at (10.3,\y) {$m_3=1/3$};
+}
+\node[text=cyanink] at (3.1,-2.03) {相同};
+\node[text=warmgold!75!black] at (6.65,-2.03) {必须区分};
+\node[text=cyanink] at (10.3,-2.03) {相同};
+\end{tikzpicture}
+\caption{两段经历在三类查询下的差别。数字 $1$ 表示关闭，$0$ 表示开放。这里用频率估计作为预测生成器的唯一参数。}
+\label{fig:memory-query-separation}
+\end{figure}
+
+\thinknote{只记总数，能回答哪一次发生过吗？}%
+更一般地，若下一次查询可以指定过去 $n$ 次二值观测中的任意一次，要求零误差作答，并且无法重新读取外部证据，则可调用的持久状态至少需要 $n$ 比特。否则少于 $2^n$ 种状态必须容纳 $2^n$ 条历史，必有两条历史落在同一状态，而它们至少在一个可查询的位置上不同。相反，在 $n$ 已知时，精确保存总次数只需 $\lceil\log_2(n+1)\rceil$ 比特。由此可见，要求保留哪些历史区别，直接决定记忆的最低代价。
+
+据此，本章把三相记忆最小原理限定在以下功能要求下：
 
 \begin{statementbox}
-一个能够持续学习的智能体，必须同时维护快速变化的当前状态、保留历史因果关系的经历轨迹，以及从经历中缓慢形成的长期生成结构，并允许三者通过不同时间尺度和不同门槛的双向转换持续耦合。
+当主体需要同时组织当前行动、追溯特定经历并将学习结果用于新情境时，模型须能分别说明当前状态、事件身份与生成规律如何发挥作用。三相是这三类功能的最小描述约定；它们可共享载体，六条转换是候选机制，其必要性须按任务分别检验。
 \end{statementbox}
 
 进一步，可以把三相记忆的学习过程压缩成：
@@ -2665,13 +2691,7 @@ Generator
 NewState.\)}
 \end{statementbox}
 
-其中 ``NewState'' 与最初的 ``State'' 已经不再相同。原因不是外部世界一定发生了变化，而是系统的历史已经通过
-\[
-E
-\quad\text{和}\quad
-\Theta
-\]
-进入了下一次认知过程。正是这一不可逆的历史积累，使持续智能与一次性推理从根本上区分开来。
+这里的 NewState 指下一次更新得到的状态。若本次经历未获准写入，或写入后与当前任务无关，主体仍可能给出与此前完全相同的响应。检验历史是否发挥作用，需要改变可用的历史证据或生成结构，再比较相同任务条件下的后续轨迹。
 
 至此，我们已经得到一个不依赖自我、情感、治理或身体概念的最小持续学习记忆系统：
 \[

@@ -28,6 +28,7 @@ FWLT 给出这一持续过程的一种离散实现，连续时间和异步实现
 % =====================================================================
 \section{从有限认知的可解性到有限认知的现实有效性}
 
+\thinknote{路口只等三秒，验证和执行各占多久？}%
 此前关于固定拓扑持续智能的讨论，已经将复杂问题求解理解为认知结构在有限工作记忆、长期记忆、时间与外部载体之间的组织过程。
 对于满足一定可计算性、可分解性、可验证性与资源可达性条件的问题 $\Pi$，可以存在一个有限认知过程 $\mathcal{P}$，使得
 \begin{equation}
@@ -64,6 +65,31 @@ T_{\mathcal{P}}>T_{\mathrm{valid}}
 \end{statementbox}
 
 计算可解性要求存在一个能给出正确结果的过程。现实有效性还要考察执行过程中的环境变化、身体能力和资源占用。证明一个数学命题时，多花几分钟检查推导通常不会改变命题的真值。机器人多花几秒规划，所在位置和可选路径却可能已经改变。后文因此把行动事件发生的时间也纳入评价。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.85cm,y=1cm,>=Stealth,font=\small]
+\fill[warmgold!9] (3,0) rectangle (5.5,2.95);
+\draw[->] (0,0)--(5.6,0) node[right]{秒};
+\foreach \x in {0,...,5} \draw (\x,.08)--(\x,-.08) node[below] {$\x$};
+\foreach \y/\name in {2.25/等完整方案,1/分阶段行动}
+ \node[left] at (0,\y) {\name};
+\draw[very thick,->,gray] (0,2.25)--(5,2.25) node[midway,above]{全程规划};
+\draw[very thick,->,cyanink] (0,1)--(2,1) node[midway,above]{验证并转向};
+\draw[thick,->,cyanink,dashed] (2,1)--(5,1) node[pos=.65,above]{继续规划};
+\draw[thick,warmgold,dashed] (3,0)--(3,3) node[above,text=warmgold!80!black]{支路选择截止};
+\fill[cyanink] (2,1) circle (2pt) node[below]{动作完成};
+\fill[gray] (5,2.25) circle (2pt) node[below]{已超时};
+\end{tikzpicture}
+\caption{相同的规划终点可以对应不同的行动结果。图中分阶段方案以局部验证足以授权转向为前提。}
+\label{fig:fwlt-deadline-fork}
+\end{figure}
+
+把图中的两秒进一步拆开。设第 $j$ 次循环耗时 $\delta_j$，某次候选动作在第 $k$ 步就绪，随后还需串行完成验证与执行。若窗口长为 $D$，则必要的时限条件为
+\[
+ \sum_{j=1}^k\delta_j+T_{\rm verify}+T_{\rm act}\le D.
+\]
+若各阶段重叠，应改用关键路径耗时。这个判据说明，控制面即使准确估计了剩余推理步数，也可能因漏算执行时间而错过机会。实验应分别记录候选就绪、获准提交和动作完成这三个时刻。
 
 \section{智能研究的两条路线：认知边界探索与有限资源适应}
 
@@ -206,7 +232,7 @@ Resource-Bounded Embodied Adaptation.
     (4.7,5.8);
 
 \node[teal!80!black,align=center]
-    at (2.0,4.5)
+    at (1.4,5.32)
     {AgentOS 路线\\具身适应};
 
 \draw[->,very thick,purple!75!black,dashed]
@@ -215,7 +241,7 @@ Resource-Bounded Embodied Adaptation.
     (10.0,6.0);
 
 \node[purple!75!black,align=center]
-    at (8.2,5.25)
+    at (8.8,4.25)
     {两条路线的融合};
 
 \end{tikzpicture}
@@ -545,10 +571,10 @@ FWLT 的基本结构如图 \ref{fig:fwlt-architecture} 所示。
 \node[draw=gray!70,dashed,rounded corners=5pt,
     fit=(input)(D)(O)(loop),inner sep=9pt] (W) {};
 
-\node[above=4pt of W,font=\bfseries]
+\node[above=4pt of W,xshift=-2.7cm,font=\bfseries]
     {有限认知计算空间 $W_F$};
 
-\node[mod,minimum width=10.6cm] (control) at (0,7.0)
+\node[mod,minimum width=10.6cm] (control) at (0,7.75)
     {AgentOS 认知控制面\\
     SPC / AHC / TCE / CCM / Scheduler / Boundary};
 
@@ -587,11 +613,11 @@ FWLT 的基本结构如图 \ref{fig:fwlt-architecture} 所示。
 \draw[->,thick] (commit)--(world);
 
 \draw[->,dashed,orange!80!black]
-    (world.west)--++(-8.4,0)
+    (world.west)--++(-6.95,0)
     |- (input.west);
 
 \node[rotate=90,orange!80!black]
-    at (-6.1,1.6) {现实反馈};
+    at (-7.03,1.6) {现实反馈};
 
 \draw[->,dashed,blue!65!black]
     (control.east)--++(0.85,0)
@@ -2903,15 +2929,15 @@ X_{\max}
     (10.4,1.2);
 
 \node[blue!75!black,align=center]
-    at (7.3,4.8)
+    at (9,5.15)
     {学习前已有的\\资源可行域};
 
 \node[teal!80!black,align=center]
-    at (8.25,2.1)
-    {学习后新增的可行域};
+    at (7.95,2.06)
+    {新增可行域};
 
 \node[gray!75,align=center]
-    at (3.5,.65)
+    at (7,.56)
     {当前条件下的资源不可行区域};
 
 % 固定资源点
@@ -2928,7 +2954,7 @@ X_{\max}
     (5.15,4.0)--(4.5,2.82);
 
 \node[orange!90!black,align=left]
-    at (6.25,4.3)
+    at (6.35,4.5)
     {固定资源点 $\mathbf r_0$\\
     学习前不可行\\
     学习后可行};
@@ -2936,10 +2962,10 @@ X_{\max}
 % 边界迁移说明
 
 \draw[->,teal!80!black,very thick]
-    (2.4,3.75)--(2.4,2.6);
+    (2.4,4.18)--(2.4,3.03);
 
 \node[teal!80!black,align=left]
-    at (3.4,4.95)
+    at (3.7,5.55)
     {认知需求边界迁移};
 
 \end{tikzpicture}
@@ -3255,17 +3281,17 @@ Q_i^{\mathrm{req}},
     (5,1.167) circle (2.8pt);
 
 \node[blue!75!black,align=left]
-    at (7.25,4.3)
+    at (6.6,5.27)
     {资源过程 A\\截止前资源充足};
 
 \node[orange!85!black,align=left]
-    at (7.6,1.8)
+    at (8.68,1.25)
     {资源过程 B\\截止前资源不足};
 
 \fill[gray!70] (10,5.2) circle (2.5pt);
 
 \node[align=center,gray!80]
-    at (8.4,5.7)
+    at (8.5,6.32)
     {最终累计预算相同};
 
 \end{tikzpicture}
@@ -5030,7 +5056,7 @@ $Q(t)$ 表示认知结果质量，$A_{\mathrm{valid}}(t)$ 表示该结果相对�
 ]
 
 \draw[->,thick] (0,0)--(11,0)
-    node[below left]{认知投入时间};
+    node[below left,yshift=-8mm]{认知投入时间};
 
 \draw[->,thick] (0,0)--(0,6)
     node[above right]{价值};
@@ -5049,14 +5075,14 @@ $Q(t)$ 表示认知结果质量，$A_{\mathrm{valid}}(t)$ 表示该结果相对�
         *exp(-.035*\x*\x)-.09*\x});
 
 \draw[dashed,gray!70]
-    (2.9,0)--(2.9,2.75);
+    (2.47,0)--(2.47,2.78);
 
 \node[teal!75!black,align=center]
-    at (4.2,3.35)
+    at (4.75,4)
     {较优输出时机};
 
 \draw[->,teal!75!black]
-    (3.9,3.0)--(2.95,2.72);
+    (4.55,3.72)--(2.58,2.83);
 
 \node[blue!75!black]
     at (8.6,5.55)
@@ -5067,7 +5093,7 @@ $Q(t)$ 表示认知结果质量，$A_{\mathrm{valid}}(t)$ 表示该结果相对�
     {现实时效性};
 
 \node[teal!75!black]
-    at (6.3,.55)
+    at (4.4,.47)
     {净事件价值};
 
 \end{tikzpicture}
@@ -8581,6 +8607,7 @@ B(H,u_{\mathrm{drive}})w.
 % ---------------------------------------------------------------------
 \subsection{自指学习是对未来认知演化规律的修改}
 
+\thinknote{学会了调度，调度本身要花多少资源？}%
 在自指学习调度原理中，学习已经被理解为现实反馈对不同可塑认知结构的信用分配与结构修改。
 非平衡动力学框架进一步明确了这些结构修改的功能意义。
 
@@ -9774,7 +9801,7 @@ future cognitive cost into persistent structure.
 
 \draw[->,very thick,gray!65]
     (-1.3,-2.3)--(12.7,-2.3)
-    node[below left]{结构稳定性与内化程度};
+    node[midway,below]{结构稳定性与内化程度};
 
 \node[align=center] at (0,-3.0)
     {高实时负载\\高灵活性};
@@ -11413,17 +11440,17 @@ $\mathcal X_A,\mathscr D_A$
 
 \node[cog,fill=purple!13,
     minimum width=2.7cm,minimum height=.7cm]
-    (I) at (-3.45,4.9)
+    (I) at (-3.45,5.05)
     {输入区 $I$};
 
 \node[cog,fill=purple!13,
     minimum width=2.7cm,minimum height=.7cm]
-    (D) at (0,4.9)
+    (D) at (0,5.05)
     {草稿区 $D_F$};
 
 \node[cog,fill=purple!13,
     minimum width=2.7cm,minimum height=.7cm]
-    (O) at (3.45,4.9)
+    (O) at (3.45,5.05)
     {输出区 $O$};
 
 \draw[<->,thick,purple!70!black] (I)--(D);
@@ -11461,12 +11488,12 @@ $\mathcal X_A,\mathscr D_A$
     (Theta.north)--(Theta.north|-W.south);
 
 \node[fill=white,inner sep=2pt,
-    font=\scriptsize,text=teal!70!black]
+    font=\scriptsize,fill=white,text=teal!70!black]
     at (-2.95,2.85)
     {事件沉积与情景召回};
 
 \node[fill=white,inner sep=2pt,
-    font=\scriptsize,text=teal!70!black]
+    font=\scriptsize,fill=white,text=teal!70!black]
     at (2.95,2.85)
     {结构生成与内化};
 
@@ -11479,7 +11506,7 @@ $\mathcal X_A,\mathscr D_A$
 ] (M) {};
 
 \node[teal!70!black,font=\bfseries]
-    at (0,.65)
+    at (0,.42)
     {三相记忆动力学 $\mathscr D_{\mathrm{Mem}}$};
 
 % ---------------------------------------------------------
@@ -11496,11 +11523,11 @@ $\mathcal X_A,\mathscr D_A$
     --
     ([xshift=2.8cm]C.south);
 
-\node[font=\scriptsize,text=blue!70!black]
+\node[font=\scriptsize,fill=white,text=blue!70!black]
     at (-1.65,6.6)
     {动力学调制};
 
-\node[font=\scriptsize,text=blue!70!black]
+\node[font=\scriptsize,fill=white,text=blue!70!black]
     at (1.65,6.6)
     {认知状态反馈};
 
@@ -11513,11 +11540,11 @@ $\mathcal X_A,\mathscr D_A$
     |- (C.east);
 
 \node[rotate=90,text=blue!70!black,font=\scriptsize]
-    at (-6.45,4.7)
+    at (-6.6,6.36)
     {学习与记忆治理};
 
 \node[rotate=90,text=teal!70!black,font=\scriptsize]
-    at (6.45,4.7)
+    at (6.72,6.6)
     {经验、技能与策略反馈};
 
 % ---------------------------------------------------------
@@ -11529,20 +11556,20 @@ $\mathcal X_A,\mathscr D_A$
     {Body Runtime / Tool / World：
     现实感知、行为执行与环境反馈};
 
-\draw[->,very thick,orange!80!black]
-    (B.west)--++(-1.6,0)
+\draw[->,very thick,orange!80!black,preaction={draw=white,line width=3pt}]
+    (B.west)--++(-2.1,0)
     |- (I.west);
 
-\draw[->,very thick,orange!80!black]
-    (O.east)--++(3.6,0)
+\draw[->,very thick,orange!80!black,preaction={draw=white,line width=3pt}]
+    (O.east)--++(2.95,0)
     |- (B.east);
 
 \node[rotate=90,text=orange!80!black,font=\scriptsize]
-    at (-7.25,1.3)
+    at (-7.87,1.3)
     {现实输入};
 
 \node[rotate=90,text=orange!80!black,font=\scriptsize]
-    at (7.25,1.3)
+    at (8.1,1.3)
     {必要输出事件};
 
 \end{tikzpicture}
@@ -12188,7 +12215,7 @@ the controller is part of the subject dynamics.
 \draw[link,purple!70!black]
     ([xshift=.7cm]F.north)
     to[out=70,in=255]
-    node[note,pos=.48,right=2pt]
+    node[note,pos=.27,right=2pt]
     {认知残差\\状态反馈}
     ([xshift=-.55cm]C.south);
 
@@ -12204,7 +12231,7 @@ the controller is part of the subject dynamics.
 \draw[link,teal!70!black]
     ([xshift=-.7cm]M.north)
     to[out=110,in=285]
-    node[note,pos=.48,left=2pt]
+    node[note,pos=.27,left=2pt]
     {经验反馈\\策略与先验}
     ([xshift=.55cm]C.south);
 
@@ -12235,7 +12262,7 @@ the controller is part of the subject dynamics.
     align=center,
     font=\small\bfseries
 ]
-    at (0,3.05)
+    at (0,3.68)
     {统一主体\\动力学};
 
 \node[align=center,gray!80]
@@ -15260,6 +15287,7 @@ $\boldsymbol\varepsilon_h$
 % =====================================================================
 \subsection{相态分类不能退化为单一活动强度的划分}
 
+\thinknote{同一宏观相态，能隐藏相反的局部变化吗？}%
 在分析基态、临界态、湍流态等认知相态时，
 需要特别避免将不同相态简单地排列在
 从低活动强度到高活动强度的一维坐标轴上。
@@ -16255,11 +16283,11 @@ under the current conditions.
 \fill[orange!85!black] (6.0,3.4) circle (3.3pt);
 
 \node[above,orange!85!black]
-    at (6.0,3.4)
+    at (6.56,3.78)
     {受扰状态};
 
 \node[orange!85!black,font=\scriptsize]
-    at (4.9,4.95)
+    at (5.9,5.2)
     {现实变化与认知扰动};
 
 \draw[->,dashed,thick,gray!75]
@@ -16283,7 +16311,7 @@ under the current conditions.
     {$\mathbf z^+$};
 
 \node[teal!80!black,align=center]
-    at (9.3,1.35)
+    at (9.2,.46)
     {适应性功能恢复\\形成新的有效认知组织};
 
 \end{tikzpicture}
@@ -16704,7 +16732,7 @@ $R_{\mathrm{adapt}}$ 表示恢复后认知组织
 \fill[purple!75!black] (7.7,4.5) circle (2.8pt);
 
 \node[purple!75!black,align=center]
-    at (6.4,2.2)
+    at (6.22,1.25)
     {功能退化损失\\
     $L_{\mathrm{disruption}}$};
 
@@ -17852,11 +17880,11 @@ X_{\max}
     {原恢复资源可行域};
 
 \node[teal!80!black,align=center]
-    at (8.3,2.3)
-    {学习后新增恢复可行域};
+    at (8.36,2.3)
+    {新增恢复可行域};
 
 \node[gray!70]
-    at (4.7,.65)
+    at (7,.65)
     {当前资源条件下恢复不可行};
 
 \fill[orange!85!black] (4.6,3.0) circle (3.2pt);
@@ -17875,10 +17903,10 @@ X_{\max}
     (3.6,5.1)--(4.5,3.12);
 
 \draw[->,teal!80!black,very thick]
-    (6.8,3.45)--(6.8,2.15);
+    (6.05,3.55)--(6.05,2.25);
 
 \node[teal!80!black,font=\scriptsize]
-    at (7.9,3.55)
+    at (7.9,3.91)
     {恢复需求降低};
 
 \end{tikzpicture}
