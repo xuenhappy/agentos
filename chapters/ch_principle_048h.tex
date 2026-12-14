@@ -5353,6 +5353,413 @@ AgentOS 进一步研究怎样在有限资源及合法边界内，
 % Continue with 认知结构工程的功能评价与生命周期意义.
 % =====================================================================
 
+
+% =====================================================================
+% AgentOS, Part II, Chapter 048h
+% Insert before \subsection{认知结构工程的功能评价与生命周期意义}.
+% Uses the existing book environments and TikZ libraries.
+% =====================================================================
+
+\subsection{从软件演化到智能增长：持续学习与有效认知能力的扩展}
+\label{sec:bsco-effective-cognitive-capacity-growth}
+
+前面从软件工程的角度讨论了 CSO 的对象性质、
+结构重构、功能迁移以及认知闭环的内化。
+这一类比还可以进一步回答第二编的一个根本问题：
+为什么在基础计算资源和核心功能拓扑保持不变的条件下，
+一个持续学习的 AgentOS 仍然能够解决过去无法解决的复杂问题，
+并且能够更加快速、准确和可靠地解决已经能够解决的问题？
+
+设一台计算机的处理器、内存容量、存储容量与通信带宽保持不变。
+随着软件工程师逐渐建立算法库、数据结构、业务模型、索引、
+可复用模块以及异常处理机制，
+同一台计算机能够承担的实际功能却可能发生显著变化。
+一个原本需要反复搜索的过程可以由经过验证的算法完成；
+一个原本需要逐步解释的过程可以被编译为技能；
+多个原本独立的功能可以通过适当接口组成更复杂的应用。
+这种变化并不要求物理计算能力同步增长，
+而要求已有计算能力获得更加有效的结构组织。
+
+传统软件系统主要依赖外部开发者完成这种组织演化；
+AgentOS 则试图在前述认知闭环内化与自指学习治理的条件下，
+使主体自身持续承担其中适合内化的部分。
+因此，软件演化与主体的持续学习具有一种共同的功能机制：
+过去已经获得的认知成果不必在每一次新任务中重新形成，
+而可以成为未来认知的生成条件与操作单元。
+
+\paragraph{物理资源与有效认知能力的区分。}
+沿用本章的主体结构组织状态，记
+\begin{equation}
+ Z_A(t)=(\mathcal G_C(t),\mathcal G_F(t),\mu_t,\mathbf x_A(t)).
+ \label{eq:bsco-growth-state}
+\end{equation}
+其中认知结构图、功能拓扑图、动态承载关系及运行状态共同决定主体的实际功能表现。
+考虑第一代 AgentOS 的对比条件：公共参数记忆 $\vartheta$、
+核心功能拓扑 $\mathcal T_{\rm core}$ 以及主体资源上界 $\mathbf r_A$ 保持不变。
+这里固定的是资源上界，而不是实际资源占用量、个体结构记忆或认知图。
+三相记忆、技能实现与放置关系仍可在允许范围内发生演化。
+所有学习、存储、检索、通信、执行和验证成本都须纳入相应资源核算；
+若使用外部载体，其调用资源与外部辅助条件亦须明确。
+
+\begin{statementbox}
+\textbf{物理计算容量不等于有效认知能力。}
+
+在相同基础计算能力与资源约束下，主体能够完成的认知功能，
+还取决于已有生成结构、操作接口、结构组合方式与实际放置方案。
+持续学习可以改变这些条件，从而改变有限资源的实际功能边界。
+这一变化不是物理资源的凭空增长，也不意味着计算复杂度下界失效。
+\end{statementbox}
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.95\linewidth}{%
+\begin{tikzpicture}[>=Stealth,font=\small,
+ stage/.style={draw,rounded corners=4pt,align=center,minimum width=3.5cm,minimum height=1.15cm}]
+\foreach \x/\n/\d in {0/1/初始结构,4.6/2/结构复用,9.2/3/高阶组合}{
+ \node[stage,draw=gray!70,fill=gray!6] (r\n) at (\x,0) {相同基础模型与资源上界};
+ \node[stage,draw=teal!70!black,fill=teal!7] (s\n) at (\x,1.65) {\d\\$Z_A(t_\n)$};
+ \draw[->,thick] (r\n)--(s\n);
+}
+\draw[->,thick,teal!75!black] (s1)--(s2);
+\draw[->,thick,teal!75!black] (s2)--(s3);
+\node[font=\scriptsize,align=center] at (2.3,2.48) {学习、验证};
+\node[font=\scriptsize,align=center] at (6.9,2.48) {重构、迁移};
+\foreach \x/\n/\w in {0/1/1.0,4.6/2/1.5,9.2/3/1.9}{
+ \draw[->,gray!70,thick] (s\n.north)--(\x,3.1);
+ \draw[blue!70!black,fill=blue!7,rounded corners=4pt] (\x-\w,3.2) rectangle (\x+\w,4.25);
+ \node[align=center,font=\scriptsize] at (\x,3.73) {可实现的\\功能集合};
+}
+\end{tikzpicture}}
+\caption{固定资源下的有效功能增长示意。学习可以改变资源的组织方式及可实现功能集合。图中逐步扩大的集合表示理想的改善情形，而非必然单调扩张的实验曲线。}
+\label{fig:bsco-growth-fixed-resources}
+\end{figure}
+
+\paragraph{更复杂：通过结构复用扩展可解问题域。}
+给定问题族 $\mathfrak P$、统一的任务预算 $\mathbf b$、
+功能评价协议 $\mathcal Q$ 及最低质量 $q_*$。
+记 $\Pi_A(P;Z,\mathbf b)$ 为从主体组织状态 $Z$ 出发，
+满足资源、时间窗口、权限及安全约束的可执行策略集合。
+定义资源受限的可解问题域
+\begin{equation}
+\mathfrak P_A(Z;\mathbf b,q_*)
+=\{P\in\mathfrak P:\exists\pi\in\Pi_A(P;Z,\mathbf b),\
+ Q_A(P,\pi;Z)\ge q_*\}.
+\label{eq:bsco-growth-solvable-domain}
+\end{equation}
+对于随机问题，$Q_A$ 可取固定评价分布上的期望收益或成功概率，
+并对风险另设硬约束。该定义刻画可行策略所能达到的功能范围，
+不意味着实际控制器必定能够找到每一个存在的策略；
+若研究实际表现，须将策略搜索成本及策略发现机制计入预算。
+
+对于由多个子结构及相互关系组成的问题，
+\begin{equation}
+ P=\operatorname{Compose}(P_1,\ldots,P_n;\mathcal R),
+\end{equation}
+未经学习的主体可能必须在活动认知过程中逐一构造子问题的解。
+而经过学习的主体可以调用已经验证的生成性 CSO $G_i$，
+将其参数化并通过合法接口组合，
+从而集中处理新情境中的关系协调及未解决残差。
+这里 $G_i$ 可以是规则、程序、神经生成结构或局部控制技能，
+不要求所有认知成果都编译为显式代码。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.95\linewidth}{%
+\begin{tikzpicture}[>=Stealth,font=\small,
+ n/.style={draw,rounded corners=3pt,align=center,minimum height=.85cm}]
+\foreach \x/\i in {0/1,3.3/2,6.6/3,9.9/4}{
+ \foreach \j in {0,1,2}{\node[circle,draw=purple!70!black,fill=purple!15,inner sep=3pt] (a\i\j) at (\x-.6+.6*\j,0) {};}
+ \node[n,draw=orange!80!black,fill=orange!8,minimum width=2.7cm] (g\i) at (\x,1.35) {生成结构 $G_\i$};
+ \foreach \j in {0,1,2}{\draw[->,gray!70] (a\i\j)--(g\i.south);}
+}
+\node[n,draw=teal!70!black,fill=teal!7,minimum width=3.5cm] (c1) at (1.65,2.95) {复合 CSO $G_{12}$};
+\node[n,draw=teal!70!black,fill=teal!7,minimum width=3.5cm] (c2) at (8.25,2.95) {复合 CSO $G_{34}$};
+\draw[->,thick] (g1)--(c1);\draw[->,thick] (g2)--(c1);
+\draw[->,thick] (g3)--(c2);\draw[->,thick] (g4)--(c2);
+\node[n,draw=blue!70!black,fill=blue!7,minimum width=5.3cm] (p) at (4.95,4.5) {高层问题的组合求解};
+\draw[->,thick] (c1)--(p);\draw[->,thick] (c2)--(p);
+\node[n,draw=purple!70!black,fill=purple!6,minimum width=2.4cm] (x) at (9.9,4.5) {新情境与残差};
+\draw[->,thick,dashed] (x)--(p);
+\node[font=\scriptsize,align=center] at (4.95,-.65) {底层结构经接口封装后，可成为上层认知的操作单元};
+\end{tikzpicture}}
+\caption{CSO 的层级式复用。高层组合使用已形成的结构及接口，并处理新情境下的残差。封装不等于消除底层执行代价，组合还须验证依赖关系与整体功能。}
+\label{fig:bsco-growth-hierarchical-reuse}
+\end{figure}
+
+这一过程可以递归发生：已经构造的生成结构成为下一层结构学习的材料，
+如同复杂软件在基础库上构造中间件，再在中间件上构造应用。
+当接口足以表达当前任务所需的信息时，主体无需在同一认知界面中
+同时展开所有底层结构的细节。
+但调用深度、共享依赖、峰值资源与跨模块错误仍可能限制组合规模。
+
+\begin{bookproposition}
+\textbf{（可解问题域的条件性扩展）}
+设 $Z^-$ 与 $Z^+$ 为学习前后的主体状态，使用相同的任务预算与评价协议。
+若对每个 $P\in\mathfrak P_A(Z^-;\mathbf b,q_*)$，
+存在学习后的可行策略保持其最低功能要求，
+且存在 $P^*\notin\mathfrak P_A(Z^-;\mathbf b,q_*)$，
+使学习后的某个可行策略达到 $q_*$，则
+\begin{equation}
+ \mathfrak P_A(Z^-;\mathbf b,q_*)
+ \subsetneq\mathfrak P_A(Z^+;\mathbf b,q_*).
+ \label{eq:bsco-growth-strict-domain}
+\end{equation}
+\end{bookproposition}
+\begin{proofidea}
+第一条件保证旧可解域中的每个元素仍属于新可解域，
+第二条件提供一个仅属于新可解域的元素，故包含严格成立。
+若已有策略可在新状态中以不增加预算的方式被模拟，
+则第一条件成立；仅仅保留旧知识的文本副本并不能保证这一点。
+\end{proofidea}
+
+例如某个问题在旧组织下的最小在线代价超过预算，
+而在新组织下能够利用已形成的子结构，在满足相同质量要求时进入预算内，
+便构成第二条件的一个候选实例。
+该命题不是学习必然增长的定律：在有限容量下，新结构可能挤占旧结构，
+因此严格扩张需要旧能力保持证据；否则应研究可解域的替换、扩张与退化。
+
+为了描述``更复杂''而非仅仅``更多''，可在固定问题族上引入一个
+与学习阶段无关的难度指标 $k(P)$，例如指定测试族的层级深度或实例规模，定义
+\begin{equation}
+ K_A(Z;\mathbf b,q_*)=\sup_{P\in\mathfrak P_A(Z;\mathbf b,q_*)} k(P).
+\end{equation}
+非空可解域包含关系蕴含 $K_A$ 不下降，但严格包含不必然使 $K_A$ 严格增长；
+只有新增可解问题超越此前的难度边界时，才可断言该指标上的能力拓展。
+这一限定避免将任务数量增长误认为复杂问题求解能力增长。
+
+\paragraph{更快：将过去的认知计算转化为未来的生成条件。}
+软件中的索引、缓存、预计算和编译，提供了认知计算跨时间重分布的工程实例。
+对于给定问题 $P$ 所需的目标 CSO $C_P$，沿用本书的条件结构复杂度
+$L_A(C_P\mid\mathcal M_t,B)$。
+学习形成共享生成器 $G$ 后，一类实例 $C_i$ 可以在指定功能域内由
+$G(\kappa_i)$ 近似或精确实现。
+若在统一编码协议下
+\begin{equation}
+ L(G)+\sum_i L(\kappa_i)+L_{\rm aux}<\sum_i L(C_i),
+\end{equation}
+且恢复功能达到要求，则该组结构的联合描述可获得压缩收益。
+$L_{\rm aux}$ 包括引用、身份、版本及不可省略的残差信息。
+若 $G$ 已经成为主体可用背景，当前实例的新增描述成本还可能进一步降低。
+这体现了 Agent-relative MDL 所描述的主体相对复杂度变化。
+但描述长度减少不等于运行时间必定减少：解码、生成和组合仍需要计算。
+
+因此必须直接度量实际运行代价。设旧策略的在线代价为 $c_i^{\rm old}$，
+新策略的全链路在线代价为
+\begin{equation}
+ c_i^{\rm new}=c_i^{\rm retrieve}+c_i^{\rm instantiate}
+ +c_i^{\rm execute}+c_i^{\rm residual}+c_i^{\rm verify},
+ \label{eq:bsco-growth-online-cost}
+\end{equation}
+各项须按一致的核算口径划分，不重复计算。
+这里可以取实际计算量、能耗或统一加权资源成本；若比较延迟，
+则须测量端到端关键路径，而非简单累加并行过程的时间。
+在相同质量要求下，若 $c_i^{\rm new}<c_i^{\rm old}$，
+则相应资源指标获得单次效率提升。
+
+\begin{bookproposition}
+\textbf{（认知结构复用的生命周期成本判据）}
+设结构形成及部署的额外成本为 $F$，在 $N$ 次应用期间的新增维护成本为 $M_N$，
+旧、新方案在同一任务序列中具有可比较的功能质量与风险。
+若各成本采用相同可加标量度量，且两方案均满足资源硬约束，
+则复用方案具有严格累计成本优势，当且仅当
+\begin{equation}
+ \sum_{i=1}^{N}(c_i^{\rm old}-c_i^{\rm new})>F+M_N.
+ \label{eq:bsco-growth-amortization}
+\end{equation}
+\end{bookproposition}
+\begin{proofidea}
+旧方案累计成本为 $\sum_i c_i^{\rm old}$，新方案为
+$F+M_N+\sum_i c_i^{\rm new}$。比较并移项即得结论。
+若单位节约为常量 $\Delta c>0$，维护成本为固定量 $M$，
+则严格收益出现的最小整数次数为 $\lfloor(F+M)/\Delta c\rfloor+1$。
+\end{proofidea}
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.86\linewidth}{%
+\begin{tikzpicture}[>=Stealth,font=\small,x=.95cm,y=.7cm]
+\draw[->] (0,0)--(9.1,0) node[right]{复用次数 $N$};
+\draw[->] (0,0)--(0,6.6) node[above]{累计资源成本};
+\draw[very thick,gray!80] (0,0)--(8.3,6.1) node[above left,font=\scriptsize]{重复在线求解};
+\draw[very thick,teal!75!black] (0,2.0)--(8.3,4.7) node[right,font=\scriptsize]{结构复用};
+\coordinate (X) at (4.882,3.588);
+\draw[dashed,orange!85!black] (X)--(4.882,0) node[below,font=\scriptsize]{$N_*$};
+\fill[orange!85!black] (X) circle (2.7pt);
+\node[left,font=\scriptsize] at (0,2.0) {$F+M$};
+\node[font=\scriptsize,align=center,text=teal!75!black] at (7,2.4) {累计收益区间};
+\draw[<->,teal!75!black] (7,4.277)--(7,5.145);
+\end{tikzpicture}}
+\caption{学习成本的跨时间摊销示意。直线模型假定单位成本固定，形成与维护的额外总成本为常量。若现实变化使结构提前失效，实际复用次数可能不足以越过交点。}
+\label{fig:bsco-growth-amortization}
+\end{figure}
+
+信息有效半衰期 IVHL 在此具有直接的经济与认知意义。
+若某一结构的适用条件很快改变，它可能在收回形成成本之前失效。
+反之，若经 MFSC 提取的生成性 CSO 具有足够长的有效半衰期，
+且未来实际需求足以支持多次复用，则更有机会实现长期净收益。
+因此 TVHS 并非仅决定结构保留多久，还帮助主体判断
+是否值得将当前昂贵的认知计算固化为未来的生成结构。
+长半衰期本身不是充分条件：没有后续需求、验证成本过高或不可靠的结构，
+即使长期稳定也未必值得内化。
+
+\paragraph{更好：将历史残差转化为生成结构的质量改进。}
+一个长期演化的软件系统能够通过错误修复、回归测试、契约完善
+与异常条件处理提高其可靠性。
+AgentOS 中同样存在从现实反馈到情景证据，
+再到结构记忆候选更新及验证提交的闭环。
+对于一个生成结构 $G$，固定问题情境分布 $\mathcal D$ 和损失函数 $\ell$，
+定义风险
+\begin{equation}
+ \mathcal R_{\mathcal D}(G)=\mathbb E_{\kappa\sim\mathcal D}
+ [\ell(G(\kappa),y_\kappa)].
+ \label{eq:bsco-growth-risk}
+\end{equation}
+其中 $y_\kappa$ 是由现实证据或合法评价协议确定的目标结果。
+若候选结构 $G'$ 在共同验证分布上满足
+$\mathcal R_{\mathcal D}(G')<\mathcal R_{\mathcal D}(G)$，
+且未违反安全、权限、资源及必要旧能力保持要求，
+则可称其在该协议下获得了质量改善。
+历史样本上的损失降低不能自动推出未来分布上的改善，
+因此须保留独立验证、适用条件、版本治理及必要的回退能力。
+
+\begin{center}
+\small
+\begin{tabularx}{.96\linewidth}{@{}p{.28\linewidth}XX@{}}
+\hline
+\textbf{软件演化机制} & \textbf{CSO 组织操作} & \textbf{可能改善的功能}\\\hline
+算法库与模块组合 & 生成结构封装、绑定与复合 & 复杂问题可解性\\
+索引、编译与预计算 & 结构固化、技能化与功能迁移 & 在线资源效率\\
+错误修复与回归测试 & 证据驱动重写、验证与保持 & 正确性与可靠性\\
+接口与部署优化 & 表示替换、功能放置与调度 & 延迟及整体适应性\\\hline
+\end{tabularx}
+\end{center}
+
+\paragraph{有效认知能力的三维评价及其 Pareto 结构。}
+上述三个方向可以分别评价，但不能直接合并为一个无条件的智能分数。
+在固定评价协议下，取非空问题族的可解复杂度指标 $K_A$、
+指定工作负载上的资源效率 $\eta_A$、
+以及同一工作负载上的功能质量 $Q_A$，记为
+\begin{equation}
+ \mathbf I_A(Z;\mathbf b)=
+ (K_A(Z;\mathbf b,q_*),\eta_A(Z;\mathbf b),Q_A(Z;\mathbf b)).
+ \label{eq:bsco-growth-performance-vector}
+\end{equation}
+例如 $\eta_A$ 可定义为期望有效产出与期望全链路成本之比，
+在分母严格为正时成立；延迟亦应作为独立指标或约束记录。
+三个分量的量纲和评价问题域必须明确，不能直接相加。
+更严格地，可以比较指定预算下可达的质量--资源--难度联合结果集合，
+而非把由不同策略分别达到的各项最优值误当作可以同时达到的性能。
+
+\begin{bookproposition}
+\textbf{（有效能力增长的 Pareto 判据）}
+在固定任务协议和资源边界下，若一个学习后可行的联合性能向量
+$\mathbf v^+$ 的各个分量均不低于学习前的可行向量 $\mathbf v^-$，
+且至少一个分量严格提高，则 $\mathbf v^+$ Pareto 支配 $\mathbf v^-$。
+若存在旧能力损失或新增资源代价，则不能仅凭某一分量的改善断言整体增长，
+而应按照 BCRO 的整体目标与硬约束评价该结构变更。
+\end{bookproposition}
+\begin{proofidea}
+第一部分直接由 Pareto 支配的定义成立。
+若分量之间存在权衡，偏序未必能够比较两者；
+需由事先规定的生命周期目标及约束决定可接受的组织方案。
+这一判据不声称现实中的学习过程必然向同一个 Pareto 前沿单调移动。
+\end{proofidea}
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.94\linewidth}{%
+\begin{tikzpicture}[>=Stealth,font=\small,
+ b/.style={draw,rounded corners=4pt,align=center,minimum height=1.05cm}]
+\node[b,draw=gray!70,fill=gray!6,minimum width=7cm] (r) at (0,0) {固定的资源边界与核心功能拓扑};
+\node[b,draw=orange!80!black,fill=orange!8,minimum width=7cm] (l) at (0,-1.65) {CSO 学习、验证、重构与迁移};
+\node[b,draw=teal!75!black,fill=teal!7,minimum width=7cm] (g) at (0,-3.3) {可复用生成结构与组织策略};
+\draw[->,thick] (r)--(l);\draw[->,thick] (l)--(g);
+\foreach \x/\n/\a/\d in {-4.25/1/更复杂/组合性与可解域,0/2/更快/全链路资源效率,4.25/3/更好/质量与可靠性}{
+ \node[b,draw=blue!65!black,fill=blue!6,minimum width=3.65cm] (o\n) at (\x,-5.05) {\textbf{\a}\\\d};
+ \draw[->,thick] (g.south)--(0,-4.1)-|(o\n.north);
+}
+\node[b,draw=teal!75!black,fill=teal!7,minimum width=7cm] (v) at (0,-6.85) {生命周期整体功能评价（BCRO）};
+\foreach \n in {1,2,3}{\draw[->,thick] (o\n.south)--++(0,-.35)-|(v.north);}
+\draw[->,thick,dashed,teal!75!black] (v.east)--(6.65,-6.85)|-(l.east);
+\node[font=\scriptsize,rotate=90,text=teal!75!black] at (6.9,-4.2) {现实反馈与自指学习};
+\end{tikzpicture}}
+\caption{有限资源下的有效认知能力增长。结构学习可以同时影响可解性、效率与质量，但三者的改善及权衡最终需要在统一生命周期目标下验证。}
+\label{fig:bsco-growth-three-dimensions}
+\end{figure}
+
+\paragraph{一个固定资源下的最小数值实例。}
+考虑一个抽象任务族，其在线计算预算为 $100$ 个统一资源单位。
+一个复合问题包含四个子功能及协调过程；未经学习的实现分别消耗
+$4\times 30+15=135$ 单位，不能在预算内执行。
+假设经过历史学习，四个子功能均具有契约相容的生成结构，
+其调用、实例化、执行、局部残差与验证的总成本各为 $12$，
+协调及联合验证仍消耗 $15$，则新策略的总代价为 $63$。
+若旧方案的 $135$ 已经是质量达标策略的成本下界，
+而新方案经过联合验证满足同一功能约束，
+则该问题由不可解变为可解；否则只能说发现了一条更廉价的策略。
+
+在另一组旧、新方案均可行的重复任务中，
+设单次成本分别为 $80$ 与 $50$，额外形成与维护成本为 $180$。
+第七次复用之后，累计节约 $7\times30=210$ 超过额外成本。
+形成过程可以跨多个学习窗口进行，但仍须满足每一窗口的资源上界。
+若结构在第七次复用之前失效，则上述成本优势尚未出现。
+这一示例的数值仅用于说明逻辑，不是 AgentOS 的实测性能。
+
+\paragraph{从三相记忆到有效认知能力的持续增长。}
+现在可以回到 BSCO 的统一观点。
+工作记忆提供有限的活动认知界面，形成新的 CSO 及局部求解过程；
+情景记忆提供真实经历、错误、成功条件以及结构修正的证据；
+结构记忆提供跨时间持续的生成条件。
+MFSC 从实例中提取稳定结构，TVHS 及 IVHL 约束其时间放置，
+Agent-relative MDL 评价其新增描述负担，
+技能形成及功能迁移改变其在线实现成本，
+自指学习则进一步改善选择、调度、验证和放置的策略。
+这些机制不是相互独立的能力堆叠，而是有限主体持续组织 CSO 的不同方面。
+
+特别地，主体能够复用的并不只有问题的最终答案，
+还包括形成答案的过程、具有适用条件的生成规律、
+用于组合结构的接口以及用于选择这些结构的控制策略。
+由此，已经完成的认知可以成为未来认知的材料、工具及组织条件。
+固定的公共参数记忆为个体学习提供基础生成能力，
+但个体私有结构记忆与组织方式仍可改变实际可行的求解轨迹。
+这说明认知边界拓展智能与有限资源适应性智能并非互斥：
+前者可以增强基础生成能力，后者可以改善已有能力在具体生命周期中的组织与应用。
+
+\begin{statementbox}
+\textbf{有限资源下的认知结构复用与有效能力增长原理}
+
+（Resource-Bounded Cognitive Structural Reuse and Effective Capability Growth Principle）
+
+在基础计算资源与核心功能拓扑保持有限的条件下，持续主体可以通过 CSO 的
+选择、绑定、抽象、验证、重构、固化、复用及功能迁移，
+将过去认知活动的部分成果转化为未来认知活动的生成条件。
+在功能充分性、现实有效性、资源可行性与治理条件得到满足时，
+这种持续结构组织可以降低未来问题的主体相对认知负担，
+扩大可解问题域，提高求解效率并改善认知质量。
+
+这一增长不要求主体无限积累知识或无限扩大资源，
+也不保证每次结构变更同时改善全部功能指标。
+其真正目标是使有限资源在主体的整个生命周期中获得更加有效的组织方式。
+\end{statementbox}
+
+该表述是 BSCO 的条件性功能推论及候选研究方向，
+并不是与 BSCO 并列的新基础原理。
+计算能力的增长仍受基础模型表达能力、计算下界、有限容量、环境变化、
+结构依赖与维护成本的约束。
+学习可能导致错误固化、灾难性遗忘以及无效结构积累；
+因此必须比较固定模型、固定预算及相同外部辅助条件下的实际表现，
+分别测量新增可解问题、端到端求解代价、保留能力以及未见情境上的质量。
+这也为后续的统一原理实验可检验性提供具体评价维度。
+
+综上，软件工程师通过逐渐完善软件系统，
+使固定硬件能够承担更加复杂、快速且可靠的功能；
+AgentOS 则通过内化部分认知结构工程闭环，
+使过去的认知成果能够成为未来更高层认知的基础。
+这正是有限持续主体的生命周期成长与反复进行独立任务推理之间的根本区别，
+也为下面关于认知结构工程的整体功能评价提供了直接的理论依据。
+
+% End of additive subsection.
+
 \subsection{认知结构工程的功能评价与生命周期意义}
 
 软件工程类比最终必须回到本书的资源有限性。
