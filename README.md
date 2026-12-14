@@ -121,6 +121,8 @@ The `build/` directory, the release PDF in the repository root, and intermediate
 
 ## Building locally
 
+The interior defaults to dark charcoal green text on a pale green background. For black body text on white paper, change `\eyecaretrue` to `\eyecarefalse` in `main.tex` and run `make`. Both modes retain color headings, illustrations, and covers.
+
 ### Requirements
 
 - GNU Make and XeLaTeX. A full TeX Live installation with Chinese language support and commonly used packages is recommended.

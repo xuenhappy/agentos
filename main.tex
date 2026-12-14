@@ -16,21 +16,34 @@
 \usepackage{microtype}
 \usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit}
 \setlength{\emergencystretch}{3em}
-\hypersetup{unicode=true,colorlinks=true,linkcolor=blue!35!black,citecolor=green!35!black,urlcolor=cyan!35!black,pdftitle={智能动力学与 AgentOS},pdfauthor={XuEn}}
-\definecolor{deepblue}{HTML}{07172E}
-\definecolor{cyanink}{HTML}{176B87}
-\definecolor{warmgold}{HTML}{B88A44}
-\definecolor{statementbg}{HTML}{F4F7FA}
-\definecolor{statementrule}{HTML}{5E7D91}
-\definecolor{formulabg}{HTML}{FFF4D6}
-\definecolor{formularule}{HTML}{A87418}
-\definecolor{formulaink}{HTML}{3B2A0A}
-% Bring ElegantBook's native headings, running heads, links and theorem accents
-% into the same restrained blue--gold palette used by the book's illustrations.
-\colorlet{structurecolor}{cyanink}
+% 内页默认使用浅绿护眼色。白底打印时将下行改为 \eyecarefalse。
+\newif\ifeyecare
+\eyecaretrue
+\definecolor{bookpaper}{HTML}{EDF4E9}
+\definecolor{bodyink}{HTML}{263733}
+\definecolor{deepblue}{HTML}{173932}
+\definecolor{cyanink}{HTML}{21645C}
+\definecolor{warmgold}{HTML}{80551F}
+\definecolor{statementbg}{HTML}{DFECE5}
+\definecolor{statementrule}{HTML}{537E72}
+\definecolor{formulabg}{HTML}{F7EFD8}
+\definecolor{formularule}{HTML}{A47A38}
+\definecolor{formulaink}{HTML}{49351B}
+\ifeyecare\else
+  \colorlet{bodyink}{black}
+  \colorlet{statementbg}{statementrule!7}
+  \colorlet{formulabg}{formularule!9}
+\fi
+\colorlet{structurecolor}{deepblue}
 \colorlet{main}{cyanink}
 \colorlet{second}{warmgold}
 \colorlet{third}{statementrule}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=cyanink,citecolor=warmgold,urlcolor=cyanink,pdftitle={智能动力学与 AgentOS},pdfauthor={XuEn}}
+% Preserve ElegantBook's heading sizes and alignment.
+\titleformat{\section}[hang]{\bfseries\Large\color{cyanink}}
+  {\thesection\enspace}{1pt}{\filright}
+\titleformat{\subsection}[hang]{\bfseries\large\color{bodyink}}
+  {\textcolor{cyanink}{\thesubsection}\enspace}{1pt}{\filright}
 % Place only at the start of an ordinary full-width paragraph.
 % Anchor to its first line, always at the physical right of the text block.
 \newcommand{\thinknote}[1]{%
@@ -38,12 +51,12 @@
     \vskip-3.3mm
     \hbox to 0pt{\hskip\textwidth\hskip1.75mm%
       \begin{tikzpicture}
-        \node[anchor=north west,rounded corners=1.4mm,fill=cyanink!6,
+        \node[anchor=north west,rounded corners=1.4mm,fill=statementbg,
           text=deepblue,inner xsep=.85mm,inner ysep=1.5mm,
           font=\normalfont\fontsize{7.6}{11}\selectfont,
           text width=13.5mm,align=left] (q) at (0,0)
           {{\color{cyanink}\sffamily\bfseries 想一想}\par\smallskip #1};
-        \fill[cyanink!6] ([yshift=-2mm]q.north west)
+        \fill[statementbg] ([yshift=-2mm]q.north west)
           --(-1.1mm,-3.2mm)--([yshift=-4.4mm]q.north west)--cycle;
         \fill[warmgold] ([xshift=.1mm,yshift=-3.2mm]q.north west) circle (.43mm);
       \end{tikzpicture}\hss}\vss}}%
@@ -141,6 +154,11 @@
 }}
 \null
 \end{titlepage}
+\ifeyecare\pagecolor{bookpaper}\fi
+\color{bodyink}
+\makeatletter
+\let\default@color\current@color
+\makeatother
 \frontmatter
 \input{preface}
 \chapter*{致读者}
@@ -154,6 +172,8 @@
 \input{appendices}
 \backmatter
 \input{references}
+\clearpage
+\ifeyecare\nopagecolor\fi
 \begin{titlepage}
 \AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{images/cover-back.png}}
 \color{white}\vspace*{25mm}\begin{center}\begin{minipage}{.72\textwidth}
