@@ -4211,6 +4211,630 @@ AgentOS 不只是执行认知计算的运行时，
 这一认识为后续 AgentOS 的工程架构设计
 提供了统一的组织目标。
 
+% =====================================================================
+% AgentOS, Part II, Chapter 048h — additive section
+% Insert after sec:bsco-cognitive-structure-operating-system,
+% before sec:bsco-experimental-verification. No new packages required.
+% The software-engineering correspondence is an analogy, not an identity.
+% =====================================================================
+
+\section{以软件工程视角理解 CSO 与 AgentOS 的生命周期}
+\label{sec:bsco-software-engineering-lifecycle}
+
+前一节将 AgentOS 理解为认知结构操作系统，强调它对有限资源、
+活动认知及长期生成结构的统一组织职责。
+然而，传统计算机系统的生命周期并不只有程序运行这一部分。
+程序还需要经过需求分析、对象建模、接口设计、实现、测试、部署、
+运行观测、重构及版本演进，才能在不断变化的现实条件下保持有效。
+从这一更加完整的软件工程视角出发，
+我们可以对 CSO 及本章的 BSCO 统一原理获得一种更加直观的理解。
+
+设一个软件系统在早期通过若干临时计算过程完成某项功能。
+随着类似需求反复出现，开发者逐渐识别其中不变的结构，
+将共同逻辑抽取为函数、类或服务，
+将变化的业务状态保留为参数，
+并通过接口及测试约束各组成部分的协作。
+当原有执行方式不能满足实时性或资源要求时，
+还可以通过编译、缓存、局部执行或服务迁移改变其承载位置。
+软件系统的成长因而不只表现为增加代码，
+还表现为代码、状态、依赖关系及部署方式的持续重组。
+
+有限持续主体也面临类似的组织问题。
+它在现实交互中获得大量具体认知结构，
+需要选择哪些结构参与当前计算，
+哪些结构值得保持历史身份，
+哪些结构可以抽象为长期生成条件，
+以及哪些功能应当迁移至更加适合的执行载体。
+不同之处在于，传统软件工程中的这些工作主要由系统外部的开发过程承担；
+AgentOS 则研究如何在明确治理边界内，
+使其中一部分结构组织与改善能力成为主体自身的持续认知过程。
+
+\begin{statementbox}
+\textbf{软件工程视角下的 BSCO。}
+
+AgentOS 不仅要运行认知结构，还要在生命周期中学习如何设计、组织、
+重构、验证、部署及应用认知结构。
+软件对象提供理解 CSO 的工程类比，
+软件演化提供理解 CSO 持续组织的过程类比，
+而自指学习使部分结构工程活动进入主体自身的反馈闭环。
+最终评价对象不是程序或记忆的增长量，
+而是有限资源条件下的长期现实功能有效性。
+\end{statementbox}
+
+\subsection{从 Class Instance 到开放的认知结构对象}
+
+第一编第~\ref{chap:cso-mathematical-foundations}~章已将 CSO 严格化为
+具有关系骨架、开放边界、状态空间、语义、动力学及操作契约的对象：
+\begin{equation}
+ C=(\mathcal H_C,\partial C,X_C,\mathcal S_C,\mathcal D_C,\mathcal A_C).
+ \label{eq:bsco-se-object}
+\end{equation}
+这里的 $\partial C$ 沿用开放边界的简记，包含边界到内部结构的关联；
+身份条件及类型约束由原有结构语言和语义解释规定。
+这一定义与面向对象程序设计中的对象有明显的结构对应关系。
+一个软件对象具有类型、身份、成员、引用、当前状态及可调用方法；
+CSO 也具有可区分身份、内部关系、状态以及可参与其他结构的接口。
+二者均不能仅由某次序列化结果确定其全部功能性质。
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{p{.26\linewidth}p{.29\linewidth}X}
+\hline
+\textbf{软件对象} & \textbf{CSO 数学组成} & \textbf{认知含义}\\\hline
+Class / Type & 类型签名、构造规则 & 一类结构的合法组成与约束。\\
+Object identity & 身份条件、指称关系 & 区分对象、事件与不同版本。\\
+Fields / References & $\mathcal H_C,X_C$ & 属性、内部状态与多元关系。\\
+Interface / API & $\partial C$ & 在指定尺度上暴露的组合与交互边界。\\
+Contract / Invariant & $\mathcal S_C$ & 语义解释、适用条件及合法状态。\\
+State machine / Methods & $\mathcal D_C,\mathcal A_C$ & 状态演化、合法操作及功能结果。\\
+Composite / Factory & 结构组合、生成器 & 复合结构及新实例的形成。\\\hline
+\end{tabularx}
+\caption{软件对象与 CSO 的结构类比。对应关系是功能性的，而非要求所有 CSO 都实现为面向对象代码。}
+\label{tab:bsco-se-object-correspondence}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{\begin{tikzpicture}[>=Stealth,font=\small,
+ panel/.style={draw,rounded corners=5pt,minimum width=5.5cm,minimum height=7cm},
+ item/.style={draw,rounded corners=3pt,align=center,text width=4.6cm,minimum height=.83cm}]
+\node[panel,draw=blue!65!black,fill=blue!3] at (-3.6,0) {};
+\node[panel,draw=teal!75!black,fill=teal!3] at (3.6,0) {};
+\node[font=\bfseries,text=blue!65!black] at (-3.6,3.08) {软件对象 / Object};
+\node[font=\bfseries,text=teal!75!black] at (3.6,3.08) {开放认知结构 / CSO};
+\foreach \y/\l/\r in {2.1/{类型与对象身份}/{类型签名与指称身份},.95/{属性、引用与状态}/{关系骨架 $\mathcal H_C$、状态 $X_C$},-.2/{Interface / API}/{开放边界 $\partial C$},-1.35/{Contract / Invariant}/{语义及约束 $\mathcal S_C$},-2.5/{Methods / State machine}/{动力学 $\mathcal D_C$、操作 $\mathcal A_C$}}{
+ \node[item,draw=blue!55!black,fill=white] (l) at (-3.6,\y) {\l};
+ \node[item,draw=teal!65!black,fill=white] (r) at (3.6,\y) {\r};
+ \draw[<->,gray!75] (l.east)--(r.west);
+}
+\node[align=center,font=\scriptsize,text=gray!80] at (0,-4.05)
+ {对象模型只是 CSO 的一种工程实现；抽象认知结构不等于代码或对象指针。};
+\end{tikzpicture}}
+\caption{软件对象与 CSO 的共同组织特征：身份、结构、接口、契约及行为。}
+\label{fig:bsco-se-object}
+\end{figure}
+
+例如，在一个确定性的可执行 CSO 子类中，
+可以将操作 $a\in\mathcal A_C$ 的行为描述为部分状态变换：
+\begin{equation}
+ m_a:X_C\times U_a\dashrightarrow X_C\times Y_a,
+ \qquad (x',y)=m_a(x,u).
+ \label{eq:bsco-se-method}
+\end{equation}
+其中 $U_a,Y_a$ 分别为输入及输出类型；
+定义域由前置条件 $P_a(x,u)$ 约束，
+执行结果需满足后置条件 $Q_a(x,u,x',y)$。
+若结构具有不变量 $I_C$，则相应操作契约可要求
+\begin{equation}
+ I_C(x)\land P_a(x,u)\land\bigl(m_a(x,u)=(x',y)\bigr)
+ \Longrightarrow I_C(x')\land Q_a(x,u,x',y).
+\end{equation}
+这里的契约是应当验证的性质，而不是仅凭定义即可保证的实现正确性。
+对于随机生成、连续控制或者非终止交互过程，
+可分别采用概率转移核、轨迹语义及开放动力系统替代该部分函数。
+
+CSO 的应用也不能全部解释为方法调用。
+一个事实型 CSO 可能被用作推理条件，
+一个历史型 CSO 可能被用作证据，
+一个目标型 CSO 可能约束候选行动，
+而一个生成型 CSO 则可能直接或间接地产生新的认知结构。
+只有其中具有可执行语义且获得相应权限的实现，
+才能进一步映射为程序调用或现实动作。
+因此，面向对象设计提供的是 CSO 的一个特例及直观构造语言，
+并不取代第一编的开放关系结构与语义演算。
+
+\subsection{从实例到 Class：结构学习与生成性复用}
+
+Class 与 Instance 的区别有助于理解三相记忆中历史与生成的分工。
+一个具体事件具有独立的历史身份，
+而跨事件形成的稳定规律可以描述一族可能实例的共同生成条件。
+设主体获得历史实例 $C_1,\ldots,C_n$，
+经过结构对齐、选择及抽象，形成候选生成器 $G$ 及情境参数 $\kappa_i$：
+\begin{equation}
+ (C_1,\ldots,C_n)
+ \xrightarrow{\mathrm{Abstract}}
+ (G,\kappa_1,\ldots,\kappa_n),\qquad
+ C_i\equiv_Q G(\kappa_i).
+ \label{eq:bsco-se-generator}
+\end{equation}
+这里 $\equiv_Q$ 沿用第一编的指定观察等价。
+在一般情况下只能得到近似充分性，须明确允许误差、情境范围及例外。
+如果实例生成还涉及随机性，则 $G$ 可表示条件生成分布，
+而不必是确定性的构造函数。
+
+这一过程类似软件工程中的 Extract Class、Extract Method、
+参数化及公共组件提取。
+主体无需为每一种具体情境维护一套独立求解逻辑，
+而可以将稳定生成关系与高频变化的实例条件分离。
+但是，历史学习并不只是寻找共同字段：
+新规则是否适用于未见情境，仍须接受独立证据与现实验证。
+情景身份、失败实例及异常证据也不能因为已经形成生成器而被任意抹去。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{\begin{tikzpicture}[>=Stealth,font=\small,
+ obj/.style={draw,rounded corners=4pt,align=center,minimum width=3.4cm,minimum height=1.35cm},
+ proc/.style={draw,rounded corners=4pt,align=center,text width=8.2cm,minimum height=.95cm}]
+\foreach \x/\i in {-4.1/1,0/2,4.1/3}{
+ \node[obj,draw=orange!80!black,fill=orange!7] (e\i) at (\x,3.1)
+ {历史实例 $C_\i$\\共同关系、情境 $\kappa_\i$};
+}
+\node[proc,draw=gray!75,fill=gray!5] (a) at (0,1.2)
+ {关系对齐、公共逻辑提取、条件分离及独立验证};
+\node[proc,draw=teal!75!black,fill=teal!8] (g) at (0,-.45)
+ {\textbf{生成结构 $G$：Class / Rule / Generator}\\稳定契约与生成逻辑};
+\foreach \i in {1,2,3}{\draw[->,thick] (e\i)--(a);}
+\draw[->,thick] (a)--(g);
+\node[obj,draw=purple!75!black,fill=purple!7] (k) at (-3.7,-2.7) {新情境 $\kappa$\\当前观测与条件};
+\node[obj,draw=purple!75!black,fill=purple!7] (h) at (3.7,-2.7) {活动 CSO\\$G(\kappa)$};
+\draw[->,thick] (k)--(h) node[midway,below,font=\scriptsize]{实例化 / 应用};
+\draw[->,thick,teal!75!black] (g)--(h);
+\node[align=center,font=\scriptsize,text=gray!80] at (0,-4)
+ {历史证据与生成规律承担不同职责；抽象不能替代实例真实性。};
+\end{tikzpicture}}
+\caption{从历史实例提取生成结构，再以新情境实例化。这里的 Class 是生成结构的类比，不是记忆相的类型定义。}
+\label{fig:bsco-se-class-instance}
+\end{figure}
+
+\begin{bookproposition}
+在给定共同编码协议下，若实例可由同一生成器与各自参数充分恢复，
+并且历史身份、异常信息及引用所需的额外描述长度为 $L_{\rm aux}$，
+则候选生成式编码相对于独立编码具有严格压缩收益的条件为
+\begin{equation}
+ L(G)+\sum_{i=1}^{n}L(\kappa_i)+L_{\rm aux}
+ <\sum_{i=1}^{n}L(C_i).
+ \label{eq:bsco-se-compression}
+\end{equation}
+\end{bookproposition}
+\begin{proofidea}
+按共同协议比较两种实际可解码的候选描述长度即可。
+左侧计入生成器、实例参数与全部必要附加描述；
+右侧为不共享生成描述的基线编码。
+若左侧较短且满足相同的功能充分性要求，则存在更短的合格表示。
+该结论不保证生成器已经可以被主体学习到，
+也不保证解码、验证与执行的总成本更低。
+\end{proofidea}
+
+这一推论将软件中的代码复用与本章的 Agent-relative MDL 联系起来。
+真正被节约的是相对于主体已有认知背景的附加描述及可能的重复计算，
+而不是现实对象自身的复杂性。
+如果原有基线已经共享公共描述，则必须采用相应的真实基线成本，
+不能把同一生成器的复用收益重复计算。
+
+\subsection{结构重构、认知学习与 CSO 迁移的严格区分}
+
+软件工程中，重构（Refactoring）通常特指在保持规定外部行为的条件下，
+改善程序内部组织的变换。软件演化则还包括需求变化、缺陷修复及新功能形成。
+这种区分对于 CSO 理论同样重要。
+沿用第一编的结构等价与 Agent-CSO 实现空间，
+我们可以区分三个相互关联但不相同的过程。
+
+\begin{equation}
+\begin{aligned}
+ \mathrm{Refactoring}:&\quad C\rightsquigarrow C',\quad
+ C\equiv_{\mathcal K,Q}C',\\
+ \mathrm{Structural\ Learning}:&\quad Z_A^-\longmapsto Z_A^+,\\
+ \mathrm{Realization\ Migration}:&\quad z_A(C)\rightsquigarrow z'_A(C).
+\end{aligned}
+\label{eq:bsco-se-three-transformations}
+\end{equation}
+其中 $\mathcal K$ 为合法上下文集合，$Q$ 为规定观察协议。
+第一种操作保持相应上下文中的功能语义，
+第二种操作形成具有跨时间因果持续性的结构变化，
+第三种操作主要改变认知结构的实现、活动状态或承载位置。
+一次学习事务可以同时包含这三类变化，
+但不能因为旧代码被重写、对象数量减少或载体发生改变，
+就直接判定主体获得了新的有效认知能力。
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{p{.24\linewidth}p{.30\linewidth}X}
+\hline
+\textbf{CSO 操作} & \textbf{软件工程类比} & \textbf{必要的区分或保持条件}\\\hline
+选择、抑制 & 活动对象筛选、调度 & 不等于删除结构。\\
+绑定、并置 & 引用、依赖注入、组件组合 & 类型及接口匹配。\\
+合并、分解 & 组件整合、Extract Class & 身份消歧、边界与依赖治理。\\
+抽象、泛化 & Extract Method、泛型、策略提取 & 生成充分性及适用范围验证。\\
+重写 & AST 变换、模型重写 & 局部变换合法性与整体契约。\\
+生成 & 构造器、实例化、代码生成 & 新结构具有独立的合法性。\\
+迁移、编译 & JIT、实现替换、重新部署 & 上下文功能及运行状态的承接。\\
+遗忘、撤销 & 缓存淘汰、弃用、垃圾回收 & 历史证据及其他结构的有效依赖。\\\hline
+\end{tabularx}
+\caption{CSO 结构演算与软件变换的对应关系。一般合并与抽象可能改变结构语义，不能全部称为严格意义的重构。}
+\label{tab:bsco-se-operations}
+\end{table}
+
+\begin{bookproposition}
+设 $z_0,\ldots,z_n$ 是同一功能类型下的候选实现，
+$\sigma_i=\operatorname{Sem}_A(z_i)$ 均有定义。
+若在固定且对复合封闭、包含恒等上下文的 $\mathcal K$ 及固定 $Q$ 下，
+每次迁移或重构都满足 $\sigma_i\equiv_{\mathcal K,Q}\sigma_{i+1}$，
+则整个演化路径满足
+\begin{equation}
+ \forall k\in\mathcal K,\qquad k(\sigma_0)\equiv_Q k(\sigma_n).
+ \label{eq:bsco-se-context-preservation}
+\end{equation}
+\end{bookproposition}
+\begin{proofidea}
+第一编定理~\ref{thm:csof-context} 已证明上下文稳定等价是等价关系并对合法上下文稳定。
+连续使用传递性，得到 $\sigma_0\equiv_{\mathcal K,Q}\sigma_n$，
+再展开定义即可。
+\end{proofidea}
+
+这一命题说明，在固定契约内，结构可以经历多次重构而保持相应功能连续性。
+但有限回归测试并不自动证明所有上下文等价；
+若评价域、环境版本或权限发生变化，须重新验证相应条件。
+对于近似迁移，在共同功能伪度量满足三角不等式的条件下，
+若每次误差不超过 $\epsilon_i$，则首尾误差至多为 $\sum_i\epsilon_i$。
+因此，局部看似微小的结构误差仍需纳入长期版本治理。
+
+\subsection{三相记忆作为认知软件的活动、历史与生成组织}
+
+传统软件系统可以从三个相互关联的层次观察：
+当前运行状态、已经发生的执行历史，以及能够产生未来运行行为的程序和规则库。
+这与三相记忆的 State--Trajectory--Generator 组织具有直观对应关系：
+\begin{equation}
+\begin{aligned}
+ h&\quad\longleftrightarrow\quad\text{Runtime State},\\
+ E&\quad\longleftrightarrow\quad\text{Organized Execution History},\\
+ \overline\Theta&\quad\longleftrightarrow\quad\text{Reusable Generative Codebase}.
+\end{aligned}
+\end{equation}
+工作记忆承载当前活动对象、输入条件、临时关系与中间认知状态；
+情景记忆承接具有历史身份的执行与交互经历，而不是机械保存完整日志；
+结构记忆则形成能够改变未来认知行为的稳定生成条件。
+广义结构记忆仍满足
+\begin{equation}
+ \overline\Theta_i^{(g)}=\vartheta_f^{(g)}\bowtie\Theta_i.
+\end{equation}
+公共参数记忆可类比代际公共基础库，
+个体结构记忆可类比在生命周期内形成的私有规则、知识及可复用组件。
+但这种类比不要求公共内核必须实现为软件库，
+也不要求私有结构全部以显式代码或独立参数块存在。
+
+工作记忆中的 FWLT 类似持续运行的认知计算引擎，
+而非一次调用后必须退出的函数。
+其微观工作空间 $H=(I,D_F,O)$ 随认知过程持续演化，
+输出事件、局部功能调用完成及主体认知停止是不同事件。
+在此基础上，情景记忆为运行行为提供历史证据，
+结构记忆为后续运行提供生成条件，
+认知控制和自指学习则使主体能够调整这些结构的组织方式。
+
+从信息有效半衰期的角度看，
+软件工程中隔离变化的原则也具有认知意义。
+一个软件对象的当前字段值可能迅速失效，
+而其稳定接口及核心算法可以在许多实例与版本中继续发挥作用。
+在本书中，应按式\eqref{eq:ivhl-definition} 在固定评价协议与版本下度量
+CSO 的信息有效半衰期 $H_C$，而不将其等同于对象生命周期、缓存期限或代码更新频率。
+将快速变化的情境参数从较稳定的生成规律中分离，
+是在功能充分性成立时提取长半衰期结构的一种方式。
+若合并引入了必须共同有效的额外依赖，
+则反而可能缩短整体有效半衰期，参见式\eqref{eq:ivhl-series}。
+
+由此可以理解 TVHS 与 MFSC 的共同作用：
+前者评价某个结构的未来有效性是否匹配目标承载窗口，
+后者研究如何通过筛选、绑定、合并、抽象及重组形成适合该窗口的新结构。
+三相记忆不是三个按对象年龄划分的程序存储区，
+Class 也不是结构记忆的充分或必要条件。
+历史事件可以长期具有证据价值，
+稳定生成规则也可以在当前工作记忆中短暂激活。
+真正决定放置资格的是活动、历史或生成职责及相应资源与时间评价。
+
+\subsection{从解释执行到技能编译：认知功能的实现迁移}
+
+同一软件功能可以通过解释执行、编译程序、缓存、局部控制器或远程服务实现。
+其功能契约可能保持稳定，执行成本、时延、依赖关系与维护方式却会发生变化。
+这种现象与本章的 CSO 放置及复杂度迁移直接对应。
+沿用式\eqref{eq:bsco-placement-definition}，
+\begin{equation}
+ \mathcal P_A(C,t)=(R_t,F_t,\tau_t,B_t,S_t),
+\end{equation}
+其中表示方式 $R_t$ 类似实现语言与数据组织，
+功能位置 $F_t$ 类似软件模块的职责，
+载体 $B_t$ 类似部署与运行位置，
+$\tau_t$ 和 $S_t$ 则描述时间尺度与活动状态。
+这些维度可以分别变化，也可能在一次迁移中共同变化。
+
+例如，配送机器人最初通过中央认知在线估计岔路口的可用决策时间；
+经过充分的经历学习后，可以形成条件化的估计规则，
+再将其中适合局部执行的部分编译为 Body 中的技能。
+实时通行状态仍由现实感知或经过验证的外部资源提供。
+技能不能从已学规则中凭空恢复从未观测到的当前状态，
+也不能因代码可以执行就获得超出原有 Boundary 的行为权限。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{\begin{tikzpicture}[>=Stealth,font=\small,
+ n/.style={draw,rounded corners=4pt,align=center,minimum width=3.3cm,minimum height=1.3cm},
+ wide/.style={draw,rounded corners=4pt,align=center,minimum width=11.5cm,minimum height=1cm}]
+\node[wide,draw=gray!70,fill=gray!5] (c) at (0,5.2) {抽象 CSO：功能语义、适用条件与操作契约};
+\node[n,draw=purple!75!black,fill=purple!7] (l) at (-4,3.15) {动态认知\\FWLT / LLM};
+\node[n,draw=teal!75!black,fill=teal!7] (r) at (0,3.15) {结构规则\\Generator / Rule};
+\node[n,draw=blue!65!black,fill=blue!7] (s) at (4,3.15) {编译技能\\Program / Controller};
+\foreach \v in {l,r,s}{\draw[->] (c)--(\v);}
+\draw[->,thick] (l)--(r) node[midway,above,font=\scriptsize]{内化};
+\draw[->,thick] (r)--(s) node[midway,above,font=\scriptsize]{编译};
+\node[n,draw=purple!75!black,fill=purple!4] (k) at (-4,.9) {Kernel\\中央认知};
+\node[n,draw=gray!70,fill=gray!5] (x) at (0,.9) {外部服务\\受治理承载};
+\node[n,draw=blue!65!black,fill=blue!4] (b) at (4,.9) {Body Runtime\\局部执行};
+\draw[->] (l)--(k); \draw[->] (r)--(k); \draw[->,dashed] (r)--(x);
+\draw[->,thick] (s)--(b); \draw[->,dashed] (s)--(x);
+\node[wide,draw=orange!80!black,fill=orange!6] (w) at (0,-1.25)
+ {现实验证、时延与资源核算、权限检查、版本与状态承接};
+\foreach \v in {k,x,b}{\draw[->] (\v)--(w);}
+\draw[->,dashed,teal!75!black,thick] (w.east)--++(.85,0)|-(c.east);
+\end{tikzpicture}}
+\caption{认知功能的表示变换与空间部署。图中不同实现和载体是候选关系，不能从单一接口名称推断功能可替换性。}
+\label{fig:bsco-se-deployment}
+\end{figure}
+
+设实现 $z$ 在载体 $B$ 上的端到端响应时延为
+\begin{equation}
+ \ell(z,B)=\ell_{\rm read}+\ell_{\rm compute}
+ +\ell_{\rm communication}+\ell_{\rm verify}+\ell_{\rm act}.
+\end{equation}
+此式适用于上述环节串行且不重复计时的简化情形；
+实际并发过程应使用真实关键路径或端到端测量。
+对具有现实截止时间 $D$ 的功能，
+合格部署至少需要同时满足
+\begin{equation}
+ Q_A(C,z,B)\ge Q_{\min},\qquad
+ \ell(z,B)\le D,\qquad
+ \mathbf C_A(z,B)\preceq\mathbf r_A,
+ \label{eq:bsco-se-deployment-feasible}
+\end{equation}
+以及上下文契约、现实能力与权限边界。
+对于随机时延，应另行规定最坏情形或概率准入条件。
+这说明认知结构的语义充分性与现实执行可行性是不同层次的问题。
+某个实现可能逻辑正确，却无法在规定的现实时间内执行。
+本章式\eqref{eq:bsco-common-action} 给出了进一步的行动充分性判据：
+同一读数所对应的所有可能情境必须具有共同合格动作，
+因而局部技能部署不能只优化速度而忽略信息需求。
+
+\begin{bookproposition}
+设在线认知与已编译技能在给定测试域中功能相容且均满足硬约束。
+设每次调用的统一标量成本分别为 $c_o,c_s$，其中 $c_o>c_s$；
+技能形成、验证、迁移及维护的额外固定成本合计 $K\ge0$。
+在成本可加、复用次数为 $N$ 的简化模型下，
+技能迁移严格优于重复在线认知的充要条件为
+\begin{equation}
+ N>\frac{K}{c_o-c_s}.
+ \label{eq:bsco-se-deployment-amortization}
+\end{equation}
+\end{bookproposition}
+\begin{proofidea}
+两种方案的累计成本分别为 $Nc_o$ 与 $K+Nc_s$。
+后者严格较小，当且仅当 $N(c_o-c_s)>K$。
+该推导继承本章的认知成本摊销思想，并将实际部署开销纳入固定成本。
+\end{proofidea}
+
+若技能只有在某个时间区间内有效，便不能将无限次未来复用用于计算收益。
+进一步设未来调用强度 $\nu(s)$、每次合法复用的条件期望净节约 $\Delta c(s)$、
+固定版本的可用概率 $p_{\rm use}(s)$ 及时间折扣率 $\rho\ge0$ 已给定。
+在加性期望成本模型中，候选迁移的预期净节约可写为
+\begin{equation}
+ S(T)=\int_0^T e^{-\rho s}\nu(s)p_{\rm use}(s)\Delta c(s)\,\mathrm ds-K.
+ \label{eq:bsco-se-expected-saving}
+\end{equation}
+其中 $\nu(s)$ 是候选调用的期望强度，$p_{\rm use}(s)$ 应按候选调用条件定义；
+$\Delta c(s)$ 已包含该次复用的实际增量成本，
+$K$ 仅计入未在积分中重复核算的形成、部署与维护等额外成本（折现至同一基准时刻）。
+$p_{\rm use}$ 可能依赖 IVHL 所使用的功能可靠性，也受到权限、载体可用性与调用条件影响，
+故一般不能直接等同于归一化半衰曲线。
+若在评价窗口内 $S(T)>0$，则在这些假设下迁移具有预期成本收益；
+是否值得提交仍需评价功能质量、风险、其他结构的资源竞争及主体整体 $J_{\rm life}$。
+这将时间有效性、代码复用及空间部署统一到 BCRO 的实际资源核算之中。
+
+\subsection{从软件开发生命周期到主体的自指学习闭环}
+
+传统软件工程通常由开发者分析需求、构造程序、观察执行结果、
+修正缺陷并选择新的实现与部署方式。
+AgentOS 的持续适应性研究则试图使其中一部分工作进入主体内部。
+这里可以引入自指认知结构重构（Self-Referential Cognitive Refactoring）这一研究视角：
+主体在使用已有认知结构的同时，
+还依据现实反馈评价这些结构及其组织方式，
+并在获得学习授权后形成、验证及提交新的组织方案。
+
+需要区分严格意义上的重构与广义认知结构工程。
+前者保持约定的可观察功能；
+后者还包括生成新的知识、修正错误的规律、扩展功能与改变放置策略。
+故自指认知结构重构是自指学习的一类功能过程，
+而不是与此前自指学习调度并列的新子系统。
+
+设 $Z_A$ 为本章已有的 CSO 组织状态，$\Phi$ 为组织策略的可塑性结构。
+可以构造候选结构学习事务
+\begin{equation}
+ (\widehat Z_A,\widehat\Phi)
+ =\mathcal L_{\rm cand}(Z_A,\Phi,\mathcal E_L,\mathbf c^L,u^L),
+\end{equation}
+其中 $\mathcal E_L$ 是经过选择的学习证据，
+$\mathbf c^L$ 是学习信用，$u^L$ 是受治理的学习作用。
+候选结构不因生成完成就获得实际运行资格。
+设 $v$ 为生成候选时所读取的结构版本，$v_t$ 为提交时的活动版本，
+$\Gamma_{\rm commit}$ 为功能、依赖、版本、资源及权限的联合准入条件。
+则离散学习提交可以表示为
+\begin{equation}
+ (Z_A^+,\Phi^+)=
+ \begin{cases}
+ (\widehat Z_A,\widehat\Phi),&\Gamma_{\rm commit}=1,\ v=v_t,\\
+ (Z_A^-,\Phi^-),&\text{otherwise}.
+ \end{cases}
+ \label{eq:bsco-se-commit}
+\end{equation}
+此式是对受治理的结构更新坐标的事务抽象，
+不表示认知、现实时间或整个主体状态在候选学习期间冻结。
+如果活动版本已经变化，应重新对齐或验证候选，而非覆盖更新后的结构。
+必要时可以保留旧版本、隔离候选实现、逐步切换或撤销未提交的结构。
+已经发生的现实行动却未必可逆，因此软件回滚不等于现实世界回滚。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{\begin{tikzpicture}[>=Stealth,font=\small,
+ n/.style={draw,rounded corners=4pt,align=center,text width=7.4cm,minimum height=1.08cm},
+ side/.style={draw,dashed,rounded corners=4pt,align=center,text width=2.6cm,minimum height=1.05cm}]
+\node[n,draw=purple!75!black,fill=purple!7] (h) at (0,7.8)
+ {\textbf{运行与应用（Runtime）}\\FWLT、活动 CSO、现实交互};
+\node[n,draw=orange!80!black,fill=orange!7] (e) at (0,5.9)
+ {\textbf{观测与历史（Trace）}\\情景记忆、结果、资源消耗与残差};
+\node[n,draw=teal!75!black,fill=teal!6] (l) at (0,4)
+ {\textbf{结构分析与候选学习}\\抽象、合并、重写、组织策略修正};
+\node[n,draw=blue!65!black,fill=blue!6] (v) at (0,2.1)
+ {\textbf{验证与治理（Validation）}\\充分性、契约、权限、容量、时效};
+\node[n,draw=teal!75!black,fill=teal!8] (p) at (0,.2)
+ {\textbf{提交、放置与部署（Commit）}\\生成结构、技能、载体及策略版本};
+\draw[->,thick] (h)--(e); \draw[->,thick] (e)--(l);
+\draw[->,thick] (l)--(v); \draw[->,thick] (v)--(p) node[midway,right,font=\scriptsize]{准入};
+\node[side,draw=gray!75,fill=gray!4] (c) at (-6,4) {认知控制面\\自指学习调度};
+\draw[<->,dashed,gray!80] (c)--(l); \draw[->,dashed,gray!80] (c.south)|-(v.west);
+\node[side,draw=orange!80!black,fill=orange!4] (f) at (6,2.1) {拒绝、修订\\或重新验证};
+\draw[->,dashed,orange!80!black] (v)--(f); \draw[->,dashed,orange!80!black] (f.north)|-(l.east);
+\draw[->,thick,teal!75!black] (p.east)--++(1.1,0)|-(h.east);
+\node[rotate=90,font=\scriptsize,text=teal!75!black] at (5.3,5.8) {更新后的结构参与未来运行};
+\node[align=center,font=\scriptsize,text=gray!80] at (0,-1.05)
+ {示意多个异步、嵌套的功能闭环，不是必须串行完成的开发流水线。};
+\end{tikzpicture}}
+\caption{软件生命周期在 AgentOS 中的认知类比。运行产生反馈，反馈形成学习证据，受治理的结构变换改变未来运行。认知控制和现实权限贯穿全程。}
+\label{fig:bsco-se-reflexive-lifecycle}
+\end{figure}
+
+上述过程与传统软件开发的需求、设计、实现、测试及部署具有结构相似性，
+但 AgentOS 无需为每次认知都执行完整的软件开发流程。
+不同时间尺度上的活动可以并发、异步且相互反馈：
+快速闭环负责现实响应，较慢闭环负责历史组织与生成结构学习，
+更慢的闭环负责自指学习及主体连续性治理。
+这正是此前多频智能频谱与 FWLT 非终态认知动力学在软件工程视角下的统一含义。
+
+\subsection{对象重构、功能重构与架构重构的可塑性层级}
+
+一个软件系统可以在不改变总体架构的情况下，
+替换某个模块的实现、重写内部数据结构或增加可复用组件。
+只有当核心模块职责与长期功能依赖关系发生变化时，
+才需要讨论更高层次的架构重构。
+从这一视角出发，可以将 AgentOS 的可塑性区分为三个层级。
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{p{.25\linewidth}XX}
+\hline
+\textbf{可塑性层级} & \textbf{软件工程含义} & \textbf{AgentOS 中的变化}\\\hline
+对象及结构层 & 数据模型、局部对象、规则及生成逻辑的变换。 & CSO 关系、知识、经历及局部生成结构的演化。\\
+功能实现层 & 组件替换、编译、部署及调用关系调整。 & Agent-CSO 实现迁移、技能下沉及有效功能关系变化。\\
+核心拓扑层 & 长期核心职责与模块依赖结构的重构。 & 核心功能角色、稳定因果关系及治理结构的可塑性。\\\hline
+\end{tabularx}
+\caption{认知结构可塑性的层级。层级由实际变化的功能范围决定，而不是由修改代码的行数决定。}
+\label{tab:bsco-se-plasticity}
+\end{table}
+
+第一代 AgentOS 的研究条件仍为
+\begin{equation}
+ \Delta\mathcal T_{\rm core}=0,
+\end{equation}
+但认知结构图、动态承载关系和局部有效功能关系仍可在边界内演化：
+\begin{equation}
+ \Delta\mathcal G_C\ne0,\qquad
+ \Delta\mu\ne0,\qquad
+ \Delta\mathcal T_{\rm effective}\ne0
+\end{equation}
+可以分别或共同发生。
+固定核心功能拓扑不等于冻结所有数据、规则、生成器及调用路径，
+也不等于主体有权修改任意局部代码。
+只有受治理的可塑性区域才允许发生相应结构变换。
+这一划分与第一编智能相理论一致：
+更高拓扑可塑度的主体还可能对核心功能组织本身进行学习，
+但不能仅凭出现新的知识对象、插件或临时调用边，就判定核心拓扑已经发生自重构。
+
+\subsection{认知结构工程的功能评价与生命周期意义}
+
+软件工程类比最终必须回到本书的资源有限性。
+传统系统的代码复用、缓存、调度、模块化及部署优化，
+并不是单纯追求代码短小或对象数量较少，
+而是要在给定功能、时效、可靠性及维护成本下改善系统的长期运行。
+同样，AgentOS 的结构学习也不能只追求 CSO 数量、压缩率或半衰期最大化。
+
+工作记忆有限，使主体需要对活动认知结构及计算资源进行选择；
+情景记忆的有效历史承载有限，使主体需要组织、筛选与凝聚历史证据；
+结构记忆的可维持生成容量有限，使主体需要抽象公共逻辑、控制依赖复杂度并学习有效复用。
+这些认知能力并非由软件工程类比直接推出，
+而是有限主体所面临的结构组织问题所产生的功能需求。
+具体能力能否通过局部动力学与学习形成，仍须接受实验检验。
+
+例如，可以保持同一公共参数内核、同一核心拓扑及主要资源预算，
+在重复出现且有环境变化的现实任务中比较三种主体：
+每次重新进行显式认知的主体，
+能够保存和召回历史实例但不形成生成器的主体，
+以及允许受治理的结构抽象、技能编译与实现迁移的主体。
+记录其累计在线计算、历史维护、学习验证、迁移与调用成本，
+同时比较真实功能质量、端到端时延、环境变化后的旧技能失效率及恢复成本。
+如果第三种主体只是把中央计算成本转移到未经核算的工具或外部服务，
+则不能据此认定资源效率获得整体改善。
+如果技能复用使原有功能在变化现实中持续退化，
+则结构编译也不能被视为成功学习。
+这一比较为下一节的 BSCO 实验可检验性提供具体的候选实验协议。
+
+由此，本节可以将传统的软件生命周期与 AgentOS 的持续认知生命周期分别概括为
+\begin{equation}
+\begin{aligned}
+ \mathrm{Software}:&\quad
+ \mathrm{Design}\to\mathrm{Implement}\to\mathrm{Deploy}
+ \to\mathrm{Run}\to\mathrm{Evolve},\\
+ \mathrm{AgentOS}:&\quad
+ \mathrm{Cognition}\to\mathrm{Experience}\to\mathrm{Learning}
+ \to\mathrm{Placement}\to\mathrm{Cognition}.
+\end{aligned}
+\label{eq:bsco-se-lifecycle-correspondence}
+\end{equation}
+两个过程具有可比较的功能环节，但并非严格同构的串行过程。
+AgentOS 的运行与学习始终嵌入持续现实交互，
+其认知结构可以采用神经、符号、关系、程序或具身等异构实现。
+主体对内部结构的观察与修改也受到有限认知资源及外部授权的约束。
+
+\begin{statementbox}
+\textbf{AgentOS 是有限主体的持续认知结构工程。}
+
+CSO 类似具有身份、结构、接口、契约及动力学的软件对象；
+CSO 的组合、抽象及重写类似对象组织与程序演化；
+Agent-CSO 的迁移类似实现替换、编译及部署调整；
+三相记忆则提供活动状态、历史证据及长期生成条件的多时间尺度组织。
+
+主体通过现实交互产生认知材料，
+通过选择与记忆确定结构的持续资格，
+通过学习提取可复用的生成结构，
+通过控制与调度决定其活动、实现及承载位置，
+并通过现实反馈持续评价和修正这些组织方式。
+
+因此，AgentOS 的生命周期成长不仅是使用已有认知结构解决问题，
+更是在合法的有限操作时空与资源边界内，
+持续学习如何重构、放置并有效应用自身的认知结构。
+\end{statementbox}
+
+这一软件工程视角没有为 BSCO 增加新的基本本体，
+而是将本章的结构组织与演化原理转化为一种具有直观工程含义的解释。
+下一节将进一步讨论怎样通过可控制、可归因的实验，
+评价这种认知结构工程是否真正带来持续适应性增长。
+
+% =====================================================================
+% End of additive section. Continue with sec:bsco-experimental-verification.
+% =====================================================================
 
 % =====================================================================
 \section{统一原理的实验可检验性}
