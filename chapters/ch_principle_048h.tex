@@ -4763,6 +4763,596 @@ $\Gamma_{\rm commit}$ 为功能、依赖、版本、资源及权限的联合准�
 更高拓扑可塑度的主体还可能对核心功能组织本身进行学习，
 但不能仅凭出现新的知识对象、插件或临时调用边，就判定核心拓扑已经发生自重构。
 
+% =====================================================================
+% AgentOS, Part II, Chapter 048h
+% Three additive subsections for sec:bsco-software-engineering-lifecycle.
+% Insert after 对象重构、功能重构与架构重构的可塑性层级,
+% before 认知结构工程的功能评价与生命周期意义.
+% =====================================================================
+
+\subsection{反向解释：传统计算机系统的智能与适应性来源}
+\label{sec:bsco-se-human-assisted-intelligence}
+
+上述讨论从软件工程出发，借助软件对象、程序重构、编译及部署迁移，
+解释了 CSO 的结构性质及 AgentOS 的生命周期演化。
+现在反过来，以 BSCO 作为分析框架，考察已经存在的计算机软件系统。
+如果有限时空中的认知结构组织与演化确实能够刻画持续适应性智能，
+那么这一框架不仅应当指导新型智能主体的构造，
+还应当能够解释一个长期存在的工程现象：
+为什么一个主要执行既有程序的计算机系统，
+在人的持续参与下，能够表现出功能上的智能及一定程度的长期适应性？
+
+这一问题的关键不在于否认计算机已有的计算能力，
+而在于区分功能的实现位置、认知结构的形成位置以及结构学习闭环的归属。
+一个搜索算法可以在机器上独立完成搜索；
+一个控制器可以根据观测残差调整控制量；
+一个在线学习系统还可以在预定的可塑性区域内持续修改自身参数。
+这些都是实际存在的机器功能，不能因为它们最初由人设计，
+就将其运行时的全部能力归因于人。
+另一方面，如果软件必须依赖开发者发现新需求、重新理解现实、
+设计新算法、修正业务模型和重新部署，
+则相应的长期结构适应能力不能全部归因于软件本身。
+
+\paragraph{从认知结构的形成到机器执行。}
+设 $C$ 为现实结构在指定尺度及问题域中的抽象 CSO，
+$z_H(C)$ 为人类主体关于这一结构的候选认知实现，
+$z_M(C)$ 为机器中的相应功能实现。
+一个典型的软件开发过程可以表示为
+\begin{equation}
+ C\xrightarrow{\mathrm{Cognition}}z_H(C)
+ \xrightarrow{\mathrm{Formalization}}\widehat z_M
+ \xrightarrow{\mathrm{Validation}}z_M(C).
+ \label{eq:bsco-se-human-externalization}
+\end{equation}
+这里的箭头表示功能过程，并不预设无损映射。
+人类对现实的理解可能错误或不完整，
+形式化也可能引入新的假设、遗漏条件或产生新的认知结构。
+只有经过指定的功能测试和适用条件验证，
+才能在相应范围内建立人机实现之间的功能相容关系。
+
+设 $\mathcal Q$ 为共同的可观察功能协议，$\mathcal K$ 为允许的使用上下文集合。
+沿用第一编关于上下文稳定等价的定义，若经过适当接口适配之后，
+\begin{equation}
+ \operatorname{Sem}_H(z_H(C))
+ \equiv_{\mathcal K,\mathcal Q}
+ \operatorname{Sem}_M(z_M(C)),
+ \label{eq:bsco-se-cross-carrier-equivalence}
+\end{equation}
+则两种实现可以在这一限定功能域中承担相容的作用。
+这既不表示机器获得了人类的全部认知背景，
+也不表示程序内部包含与人脑相同的计算机制。
+例如，人类经过推理形成的路径求解方法，
+可以被编码为一个在给定图结构及代价条件下执行的算法。
+程序此后可以在大量新实例上复用相应生成规律，
+而无需重演开发者最初发现该方法的历史过程。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[>=Stealth,font=\small,
+  block/.style={draw,rounded corners=4pt,align=center,minimum width=3.5cm,minimum height=1.3cm}]
+\node[block,draw=gray!70,fill=gray!5] (w) at (0,0) {现实结构\\$C$};
+\node[block,draw=purple!75!black,fill=purple!7] (h) at (4.3,0) {人类认知实现\\$z_H(C)$};
+\node[block,draw=teal!75!black,fill=teal!7] (m) at (8.6,0) {机器生成结构\\$z_M(C)$};
+\draw[->,thick] (w)--(h) node[midway,above,font=\scriptsize]{认知};
+\draw[->,thick] (h)--(m) node[midway,above,yshift=.48cm,font=\scriptsize]{形式化与验证};
+\foreach \x/\i in {5.8/1,8.6/2,11.4/3}{
+ \node[draw=blue!65!black,fill=blue!5,rounded corners=3pt,align=center,minimum width=2.5cm,minimum height=.9cm] (a\i) at (\x,-2.4) {实例 $\i$ 的执行};
+ \draw[->,thick,blue!65!black] (m.south)--(8.6,-1.35)-|(a\i.north);
+}
+\node[align=center,font=\scriptsize,text=teal!75!black] at (8.6,-3.25) {生成结构在机器载体上的重复应用};
+\draw[->,thick,dashed,orange!85!black] (a1.west)--(2.0,-2.4)|-([yshift=-.35cm]h.west);
+\node[font=\scriptsize,align=center,text=orange!85!black] at (2.0,-1.9) {结果反馈};
+\end{tikzpicture}}
+\caption{认知结构的跨载体外化。程序可以承载人类已形成的部分生成规律，并在机器上反复执行；运行结果又可以成为后续结构学习的证据。箭头不表示现实结构、人类认知及程序表示之间的无损同构。}
+\label{fig:bsco-se-human-externalization}
+\end{figure}
+
+从 BSCO 的角度看，这种过程可以理解为认知功能的跨载体迁移。
+程序代码、算法、形式规则与可执行组件，
+是某些认知成果获得稳定外部实现的方式。
+当形成与验证成本能够由足够多的后续执行分摊时，
+这一迁移可以将昂贵的在线认知转化为低成本的重复应用。
+因此，计算机所表现出的部分智能能力，
+可以源于此前已经发生的人类认知活动，
+而其运行时的有效计算则真实发生在机器内部。
+这里所说的继承性能力，是一种功能来源描述，
+并不是对机器计算能力的否定。
+
+\paragraph{智能能力的三个来源。}
+为了避免将程序执行、状态调节与结构学习混为一谈，
+可以从功能形成机制及闭环归属出发，作如下区分。
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{p{.23\linewidth}XX}
+\hline
+\textbf{能力来源}&\textbf{形成机制}&\textbf{功能归因}\\\hline
+继承性功能能力 & 设计、训练或编译过程中形成的算法、规则及生成器。 & 机器承担当前执行；结构的历史来源可以是人类或其他系统。\\
+内部运行态适应 & 根据观测与反馈改变运行状态、资源分配、策略或参数。 & 在已实现的适应范围内，反馈闭环属于机器内部。\\
+持续结构适应 & 形成、修订或撤销具有跨时间因果作用的知识、生成规律及组织策略。 & 应根据实际学习机制，区分机器内部学习、人类外部学习及共同学习。\\\hline
+\end{tabularx}
+\caption{传统计算机系统中智能功能的不同来源。三者可以同时存在，并不是互斥的系统类别。}
+\label{tab:bsco-se-intelligence-sources}
+\end{table}
+
+一个具有固定算法的程序可以具有很高的特定问题求解能力，
+却不一定具有跨生命周期的结构学习能力；
+一个在线自适应控制系统则可能已经具有真实的局部学习闭环。
+现代软件系统还可以采用自动调参、自动测试、持续部署与机器学习，
+因此不能把全部传统计算机系统定义成静态而无学习能力的执行器。
+真正需要分析的是：对于指定的功能与变化范围，
+哪些结构可以被谁观察、选择、修订并提交，
+以及这些过程是否具有可验证的反馈与持续性。
+
+\begin{statementbox}
+\textbf{软件中的智能功能与智能功能的形成过程必须区分。}
+
+计算机可以真实地实现由人类认知成果所提供的功能，
+也可以在自身内部实现一定程度的反馈适应。
+但是，系统具有某项智能功能，
+并不自动意味着产生、修正及维持该功能的认知闭环
+已经全部位于该系统内部。
+\end{statementbox}
+
+这一反向解释使软件工程类比获得了认识论意义：
+不仅可以借助软件对象理解 CSO，
+还可以通过认知结构的实现与迁移理论，
+解释为何一部分原本由人类承担的认知功能能够由计算机承担。
+接下来需要进一步说明，当人类持续参与软件运行与演化时，
+这种外部辅助如何形成跨越主体边界的多时间尺度适应过程。
+
+% =====================================================================
+\subsection{人机耦合系统中的多尺度认知闭环与结构学习}
+\label{sec:bsco-se-human-machine-multiscale}
+
+第一编将智能研究置于明确的时空观察边界之中，
+并以多尺度嵌套闭环描述适应性动力学。
+传统软件系统及其开发、运维和使用过程，
+为这种分析方式提供了一个具体的工程实例。
+如果仅观察机器的短期执行，主要可见程序状态与现实反馈之间的关系；
+如果进一步观察程序的长期维护过程，
+则可以发现运行残差、历史证据、人类认知与程序结构更新之间的另一类闭环。
+
+\paragraph{快尺度执行与慢尺度结构演化。}
+设机器的运行状态为 $x_k$，环境状态为 $w_k$，
+外部合法输入为 $u_k$，已生效的软件结构为 $\Theta^M_n$。
+这里 $\Theta^M_n$ 表示机器在第 $n$ 个结构版本下的程序、规则及配置等生成条件，
+并非预设它已经满足狭义主体结构记忆的全部定义。
+设 $k_n$ 为第 $n$ 次有效结构提交对应的运行步，
+且 $k_n\le k<k_{n+1}$。
+在结构版本相对稳定的时间窗口内，可以建立快尺度模型
+\begin{equation}
+\begin{aligned}
+ x_{k+1}&=F_M(x_k,u_k,w_k;\Theta^M_n),\\
+ a_k&=A_M(x_k,u_k;\Theta^M_n),\\
+ w_{k+1}&=F_W(w_k,a_k,\xi_k),\\
+ y_k&=O_M(x_k,w_k,a_k).
+\end{aligned}
+\label{eq:bsco-se-machine-fast-loop}
+\end{equation}
+其中 $a_k$ 为机器实际产生的功能作用，$y_k$ 为可获得的运行观测，
+$\xi_k$ 为环境扰动及其他未控制因素。
+在这个模型中，$x_k$ 可以包含反馈控制参数与局部学习状态。
+因此，即使 $\Theta^M_n$ 在一个版本窗口内固定，
+也不能据此断定机器没有内部适应能力。
+
+运行产生的历史材料经过选择及组织，可以形成供后续分析使用的证据结构：
+\begin{equation}
+ E^M_{n+1}=\mathcal U_E
+ \left(E^M_n,\{y_k,a_k\}_{k_n\le k<k_{n+1}},\zeta_n\right),
+ \label{eq:bsco-se-machine-evidence}
+\end{equation}
+其中 $\zeta_n$ 表示相应事件的时间、版本、情境及证据来源。
+$\mathcal U_E$ 不要求无条件保留全部日志，
+而是代表相应的记录、筛选、事件绑定与证据治理过程。
+原始运行轨迹与具有历史身份和解释关系的情景结构仍然需要区分。
+
+设人类开发与维护过程的认知组织状态为 $Z^H_n$，
+机器可获得的外部需求与反馈为 $d_n$。
+人类以及其所使用的工具根据已有知识与运行证据形成候选结构更新
+\begin{equation}
+ \widehat\Theta^M_{n+1}=
+ \mathcal L_{H\to M}(Z^H_n,\Theta^M_n,E^M_{n+1},d_n).
+ \label{eq:bsco-se-external-learning}
+\end{equation}
+经过测试、权限与部署条件的治理之后，
+生效的结构版本为
+\begin{equation}
+ \Theta^M_{n+1}=
+ \begin{cases}
+ \widehat\Theta^M_{n+1}, & \Gamma_M(\widehat\Theta^M_{n+1};\mathcal E_n)=1,\\
+ \Theta^M_n, & \Gamma_M(\widehat\Theta^M_{n+1};\mathcal E_n)=0,
+ \end{cases}
+ \label{eq:bsco-se-version-commit}
+\end{equation}
+其中 $\mathcal E_n$ 包含必要的证据、资源及授权条件，
+$\Gamma_M$ 表示受治理的提交判据。
+这里用二值提交描述最小模型，实际系统还可以包括分阶段部署、局部替换、回退等事务。
+不同版本间如果涉及运行状态的表示变化，
+还需要通过适当的状态迁移映射 $x_{k_{n+1}}^+=J_n(x_{k_{n+1}}^-)$ 保持必要功能连续性。
+
+新的结构版本重新进入式\eqref{eq:bsco-se-machine-fast-loop}，
+从而改变后续运行的生成条件。
+与此同时，人类自身也在学习：其认知状态 $Z^H_n$ 会随证据、实践和协作发生变化。
+因此，人类不是位于动力系统之外的理想全知优化器，
+而是具有自身有限认知界面、时间、经验与资源的另一个持续主体。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.95\linewidth}{
+\begin{tikzpicture}[>=Stealth,font=\small,
+  b/.style={draw,rounded corners=4pt,align=center,minimum height=1.05cm,minimum width=4.4cm}]
+\node[b,draw=teal!75!black,fill=teal!7] (learn) at (0,5.6) {人类慢尺度认知与学习\\$Z^H_n,\ \mathcal L_{H\to M}$};
+\node[b,draw=teal!75!black,fill=teal!5] (code) at (5.9,5.6) {验证、提交与结构版本\\$\Gamma_M,\ \Theta^M_{n+1}$};
+\node[b,draw=orange!85!black,fill=orange!7] (hist) at (0,2.8) {运行历史与事件证据\\$E^M_{n+1}$};
+\node[b,draw=purple!75!black,fill=purple!7] (run) at (5.9,2.8) {机器快尺度执行\\$F_M,\ x_k$};
+\node[b,draw=gray!65,fill=gray!5,minimum width=6.0cm] (world) at (5.9,0) {现实环境与用户需求 $w_k$};
+\draw[->,very thick,teal!75!black] (learn)--(code) node[midway,above,font=\scriptsize]{候选更新};
+\draw[->,very thick,teal!75!black] (code)--(run) node[midway,right,font=\scriptsize]{生成条件};
+\draw[->,very thick,orange!85!black] (run)--(hist) node[midway,above,font=\scriptsize]{记录与筛选};
+\draw[->,very thick,orange!85!black] (hist)--(learn) node[midway,left,font=\scriptsize]{证据};
+\draw[->,thick,blue!65!black] ([xshift=-.65cm]run.south)--([xshift=-.65cm]world.north) node[midway,left,font=\scriptsize]{行动};
+\draw[->,thick,blue!65!black] ([xshift=.65cm]world.north)--([xshift=.65cm]run.south) node[midway,right,font=\scriptsize]{反馈};
+\draw[gray!65,dashed,rounded corners=6pt] (-2.6,1.9) rectangle (8.6,6.45);
+\node[font=\scriptsize,fill=white,text=gray!80] at (3,6.45) {人机耦合边界};
+\draw[gray!60,densely dotted,rounded corners=5pt] (3.45,1.95) rectangle (8.35,6.18);
+\node[font=\scriptsize,fill=white,text=gray!80] at (6,1.95) {机器边界};
+\node[font=\scriptsize,align=center,text=gray!80] at (.0,.1) {历史证据可跨载体组织；\\快慢闭环不必同步。};
+\end{tikzpicture}}
+\caption{传统软件系统的跨边界快慢闭环。机器承担高频现实交互，人类及其工具承担部分低频结构学习；日志与证据承接快尺度经历，经过验证的结构版本反向组织后续执行。实际系统可以在机器内部继续嵌套其他学习闭环。}
+\label{fig:bsco-se-human-machine-loops}
+\end{figure}
+
+这个模型与智能频谱理论中的快慢闭环具有相同的功能组织形式：
+较慢的结构演化提供较快运行的生成条件，
+较快运行所产生的偏差、异常与现实结果又成为较慢学习的材料。
+在具有尺度分离的典型工程场景中，可以用
+\begin{equation}
+ \tau_{\mathrm{run}}\ll\tau_{\mathrm{revision}}
+ \label{eq:bsco-se-human-machine-scales}
+\end{equation}
+描述运行步与结构更新的特征时间尺度差异。
+这不是普适的严格不等式：紧急修复可以很快发生，
+程序执行也可以持续很久；不同子系统的更新窗口还可能相互重叠。
+同时，版本更新周期不等于 IVHL 所描述的信息有效半衰期。
+一个很少更新的错误规则仍可能具有极低的现实有效性。
+
+\paragraph{软件维护中的三相记忆式结构过滤。}
+在人机耦合边界上，软件的活动状态、经过组织的运行历史及长期生成结构
+可以分别发挥类似工作记忆、情景记忆及结构记忆的功能。
+然而，这里讨论的是功能组织形式，而不是对任意软件系统的狭义主体记忆认定。
+日志只有在其事件身份、证据关系及后续学习作用得到组织时，
+才具备相应的历史功能；代码只有在承担长期生成职责时，
+才具备相应的生成结构意义。
+
+\begin{equation}
+ \mathcal C^{\rm run}_M
+ \xrightarrow{\mathfrak F_{\rm event}}
+ \mathcal C^{\rm hist}_{HM}
+ \xrightarrow{\mathfrak F_{\rm learn}}
+ \mathcal C^{\rm gen}_{HM}
+ \xrightarrow{\rm deploy}
+ \mathcal C^{\rm run\,\prime}_M .
+ \label{eq:bsco-se-human-machine-filter}
+\end{equation}
+
+例如，一项服务的某次响应变慢可能只是一条短期运行信息。
+经过事件绑定，异常时的负载、资源状态、代码版本与实际后果
+可以形成具有历史身份的故障案例。
+若若干相似案例表明相同的资源竞争机制，
+开发者可以进一步抽象出具有明确适用条件的调度规律，
+经过压力测试将其固化为新的策略实现。
+原始请求与运行状态无需被永久保留，
+但必要的故障身份、验证证据和例外条件仍应受到独立治理。
+这一过程正是 MFSC 所研究的结构筛选、合并与生成性抽象，
+以及 TVHS 所研究的时间有效性匹配的一种跨主体实现。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \i in {0,...,23}{
+ \pgfmathsetmacro{\xx}{-5.2+mod(\i,12)*.94}
+ \pgfmathsetmacro{\yy}{4.6-int(\i/12)*.43}
+ \fill[purple!60] (\xx,\yy) circle (2.3pt);
+}
+\node[font=\small\bfseries,text=purple!75!black] at (0,5.25) {机器活动状态：大量瞬态 CSO};
+\draw[draw=purple!65,fill=purple!5] (-5.5,3.8)--(5.5,3.8)--(4.2,3.1)--(-4.2,3.1)--cycle;
+\node[font=\scriptsize] at (0,3.45) {记录、筛选、事件绑定};
+\foreach \xx/\ii in {-3.5/1,0/2,3.5/3}{
+ \node[draw=orange!85!black,fill=orange!7,rounded corners=4pt,minimum width=2.9cm,minimum height=.8cm] at (\xx,2.45) {历史案例 $E_{\ii}$};
+}
+\draw[draw=orange!75,fill=orange!6] (-5.0,1.8)--(5.0,1.8)--(3.0,1.05)--(-3.0,1.05)--cycle;
+\node[font=\scriptsize] at (0,1.43) {人类与工具：归纳、条件提取及验证};
+\node[draw=teal!75!black,fill=teal!8,rounded corners=5pt,align=center,minimum width=6.5cm,minimum height=1.05cm] (g) at (0,.25) {长期生成性 CSO\\算法、规则、接口或技能};
+\draw[->,thick,teal!75!black,dashed] (g.east)--(5.85,.25)--(5.85,4.6)--(5.45,4.6);
+\node[rotate=90,font=\scriptsize,text=teal!75!black] at (6.1,2.4) {部署与复用};
+\node[font=\scriptsize,text=gray!80,align=center] at (0,-.7) {目标是提取较长期有效的生成结构，而非单纯延长原始记录的存储时间。};
+\end{tikzpicture}}
+\caption{传统软件工程中的跨主体多尺度 CSO 过滤。运行证据的收集、历史组织、稳定规律的抽象和生成结构的部署共同构成反馈过程。半衰期提高是有待验证的结构学习目标，不是任意合并操作的必然结果。}
+\label{fig:bsco-se-human-machine-filter}
+\end{figure}
+
+\paragraph{结构更新的可达性与适应边界。}
+为区分机器内部状态适应与外部辅助的生成结构演化，
+设 $\mathfrak Z_M$ 为机器允许的完整状态空间，$\theta(z)$ 为其中所选定的
+长期生成结构坐标。
+设 $\mathfrak R_M^{\rm int}(z_0,T)$ 为在时间 $T$ 内，
+保持初始资源、环境输入协议及治理边界，
+仅通过机器内部许可机制所能到达的状态集合。
+外部结构更新加入后，相应集合记为 $\mathfrak R_M^{\rm assist}(z_0,T)$。
+两种实验必须明确人类实时结构更新是否允许，
+而不能将普通用户任务输入与外部程序重写混为一类干预。
+
+\begin{bookproposition}
+\textbf{内部结构可达性的条件性限制。}
+若在指定实验条件下，所有允许的机器内部状态转移 $F$ 均满足
+$\theta(F(z,u))=\theta(z)$，且允许的外部输入不能直接修改该坐标，
+则机器仅依靠这些内部机制，不能到达具有不同生成结构坐标的状态。
+若外部辅助能够合法提交某个不同的生成结构，
+则这种结构变化的可达性来自新增的外部更新通道。
+\end{bookproposition}
+\begin{proofidea}
+对运行步数作归纳。初始生成结构为 $\theta(z_0)$。
+若第 $k$ 步有 $\theta(z_k)=\theta(z_0)$，
+则根据内部转移的不变性，
+$\theta(z_{k+1})=\theta(F(z_k,u_k))=\theta(z_0)$。
+因此所有有限步可达状态的这一坐标均保持不变。
+合法外部更新若改变该坐标，便产生一个无法由上述内部转移得到的结构状态。
+该结论仅针对所选结构坐标；它不排除其他状态、策略或可塑参数的内部变化。
+\end{proofidea}
+
+由此可以看出，人机联合系统的长期适应性可能超过单独机器的结构适应范围。
+但是，外部更新导致的可达范围扩大并不等于功能质量必然改善，
+错误重构与高昂的人力成本也可能使整体表现下降。
+这正是为什么下一步必须将智能的归因边界与资源评价边界统一起来。
+
+% =====================================================================
+\subsection{认知闭环的边界相对性与内化原理}
+\label{sec:bsco-se-loop-boundary-internalization}
+
+前面的讨论表明，传统软件系统中的智能功能不能只通过外部行为进行完整归因。
+一个能够持续适应环境的服务，可能依靠内部学习，
+也可能依靠外部开发者持续改写其生成结构，
+还可能依靠两者共同形成的跨边界闭环。
+因此，从第一编智能的时空边界理论出发，
+需要进一步区分功能表现、闭环承载以及主体自主性。
+
+\paragraph{智能归因的时空相对性。}
+设 $\mathcal B$ 为研究所采用的主体功能边界，
+$\mathcal W=[t_0,t_1]$ 为观察时间窗口，
+$\mathcal Q$ 为指定的功能评价与环境干预协议。
+可以记相应的功能评价为
+\begin{equation}
+ \mathfrak I_{\mathcal Q}(\mathcal B,\mathcal W),
+ \label{eq:bsco-se-boundary-relative-intelligence}
+\end{equation}
+其中 $\mathfrak I_{\mathcal Q}$ 表示在这一协议下得到的评价结果或指标向量，
+不要求它是一个适用于所有主体的统一标量。
+改变观察边界及观察时间，既可能改变可见的认知闭环，
+也可能改变资源开销、协作成本及评价问题本身。
+因此，不能推出扩大边界一定提高智能程度的结论。
+
+对同一软件系统而言，若只选取机器边界 $\mathcal B_M$，
+外部开发者提供的结构更新应当被表示为外部输入；
+若选取人机耦合边界 $\mathcal B_{HM}$，
+其中一部分更新过程则可以作为更大系统的内部闭环分析。
+这两种描述都可以有价值，但不能用后一种描述
+将人类完成的全部认知与学习归因于前一种主体。
+同样，也不能仅凭两者存在交互，就认为人机联合体已经形成一个统一人格或持续自我。
+功能耦合、共同适应与主体同一性仍是不同性质。
+
+\begin{figure}[htbp]
+\centering
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[>=Stealth,font=\small,
+ b/.style={draw,rounded corners=4pt,align=center,minimum width=4.15cm,minimum height=.85cm}]
+\foreach \xx/\name in {0/{外部辅助的结构学习},7.0/{受治理的内部结构学习}}{
+ \node[font=\small\bfseries] at (\xx,5.4) {\name};
+ \draw[gray!60,dashed,rounded corners=6pt] (\xx-2.45,-.25) rectangle (\xx+2.45,4.95);
+ \node[font=\scriptsize,fill=white,text=gray!80] at (\xx,4.95) {人机交互范围};
+}
+\node[b,draw=teal!75!black,fill=teal!7] (hl) at (0,3.95) {外部人类学习 $\mathcal L_{\rm ext}$};
+\node[b,draw=purple!75!black,fill=purple!7] (ml) at (0,1.65) {机器执行与历史};
+\draw[blue!65!black,rounded corners=5pt,thick] (-2.25,.9) rectangle (2.25,2.4);
+\node[font=\scriptsize,fill=white,text=blue!65!black] at (0,2.4) {主体边界};
+\draw[->,thick,teal!75!black] ([xshift=-.6cm]hl.south)--([xshift=-.6cm]ml.north) node[midway,left,font=\scriptsize]{结构更新};
+\draw[->,thick,orange!85!black] ([xshift=.6cm]ml.north)--([xshift=.6cm]hl.south) node[midway,right,font=\scriptsize]{反馈};
+\node[b,draw=gray!65,fill=gray!5] (gov) at (7,3.95) {人类目标、授权与监督};
+\node[b,draw=teal!75!black,fill=teal!7] (il) at (7,2.55) {内部学习 $\mathcal L_{\rm int}$};
+\node[b,draw=purple!75!black,fill=purple!7] (mr) at (7,1.02) {机器执行与历史};
+\draw[blue!65!black,rounded corners=5pt,thick] (4.75,.25) rectangle (9.25,3.24);
+\node[font=\scriptsize,fill=white,text=blue!65!black] at (7,3.24) {主体边界};
+\draw[->,thick,gray!70] (gov)--(il);
+\draw[->,thick,teal!75!black] ([xshift=-.6cm]il.south)--([xshift=-.6cm]mr.north) node[midway,left,font=\scriptsize]{更新};
+\draw[->,thick,orange!85!black] ([xshift=.6cm]mr.north)--([xshift=.6cm]il.south) node[midway,right,font=\scriptsize]{反馈};
+\draw[->,very thick] (2.6,2.8)--(4.35,2.8);
+\node[font=\scriptsize,align=center] at (3.48,3.2) {部分学习\\功能内化};
+\node[align=center,font=\scriptsize,text=gray!80] at (3.5,-.85) {内化改变闭环的功能归属，不意味着取消外部授权、监督或现实反馈。};
+\end{tikzpicture}}
+\caption{认知闭环的边界相对性与内化。左侧的慢尺度学习主要由外部人类承担；右侧在保留外部治理的条件下，将部分结构学习闭环迁入主体内部。图示为功能组织变化，不表示必须采用单一物理载体。}
+\label{fig:bsco-se-loop-internalization}
+\end{figure}
+
+\paragraph{仅凭外部表现不能唯一确定学习的归属。}
+这一点可以给出一个最小的数学命题。
+设外部辅助方案与内部学习方案分别为 $e$ 与 $i$，
+其共同可见的机器状态包含运行状态 $x_k$ 与已生效结构 $\theta_k$，
+并采用相同的运行转移 $F$ 及输出映射 $O$。
+两种方案可以采用不同的内部学习实现与计算资源。
+
+\begin{bookproposition}
+\textbf{学习归属的外部观察不可辨识性（条件性）。}
+对于同一初始可见状态、同一外部输入序列及环境扰动，
+若两种学习方案在对应的提交时刻产生完全相同的生效结构与状态迁移，
+且其余机器状态转移与输出映射一致，
+则两者的可见运行轨迹一致。
+因此，仅以这些可见轨迹为观测，不能唯一辨识结构更新由内部学习还是外部辅助产生。
+\end{bookproposition}
+\begin{proofidea}
+将两种方案在每一运行步的状态写为 $(x^e_k,\theta^e_k)$ 与 $(x^i_k,\theta^i_k)$。
+初始相等。若第 $k$ 步相等且不存在提交事件，
+相同的输入、环境扰动与转移映射给出相同的下一步状态。
+若存在提交事件，生效结构及状态迁移相同的假设保证提交后的状态仍然相等。
+归纳可得所有对应步的状态相等；再由共同的输出映射得到可见轨迹相等。
+这并不表示两种方案内部过程、成本或学习能力相同；
+若将学习来源、更新事件或人类操作记录纳入观测，原有的不可辨识性可能被解除。
+\end{proofidea}
+
+这个命题说明，评价一个系统是否具备自主结构学习能力，
+不能仅以系统经过长期运行之后表现变好为依据。
+还需要确定学习过程的来源，并对关键通道实施可控制的干预。
+例如，一个外部开发团队持续修复系统，
+与系统内部学习器在相同功能范围内形成完全相同的更新，
+可能表现出相同的任务效果，但具有不同的认知组织归属。
+
+\paragraph{内化作为学习功能的 CSO 放置迁移。}
+从 BSCO 的统一视角看，外部人类所承担的某项结构学习功能，
+本身也可以被抽象为具有状态、接口与操作契约的生成性 CSO。
+令 $C_L$ 表示这样一个经过限定的学习功能，
+其外部与内部实现分别记为 $z_{\rm ext}(C_L)$ 与 $z_{\rm int}(C_L)$。
+那么，学习功能的内化可以被理解为
+\begin{equation}
+ z_{\rm ext}(C_L)
+ \xrightarrow{\rm Internalization}
+ z_{\rm int}(C_L).
+ \label{eq:bsco-se-learning-internalization}
+\end{equation}
+这一迁移并不需要保留人类的完整推理机制，
+而需要使新实现能够在相应功能域中承担必要的学习职责。
+与普通技能迁移不同，学习功能的输出可能直接改变主体未来的生成条件，
+所以它必须受到更加明确的可塑性与事务治理。
+
+设 $\widehat Z_A$ 为主体能够获得的有限状态估计，$\mathcal E_L$ 为可用学习证据。
+一个候选内部学习更新可表示为
+\begin{equation}
+ \widehat\Theta^+ = \mathcal L_{\rm int}
+       (\widehat Z_A,\Theta,\mathcal E_L,u^L),\qquad
+ \Theta^+=\mathcal J_{\rm commit}(\Theta,\widehat\Theta^+;\mathcal B_A,\mathbf r_A).
+ \label{eq:bsco-se-internal-governed-update}
+\end{equation}
+这与前述自指学习调度原理一致：
+学习器必须通过有限认知界面获得证据，
+接受结构信用分配、可塑性门控、资源调度、候选验证及版本提交机制的约束。
+不应将能够生成候选修改与具有使修改生效的权限等同起来。
+第一代 AgentOS 仍然保持 $\Delta\mathcal T_{\rm core}=0$，
+内化只发生在原有治理机制允许的学习范围内。
+
+\begin{bookproposition}
+\textbf{学习功能内化的累计成本优势（条件性）。}
+对于具有相同功能质量、风险要求及合法评价窗口的外部与内部学习方案，
+设内化所需的一次性开发、训练、验证和迁移成本为 $K\ge0$，
+新增维护成本为 $M_N\ge0$，
+第 $j$ 次有效学习过程的全链路增量成本分别为 $c^e_j,c^i_j$。
+在共同成本抵消、各项成本已统一计量且无重复计算的条件下，
+内化方案具有累计成本优势的充要条件为
+\begin{equation}
+ \sum_{j=1}^{N}(c^e_j-c^i_j)>K+M_N.
+ \label{eq:bsco-se-internalization-amortization}
+\end{equation}
+\end{bookproposition}
+\begin{proofidea}
+外部方案累计增量成本为 $\sum_j c^e_j$，
+内化方案为 $K+M_N+\sum_j c^i_j$。
+将两者相减即得结论。
+若每次节约为常数 $\Delta c>0$，维护成本为常数 $M$，
+则盈亏平衡条件化为 $N>(K+M)/\Delta c$。
+若外部监督、失败恢复或额外验证仍然必要，则相应成本不能从内部方案中忽略。
+\end{proofidea}
+
+由此可见，学习功能内化的价值不在于最大程度排除人类参与，
+而在于合理地决定哪些认知闭环值得在主体内部形成。
+在低频、风险较高或缺乏充分证据的功能领域，
+继续保留外部专业判断可能具有更高的整体功能价值。
+在高频、稳定、能够受到验证且具备足够复用价值的领域，
+内部学习则可能降低等待时延、重复沟通与后续外部组织成本。
+这本身仍然是 BSCO 所描述的结构放置优化问题。
+
+\paragraph{自主性与适应性评价。}
+可以定义一种具有明确边界的反事实评价协议。
+在保留相同初始公共模型、程序、历史结构、普通任务输入、现实反馈及外部授权的条件下，
+分别允许与限制某项实时外部结构学习通道 $\ell$，
+并比较相同评价窗口中的整体功能：
+\begin{equation}
+ D_{\ell}(\mathcal W)=
+ \mathbb E[J_{\rm life}^{+\ell}(\mathcal W)]-
+ \mathbb E[J_{\rm life}^{-\ell}(\mathcal W)].
+ \label{eq:bsco-se-external-dependence}
+\end{equation}
+该量是给定干预协议下的外部通道功能贡献，
+不是独立于环境、资源条件及其他协作机制的绝对智能归因比例。
+它可以为正、为零或为负，多个通道的贡献也不必可加。
+若要研究内化前后的自主适应性，
+应进一步考察在同样限制外部实时结构学习的情况下，
+内部机制是否仍然能够保持功能充分性、产生经过验证的持续结构更新、
+应对未见过的环境变化，并满足实际资源预算。
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{p{.23\linewidth}XX}
+\hline
+\textbf{实验条件}&\textbf{允许的结构更新机制}&\textbf{主要研究问题}\\\hline
+固定生成结构 & 保留已有结构及局部运行态反馈，限制所研究的结构更新通道。 & 已有继承能力与运行态适应能够覆盖何种变化？\\
+外部辅助学习 & 允许人类或外部系统根据运行证据提出并提交受治理更新。 & 外部学习带来何种长期功能收益及全链路成本？\\
+内部受治理学习 & 允许主体根据可获得证据形成候选结构并在既定权限内更新。 & 在相应外部更新受限时，能否形成有效的持续结构适应？\\
+人机共同学习 & 内部学习与外部专业学习协同，保留明确的提交权与证据归属。 & 哪种功能分工及结构放置具有较高的整体长期价值？\\\hline
+\end{tabularx}
+\caption{认知闭环内化的候选对照实验。应控制初始能力、信息暴露、环境扰动、工具权限及评价窗口，同时完整记录机器算力、人类参与、维护、验证与失败恢复成本。外部治理不应被误当作待消除的学习依赖。}
+\label{tab:bsco-se-internalization-experiment}
+\end{table}
+
+在这些实验中，允许人类参与设置目标、确认权限及必要的安全监督，
+与允许人类实时替代主体完成被测结构学习，是不同的实验条件。
+同样，内部学习器可以合法使用外部工具进行计算，
+只要相应学习选择、证据归因、提交职责及资源消耗得到明确记录。
+自主性的提高并不要求认知实现全部集中在机器的物理边界之内。
+它关注的是相应学习闭环的实际功能归属与可控依赖关系。
+
+\begin{statementbox}
+\textbf{认知闭环的边界相对性与内化原理。}
+
+（Cognitive Loop Boundary Relativity and Internalization Principle）
+\medskip
+
+对于一个由多个功能载体或认知主体耦合而成的适应系统，
+其表现出的功能能力及长期结构适应性，应当相对于明确的时空观察边界、
+实际资源投入、结构更新机制与现实反馈条件进行归因。
+某项认知闭环可以部分存在于被研究主体之外，
+并通过结构外化、生成条件更新及功能迁移为主体提供适应性能力。
+
+在适当的认知计算、结构可塑性、现实验证及治理条件下，
+主体可以将部分原由外部承担的认知结构组织与学习功能，
+迁移为由自身持续承担的内部闭环，
+从而在相应功能域内降低对外部实时结构学习的依赖。
+
+这种内化是学习功能自身的结构实现与放置变化，
+其价值仍须以长期功能有效性、实际资源成本、
+可靠性及合法治理条件进行评价。
+内化既不保证智能水平必然提高，也不要求取消人类监督与外部协作。
+\end{statementbox}
+
+因此，从传统计算机系统到 AgentOS，
+并不是从完全没有智能功能的系统突然转向具有智能的系统。
+更准确的理论描述是：原本分布于人类认知、软件设计、机器执行、
+运行历史与维护过程中的部分认知闭环，
+获得新的主体相对实现与承载位置。
+
+传统软件可以被理解为人类部分认知结构的外化与可执行实现；
+传统软件工程则通过人机耦合持续组织与演化这些结构。
+AgentOS 进一步研究怎样在有限资源及合法边界内，
+使适合内化的结构组织与学习功能成为主体自身的持续认知能力。
+在这一意义上，软件工程与 AgentOS 之间的关系是双向的：
+前者为 CSO 的组织与迁移提供工程解释，
+后者为传统软件系统的智能来源及人机协同适应提供动力学解释。
+两者最终指向同一个问题：如何在有限时空中，
+使认知结构及其组织过程获得更加适当的功能承载方式。
+
+% =====================================================================
+% End of the three additive subsections.
+% Continue with 认知结构工程的功能评价与生命周期意义.
+% =====================================================================
+
 \subsection{认知结构工程的功能评价与生命周期意义}
 
 软件工程类比最终必须回到本书的资源有限性。
