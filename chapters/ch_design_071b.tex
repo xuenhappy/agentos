@@ -1,8 +1,8 @@
-\chapter{GCU 芯片微架构：原生状态空间计算与 GPU--GCU 协同}
+\chapter{GCU 芯片微架构：原生状态空间计算与 GPU--GCU--NPU 协同}
 \label{chap:gcu-chip-microarchitecture}
 
 \begin{chapterlead}
-本章给出 Geometric Computing Unit（GCU）的候选芯片微架构，而不是重新定义三相记忆或认知几何。第四编关于物理几何介质与 GPU 软件几何实现的两个章节，分别给出了 $\mathcal G=(\mathcal M,g,V,\Gamma,\boldsymbol\tau)$ 的介质抽象、What--Where--HGU 的功能分化，以及 GCU-S、GCU-H、GCU-L 三种实现形态。本章将这些要求落实为可设计的计算阵列、互连、状态保持电路、可塑性控制器、配置接口和编译工具链。核心问题是：能否在有限芯片面积、互连带宽和功耗条件下，将原本由 GPU 反复数值实现的部分动力学转移到物理介质，同时保留 GPU 在训练、全局关系生成及复杂结构探索方面的灵活性？以下规格属于待验证的架构设计，不代表已经流片或实测的产品。
+本章给出 Geometric Computing Unit（GCU）的候选芯片微架构，而不是重新定义三相记忆或认知几何。第四编关于物理几何介质与 GPU 软件几何实现的两个章节，分别给出了 $\mathcal G=(\mathcal M,g,V,\Gamma,\boldsymbol\tau)$ 的介质抽象、What--Where--HGU 的功能分化，以及 GCU-S、GCU-H、GCU-L 三种实现形态。本章将这些要求落实为可设计的计算阵列、互连、状态保持电路、可塑性控制器、配置接口和编译工具链。核心问题是：能否在有限芯片面积、互连带宽和功耗条件下，将原本由 GPU 反复数值实现的部分动力学转移到物理介质，同时保留 GPU 在离线训练和全局结构优化方面的灵活性，并通过本地 NPU 实现未覆盖的计算与个体持续学习？以下规格属于待验证的架构设计，不代表已经流片或实测的产品。
 \end{chapterlead}
 
 \section{设计目标与计算介质的边界}
@@ -60,7 +60,7 @@ GPU 可以使用同一批算术单元和存储空间反复生成不同的逻辑�
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,align=center,minimum height=9mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink}]
-\node[b,text width=119mm] (host) at (0,4) {Host / GPU / AgentOS Runtime：DMA、命令队列、事件与配置接口};
+\node[b,text width=119mm] (host) at (0,4) {Host / NPU / AgentOS Runtime：DMA、命令队列、事件与配置接口};
 \node[b,text width=119mm,draw=warmgold] (ctl) at (0,2.9) {Control Plane：配置管理、场发生器、时钟/电源、校准、保护};
 \foreach \x in {-4.5,-1.5,1.5,4.5}{
  \foreach \y in {0,-1.8}{
@@ -138,7 +138,7 @@ GPU 可以使用同一批算术单元和存储空间反复生成不同的逻辑�
 \label{fig:gcu-gdc}
 \end{figure}
 
-局部模拟连接不宜跨越大范围布线，否则导线电容和电阻直接改变时间常数与相位。高扇出节点应通过缓冲、分段驱动或数字事件转换处理。可采用共享逐次逼近型 ADC（SAR ADC）对选定节点采样，比较器直接输出过阈值事件；不需要将所有模拟状态以最高频率上传至 GPU。ADC 的采样时序、输入电容对模拟节点的扰动、量化噪声和总读出带宽均需建模。
+局部模拟连接不宜跨越大范围布线，否则导线电容和电阻直接改变时间常数与相位。高扇出节点应通过缓冲、分段驱动或数字事件转换处理。可采用共享逐次逼近型 ADC（SAR ADC）对选定节点采样，比较器直接输出过阈值事件；不需要将所有模拟状态以最高频率传至 NPU；GPU 只接收离线验证所需的授权样本。ADC 的采样时序、输入电容对模拟节点的扰动、量化噪声和总读出带宽均需建模。
 
 \subsection{延迟线与多时间尺度状态保持}
 
@@ -286,7 +286,7 @@ GCU 的长期运行不意味着所有节点应始终振荡；空闲区域可以�
 
 \subsection{SoC 连接与命令队列}
 
-在系统级，GCU 可以作为 PCIe 端点或 SoC 内的 AXI 互连设备。主机端维护命令队列、事件流、配置镜像与完成队列；芯片侧配置管理器负责验证、DMA（Direct Memory Access）、中断和流控。首版不要求与 GPU 具有统一缓存一致性；显式所有权转移与异步 DMA 即可构建可验证的接口。若支持 IOMMU，应限制设备可访问的缓冲区；控制寄存器与用户数据映射应当分离。
+在系统级，GCU 可以作为 PCIe 端点或 SoC 内的 AXI 互连设备。主机端维护命令队列、事件流、配置镜像与完成队列；芯片侧配置管理器负责验证、DMA（Direct Memory Access）、中断和流控。首版不要求与本地 NPU 具有统一缓存一致性；显式所有权转移与异步 DMA 即可构建可验证的接口。若支持 IOMMU，应限制设备可访问的缓冲区；控制寄存器与用户数据映射应当分离。
 
 候选 MMIO 寄存器表如下。偏移量及宽度为 ABI 草案；不绑定特定总线 IP、字节序以外的宿主结构或 PDK。
 \begin{table}[htbp]\centering\small
@@ -334,12 +334,12 @@ GCU 持续演化，因此不能把加载新参数当作普通无状态推理任�
 状态精度 & 数值格式及舍入 & 电路噪声、量化、校准、有效位数 \\
 资源瓶颈 & 算力、存储带宽、调度和通信 & 面积、连线、持续功耗、读出和可塑性 \\
 适用工作负载 & 新结构探索、全局关联、稠密训练 & 稀疏持续动力学、稳定结构复用 \\
-失败退路 & 软件可重新实现或调整模型 & 切回 GPU、局部隔离、恢复配置 \\\hline
+失败退路 & 软件可重新实现或调整模型 & 切换本地 NPU、局部隔离、恢复配置 \\\hline
 \end{tabularx}
 \caption{两种计算介质的比较，表述为设计倾向而非硬件能力的排他性定义。}
 \end{table}
 
-二者应当共享同一动力学中间表示，而非采用两套互不兼容的认知对象体系。GPU 可以在训练期间运行大规模 Soft-GCU，并使用高精度参考模型探索拓扑和场参数；经编译后，物理 GCU 承担适于硬件的数据通路。在正常运行中 GPU 仍然可承担未覆盖的新问题、全局关系探索、重训练及质量检查。GCU-L 的局部更新也不是独立于 GPU 的另一套学习：经过授权的轨迹、统计和配置增量能够返回数字孪生用于后续优化。
+二者应当共享同一动力学中间表示，而非采用两套互不兼容的认知对象体系。GPU 可以在训练期间运行大规模 Soft-GCU，并使用高精度参考模型探索拓扑和场参数；经编译后，物理 GCU 承担适于硬件的数据通路。正常运行中的未覆盖计算由本地 NPU 承担；不能满足功能契约时显式降级或记录离线优化需求。GPU 负责离线全局关系探索、重训练及质量检查。GCU-L 的局部更新也不是独立于 GPU 的另一套学习：经过授权的轨迹、统计和配置增量能够返回数字孪生用于后续优化。
 
 \section{GCU-S：硬件感知训练及数字孪生}
 
@@ -413,7 +413,7 @@ Manifest & 版本、硬件能力要求、映射表、校准、状态迁移和校
 \end{aligned}
 \label{eq:gcu-compile-opt}
 \end{equation}
-$D_{\mathcal Q}$ 是共同测试域的失真，$\mathbf b_G$ 为资源向量。放置首先最小化活动强相关边跨 Tile 的数量，随后路由时考虑实际边负载和延迟，而非只优化几何距离。频率通道分配可建模为带容量的冲突图着色；某些通道可共享，但需验证相位、标签和串扰。对于不能映射的子图，编译器可以选择更粗的功能充分抽象、迭代传播、时分复用或 GPU fallback。不能为了通过布线而静默删除功能必需的边。
+$D_{\mathcal Q}$ 是共同测试域的失真，$\mathbf b_G$ 为资源向量。放置首先最小化活动强相关边跨 Tile 的数量，随后路由时考虑实际边负载和延迟，而非只优化几何距离。频率通道分配可建模为带容量的冲突图着色；某些通道可共享，但需验证相位、标签和串扰。对于不能映射的子图，编译器可以选择更粗的功能充分抽象、迭代传播、时分复用或部署至本地 NPU（在功能及资源契约满足时）。不能为了通过布线而静默删除功能必需的边。
 
 \subsection{功能充分性与编译验证}
 
@@ -423,28 +423,6 @@ $D_{\mathcal Q}$ 是共同测试域的失真，$\mathbf b_G$ 为资源向量。�
 \label{eq:gcu-compile-error}
 \end{equation}
 该式只在给定度量、输入和误差界下成立；$L\geq1$ 时不能声称长时间逐点轨迹一致。对于非平衡网络，验收应分层采用短时波形误差、事件顺序与相位响应、长期统计特征、功能结果及局部学习后旧能力保留。若某个 CSO 的语义依赖历史身份，必须验证其绑定及读出契约，而不是只测向量相似度。通过验证的配置才能进入提交阶段。
-
-\section{GPU--GCU 运行协同与几何即时编译}
-
-\subsection{异构调度与残差回路}
-
-运行时不能把所有认知工作一律迁往 GCU。GPU 负责超出当前物理表达能力的全局关联、新结构探索、复杂数值计算、全局训练；GCU 承担经验证的持续活动、低延迟局部关系和有界学习。选择依据包括当前配置覆盖度、预测残差、任务截止时间、可用带宽、功耗和结构验证状态。对 GCU 无法处理的操作，返回带上下文、版本和异常类型的 fallback 描述符，GPU 恢复对应逻辑状态并完成计算。返回的新结果可以作为活动输入，也可以形成慢配置候选，两者必须区分。
-
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,align=center,text width=55mm,minimum height=13mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink}]
-\node[b,text width=118mm] (host) at (0,3.4) {AgentOS Host：工作负载分类、资源调度、版本治理};
-\node[b] (gpu) at (-3.5,1.6) {GPU / GCU-S\\复杂关系、探索、训练};
-\node[b] (gcu) at (3.5,1.6) {GCU-H / GCU-L\\持续运行、受控局部学习};
-\node[b,draw=warmgold,text width=56mm] (comp) at (0,-.6) {GeoCompiler\\结构验证与版本化部署};
-\node[b,text width=118mm] (fb) at (0,-2.3) {现实反馈、性能测量、残差、硬件状态与轨迹证据};
-\draw[a](host)--(gpu);\draw[a](host)--(gcu);\draw[a](gpu)--(comp);\draw[a](comp)--(gcu);\draw[a,dashed](gcu.north west)--node[above,font=\scriptsize]{fallback / 残差}(gpu.north east);
-\draw[a](gcu.south)--(fb.east);\draw[a](fb.west)--(gpu.south);
-\end{tikzpicture}
-\caption{两种介质在全生命周期共存。GPU 不是只用于离线训练，GCU 也不是只执行冻结权重。}
-\label{fig:gcu-hybrid-loop}
-\end{figure}
-
-Geo-JIT 指在运行中识别重复有效的结构，将其转换为可部署几何配置的过程。它类似即时编译，但需要比普通 JIT 更多的状态迁移与学习治理。首版仅允许在显式维护窗口重编译；第二版再支持局部热更新，并在 Tile 资源不足时采取卸载、压缩或外部保持。硬化是可逆的承载选择，不意味着永久固化为不可修改电路。
 
 \subsection{基于 IVHL 的部署收益判据}
 
@@ -457,7 +435,334 @@ Geo-JIT 指在运行中识别重复有效的结构，将其转换为可部署几
 \[
  B(T)=\frac{\nu p_0\Delta c H}{\ln 2}(1-2^{-T/H}).
 \]
-在 $H>0,\Delta c>0$ 的模型下，$T\to\infty$ 时有 $B_\infty=\nu p_0\Delta c H/\ln2$。因此当总固定及维护成本（若有限）不低于该上界时，单纯依靠此类复用不能获得严格净优势。这是既定假设下的成本推论，而非半衰期单独决定部署的定律；若 IVHL 采用归一化功能可靠性而非调用有效概率，须先验证二者可用于同一收益模型。新增硬件资源还具有机会成本，应计入不同 CSO 之间的配置竞争。GPU 与 GCU 的联合调度是在质量、可靠性和截止时间约束下选择承载方式。
+在 $H>0,\Delta c>0$ 的模型下，$T\to\infty$ 时有 $B_\infty=\nu p_0\Delta c H/\ln2$。因此当总固定及维护成本（若有限）不低于该上界时，单纯依靠此类复用不能获得严格净优势。这是既定假设下的成本推论，而非半衰期单独决定部署的定律；若 IVHL 采用归一化功能可靠性而非调用有效概率，须先验证二者可用于同一收益模型。新增硬件资源还具有机会成本，应计入不同 CSO 之间的配置竞争。本地 GCU 与 NPU 的联合调度是在质量、可靠性和截止时间约束下选择承载方式；GPU 负责离线训练及配置发布。
+
+\section{GPU--GCU--NPU 三元异构认知计算架构}
+\label{sec:gcu-tri-heterogeneous-compute}
+
+前面已建立 GCU 的计算单元、互连、状态保持及几何编译契约。本节进一步解决整机设计问题：有限的 GCU 不可能覆盖全部在线认知需求，而将其未覆盖的计算持续交给 GPU，又会使本地设备承担较高的功耗、存储带宽、散热及外部服务依赖。因此，将训练阶段的高自由度计算与运行阶段的低成本计算分开，并进一步将公共生成规律与个体持续学习分开，是本章确定的三元异构设计方向。
+
+\begin{statementbox}
+\textbf{离线学习与在线认知分离，公共生成规律与个体学习分离。}
+
+GPU 负责公共模型和虚拟几何的离线训练、全局优化及编译验证；GCU 负责本地通用动力学的低时延、低功耗持续实现；NPU 负责本地个性化推理、个体模型学习，以及 GCU 未覆盖的可执行数值计算。
+
+正常在线认知闭环不以外部 GPU 的可用性为前提。
+\end{statementbox}
+
+\subsection{离线学习面与本地认知计算面的分离}
+
+定义离线学习面和第 $i$ 个设备的本地在线计算面：
+\begin{equation}
+\begin{aligned}
+\mathcal P_{\rm off}&=\mathrm{GPU}+\mathrm{GCU\text{-}S}+\mathrm{GeoCompiler}+\mathrm{ModelCompiler},\\
+\mathcal P_{\rm on}^{(i)}&=\mathrm{GCU}_i+\mathrm{NPU}_i+\mathrm{Host}_i.
+\end{aligned}
+\label{eq:gcu-tri-planes}
+\end{equation}
+加号表示功能组合而非算力相加。GCU-S 沿用本书的定义，是运行于 GPU 的软件动力学孪生体；Host 是本地 CPU、系统软件及可信控制面，不是第四类认知加速器。离线指公共训练与发布不处于单次在线任务的关键因果路径，并不意味着训练与设备运行在物理时间上必须互斥。GPU 可以位于训练基础设施，GCU 与 NPU 则可以采用同一 SoC 的两个计算域，或采用独立裸片和设备内高速互连。
+
+GPU 使用高精度参考模型、梯度优化和拓扑搜索构造公共能力。一部分经 GeoCompiler 转为 GCU 配置镜像，另一部分经张量模型编译器转为 NPU 可执行图及只读公共权重。两种产物共享功能契约和版本依赖，而不是假设任意教师网络可以被无损分解。GCU 无法覆盖的通用能力仍可驻留 NPU；“GCU 通用、NPU 个性化”规定的是主要职责和长期更新权限，而非每个算子的排他性语义分类。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,align=center,minimum height=10mm,text width=51mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink}]
+\node[b,text width=116mm] (gpu) at (0,4.1) {GPU 离线学习面：公共训练、GCU-S、全局联合优化};
+\node[b] (gc) at (-3.2,2.6) {GeoCompiler\\几何镜像与校准契约};
+\node[b,draw=warmgold] (nc) at (3.2,2.6) {ModelCompiler\\NPU 图、权重与学习契约};
+\node[b] (g) at (-3.2,.3) {GCU：通用动力学\\持续状态、关联、实时推理};
+\node[b,draw=warmgold] (n) at (3.2,.3) {NPU：个体模型\\个性化推理与参数适配};
+\node[b,text width=116mm] (h) at (0,-1.45) {本地 Host：调度、共享缓冲区、版本提交、现实接口};
+\node[b,text width=116mm] (w) at (0,-3.05) {感知与执行接口 / Body Runtime};
+\node[draw=cyanink,dashed,rounded corners,fit=(g)(n)(h),inner sep=3mm] (local) {};
+\node[font=\scriptsize,anchor=west] at (-6,-2.16) {本地在线计算面};
+\draw[a](gpu)--(gc);\draw[a](gpu)--(nc);
+\draw[a](gc)--node[left,font=\scriptsize]{发布窗口}(g);\draw[a](nc)--node[right,font=\scriptsize]{发布窗口}(n);
+\draw[<->,thick,warmgold](g)--(n);\draw[<->,thick,cyanink](g)--(h);\draw[<->,thick,cyanink](n)--(h);\draw[<->,thick,cyanink](h)--(w);
+\draw[a,dashed,warmgold](local.west)--++(-.35,0)|-(gpu.west);
+\end{tikzpicture}
+\caption{三元异构计算架构。虚线为经授权的离线证据与校准反馈，而非在线推理必经路径。}
+\label{fig:gcu-tri-architecture}\label{fig:gcu-hybrid-loop}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{p{23mm}XXX}
+\hline 维度 & GPU & GCU & NPU \\\hline
+主要职责 & 离线训练与全局优化 & 本地通用动力学 & 本地个体推理与学习 \\
+执行资源 & SIMT、张量算子、高带宽存储 & GDC、驻留状态、局部耦合及共振 & MAC 阵列、向量单元、张量 SRAM \\
+状态实现 & 虚拟数值动力学 & 原生连续/异步活动 & 数字张量与模型状态 \\
+长期写权限 & 公共模型候选版本 & 基础几何保护、局部有界更新 & 个体 Adapter 与私有结构 \\
+优化目标 & 训练质量与吞吐 & 尾延迟、持续功耗 & 个体质量、内存和增量学习成本 \\
+异常处理 & 离线分析与重编译 & 局部恢复或转交 NPU & 本地降级、拒绝或待维护 \\\hline
+\end{tabularx}
+\caption{三类芯片的体系结构分工，是本架构的设计约束而非所有器件的固有属性。}
+\label{tab:gcu-tri-roles}
+\end{table}
+
+\subsection{公共生成几何与个体可塑参数的硬件分离}
+
+沿用第二编的广义结构记忆定义 $\overline\Theta_i=\vartheta^{(g)}\bowtie\Theta_i$。本节只讨论部署映射：公共训练产物可表示为
+\begin{equation}
+\mathcal D^{(g)}=(\xi_G^{(g)},\theta_{N,0}^{(g)},\mathcal I^{(g)},\mathcal C^{(g)}),
+\label{eq:gcu-tri-release}
+\end{equation}
+其中 $\xi_G^{(g)}$ 为 GCU 基础几何配置，$\theta_{N,0}^{(g)}$ 为 NPU 公共模型或公共子图，$\mathcal I^{(g)}$ 为跨域接口，$\mathcal C^{(g)}$ 为共同功能契约。个体的部署状态进一步包含
+\[
+\mathcal D_i(t)=\big(\mathcal D^{(g)},\delta\xi_{G,i}(t),\alpha_i(t),\mathcal M_i(t)\big).
+\]
+$\delta\xi_{G,i}$ 为有界片上适应参数，$\alpha_i$ 为主要由本地 NPU 维护的私有模型参数，$\mathcal M_i$ 为具有身份及历史关系的个体记忆。$\Theta_i$ 不等于 $\alpha_i$：它还可由显式规则、技能、关系结构等载体实现。GCU 的活动状态和痕迹也不因基础几何属于公共内核而成为公共数据。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,align=center,fill=statementbg,text width=51mm,minimum height=10mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink}]
+\node[b,text width=118mm] (rel) at (0,2.7) {签名公共版本 $\mathcal D^{(g)}$：几何配置、公共模型、共同契约};
+\node[b] (g) at (-3.2,1.15) {GCU 基础几何 $\xi_G^{(g)}$\\受保护配置 bank};
+\node[b,draw=warmgold] (n) at (3.2,1.15) {NPU 公共权重 $\theta_{N,0}^{(g)}$\\只读模型区};
+\node[b] (gs) at (-3.2,-.55) {个体活动与历史痕迹\\有界局部适应 $\delta\xi_{G,i}$};
+\node[b,draw=warmgold] (ns) at (3.2,-.55) {私有 Adapter / 技能参数\\$\alpha_i(t)$ 与优化器状态};
+\node[b,text width=118mm] (m) at (0,-2.25) {个体记忆 $\mathcal M_i$、事件身份、版本及本地持久化};
+\draw[a](rel)--(g);\draw[a](rel)--(n);\draw[a](g)--(gs);\draw[a](n)--(ns);
+\draw[<->,thick,warmgold](gs)--(ns);\draw[<->,thick,cyanink](gs)--(m);\draw[<->,thick,cyanink](ns)--(m);
+\end{tikzpicture}
+\caption{公共生成规律与私有结构的硬件放置。公共版本相同不意味着个体状态、经历和参数相同。}
+\label{fig:gcu-tri-public-private}
+\end{figure}
+
+GCU-H 模式保护公共配置，允许活动及短时状态变化；GCU-L 在声明的可塑子域开放有限耦合或校准变量。设写掩码为 $M_G\in\{0,1\}^{d_G}$，允许域为 $\mathcal B_G$（含不可写坐标固定为零的约束），则局部更新满足
+\[
+\delta\xi_{G,i}^{+}=\Pi_{\mathcal B_G}(\delta\xi_{G,i}+M_G\odot\Delta\xi_{G,i}).
+\]
+实现上需采用地址保护、配置 bank、写入令牌及速率限制。NPU 不直接获得任意改写公共几何的权限。公共版本升级时，旧私有参数的接口语义可能变化，必须执行兼容验证、迁移与回归测试；不兼容时保留旧版本或重新适配，而不能无条件覆盖个体结构。
+
+\subsection{GCU 通用动力学与 NPU 个性化计算}
+
+GCU 与 NPU 不是严格的串行流水线。GCU 数据面持续演化，NPU 数据面由事件、任务与截止时间调度；两者通过有限带宽的状态读出及调制接口构成混合连续--离散系统。记 GCU 状态为 $z(t)$，NPU 状态为 $s_k$，本地输入为 $u(t)$，采样时刻为 $t_k$，则一种候选分区为
+\begin{equation}
+\begin{aligned}
+\dot z(t)&=f_G(z(t),u(t);\xi_G^{(g)},\delta\xi_{G,i},m(t)),\\
+y_k&=R_G(z(t_k),\mathcal H_{t_k}),\\
+(s_{k+1},r_k,\widehat m_k)&=F_N(s_k,y_k,u_k;\theta_{N,0}^{(g)},\alpha_i),\\
+m(t)&=\mathcal S(\widehat m_k),\quad t\in[t_k+d_k,t_{k+1}+d_{k+1}).
+\end{aligned}
+\label{eq:gcu-tri-coupled}
+\end{equation}
+$\mathcal H_{t_k}$ 为读出所需的有限历史，$r_k$ 为 NPU 结果，$\mathcal S$ 为受控场提交器，$d_k$ 包含采样、传输、计算和提交延迟。最后一行仅描述按序生效的零阶保持实现；实际需处理超时、乱序及受控插值。不能假设两域无时延耦合或模拟状态可被无代价全量读取。
+
+适合 GCU 的工作负载应同时满足几何可映射性、功能充分性及实时约束，如稳定关联、连续预测、模式补全及经过部署验证的通用子图。需要个体规则或较大动态关联自由度的任务可转交 NPU，必要时由本地 CPU 补充不支持的算子。NPU 的覆盖范围同样有限；两域均不能满足功能契约时必须明确降级、拒绝或记录离线研发需求，而非同步等待 GPU。
+
+设操作 $q$ 的截止时间为 $D_q$，执行计划集合 $\Pi_{\rm loc}$ 包含 GCU-only、NPU-only、联合串行或并行及经过验证的降级路径。候选调度目标为
+\begin{equation}
+\begin{aligned}
+\pi_q^*\in\arg\min_{\pi\in\Pi_{\rm loc}}&\; E(\pi,q)+\lambda_T T(\pi,q)+\lambda_R R(\pi,q),\\
+\mathrm{s.t.}\quad&Q(\pi,q)\ge q_{\min},\quad T_{\rm bound}(\pi,q)\le D_q,\\
+&\operatorname{Legal}(\pi,q)=1,\quad\operatorname{Cap}(\pi)\preceq\mathbf b_{\rm loc}.
+\end{aligned}
+\label{eq:gcu-tri-local-schedule}
+\end{equation}
+$R$ 为风险成本，$Q$ 为经校准的功能质量要求；不能把模型置信度视作正确性证明。硬实时任务需要可验证的最坏响应界，软实时任务可采用分位延迟和违约率。若可行域为空，则返回显式未支持状态。GPU 不属于在线执行计划集合。
+
+\paragraph{片间互连与读出预算。} 首版采用 SoC AXI/NoC 或设备内互连与 DMA 共享缓冲区，事件及场命令与训练数据使用独立逻辑队列。报文携带时间戳、源/目标、对象标签、序号、配置版本、质量标志及期限；应进行 CDC、缓冲所有权交接、背压与缓存一致性处理。NPU 不直接读取全部模拟节点，而读取 Observation 契约规定的事件、局部探针与必要轨迹摘要。沿用本章 $16384$ 节点参考阵列，若每节点两个 16 bit 坐标以 1 kHz 全量读出，仅有效负载即为
+\[
+16384\times2\times16\times1000=524288000\ \mathrm{bit/s}=65.536\ \mathrm{MB/s}.
+\]
+若采用每秒 20000 个 32 byte 事件的示例，则为 $0.64$ MB/s；二者并非功能等价编码，须先验证读出充分性。还需计入协议、双向场命令和训练突发。以上为预算示例而非实测吞吐。平均带宽充分不代表截止时间充分，应检验高优先级队列的最坏响应及尾延迟。
+
+\subsection{NPU 驱动的个性化势能景观}
+
+三元架构不要求每个个体制造不同的 GCU 芯片。NPU 可以把个人经验、当前任务及适配模型映射为 GCU 可接受的有限维控制量，使相同通用几何产生不同的活动轨迹。设 GCU 支持 $K_f$ 个场基函数 $\psi_\ell$，则
+\begin{equation}
+ V_{{\rm ext},i}(z,t)=V_{\rm input}(z,t)+\sum_{\ell=1}^{K_f}m_{i,\ell}(t)\psi_\ell(z).
+\label{eq:gcu-tri-personal-field}
+\end{equation}
+$V_{\rm input}$ 为感知及公共任务条件，$m_i$ 为 NPU 产生并经控制面批准的调制量。对于局部梯度动力学可写为 $-D(z)\nabla V_{{\rm ext},i}$；对于相位、频率、阻尼或非对称耦合等非梯度控制，应使用更一般的驱动项 $B(z)m_i$，不能宣称整个振荡网络必然存在全局标量势能。
+
+在芯片接口层，NPU 输出的是 \texttt{FIELD\_UPDATE} 描述符，而不是每条边的瞬时权重。Field Controller 将其翻译为区域 Bias DAC、数字增益、接收门控、频率偏置及合法的学习调制信号。参数空间由目标能力文件声明，冲突由控制面仲裁。超出 DAC 范围、更新率、功耗或稳定域的请求应被拒绝或投影到可行域。活动调制权限不等于慢结构写入权限。
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{p{30mm}p{42mm}X}
+\hline 调制类别 & 硬件动作 & 权限及保护 \\\hline
+区域增益与阈值 & Bias DAC、增益及比较器 & 幅值、斜率及区域功耗限制 \\
+选择性共振 & 收发掩码、相位/频率偏置 & 通道配额、冲突及失锁检测 \\
+动力学恢复 & 阻尼、衰减及抑制调节 & 稳定域及故障默认值 \\
+事件注入 & 输入编码器、事件队列 & 时间戳、身份及期限 \\
+局部学习 & 第三因子、可写域门控 & 独立写权限、预算及版本检查 \\\hline
+\end{tabularx}
+\caption{个体景观生成接口的候选硬件映射。}
+\label{tab:gcu-tri-field}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,text width=53mm,align=center,minimum height=10mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink}]
+\node[b,draw=warmgold,text width=116mm] (n) at (0,3.5) {NPU：私有模型 $\alpha_i$ 与当前状态 $s_k$};
+\node[b,text width=116mm] (c) at (0,2.1) {Field Controller：版本、限幅、速率、权限、有效期};
+\node[b] (l) at (-3.2,.65) {个体 A：调制 $m_A$};\node[b] (r) at (3.2,.65) {个体 B：调制 $m_B$};
+\begin{scope}[shift={(-3.2,-1.65)},x=1.5cm,y=.8cm]
+\draw[->,gray] (-1.7,-.65)--(1.7,-.65) node[right,font=\scriptsize]{$z$};
+\draw[gray,dashed,domain=-1.5:1.5,samples=60] plot (\x,{(\x*\x-1)^2});
+\draw[thick,cyanink,domain=-1.5:1.5,samples=60] plot (\x,{(\x*\x-1)^2+.45*\x});
+\end{scope}
+\begin{scope}[shift={(3.2,-1.65)},x=1.5cm,y=.8cm]
+\draw[->,gray] (-1.7,-.65)--(1.7,-.65) node[right,font=\scriptsize]{$z$};
+\draw[gray,dashed,domain=-1.5:1.5,samples=60] plot (\x,{(\x*\x-1)^2});
+\draw[thick,warmgold,domain=-1.5:1.5,samples=60] plot (\x,{(\x*\x-1)^2-.45*\x});
+\end{scope}
+\node[font=\scriptsize] at (0,-2.75) {相同基础几何、不同运行景观；虚线为公共景观};
+\draw[a](n)--(c);\draw[a](c)--(l);\draw[a](c)--(r);
+\end{tikzpicture}
+\caption{个性化调制的物理效果示意。双稳态势函数仅用于展示局部梯度情形，并非完整 GCU 动力学。}
+\label{fig:gcu-tri-field}
+\end{figure}
+
+\paragraph{联合稳定性契约。} NPU 改变场参数会影响 GCU 的活动，GCU 读出又影响 NPU 的后续计算，因此两域分别稳定并不足以保证耦合稳定。冻结学习参数，在一个采样周期的增量模型中，令 $e_G,e_N$ 为两个计算域在给定度量下的扰动误差上界，设
+\[
+\mathbf e_{k+1}\preceq A\mathbf e_k+\boldsymbol\epsilon,\qquad A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\ge0.
+\]
+若固定配置及已知时延下此增量界覆盖允许轨迹，且 $\rho(A)<1$，则有
+\begin{equation}
+\mathbf e_k\preceq A^k\mathbf e_0+\sum_{j=0}^{k-1}A^j\boldsymbol\epsilon,
+\qquad \limsup_{k\to\infty}\mathbf e_k\preceq(I-A)^{-1}\boldsymbol\epsilon.
+\label{eq:gcu-tri-small-gain}
+\end{equation}
+该式由非负矩阵保序性及几何级数得到。若 $0\le a,d<1$，则 $bc<(1-a)(1-d)$ 与 $\rho(A)<1$ 等价，可由二阶矩阵特征值直接验证。这是局部采样增量稳定的充分模型条件，而不是整个 GCU 必须收敛到固定点的要求。对不定时延及学习中的切换系统，还需扩展状态和建立共同或切换稳定性条件。工程上应设置变化率限制、过期丢弃、失锁检测及独立故障监测。
+
+\subsection{面向持续学习的个体自适应 NPU}
+
+普通推理型 NPU 不天然具备梯度、优化器及可写参数支持。本节定义面向本地个体适配的候选 NPU（Personal Adaptive NPU），而不是声称现有所有 NPU 已具有完整训练能力。首版可以复用张量推理核心，由 NPU 承担前向及其支持的反向子图，由 CPU 完成未支持的梯度和优化器操作。若算子或内存超出本地预算，应冻结相关参数或使用更小的个体适配模型。后续可进一步硬件化梯度累加、优化器和版本提交机制。
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{p{36mm}X}
+\hline 微架构模块 & 本地设计职责 \\\hline
+Tensor / Vector Engine & MAC、矩阵乘法、归一化及支持的非线性算子 \\
+Local SRAM / DMA & 权重分块、激活、梯度累加及内存交换 \\
+Adapter Engine & 低秩或小型子网络的前向及反向运算 \\
+Training Controller & 学习预算、批次选择、停止与回归验证 \\
+Parameter Store & 公共只读权重、私有活动参数、候选及优化器状态 \\
+GCU Interface & 特征编码、事件消费、场生成及提交队列 \\
+Commit / Restore & 版本切换、持久化、兼容检查及回滚 \\\hline
+\end{tabularx}
+\caption{个体自适应 NPU 的候选微架构，部分模块可在首版由 CPU 固件承担。}
+\label{tab:gcu-tri-npu}
+\end{table}
+
+以参数高效学习为例，设一层公共矩阵 $W_0\in\mathbb R^{d_o\times d_i}$，其个体适配为
+\[
+W_i=W_0+B_iA_i,\qquad A_i\in\mathbb R^{r\times d_i},\quad B_i\in\mathbb R^{d_o\times r}.
+\]
+仅更新低秩因子时，可训练参数数为 $r(d_i+d_o)$。若 $d_i=d_o=1024,r=8$，则有 $16384$ 个可训练参数，占全矩阵的 $1.5625\%$。以每参数 BF16 权重、FP32 主副本、FP32 梯度及两份 FP32 优化器矩为例，私有训练状态需 $18\times16384=294912$ byte，即 288 KiB；若另保留独立 BF16 活动推理版本，再增加 32 KiB。这不含公共权重、激活、临时张量、DMA 缓冲及量化元数据。冻结公共权重仍可能需要通过公共算子反向传播，故不能按参数比例直接推导训练能耗或时延。该例只给出容量估算，不代表低秩学习足以覆盖全部个体规律。
+
+\paragraph{学习与运行隔离。} 个体经验进入候选学习批次后，NPU 在独立候选参数区训练，当前活动版本继续完成推理。采用保留样本、最新现实反馈与旧能力回归测试验证；成功后在本地事务边界切换参数指针，持久化版本、优化器状态及 GCU 兼容信息。失败时拒绝提交。学习不能直接修改正在被推理 kernel 读取的权重。训练应受独立温度、功率、内存及截止时间预算约束，可在空闲或充电窗口执行，但仍属于本地生命周期学习，而非外包给 GPU 的代际训练。
+
+\subsection{代际学习、个体学习与运行态适应}
+
+三个计算域形成不同的更新授权：GPU 产生下一公共版本；NPU 形成个体私有长期参数；GCU 活动及有界可塑性决定当前配置下的局部适应。它们不是三种记忆相，也不要求固定时间间隔。其区分主要在于更新对象和权限。
+\begin{equation}
+\begin{aligned}
+\vartheta^{(g+1)}&=\mathcal L_{\rm GPU}(\vartheta^{(g)},\mathcal D_{\rm public},\mathcal D_{\rm approved}),\\
+\alpha_i^{v+1}&=\operatorname{Commit}_i(\mathcal L_{\rm local}(\alpha_i^v,\mathcal M_i);\mathcal C^{(g)}),\\
+\delta\xi_{G,i}^{+}&=\mathcal L_{\rm bounded}(z,\delta\xi_{G,i},m;M_G,\mathcal B_G).
+\end{aligned}
+\label{eq:gcu-tri-learning}
+\end{equation}
+$\mathcal D_{\rm approved}$ 只表示满足授权及隐私条件且适合公共学习的反馈，不默认上传个体情景、私有权重和身份数据。公共版本与私有参数具有独立版本号，即使 GPU 不可达，本地个体学习仍应在授权域内进行。
+
+\paragraph{双目标编译与联合训练。} 在原有 GeoIR 中增加部署分区（GCU、NPU 或 Host）、跨域 Observation 与 Field 接口、状态编码及学习契约。GPU 的硬件感知训练以 GCU 资源文件及 NPU 算子、SRAM、精度与学习能力为输入，联合选择公共功能的部署位置，而非先完成 GCU 映射再把所有失败算子交给 NPU。候选训练目标为
+\begin{equation}
+\begin{aligned}
+\min_{\xi_G,\theta_{N,0},\pi,\mathcal I}\quad&\mathbb E[L_{\rm task}+\lambda_d L_{\rm dyn}+\lambda_i L_{\rm adapt}]\\
+&+\lambda_b C_{\rm link}+\lambda_g C_G+\lambda_n C_N,\\
+\mathrm{s.t.}\quad& (\xi_G,\pi)\in\mathcal H_G,\quad(\theta_{N,0},\pi)\in\mathcal H_N,\\
+&\operatorname{ABICompatible}(\mathcal I)=1,\quad\operatorname{Legal}(\pi)=1.
+\end{aligned}
+\label{eq:gcu-tri-codesign}
+\end{equation}
+$L_{\rm adapt}$ 可通过模拟有限本地学习步后的验证损失构造；$\pi$ 为功能分区与映射，$\mathcal H_G,\mathcal H_N$ 为硬件资源与能力硬约束。训练可以结合蒸馏、量化感知、离散搜索及在环校准，无须假设路由与电路全局可微。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,align=center,minimum height=10mm,text width=51mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink}]
+\node[b,text width=116mm] (gpu) at (0,4.2) {GPU：公共教师、GCU-S 与 NPU 联合学生训练};
+\node[b,text width=116mm] (ir) at (0,2.75) {GeoIR + 张量图：功能分区、跨域接口、学习权限};
+\node[b] (geo) at (-3.2,1.2) {GeoCompiler\\放置、布线、场合成};
+\node[b,draw=warmgold] (mod) at (3.2,1.2) {NPU Backend\\算子、内存、Adapter};
+\node[b,text width=116mm] (test) at (0,-.35) {联合验证：功能、时延、功耗、学习、版本兼容};
+\node[b,text width=116mm] (rel) at (0,-1.8) {签名部署包：公共几何 + 公共权重 + ABI + 状态迁移};
+\draw[a](gpu)--(ir);\draw[a](ir)--(geo);\draw[a](ir)--(mod);\draw[a](geo)--(test);\draw[a](mod)--(test);\draw[a](test)--(rel);
+\draw[a,dashed,warmgold](test.west)--++(-.4,0)|-(gpu.west);
+\end{tikzpicture}
+\caption{软硬联合编译链。部署验证失败返回离线设计，而非占用在线关键路径。}
+\label{fig:gcu-tri-compile}
+\end{figure}
+
+联合部署包携带 GCU 配置哈希、NPU 图与公共权重版本、事件 ABI、场系数语义、私有适配兼容域、迁移及回滚版本。公共结构变更应采用 Stage--Validate--Commit，在受影响区域与模型图的共同一致性边界提交；失败时恢复旧兼容组合。Geo-JIT 在此不再指在线请求 GPU 完成新问题，而指本地识别复用候选、记录证据，并在维护窗口完成离线编译和重新部署。若本地具备经过验证的受限编译后端，可在声明的私有可写域内进行映射。个体结构的长期有效性不自动授予其进入公共几何的资格。
+
+\subsection{三元异构计算的生命周期资源最优化}
+
+设一个公共版本部署至 $M$ 个设备，公共离线训练、编译及发布的总能量为 $E_{\rm off}$，第 $i$ 个设备在窗口 $T$ 内的能量为
+\begin{equation}
+\begin{aligned}
+E_i(T)=&\int_0^T[P_G(t)+P_N(t)+P_{\rm link}(t)+P_H(t)]\,dt\\
+&+E_{\rm load,i}+E_{\rm persist,i},\\
+\overline E(T)=&\frac{E_{\rm off}}{M}+\frac{1}{M}\sum_{i=1}^M E_i(T).
+\end{aligned}
+\label{eq:gcu-tri-energy}
+\end{equation}
+$P_N$ 包含在线推理和本地训练；$P_G$ 包含持续偏置、状态保持、共振及局部学习；$P_H$ 包含宿主及未被其他项计入的存储；$P_{\rm link}$ 包含传输、转换及接口开销。加载和持久化项仅统计积分项之外的能量，避免重复计算。公共成本按本次部署受益设备摊销，若使用比例和生命周期不同须另行分配。面积、时延、经济成本不能直接与能量相加，除非明确统一评价协议及归一化系数。
+
+\paragraph{一个可计算的部署判据。} 对共同任务流、相同质量和测量窗口，比较 NPU-only 与 GCU+NPU。设任务平均到达率 $\nu$，比例 $p$ 可由 GCU 路径完整替代；原 NPU 路径的单次能量 $e_N$，GCU 替代路径的增量能量 $e_G$（含通信），额外持续功耗 $P_0$，新增编译摊销及部署固定能量 $F$。假设其他任务和学习成本不变，则净节约为
+\begin{equation}
+\Delta E(T)=\nu pT(e_N-e_G)-P_0T-F.
+\label{eq:gcu-tri-break-even}
+\end{equation}
+当 $\nu>0,T>0,e_N>e_G$ 时，严格能量优势的充要条件为
+\[
+\boxed{p>\frac{P_0+F/T}{\nu(e_N-e_G)}.}
+\]
+由上式移项直接得到。若右侧不小于 1，则在此模型下不存在可行的覆盖率。这说明 GCU 能效优势不仅由单个节点功耗决定，也受通用功能覆盖率、任务密度、空闲功耗及接口开销影响。如果 NPU 仍须参与某些 GCU 路径，则把剩余 NPU 运算和通信计入 $e_G$。长期有效性还应满足前面基于 IVHL 的部署收益判据，本节不重复其推导。
+
+例如纯假设 $\nu=20$ 次/s，$e_N=3$ mJ，$e_G=0.7$ mJ，$P_0=15$ mW，$F=9$ J，$T=600$ s。阈值为 $0.03/0.046\approx65.2\%$；若 $p=0.8$，净节约约 $4.08$ J。该数值不是芯片实测，也不表示 GCU 已达到该覆盖率。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,x=10cm,y=.14cm,>=Latex]
+\draw[->,gray] (0,0)--(1.08,0) node[right,font=\scriptsize]{$p$};
+\draw[->,gray] (0,-21)--(0,13) node[above,font=\scriptsize]{$\Delta E$ (J)};
+\foreach \x/\l in {0/0,.25/25,.5/50,.75/75,1/100}{\draw[gray] (\x,0)--(\x,-.8) node[below,font=\scriptsize]{\l\%};}
+\foreach \y in {-18,-9,9}{\draw[gray!35] (0,\y)--(1,\y);\node[left,font=\scriptsize] at (0,\y){\y};}
+\draw[thick,cyanink] (0,-18)--(1,9.6);
+\draw[dashed,warmgold] (.65217,-20)--(.65217,0);
+\fill[warmgold] (.65217,0) circle[radius=2pt];
+\node[above left,font=\scriptsize,warmgold] at (.65217,0) {约 65.2\%};
+\fill[cyanink] (.8,4.08) circle[radius=2pt];
+\node[above left,font=\scriptsize] at (.8,4.08) {80\%：4.08 J};
+\end{tikzpicture}
+\caption{覆盖率与净节约的假设性示例，零交点为能量收支平衡条件。}
+\label{fig:gcu-tri-energy}
+\end{figure}
+
+\paragraph{联合验收。} 采用共同输入、功能契约及公平训练数据构造 GPU/GCU-S 离线参考、本地 NPU-only、GCU-only 和 GCU+NPU 联合系统四组基线。对联合系统关闭个体学习、个体场调制及局部可塑性进行消融。GCU-only 无法完成的测试应计为覆盖缺口，而不是只在不同任务子集上比较平均性能。整机验收还应包括如下项目：
+\begin{longtable}{p{29mm}p{50mm}p{66mm}}
+\hline 验收项 & 指标 & 失败条件或对照 \\\hline
+\endfirsthead
+\hline 验收项 & 指标 & 失败条件或对照 \\\hline
+\endhead
+通用覆盖 & 功能通过率、能效、尾延迟 & 与共同 NPU 基线比较；不支持能力须显式标记 \\
+个体学习 & 新能力、旧能力保留、私有状态成本 & 冻结个体参数消融；失败更新须可回滚 \\
+跨域调制 & 读出误差、场响应、扰动恢复 & 固定场对照；检测耦合失稳 \\
+并发与带宽 & 学习突发时推理延迟、队列溢出率 & 过期命令、失锁、超时须显式报告 \\
+离线自治 & 断开 GPU 后的推理、学习和恢复 & 正常任务不得等待外部 GPU \\
+公共升级 & 兼容性、迁移及个体能力保持 & 旧 Adapter 回归及版本回滚 \\
+系统能耗 & 整机能量、有效任务能量、热峰值 & 计入持续偏置、通信、内存与训练 \\\hline
+\caption{三元异构架构验收矩阵。阈值须在 PDK、工作负载及设备预算确定后冻结。}\label{tab:gcu-tri-validation}
+\end{longtable}
+
+\begin{statementbox}
+\textbf{三元异构认知计算的工程原则。}
+
+GPU 负责公共生成规律的离线学习与全局优化，GCU 负责经过几何编译的公共动力学在本地的持续实现，NPU 负责本地个体推理、学习及未覆盖的数值计算。
+
+公共几何、私有模型与活动状态通过受控读出和场调制形成协同动力学；公共发布与个体学习具有独立的写入权限和提交机制。
+
+只有在共同功能质量、实时性、能量、物理资源及可靠性条件下取得可验证的生命周期收益，才有理由将某项通用生成结构进一步迁移至 GCU。
+\end{statementbox}
+
+这一架构继承三相记忆的介质中立性，不以三块芯片重新划分记忆相，也不以 GCU 替代 BPCC 所需的确定性安全闭环。相同公共版本可以部署至大量设备，而个体状态、历史和学习轨迹在本地独立演化。后续应以 GCU-S、RTL、混合信号原型和 NPU 联合工作负载验证这些工程假设。
+
 
 \section{物理设计、性能预算与工程验收}
 
@@ -474,7 +779,7 @@ Geo-JIT 指在运行中识别重复有效的结构，将其转换为可部署几
  E_G(T)=E_{\rm cfg}+\int_0^T P_G(t)\,dt+E_{\rm io}+E_{\rm host}+E_{\rm fallback}.
 \label{eq:gcu-system-energy}
 \end{equation}
-这里 $P_G$ 不重复包含单列的 I/O 与主机能量；训练和编译能量可按实际复用窗口摊销。比较 GPU 时同样包括模型状态、HBM/显存、CPU、I/O 与空闲功耗，避免仅比较模拟核心和整块 GPU。持续活动可能使空闲功耗成为重要代价，低调用频率并不保证 GCU 优势。
+这里 $P_G$ 不重复包含单列的 I/O 与主机能量；训练和编译能量可按实际复用窗口摊销。比较 NPU-only 或 GPU 软件参考时同样包括模型状态、相应内存、CPU、I/O 与空闲功耗，避免仅比较模拟核心和整块 GPU。持续活动可能使空闲功耗成为重要代价，低调用频率并不保证 GCU 优势。
 
 例如在 GCU-S 的固定步长仿真中，$N=16384,k=32$，每秒执行 $10^4$ 个逻辑步，则单是局部边的更新次数为 $5.24288\times10^9$ 次/s；这不是 FLOPS，单次更新可能涉及多项运算、延迟及缓存访问。物理 GCU 若由直接耦合承担这些作用，则不再需要同样的显式边迭代，但要承担电路并行运行、长程通道及校准成本。不能由此推导芯片加速倍数。真实基线还应包括事件驱动的 GPU/CPU 实现，而非故意选择低效全量更新。
 
@@ -497,13 +802,13 @@ Geo-JIT 指在运行中识别重复有效的结构，将其转换为可部署几
 历史绑定 & A 后 B 与 B 后 A 的区分、部分线索召回 & 与只有衰减痕迹的模型比较；身份混淆失败 \\
 局部学习 & 新关联获取、旧关联保持、饱和率 & 冻结权重与关闭第三因子消融；漂移与失控失败 \\
 几何编译 & 资源使用、功能失真、状态迁移误差 & 与 GCU-S 共同任务、输入和校准条件比较 \\
-混合系统 & 端到端延迟、能量、持续可用性、fallback 比例 & 同质量下 GPU-only、GCU-only 与联合系统比较 \\
+混合系统 & 端到端延迟、能量、持续可用性、fallback 比例 & 同质量下 NPU-only、GCU-only 与联合系统比较，GPU 作为离线参考 \\
 故障恢复 & 温漂、失锁、通信异常、配置回滚 & 注入故障；无静默数据损坏，已发动作不被伪造撤销 \\
 \hline
 \caption{从电路级到系统级的验证矩阵。}\label{tab:gcu-validation}
 \end{longtable}
 
-研发分三次收敛：首先建立 GPU golden model 与可综合的 FPGA 原型，验证接口、互连和学习事务；其次选择少量 GDC 及通道电路做混合信号测试芯片，测量 PVT、校准、功耗与串扰；最后在已验证的 Tile 基础上扩展阵列，并完成 GPU--GCU 运行时闭环。只有当硬件在环测试表明持续状态计算具有可复现的系统收益时，才进入更大规模的可塑版本。
+研发分三次收敛：首先建立 GPU golden model 与可综合的 FPGA 原型，验证接口、互连和学习事务；其次选择少量 GDC 及通道电路做混合信号测试芯片，测量 PVT、校准、功耗与串扰；最后在已验证的 Tile 基础上扩展阵列，并完成 GCU--NPU 本地运行时及 GPU 离线训练闭环。只有当硬件在环测试表明持续状态计算具有可复现的系统收益时，才进入更大规模的可塑版本。
 
 \section{与现有芯片研究的关系及本章结论}
 
@@ -523,9 +828,9 @@ Geo-JIT 指在运行中识别重复有效的结构，将其转换为可部署几
 
 GPU 的优势在于虚拟状态与关系结构的生成自由度，以及全局优化与训练能力；GCU 的候选优势在于使已经适配的状态动力学直接由物理自由度和局部耦合持续承担。
 
-几何编译器把虚拟结构翻译为合法的拓扑配置、共振通道、时间常数和场参数，通过软硬件在环验证与状态迁移保持功能连续性。两种介质通过残差、再训练和受治理的局部学习共同演化，而不是相互排斥。
+几何编译器把虚拟结构翻译为合法的拓扑配置、共振通道、时间常数和场参数，通过软硬件在环验证与状态迁移保持功能连续性。GCU 与 NPU 组成在线认知计算面，GPU 组成离线公共学习面；三者通过残差证据、版本发布和受治理的本地学习共同演化。
 
 硬件设计的成败不取决于它是否具有某种认知名称，而取决于能否在给定精度、面积、功耗、互连带宽和可靠性要求下，实际实现这些功能，并取得相对于公平软件基线可复现的系统级收益。
 \end{statementbox}
 
-本章至此给出了第三编中的芯片设计接口。第四编的硬件路线、物理几何记忆及软件几何记忆章节继续承担理论和研发依赖的论述；它们无需为本章重复定义三相记忆。GCU-S 是训练和验证入口，GCU-H 是受保护的物理运行配置，GCU-L 是进一步开放有界结构学习的版本。真正需要制造和验证的，是两种介质共享的动力学契约及其物理可实现性。
+本章至此给出了第三编中的芯片设计接口。第四编的硬件路线、物理几何记忆及软件几何记忆章节继续承担理论和研发依赖的论述；它们无需为本章重复定义三相记忆。GCU-S 是训练和验证入口，GCU-H 是受保护的物理运行配置，GCU-L 是进一步开放有界结构学习的版本。真正需要制造和验证的，是三元架构共享的功能、动力学与学习契约及其物理可实现性。
