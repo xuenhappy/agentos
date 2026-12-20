@@ -1,0 +1,28 @@
+% chapters/ch_principle_048h:5051
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\foreach \i in {0,...,23}{
+ \pgfmathsetmacro{\xx}{-5.2+mod(\i,12)*.94}
+ \pgfmathsetmacro{\yy}{4.6-int(\i/12)*.43}
+ \fill[purple!60] (\xx,\yy) circle (2.3pt);
+}
+\node[font=\small\bfseries,text=purple!75!black] at (0,5.25) {机器活动状态：大量瞬态 CSO};
+\draw[draw=purple!65,fill=purple!5] (-5.5,3.8)--(5.5,3.8)--(4.2,3.1)--(-4.2,3.1)--cycle;
+\node[font=\scriptsize] at (0,3.45) {记录、筛选、事件绑定};
+\foreach \xx/\ii in {-3.5/1,0/2,3.5/3}{
+ \node[draw=orange!85!black,fill=orange!7,rounded corners=4pt,minimum width=2.24cm,minimum height=.57cm] at (\xx,2.45) {历史案例 $E_{\ii}$};
+}
+\draw[draw=orange!75,fill=orange!6] (-5.0,1.8)--(5.0,1.8)--(3.0,1.05)--(-3.0,1.05)--cycle;
+\node[font=\scriptsize] at (0,1.43) {人类与工具：归纳、条件提取及验证};
+\node[draw=teal!75!black,fill=teal!8,rounded corners=5pt,align=center,minimum width=5.05cm,minimum height=.94cm] (g) at (0,.25) {长期生成性 CSO\\算法、规则、接口或技能};
+\draw[->,thick,teal!75!black,dashed] (g.east)--(5.85,.25)--(5.85,4.6)--(5.45,4.6);
+\node[rotate=90,font=\scriptsize,text=teal!75!black] at (6.1,2.4) {部署与复用};
+\node[font=\scriptsize,text=gray!65!black,align=center] at (0,-.7) {目标是提取较长期有效的生成结构，而非单纯延长原始记录的存储时间。};
+\end{tikzpicture}}
+\end{adjustbox}
+\caption{传统软件工程中的跨主体多尺度 CSO 过滤。运行证据的收集、历史组织、稳定规律的抽象和生成结构的部署共同构成反馈过程。半衰期提高是有待验证的结构学习目标，不是任意合并操作的必然结果。}
+\label{fig:bsco-se-human-machine-filter}
+\end{figure}

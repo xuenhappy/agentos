@@ -1,0 +1,22 @@
+% chapters/ch_principle_048g:8834
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\foreach \x/\i/\r/\s in {0/1/-.95/.8,5/2/1.27/-.58,10/3/-.91/-.65}{
+\begin{scope}[shift={(\x,0)}]
+\node at(0,1.54){实例 \i};
+\coordinate(a\i)at(-.8,.45);\coordinate(b\i)at(.8,.45);\coordinate(c\i)at(0,-.67);
+\draw[cyanink,very thick](a\i)--(b\i)--(c\i)--cycle;
+\draw[warmgold,dashed](c\i)--(\r,\s);
+\foreach \p in {a,b,c}\fill[cyanink](\p\i)circle(3pt);
+\fill[warmgold](\r,\s)circle(3pt);
+\end{scope}}
+\node[ew,minimum width=118mm](d)at(5,-1.85){语义对齐与局部匹配，检验差异是否改变结果};
+\foreach \i in {1,2,3}\draw[->,shorten <=4pt](c\i)--(c\i|-d.north);
+\node[eo](e)at(5,-3.35){提出稳定关系和条件，在独立场景检验};
+\draw[->](d)--(e);
+\end{tikzpicture}
+\caption{青色三角表示对齐后仍出现的关系，金色节点表示局部变化。若某个局部条件改变功能，生成规律就必须保留这个区别。}
+\label{fig:cso-mfsc-stable-relation-extraction}
+
+\end{figure}

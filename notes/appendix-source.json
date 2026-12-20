@@ -1,0 +1,631 @@
+{
+ "A": {
+  "title": "统一符号、对象与术语体系",
+  "span": [
+   1,
+   229
+  ],
+  "sections": [
+   [
+    8,
+    "五类基本动力学对象"
+   ],
+   [
+    61,
+    "三相记忆、自我与生命周期慢变量"
+   ],
+   [
+    118,
+    "认知控制、复杂度治理与运行时符号"
+   ],
+   [
+    157,
+    "Body、SGC、FCS、BPCC 与 KRA 的统一术语"
+   ]
+  ]
+ },
+ "B": {
+  "title": "AgentOS 多时间尺度统一表",
+  "span": [
+   230,
+   398
+  ],
+  "sections": [
+   [
+    237,
+    "时间尺度不是组件编号，而是动力学属性"
+   ],
+   [
+    271,
+    "快变量自治与慢变量治理"
+   ],
+   [
+    325,
+    "尺度保护与慢变量不可被短时噪声直接写入"
+   ],
+   [
+    364,
+    "多尺度匹配与环境频谱"
+   ]
+  ]
+ },
+ "C": {
+  "title": "AgentOS 多层闭环统一规范",
+  "span": [
+   399,
+   552
+  ],
+  "sections": [
+   [
+    406,
+    "内部动力闭环 L0--L6"
+   ],
+   [
+    441,
+    "跨层四类基本流"
+   ],
+   [
+    489,
+    "系统生态尺度 S0--S5"
+   ],
+   [
+    522,
+    "现实闭合与跨尺度验证"
+   ]
+  ]
+ },
+ "D": {
+  "title": "AgentOS 全组件信号与模块规范",
+  "span": [
+   553,
+   626
+  ],
+  "sections": [
+   [
+    560,
+    "统一 ModuleSpec"
+   ],
+   [
+    580,
+    "认知核心组件规范"
+   ],
+   [
+    594,
+    "记忆与生命周期组件规范"
+   ],
+   [
+    606,
+    "Body Runtime 与现实接口组件规范"
+   ]
+  ]
+ },
+ "E": {
+  "title": "三相记忆双向转换算法规范",
+  "span": [
+   627,
+   767
+  ],
+  "sections": [
+   [
+    634,
+    "\\texorpdfstring{$h\\rightarrow E$}{h → E} 与 \\texorpdfstring{$E\\rightarrow h$}{E → h}：当前状态和经历轨迹之间的转换"
+   ],
+   [
+    675,
+    "\\texorpdfstring{$E\\rightarrow\\Theta$}{E → Θ} 与 \\texorpdfstring{$\\Theta\\rightarrow E$}{Θ → E}：经验结构化与历史重解释"
+   ],
+   [
+    702,
+    "\\texorpdfstring{$\\Theta\\rightarrow h$}{Θ → h} 与 \\texorpdfstring{$h\\rightarrow\\Theta$}{h → Θ}：结构激活与快速结构修正"
+   ],
+   [
+    735,
+    "\\texorpdfstring{$\\Psi$}{Ψ} 与 \\texorpdfstring{$\\Omega$}{Ω} 对记忆转换的慢调制"
+   ]
+  ]
+ },
+ "F": {
+  "title": "工作记忆容量与工程复杂度模型",
+  "span": [
+   768,
+   909
+  ],
+  "sections": [
+   [
+    775,
+    "有限容量不是固定 Token 上限"
+   ],
+   [
+    820,
+    "复杂度分解作为工程测量工具"
+   ],
+   [
+    859,
+    "容量限制如何推出 CCM、Boundary 与 Offloading"
+   ],
+   [
+    880,
+    "工作记忆有限性与成熟智能"
+   ]
+  ]
+ },
+ "G": {
+  "title": "工作记忆运行相态与判定指标",
+  "span": [
+   910,
+   1029
+  ],
+  "sections": [
+   [
+    917,
+    "运行相态的状态变量"
+   ],
+   [
+    955,
+    "基态、心流态与湍流态"
+   ],
+   [
+    981,
+    "临界态与气态"
+   ],
+   [
+    997,
+    "TCE 二维相图与控制策略"
+   ]
+  ]
+ },
+ "H": {
+  "title": "SPC--AHC--TCE 稳定性与控制指标",
+  "span": [
+   1030,
+   1159
+  ],
+  "sections": [
+   [
+    1037,
+    "Observer--Controller Delay"
+   ],
+   [
+    1080,
+    "Gain、Overshoot 与认知振荡"
+   ],
+   [
+    1108,
+    "Settling Time、Recovery Time 与可恢复性"
+   ],
+   [
+    1135,
+    "跨尺度小增益与慢变量保护"
+   ]
+  ]
+ },
+ "I": {
+  "title": "SGC 数据与认识论状态规范",
+  "span": [
+   1160,
+   1289
+  ],
+  "sections": [
+   [
+    1167,
+    "SGC 的基本数据对象"
+   ],
+   [
+    1203,
+    "Body-Centered 原则"
+   ],
+   [
+    1228,
+    "认识论状态：Observed、Derived、Predicted 与 Counterfactual"
+   ],
+   [
+    1258,
+    "SGC 与 Agent-CSO 的绑定"
+   ]
+  ]
+ },
+ "J": {
+  "title": "FCS 功能影响场规范",
+  "span": [
+   1290,
+   1406
+  ],
+  "sections": [
+   [
+    1297,
+    "FCS 的固定类型场表示"
+   ],
+   [
+    1341,
+    "Feeling 与原始传感值的区别"
+   ],
+   [
+    1367,
+    "FCS 到 AHC 的调制路径"
+   ],
+   [
+    1392,
+    "FCS 与意识问题的边界"
+   ]
+  ]
+ },
+ "K": {
+  "title": "BPCC 公共接口与快速身体控制规范",
+  "span": [
+   1407,
+   1562
+  ],
+  "sections": [
+   [
+    1414,
+    "BPCC 的状态与控制方程"
+   ],
+   [
+    1467,
+    "Predictive Envelope 与 Control Reference"
+   ],
+   [
+    1498,
+    "Residual 的统一定义"
+   ],
+   [
+    1546,
+    "只读 SGC 操作与 BPCC 的特殊控制"
+   ]
+  ]
+ },
+ "L": {
+  "title": "KRA 语义适配与校准协议",
+  "span": [
+   1563,
+   1698
+  ],
+  "sections": [
+   [
+    1570,
+    "KRA 的四类适配"
+   ],
+   [
+    1601,
+    "Functional Alignment 而非 Latent Alignment"
+   ],
+   [
+    1635,
+    "Semantic Skeleton 与 Latent Muscle"
+   ],
+   [
+    1661,
+    "KRA 的校准与兼容流形"
+   ]
+  ]
+ },
+ "M": {
+  "title": "Kernel--KRA--BPCC 联合学习协议",
+  "span": [
+   1699,
+   1827
+  ],
+  "sections": [
+   [
+    1706,
+    "三体漂移问题"
+   ],
+   [
+    1740,
+    "Primary Learner 原则"
+   ],
+   [
+    1766,
+    "Adaptation Budget 与结构写入成本"
+   ],
+   [
+    1797,
+    "Operational Mode 与 Consolidation Mode"
+   ]
+  ]
+ },
+ "N": {
+  "title": "Agent Body Capability Descriptor",
+  "span": [
+   1828,
+   1936
+  ],
+  "sections": [
+   [
+    1835,
+    "Capability Descriptor 的基本结构"
+   ],
+   [
+    1865,
+    "Perceptual Transfer 与 Feeling Transfer"
+   ],
+   [
+    1893,
+    "Predictive Transfer 与 Control Transfer"
+   ],
+   [
+    1919,
+    "Body Scale 与 Agent 身份连续"
+   ]
+  ]
+ },
+ "O": {
+  "title": "AgentOS Linux Runtime 与 Kernel ABI 草案",
+  "span": [
+   1937,
+   2069
+  ],
+  "sections": [
+   [
+    1944,
+    "Computer OS 与 AgentOS 的职责分离"
+   ],
+   [
+    1979,
+    "Persistent Subject ABI"
+   ],
+   [
+    2018,
+    "Cognitive Event 与 Memory ABI"
+   ],
+   [
+    2056,
+    "Capability Security 与单写者原则"
+   ]
+  ]
+ },
+ "P": {
+  "title": "AgentOS 六阶段研发验收规范",
+  "span": [
+   2070,
+   2136
+  ],
+  "sections": [
+   [
+    2077,
+    "第一、第二阶段：Persistent Runtime 与 Lifecycle Memory"
+   ],
+   [
+    2094,
+    "第三、第四阶段：Self/Cognitive Control 与 External Runtime"
+   ],
+   [
+    2106,
+    "第五阶段：Body Runtime Integration"
+   ],
+   [
+    2124,
+    "第六阶段：KRA 与生命周期联合适应"
+   ]
+  ]
+ },
+ "Q": {
+  "title": "Agent 培育阶段与生命周期评价体系",
+  "span": [
+   2137,
+   2286
+  ],
+  "sections": [
+   [
+    2144,
+    "培育状态向量"
+   ],
+   [
+    2176,
+    "Experience Diversity 与 Difficulty"
+   ],
+   [
+    2208,
+    "能力--信任--权限--自治闭环"
+   ],
+   [
+    2250,
+    "Reflection、Responsibility 与顿悟期"
+   ]
+  ]
+ },
+ "R": {
+  "title": "Agent 心理工程诊断坐标",
+  "span": [
+   2287,
+   2414
+  ],
+  "sections": [
+   [
+    2294,
+    "三层诊断框架"
+   ],
+   [
+    2330,
+    "SPC、AHC 与 TCE 异常"
+   ],
+   [
+    2352,
+    "记忆与自我异常"
+   ],
+   [
+    2384,
+    "健康状态的工程定义"
+   ]
+  ]
+ },
+ "S": {
+  "title": "AgentOS 控制工程统一指标",
+  "span": [
+   2415,
+   2536
+  ],
+  "sections": [
+   [
+    2422,
+    "运行稳定性指标"
+   ],
+   [
+    2441,
+    "记忆与学习稳定性指标"
+   ],
+   [
+    2470,
+    "自治和 Authority 稳定性"
+   ],
+   [
+    2512,
+    "整体系统的可恢复性"
+   ]
+  ]
+ },
+ "T": {
+  "title": "AgentOS 工程数据记录与可解释性规范",
+  "span": [
+   2537,
+   2647
+  ],
+  "sections": [
+   [
+    2544,
+    "事件溯源"
+   ],
+   [
+    2582,
+    "Observed 与 Inferred 的日志分离"
+   ],
+   [
+    2609,
+    "Self 与长期结构版本化"
+   ],
+   [
+    2633,
+    "可解释性不是全部内部透明"
+   ]
+  ]
+ },
+ "U": {
+  "title": "CSO 迁移与功能拓扑学习数学补充",
+  "span": [
+   2648,
+   2818
+  ],
+  "sections": [
+   [
+    2655,
+    "结构分布与迁移流"
+   ],
+   [
+    2683,
+    "功能迁移与时间尺度迁移"
+   ],
+   [
+    2729,
+    "拓扑学习"
+   ],
+   [
+    2778,
+    "最小必要重组原则"
+   ]
+  ]
+ },
+ "V": {
+  "title": "World--Agent--World 与现实验证补充",
+  "span": [
+   2819,
+   2951
+  ],
+  "sections": [
+   [
+    2826,
+    "观测作为结构投影"
+   ],
+   [
+    2861,
+    "行动作为结构反投影"
+   ],
+   [
+    2886,
+    "功能自反性"
+   ],
+   [
+    2916,
+    "文明与 AI 的扩展"
+   ]
+  ]
+ },
+ "W": {
+  "title": "AgentOS 标准化接口与生态兼容原则",
+  "span": [
+   2952,
+   3069
+  ],
+  "sections": [
+   [
+    2959,
+    "需要标准化什么"
+   ],
+   [
+    3003,
+    "Skill Package 的最低语义"
+   ],
+   [
+    3026,
+    "Agent Communication Protocol"
+   ],
+   [
+    3048,
+    "开放规范、参考实现与商业实现"
+   ]
+  ]
+ },
+ "X": {
+  "title": "理论边界、可证伪性与研究方法",
+  "span": [
+   3070,
+   3157
+  ],
+  "sections": [
+   [
+    3077,
+    "三种知识地位必须分开"
+   ],
+   [
+    3099,
+    "核心可证伪命题"
+   ],
+   [
+    3123,
+    "理论与工程之间的验证阶梯"
+   ],
+   [
+    3143,
+    "宇宙论扩展的科学边界"
+   ]
+  ]
+ },
+ "Y": {
+  "title": "总附录：从理论变量到工程系统的统一映射",
+  "span": [
+   3158,
+   3371
+  ],
+  "sections": [
+   [
+    3165,
+    "统一 Agent 状态"
+   ],
+   [
+    3206,
+    "统一世界闭环"
+   ],
+   [
+    3261,
+    "统一学习与发育闭环"
+   ],
+   [
+    3299,
+    "统一智能定义"
+   ],
+   [
+    3350,
+    "附录体系的最终使用原则"
+   ]
+  ]
+ }
+}

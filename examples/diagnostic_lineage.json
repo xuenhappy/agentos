@@ -1,0 +1,122 @@
+{
+  "evidence": [
+    {
+      "group": "f1",
+      "domain": [
+        "3.55.0",
+        "jobs-1",
+        "SELECT k, cost FROM jobs WHERE owner=? AND day>=? ORDER BY k"
+      ],
+      "cohort": 2,
+      "rows": 10,
+      "verified": true,
+      "before": 843,
+      "after": 140,
+      "plans": [
+        [
+          "SCAN jobs"
+        ],
+        [
+          "SEARCH jobs USING INDEX trial (owner=? AND day>?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ]
+    },
+    {
+      "group": "f2",
+      "domain": [
+        "3.55.0",
+        "jobs-1",
+        "SELECT k, cost FROM jobs WHERE owner=? AND day>=? ORDER BY k"
+      ],
+      "cohort": 4,
+      "rows": 10,
+      "verified": true,
+      "before": 1443,
+      "after": 140,
+      "plans": [
+        [
+          "SCAN jobs"
+        ],
+        [
+          "SEARCH jobs USING INDEX trial (owner=? AND day>?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ]
+    },
+    {
+      "group": "v1",
+      "domain": [
+        "3.55.0",
+        "jobs-1",
+        "SELECT k, cost FROM jobs WHERE owner=? AND day>=? ORDER BY k"
+      ],
+      "cohort": 8,
+      "rows": 10,
+      "verified": true,
+      "before": 2641,
+      "after": 140,
+      "plans": [
+        [
+          "SCAN jobs"
+        ],
+        [
+          "SEARCH jobs USING INDEX trial (owner=? AND day>?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ]
+    },
+    {
+      "group": "v2",
+      "domain": [
+        "3.55.0",
+        "jobs-1",
+        "SELECT k, cost FROM jobs WHERE owner=? AND day>=? ORDER BY k"
+      ],
+      "cohort": 12,
+      "rows": 10,
+      "verified": true,
+      "before": 3843,
+      "after": 140,
+      "plans": [
+        [
+          "SCAN jobs"
+        ],
+        [
+          "SEARCH jobs USING INDEX trial (owner=? AND day>?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ]
+    }
+  ],
+  "holdout": [
+    "v1",
+    "v2"
+  ],
+  "accepted": true,
+  "narrow": "collect_readonly",
+  "schema_change": "review",
+  "revoked": "stop",
+  "broad": {
+    "group": "wide",
+    "domain": [
+      "3.55.0",
+      "jobs-1",
+      "SELECT k, cost FROM jobs WHERE owner=? AND day>=? ORDER BY k"
+    ],
+    "cohort": 1,
+    "rows": 100,
+    "verified": true,
+    "before": 813,
+    "after": 1219,
+    "plans": [
+      [
+        "SCAN jobs"
+      ],
+      [
+        "SEARCH jobs USING INDEX trial (owner=? AND day>?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    ]
+  }
+}

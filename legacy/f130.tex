@@ -1,0 +1,23 @@
+% chapters/ch_principle_048h:3358
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=1.23cm,legacyflow]
+\foreach \x/\n in {0/甲,1/乙,2/丙}\node at(\x,1){\n};
+\foreach \y/\n in {0/一,-1/二,-2/三}\node[left]at(-.61,\y){情境\n};
+\foreach \x in {0,1,2}\foreach \y in {0,-1,-2}
+\draw[gray!60](\x-.45,\y-.42)rectangle(\x+.45,\y+.42);
+\foreach \x/\y in {0/0,1/0,1/-1,2/-1,0/-2,2/-2}
+\fill[cyanink](\x,\y)circle(3pt);
+\draw[very thick,cyanink](.51,.47)rectangle(1.49,-1.46);
+\node[ew](b)at(5.25,-.5){读数 $0$};
+\node[eo](c)at(5.25,-2){读数 $1$};
+\draw[->](2.53,0)--([yshift=1.55mm]b.west);\draw[->](2.53,-1)--([yshift=-1.55mm]b.west);
+\draw[->](2.53,-2)--(c);
+\node[ew](u)at(9,-.5){共同路线乙};
+\node[eo](w)at(9,-2){甲或丙，取甲};
+\draw[->](b)--(u);\draw[->](c)--(w);
+\node at(7.1,1){仅问是否属于第三种情境};
+\end{tikzpicture}
+\caption{圆点表示合格路线。任意两行都有共同路线，三行一起却找不到。区分第三种情境后，一位读数就能支持这次选择。}
+\label{fig:bsco-common-action}
+\end{figure}

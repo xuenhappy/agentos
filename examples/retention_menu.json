@@ -1,0 +1,119 @@
+{
+  "access": [
+    0.25,
+    0.4375
+  ],
+  "by_budget": [
+    null,
+    null,
+    null,
+    {
+      "cost": 3,
+      "value": 8,
+      "choices": [
+        [
+          "incident",
+          "full"
+        ],
+        [
+          "routine",
+          "skip"
+        ],
+        [
+          "repair",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "cost": 4,
+      "value": 13,
+      "choices": [
+        [
+          "incident",
+          "full"
+        ],
+        [
+          "routine",
+          "brief"
+        ],
+        [
+          "repair",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "cost": 5,
+      "value": 15,
+      "choices": [
+        [
+          "incident",
+          "full"
+        ],
+        [
+          "routine",
+          "brief"
+        ],
+        [
+          "repair",
+          "index"
+        ]
+      ]
+    },
+    {
+      "cost": 6,
+      "value": 19,
+      "choices": [
+        [
+          "incident",
+          "full"
+        ],
+        [
+          "routine",
+          "brief"
+        ],
+        [
+          "repair",
+          "full"
+        ]
+      ]
+    },
+    {
+      "cost": 6,
+      "value": 19,
+      "choices": [
+        [
+          "incident",
+          "full"
+        ],
+        [
+          "routine",
+          "brief"
+        ],
+        [
+          "repair",
+          "full"
+        ]
+      ]
+    },
+    {
+      "cost": 8,
+      "value": 20,
+      "choices": [
+        [
+          "incident",
+          "full"
+        ],
+        [
+          "routine",
+          "full"
+        ],
+        [
+          "repair",
+          "full"
+        ]
+      ]
+    }
+  ]
+}

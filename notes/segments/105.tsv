@@ -1,0 +1,16 @@
+105	chapters/ch_design_054.tex	1–116	ch105sgc	SGC定义、六元组与模型和语义接口边界
+105	chapters/ch_design_054.tex	117–189	ch105body	身体坐标逆变换、门与按钮、台阶和数字行动坐标
+105	chapters/ch_design_054.tex	190–263	ch105geometry	三维几何、精度分配、时标、外参误差推导
+105	chapters/ch_design_054.tex	264–346	ch105schema	固定字段、门、活动性和版本兼容
+105	chapters/ch_design_054.tex	347–413	ch105tags	标签及来源、等候者、张三李四、杯与桌
+105	chapters/ch_design_054.tex	414–520	ch105evidence	五种认识论资格、证据置信与依赖
+105	chapters/ch_design_054.tex	521–590	ch105field	对象与连续场、车辆、人群、光照、场展开
+105	chapters/ch_design_054.tex	591–685	ch105relations	关系分类、超边、人员接近、时间生命周期
+105	chapters/ch_design_054.tex	686–783	ch105afford	可供性六项、抓杯间隙推导、换体与楼梯
+105	chapters/ch_design_054.tex	784–864	ch105observed	握持、传感冲突、时间与观测资格
+105	chapters/ch_design_054.tex	865–937	ch105derived	门口接近计算、版本依赖图撤销与复杂度
+105	chapters/ch_design_054.tex	938–1021	ch105pred	门口人员与车辆预测、目标时间及残差
+105	chapters/ch_design_054.tex	1022–1098	ch105cf	假设分支、放工具与绕行、选择和隔离
+105	chapters/ch_design_054.tex	1099–1180	ch105pending	门后通道、走廊障碍、他者和工程师提案
+105	chapters/ch_design_054.tex	1181–1300	ch105self	身体实体及部件、数字焦点、身体自我区分
+105	chapters/ch_design_054.tex	1301–1486	ch105inspect	六不变量、门可达查询、差分、CSO接地

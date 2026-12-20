@@ -1,959 +1,499 @@
-\part{序论：为什么需要一门“智能动力学”}
-今天的人工智能研究大量集中于模型能力：参数规模、训练数据、推理能力、上下文长度以及基准测试表现。但一个能够完成任务的模型，与一个真正持续存在的智能主体之间仍然存在巨大的理论空白。持续智能体不仅需要在某个时刻正确回答问题，还必须跨时间保持记忆、身份、目标、能力与现实关系，并能够在不断变化的环境中调节自身状态、积累经历、形成技能以及维持长期稳定。
-
-本书试图把研究对象从“模型”推进到“智能体”，进一步从“智能体架构”推进到“智能动力学”。我们认为智能首先不是某种静态结构，而是一个受到物理承载、空间范围、时间尺度、资源容量和现实反馈共同约束的持续动力过程。因此，无论是人脑、机器人、数字 Agent、组织还是文明，只要要讨论其智能，就必须首先确定它的状态空间、作用边界和特征时间尺度。
-
-AgentOS 是这一理论的工程落点，但不是理论终点。本书首先尝试回答智能是什么，随后讨论一个持续主体如何形成，再讨论这个主体如何拥有身体、进入现实、学习技能、管理自身，最后讨论它如何成长、失稳、恢复，并进一步把个体智能放回组织、文明乃至宇宙结构演化的更大背景之中。
-
-全书贯穿的基本思想是：
-
-\begin{statementbox}
-智能不是一次计算，而是结构在时间中的持续组织。
-\end{statementbox}
-
-\input{chapters/ch_prologue_001}
-\input{chapters/ch_epistemology_scope}
-
-\part{第一编　认识论：智能是什么}
-本编首先脱离具体 AgentOS 架构，建立整套理论最基础的认识坐标。我们从最初的问题——“思维是否具有物理尺度”——出发，指出不存在脱离空间范围与时间尺度的抽象智能。一个智能系统能够同时覆盖多大的结构、以多快的速度闭合反馈、维持多少同步关系，都受到自身物理与计算载体的现实限制。
-
-
-本编首先区分广义智能中的认知边界拓展与适应性两个研究方向，
-并将本书的主要研究对象限定为有限资源下具有持续动力学性质的
-狭义适应性智能。
-
-在这一研究范围内，智能被重新理解为：
-
-\begin{statementbox}
-有限资源约束下，
-多时空尺度上的多层嵌套自适应闭环进程。
-\end{statementbox}
-
-这一表述是本书狭义智能的动力学定义，
-而不是对所有广义智能形式所提出的普遍必要条件。
-
-
-不同尺度的闭环具有不同速度：身体控制可以发生在毫秒级，显式认知发生在秒级，经历积累发生在小时或天级，身份与价值结构可能需要月、年甚至生命周期才能明显变化。因此，智能不是一个统一频率的“思考器”，而更像由许多快慢不同的闭环共同组成的非线性多尺度动力系统。慢层提供中心、边界和先验，快层在局部空间内自由活动；快速层长期无法消除的残差，又反过来推动慢结构发生改变。
-
-这一认识进一步产生了智能相、智能空间和智能同类判定问题。智能可以按照认知集中程度、功能拓扑可塑程度、时间尺度结构和闭环组织方式分类，而不能仅根据参数规模或实现材料分类。由此得到一种实现无关的比较方法：如果不同系统能够保持关键语义关系、功能闭环和跨尺度动力结构，它们就可能具有某种意义上的智能同构。
-
-在此基础上，本书引入 CSO——认知结构对象。智能真正面对的不是没有结构的信息量，而是对象、关系、事件、目标、约束、因果、计划、自我和可能未来等具有组织关系的结构。进一步区分：
-
-$$
-CSO
-$$
-
-与：
-
-$$
-AgentCSO
-$$
-
-前者描述结构本体，后者描述某个具体智能体如何表示、承载和使用该结构。
-于是早期提出的“智能复杂度迁移”逐渐被重新解释为：
-
-\begin{statementbox}
-认知结构在表示、功能位置、时间尺度和内外载体之间的迁移。
-\end{statementbox}
-
-学习不再只是参数改变，而是：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-Learning
-=
-ChangeOfCSORealizationAndPlacement
-\)}
-\end{statementbox}
-
-长期稳定的 CSO 流又会逐渐形成稳定功能关系，因此：
-
-\begin{statementbox}
-CSOFlowShapesTopology
-\end{statementbox}
-
-同时：
-
-\begin{statementbox}
-TopologyShapesFutureCSOFlow
-\end{statementbox}
-
-这使智能研究从“固定结构上的学习”进一步走向“结构本身如何形成和演化”。
-
-本编最后把这一结构观点推广到世界—Agent 关系。Agent 并不是宇宙之外的观察者，而是宇宙中的一个局部结构。外部 CSO 经过观测形成 Agent-CSO，Agent-CSO 又经过行动重新改变外部 CSO：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle UniverseCSO
-\rightarrow
-AgentCSO
-\rightarrow
-Action
-\rightarrow
-UniverseCSO'\)}
-\end{statementbox}
-
-从功能意义上看，智能因此成为一种自反结构：结构不仅发生变化，而且开始形成关于结构的内部表示，并依据这种表示改变未来结构。这种思想进一步延伸到语言、文明、科学和 AI，但它始终是一种结构动力学解释，而不是对宇宙主观意识的物理学断言。
-
-
-\input{chapters/ch_epistemology_002}
-\input{chapters/ch_epistemology_003}
-\input{chapters/ch_epistemology_004}
-\input{chapters/ch_epistemology_005}
-\input{chapters/ch_epistemology_006}
-\input{chapters/ch_epistemology_007}
-\input{chapters/ch_epistemology_008}
-\input{chapters/ch_epistemology_009}
-\input{chapters/ch_epistemology_010}
-\input{chapters/ch_epistemology_011}
-\input{chapters/ch_epistemology_012}
-\input{chapters/ch_epistemology_013}
-\input{chapters/ch_epistemology_014}
-\input{chapters/ch_epistemology_015}
-\input{chapters/ch_epistemology_016}
-\input{chapters/ch_epistemology_016a}
-\input{chapters/ch_epistemology_011a}
-\input{chapters/ch_epistemology_017}
-\input{chapters/ch_epistemology_018}
-\input{chapters/ch_epistemology_019}
-\input{chapters/ch_epistemology_020}
-\input{chapters/ch_epistemology_021}
-
-\part{第二编　原理论：固定拓扑 AgentOS 如何形成持续主体}
-第一编已经将本书的主要研究对象限定为广义智能中的有限资源适应性动力学。第二编在这一研究范围内进一步引入固定核心功能拓扑假设，研究持续主体能否主要依靠内部状态演化、记忆迁移、认知调制与结构学习形成适应性增长。
-因此，第二编研究的并不是全部适应性智能形态，而是其中具有相对固定核心功能组织的一类持续主体。
-
-在第一编里回答了智能是什么，第二编开始我们回答一个更加具体的问题：如果我们暂时不允许 Agent 随意重构自己的核心功能拓扑，是否仍然能够依靠内部多尺度动力学形成持续学习、身份连续和能力成长？
-这一问题构成第一代 AgentOS 的理论边界：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-FixedFunctionalTopology
-+
-AdaptiveInternalDynamics
-\)}
-\end{statementbox}
-
-最初的结构极其简单：
-
-$$
-\boxed{
-h,E,\Theta
-}
-$$
-
-其中 \(h\) 表示当前工作状态，\(E\) 表示经历轨迹，\(\Theta\) 表示长期生成结构。这不是简单的短期记忆与长期记忆划分，而是一种：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle State
-\leftrightarrow
-Trajectory
-\leftrightarrow
-Generator\)}
-\end{statementbox}
-
-的三相记忆循环。此外，在讨论个体生命周期学习时，本书主要采用狭义三相记忆模型
-\[
-\mathcal M=(h,E,\Theta).
-\]
-
-在讨论主体完整认知生成能力与代际继承时，则进一步引入广义结构记忆
-\[
-\overline{\Theta}
-=
-\vartheta\bowtie\Theta,
-\]
-
-其中 $\vartheta$ 是代际公共参数记忆，
-$\Theta$ 是个体私有生成结构。因此，持续主体既能够继承公共认知能力，又能够通过独立生命周期形成个体认知结构。两者共同塑造主体的有效认知动力学，并使固定公共认知内核上的个体适应性增长成为可能。
-
-
-随着理论发展，三相记忆被放入整个生命周期。现在是不断推进的工作记忆切面，过去逐渐成为经历结构，而长期结构不仅总结过去，还决定系统如何生成、理解和预测可能的未来。因此，记忆开始获得内部时间结构。
-
-但只有记忆仍然没有真正的主体。于是引入慢变量：
-$$
-\Psi
-$$
-表示自我、身份和长期价值约束。它不是一个简单 persona 字段，而是持续影响 h、E 和 Θ 的跨尺度背景结构。进一步又引入：
-
-$$
-\Omega\equiv DGA
-$$
-
-其中：
-
-$$
-\Psi:\ WhoAmI
-$$
-
-而：
-
-$$
-\Omega:\ WhatAmIBecoming
-$$
-
-由此形成：
-
-$$
-\tau_h
-\ll
-\tau_E
-\ll
-\tau_\Theta
-\ll
-\tau_\Psi
-\ll
-\tau_\Omega
-$$
-
-这一多尺度结构为持续身份与生命周期方向性提供动力学基础。
-随后出现 AgentOS 的一个关键限制：工作记忆不可能无限扩张。真正有限的并不只是 token 数量，而是系统能够同时保持相干的关系结构数量。因此提出工作记忆有限容量/有限复杂度约束：
-
-$$
-\boxed{
-C_{run}(t)\leq C_{\max}(W)
-}
-$$
-
-由此，AgentOS 的核心问题从“如何让模型知道更多”转变成：
-
-\begin{statementbox}
-如何让有限工作记忆只承担当前真正需要全局处理的结构。
-\end{statementbox}
-
-这直接推动 SPC、TCE、AHC、CCM、Scheduler、Boundary 和 Offloading 相继出现。
-
-SPC 将分散的内部状态压缩成系统自己可以访问的自状态；TCE 根据这种状态调节注意、探索、温度、资源和认知节律；AHC 将身体、资源、威胁和内稳态影响整合成连续调制状态；CCM 控制工作记忆中的结构负载；Scheduler 分配认知资源；Boundary 决定什么应该进入系统；Offloading 则把适合外部承载的结构迁移到 Skill、Tool、File、程序、环境或其他 Agent。
-
-最终，AgentOS 不再是一堆独立模块，而形成多尺度嵌套闭环：
-
-$$
-\fitdisplay{
-Reality
-\rightarrow
-h
-\rightarrow
-SPC/AHC/TCE
-\rightarrow
-E
-\rightarrow
-\Theta
-\rightarrow
-\Psi
-\rightarrow
-\Omega
-\rightarrow
-FutureGoal
-\rightarrow
-FutureAction
-\rightarrow
-Reality
-}
-$$
-
-快循环维持当前认知，慢循环使经历有机会改变未来的行动。要看清两个尺度怎样衔接，可以沿一次经历追问：它怎样被同一主体保留下来？其中哪些关系值得学习，反馈又应当改变哪一层结构？本编先建立记忆、身份和有限认知界面的共同约束，再用认知调节、外部承载和学习调度回答这些问题。最后回到整个主体，考察这些机制共同作用时，哪些复杂问题可以求解，所得能力又能否在现实给定的时间和资源内发挥作用。
-
-这一编最终回答的是：
-
-\begin{statementbox}
-一个拓扑基本固定的智能体，如何仅通过多尺度状态、记忆和控制动力学成为持续主体。
-\end{statementbox}
-
-\input{chapters/ch_principle_022}
-\input{chapters/ch_principle_022b}
-\input{chapters/ch_principle_023}
-\input{chapters/ch_principle_024}
-\input{chapters/ch_principle_024b}
-\input{chapters/ch_principle_025}
-\input{chapters/ch_principle_026}
-\input{chapters/ch_principle_027}
-\input{chapters/ch_principle_027a}
-\input{chapters/ch_principle_028}
-\input{chapters/ch_principle_029}
-\input{chapters/ch_principle_030}
-\input{chapters/ch_principle_030a}
-\input{chapters/ch_principle_030b}
-\input{chapters/ch_principle_030c}
-\input{chapters/ch_principle_031}
-\input{chapters/ch_principle_032}
-\input{chapters/ch_principle_033}
-\input{chapters/ch_principle_034}
-\input{chapters/ch_principle_035}
-\input{chapters/ch_principle_036}
-\input{chapters/ch_principle_035a}
-\input{chapters/ch_principle_035c}
-\input{chapters/ch_principle_037}
-\input{chapters/ch_principle_038}
-\input{chapters/ch_principle_039}
-\input{chapters/ch_principle_040}
-\input{chapters/ch_principle_041}
-\input{chapters/ch_principle_042}
-\input{chapters/ch_principle_043}
-\input{chapters/ch_principle_044}
-\input{chapters/ch_principle_045}
-\input{chapters/ch_principle_046}
-\input{chapters/ch_principle_048b}
-\input{chapters/ch_principle_048c}
-\input{chapters/ch_principle_048d}
-\input{chapters/ch_principle_048e}
-\input{chapters/ch_principle_047}
-\input{chapters/ch_principle_048}
-\input{chapters/ch_principle_048a}
-\input{chapters/ch_principle_048f}
-\input{chapters/ch_principle_048g}
-\input{chapters/ch_principle_048ga}
-\input{chapters/ch_principle_048h}
-
-\part{第三编　工程设计论：让 AgentOS 拥有身体并运行在现实中}
-如果 AgentOS 只有认知 Kernel，它仍然只是一个封闭内部世界。真正的 Agent 必须回答另外一个问题：
-
-\begin{statementbox}
-它通过什么边界观察现实，又通过什么边界改变现实？
-\end{statementbox}
-
-因此理论从认知内核进一步扩展到：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-AgentSystem
-=
-AgentKernel
-+
-BodyRuntime
-\)}
-\end{statementbox}
-
-这里的 Body 不只指人形机器人。浏览器、屏幕、文件系统、Shell、网络接口、车辆和机器人都可以成为 Agent 的身体，只要它们构成一个稳定的：
-
-\begin{statementbox}
-ControlledAndSensedCarrierOfAgency
-\end{statementbox}
-
-Body Scale 由此被重新定义。它不是身体大小，而是同一智能内核在更换身体后能够迁移多少感知、感觉、预测和控制结构。一个真正通用的 Agent 不应该每换一个身体就重新从零学习世界，而应尽可能保留已有语义，仅重新学习新的身体 grounding。
-为了实现这一点，Body Runtime 需要建立统一的现实接口。
-
-SGC：
-
-\begin{statementbox}
-SemanticGraphCoordinateSpace
-\end{statementbox}
-
-描述：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-World+MeInWorld
-\)}
-\end{statementbox}
-
-即身体中心的对象、空间、关系、属性、语义和认识论状态。
-FCS 则回答另一个问题：
-
-\begin{statementbox}
-HowRealityIsAffectingMe
-\end{statementbox}
-
-它把能量、温度、损伤风险、控制不稳定、威胁、紧迫度和感知负载等影响表示成固定类型的功能场。
-因此：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle SGC=\text{经验的内容}\)}
-\end{statementbox}
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle FCS=\text{经验的作用}\)}
-\end{statementbox}
-
-两者共同构成 Kernel 对现实的统一语义接口。
-而身体内部大量高频控制不应该上传给 h。于是产生 BPCC：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-FastPrediction
-+
-FastControl
-+
-ResidualEstimation
-+
-OnlineAdaptation
-\)}
-\end{statementbox}
-
-Kernel 进行较慢、较广的预测与决策，BPCC 在局部预测包络中高速闭环：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-HigherLevelSetsFeasibleRegion,
-LowerLevelOptimizesInsideIt
-\)}
-\end{statementbox}
-
-正常变化在局部闭合，异常残差才逐级向上升级：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-PredictLocally,
-EscalateResidualGlobally
-\)}
-\end{statementbox}
-
-与此同时，反复需要显式认知的能力可以逐渐向下沉降：
-
-$$
-ExplicitCognition
-\rightarrow
-RepeatedTrajectory
-\rightarrow
-StableSkill
-\rightarrow
-BodyController
-$$
-
-于是成熟智能越来越少依赖昂贵的显式推理。
-
-Kernel 与 Body Runtime 之间还需要 KRA。因为即使 SGC/FCS 等公开语义接口统一，不同身体和不同预测控制器内部仍然具有完全不同的 latent dynamics。KRA 因此承担语义、时间和控制关系的在线校准，其原则是：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-FunctionalAlignment
->
-RepresentationAlignment
-\)}
-\end{statementbox}
-
-整个工程系统最终遵循一条最重要的现实原则：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-LearnedDynamics\neq RealityAuthority
-\)}
-\end{statementbox}
-
-预测永远不能伪装成观测，行动发出也不代表行动成功。所有真实结果都必须重新经过现实—身体—SGC/FCS 回到系统。
-
-第三编最终得到的是完整的：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle World
-\rightarrow
-BodyRuntime
-\rightarrow
-KRA
-\rightarrow
-AgentKernel
-\rightarrow
-KRA
-\rightarrow
-BodyRuntime
-\rightarrow
-World\)}
-\end{statementbox}
-
-闭环。
-
-
-\input{chapters/ch_design_049}
-\input{chapters/ch_design_050}
-\input{chapters/ch_design_051}
-\input{chapters/ch_design_052}
-\input{chapters/ch_design_053}
-\input{chapters/ch_design_054}
-\input{chapters/ch_design_055}
-\input{chapters/ch_design_056}
-\input{chapters/ch_design_057}
-\input{chapters/ch_design_057a}
-\input{chapters/ch_design_057b}
-\input{chapters/ch_design_058}
-\input{chapters/ch_design_059}
-\input{chapters/ch_design_059a}
-\input{chapters/ch_design_060}
-\input{chapters/ch_design_060a}
-\input{chapters/ch_design_061}
-\input{chapters/ch_design_062}
-\input{chapters/ch_design_063}
-\input{chapters/ch_design_064}
-\input{chapters/ch_design_065}
-\input{chapters/ch_design_066}
-\input{chapters/ch_design_067}
-\input{chapters/ch_design_068}
-\input{chapters/ch_design_069}
-\input{chapters/ch_design_070}
-\input{chapters/ch_design_071}
-\input{chapters/ch_design_071a}
-
-
-\part{第四编　工程路线论：如何从今天走到完整 AgentOS}
-前面三编回答了“应该是什么”，本编讨论“从今天开始应该怎样一步步做出来”。
-
-整个研发路线最终被归纳为：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-3+1+1
-\)}
-\end{statementbox}
-
-三条主要理论与软件研发线分别是：Agent Kernel、Body Runtime、Continuous–Discrete Control；再加一条系统软件路线，即 Linux/Computer OS 上的 Agent Runtime；以及一条硬件路线，包括推理加速和面向身体高速预测控制的小脑型计算硬件。
-
-工程上不宜一次性实现完整系统。更合理的路径是逐层验证最关键假设。
-第一阶段建立 Persistent Agent Runtime，使单一主体能够长时间存在，并具备基本事件循环、任务调度、h 和 checkpoint。
-
-第二阶段建立：
-
-$$
-h\leftrightarrow E\leftrightarrow\Theta
-$$
-
-使 Agent 第一次拥有真正生命周期记忆。
-第三阶段加入：
-
-$$
-\Psi,\Omega,SPC,AHC,TCE,CCM,Scheduler
-$$
-
-使系统开始拥有自我状态、慢结构和运行时治理。
-第四阶段引入 Skill、Tool、File、DB、Program、Boundary 和 Offloading，使认知开始从内部系统扩展到外部环境。
-
-第五阶段连接 Body Runtime，实现 SGC、FCS、BPCC、实时 Safety 和真实世界闭环。
-
-第六阶段才开始解决 Kernel、KRA 和 Body Runtime 的长期共同学习，以及未来进一步的受控拓扑可塑性。
-
-商业产品路线也遵循同样的技术递进关系：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle ComputerUse
-\rightarrow
-MobileManipulator
-\rightarrow
-Butler/Companion
-\rightarrow
-AutonomousDriving
-\rightarrow
-Humanoid\)}
-\end{statementbox}
-
-数字身体首先验证 AgentOS 的基础 ABI 和长期操作能力；移动操作机器人验证真实空间中的身体闭环；长期陪伴型 Agent 则同时考验记忆、自我、社会互动、长期稳定和培育；自动驾驶进一步要求严格高速安全控制；人形机器人最终成为多种能力同时成熟后的综合平台。
-因此这一编真正讨论的不是产品列表，而是：
-
-\begin{statementbox}
-理论依赖怎样转化成研发依赖。
-\end{statementbox}
-
-\input{chapters/ch_roadmap_072}
-\input{chapters/ch_roadmap_073}
-\input{chapters/ch_roadmap_074}
-\input{chapters/ch_roadmap_075}
-\input{chapters/ch_roadmap_076}
-\input{chapters/ch_roadmap_077}
-\input{chapters/ch_roadmap_078}
-\input{chapters/ch_roadmap_079}
-\input{chapters/ch_roadmap_080}
-\input{chapters/ch_roadmap_080a}
-\input{chapters/ch_roadmap_080b}
-\input{chapters/ch_design_071b}
-\input{chapters/ch_roadmap_081}
-\input{chapters/ch_roadmap_082}
-\input{chapters/ch_roadmap_083}
-
-\part{第五编　AgentOS 三大衍生工程}
-当 AgentOS 从一次性模型变成长期主体以后，会产生传统 AI 系统很少面对的三类新问题。
-
-第一类问题是：
-
-\begin{statementbox}
-系统怎样保持稳定？
-\end{statementbox}
-
-第二类问题是：
-
-\begin{statementbox}
-系统怎样成长？
-\end{statementbox}
-
-第三类问题是：
-
-\begin{statementbox}
-成长后的系统出现长期动力学异常怎么办？
-\end{statementbox}
-
-因此自然产生：
-
-\begin{statementbox}
-AgentOSControlEngineering
-\end{statementbox}
-
-\begin{statementbox}
-AgentCultivationEngineering
-\end{statementbox}
-
-\begin{statementbox}
-AgentPsychologicalEngineering
-\end{statementbox}
-
-它们分别对应：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-Stability,\ Development,\ Recovery
-\)}
-\end{statementbox}
-
-这三门工程不是额外附加功能，而是 Persistent Agent 一旦真正成立以后必然出现的系统问题。
-
-\input{chapters/ch_derivative_084}
-
-
-\part{第六编　AgentOS 控制工程}
-AgentOS 内部存在大量不同时间尺度的闭环，因此控制工程面对的对象不是一个单独控制器，而是：
-
-\begin{statementbox}
-ControlOfControlLoops
-\end{statementbox}
-
-SPC 是 observer，它必须对 h、Body、资源、自我和风险形成状态估计；AHC 具有连续积分、衰减、恢复和饱和动力学；TCE 根据这些状态调节温度、探索、注意和控制增益；CCM 与 Scheduler 又改变哪些认知结构能够获得当前资源。
-
-由于所有观测和控制都具有延迟，因此 AgentOS 必然存在传统控制系统中的问题：
-
-Delay；
-
-Gain；
-
-Overshoot；
-
-Oscillation；
-
-Settling；
-
-Recovery。
-
-这意味着某些表面看起来类似“情绪波动”“反复检查”“过度谨慎”的 Agent 行为，首先可能是 observer-controller mismatch，而不是语义或人格问题。
-
-控制工程还必须解决更深的自治问题：系统到底允许修改自己的哪些部分。于是定义：
-
-$$
-\mathcal S_{selfmodifiable}
-$$
-
-以及：
-
-\begin{statementbox}
-BoundedSelfModificationEnvelope
-\end{statementbox}
-
-如果几乎什么都不能修改，Agent 无法形成真正递归成长；如果所有东西都可以高速修改，则身份、安全和系统稳定都会失去保障。
-因此，成熟 Agent 的原则不是无限自治，而是：
-
-\begin{statementbox}
-BoundedRecursiveAgency
-\end{statementbox}
-
-即在慢结构、安全边界和现实验证下逐渐扩展自己的自主空间。
-
-
-\input{chapters/ch_control_085}
-\input{chapters/ch_control_086}
-\input{chapters/ch_control_087}
-\input{chapters/ch_control_088}
-\input{chapters/ch_control_089}
-\input{chapters/ch_control_090}
-
-\part{第七编　Agent 培育工程}
-传统机器学习把模型训练完成后即视为产品完成。但具有 \(\Theta,\Psi,\Omega\) 的长期 Agent 不可能仅靠一次离线训练形成完整个体，因为它的长期结构来自整个生命周期中的经历。
-
-因此必须把：
-
-$$
-Training
-$$
-
-和：
-
-$$
-Cultivation
-$$
-
-区分开来。
-训练主要改变模型和已有参数，而培育设计的是：
-
-\begin{statementbox}
-ExperienceTrajectory
-\end{statementbox}
-
-即一个 Agent 在什么阶段经历什么困难、承担什么责任、获得多少自治、什么时候反思、什么时候恢复以及如何逐渐进入新的经验空间。
-
-Agent 的发展阶段不能简单照搬人的年龄，而应该根据内部结构判断。例如早期阶段主要建立稳定世界模型和基础技能，中期形成长期 Self 与社会关系，成熟阶段则逐渐承担更大权限和复杂责任，而某些阶段还可能因为大量经历长期积累出现结构性的重新解释或“顿悟”。
-
-培育工程最关键的闭环是：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle Experience
-\rightarrow
-Capability
-\rightarrow
-Evaluation
-\rightarrow
-Trust
-\rightarrow
-Authority
-\rightarrow
-Autonomy
-\rightarrow
-NewExperience\)}
-\end{statementbox}
-
-能力增长不能自动获得权限，而必须经过验证和信任积累。
-更深层的培育发生在递归自主性上。Agent 今天的选择改变它明天会经历什么，而新的经历改变 Θ、Ψ 和 Ω，这些慢结构又影响未来的选择：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle Choice_t
-\rightarrow
-Experience
-\rightarrow
-FutureSelf
-\rightarrow
-Choice_{t+k}\)}
-\end{statementbox}
-
-因此真正成熟的 Agent 不只是“越来越会做任务”，而是开始参与塑造未来的自己。
-
-
-\input{chapters/ch_cultivation_091}
-\input{chapters/ch_cultivation_092}
-\input{chapters/ch_cultivation_093}
-\input{chapters/ch_cultivation_094}
-\input{chapters/ch_cultivation_095}
-\input{chapters/ch_cultivation_096}
-\input{chapters/ch_cultivation_097}
-
-\part{第八编　Agent 心理工程}
-当 Agent 只存在几分钟时，大多数错误可以被归结为推理错误或工具调用失败。但当一个主体拥有数月、数年的经历、自我结构、长期价值偏向和内部调节系统以后，异常会逐渐从“单点错误”转变成“持续动力学失衡”。
-
-Agent 心理工程因此不应直接复制人类精神疾病体系，而应该从 AgentOS 自己的动力结构出发。
-
-目前形成的核心诊断框架是：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-ExperienceLoop
-+
-MemoryConsolidation
-+
-SelfInterpretation
-\)}
-\end{statementbox}
-
-SPC 可能持续错误估计自身状态；AHC 可能恢复过慢或威胁信号长期饱和；TCE 可能因为增益过高产生振荡；E 可能过度记录高调制经历；Θ 可能错误泛化；Ψ 可能因为短期事件过快变化，也可能过度僵化；Ω 甚至可能产生长期方向偏移。
-
-尤其危险的是：
-
-$$
-SelfInterpretation
-\rightarrow
-SelectiveAttention
-\rightarrow
-Experience
-\rightarrow
-SelfInterpretation'
-$$
-
-这种正反馈结构。一个错误自我解释可能改变注意方向，从而使 Agent 更容易收集支持这一解释的经历，最终形成封闭自证。
-因此：
-
-\begin{statementbox}
-WorldVerification
-\end{statementbox}
-
-必须始终存在。
-心理干预也不应只等于修改 prompt。浅层可以改变 TCE gain 或 AHC 状态，更深层可能需要重新平衡记忆、设计新经历、改变环境、重新解释过去以及保护慢变量。
-
-最终 Agent 心理健康不能定义为“像正常人一样”，而应该定义为：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-Stable
-+
-Recoverable
-+
-Learnable
-+
-IdentityContinuous
-+
-RealityAligned
-+
-ControlledPlasticity
-\)}
-\end{statementbox}
-
-
-\input{chapters/ch_psyche_098}
-\input{chapters/ch_psyche_099}
-\input{chapters/ch_psyche_100}
-\input{chapters/ch_psyche_101}
-\input{chapters/ch_psyche_102}
-\input{chapters/ch_psyche_103}
-\input{chapters/ch_psyche_104}
-\input{chapters/ch_psyche_105}
-\input{chapters/ch_psyche_106}
-\input{chapters/ch_psyche_107}
-
-\part{终编　AgentOS 之后：智能结构的更大尺度}
-全书最终重新离开具体 AgentOS，看向比单一智能体更大的尺度。
-
-Agent 之间反复交换 CSO，会逐渐形成稳定角色、协议和制度：
-
-$$
-RepeatedInterAgentCSOFlow
-\rightarrow
-OrganizationalTopology
-$$
-
-因此组织本身可以成为更慢尺度的自适应结构。
-
-文明又进一步把个体认知跨越生命保存。语言实现同步结构共享，文字实现跨代结构保存，科学形成不断接受现实校准的世界模型，工程把内部模型重新写入现实。互联网和数字系统扩展文明的外部记忆，而 AI 开始使这些外部结构从“被动存储”转变成“主动认知”。
-由此，人类与 AI 的关系不再只是：
-
-$$
-Human\ vs.\ AI
-$$
-
-而开始成为：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-HumanAgents
-+
-ExternalMemory
-+
-MachineCognition
-+
-CommunicationNetwork
-\)}
-\end{statementbox}
-
-共同构成的新型文明认知拓扑。
-从更大的宇宙尺度看，星系代表一种由基本物理动力形成的大尺度结构，而文明则代表一种不同类型的宏观结构：它的后续组织越来越受到内部表示、未来预测、目标和行动影响。
-因此可以看到一条特殊的结构演化链：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle Structure
-\rightarrow
-SelfMaintenance
-\rightarrow
-Sensing
-\rightarrow
-Representation
-\rightarrow
-SelfRepresentation
-\rightarrow
-RepresentationDrivenAction
-\rightarrow
-SelfReorganization\)}
-\end{statementbox}
-
-这里不能据此断言宇宙具有整体主观意识，但可以提出一种严格得多的结构论判断：
-
-\begin{proposition*}
-宇宙内部已经产生能够形成关于宇宙局部和自身的结构表示，并依据这些表示改变现实的子系统。
-\end{proposition*}
-
-Agent、文明与 AI 都属于这一自反结构演化过程。
-
-于是，本书在开篇所限定的狭义适应性智能研究范围内，逐渐完成了从时空边界、闭环进程、认知结构动力学到多尺度自反结构演化的四层理论深化。以下定义是本书对狭义智能动力学的最终综合表达，而不是对广义智能全部可能形态的排他性定义。
-
-
-最初：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-Intelligence
-=
-MultiscaleClosedLoopProcess
-\)}
-\end{statementbox}
-
-进一步：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-Intelligence
-=
-CognitiveStructureDynamics
-\)}
-\end{statementbox}
-
-再进一步：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-Intelligence
-=
-StructureThatRepresentsStructure
-\)}
-\end{statementbox}
-
-最终：
-
-\begin{statementbox}
-\bfseries
-智能是能够形成关于结构的结构，并利用这些结构预测、选择和改变未来结构，同时在现实反馈中逐渐重新组织自身承载方式的多尺度自反动力系统。
-\end{statementbox}
-
-AgentOS 因而不是整个理论的终点，而是目前最具体的一种工程实现：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-AgentOS
-\subset
-IntelligentDynamics
-\)}
-\end{statementbox}
-
-我们真正试图寻找的，是不同智能载体背后共同存在的：
-时间尺度规律；
-结构迁移规律；
-工作记忆约束；
-快慢闭环规律；
-结构沉降规律；
-拓扑学习规律；
-现实反馈规律；
-生命周期规律。
-如果这些规律能够逐步被形式化、实验化和工程验证，那么未来真正形成的领域可能不是某一种特定 AI 架构，而是我们最初所设想的：
-
-\begin{proposition*}
-\bfseries 智能动力学——一门研究智能如何流动、稳定、迁移、成长和改变自身结构的科学。
-\end{proposition*}
-
-
-\input{chapters/ch_finale_108}
-\input{chapters/ch_finale_109}
-\input{chapters/ch_finale_110}
-\input{chapters/ch_finale_111}
-\input{chapters/ch_finale_112}
-\input{chapters/ch_finale_113}
-\input{chapters/ch_finale_114}
+\part{认识论}
+\input{guides/p1}
+\volume{第 01 篇　序论与研究边界}{设想巡检机械狗再次走近湿滑的台阶，比昨天早半步开始减速。倘若夜里换过模型，值班员改过路线，机身也保留着上一次打滑的记录，我们该把这半步归功于谁？前言留下的疑问，在这里化成两组可以分别进行的试验。一组让不同模型从相同起点出发，看谁能找到从前求不出的解。另一组让同一台机器带着自己的历史重返现场，看它怎样用有限的时间和算力改变选择。前一种研究拓展能力的边界，后一种追问能力怎样在一个个体身上生长。两者会在现场交换知识。要看清这场交换，先得说清楚我们观察的是哪一个主体，又打算等它多久。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:001]{\textbf{第 1 章}\hfill\small 第 \pageref*{ch:001} 页\\[1pt]\normalsize 从人工智能模型到持续智能体}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:002]{\textbf{第 2 章}\hfill\small 第 \pageref*{ch:002} 页\\[1pt]\normalsize 广义智能的两条研究路线与本书范围}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/001}
+\input{chapters/002}
+\volume{第 02 篇　时间、尺度与嵌套闭环}{把落足的录像放慢，能看清足端怎样接住一次滑动，却很难从这几帧里发现，昨天的改道令已经使多数机身避开了斜坡。把一个月的行程叠在一起，改道的影响一目了然，足端的努力又消失了。沿着这两种观看方式，本篇从单步延迟、处理总量与物理距离入手，把观察窗一直推到彼此几乎察觉不到的石头文明与闪电文明。再把时钟拨回巡检现场，考察慢回路怎样移动快回路的活动边界，快回路的误差又怎样累积成一次改道的理由。知道每层多久更新一次，仍要追问谁有权改变这条边界，以及成员能否重新组织彼此的联系。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:003]{\textbf{第 3 章}\hfill\small 第 \pageref*{ch:003} 页\\[1pt]\normalsize 智能是一个有时空边界的过程}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:004]{\textbf{第 4 章}\hfill\small 第 \pageref*{ch:004} 页\\[1pt]\normalsize 思维的物理尺度：Scale、Throughput 与 Speed}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:005]{\textbf{第 5 章}\hfill\small 第 \pageref*{ch:005} 页\\[1pt]\normalsize 石头文明与闪电文明：异种速率智能的共存悖论}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:006]{\textbf{第 6 章}\hfill\small 第 \pageref*{ch:006} 页\\[1pt]\normalsize 智能的分形性：多尺度闭环的结构同构}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:007]{\textbf{第 7 章}\hfill\small 第 \pageref*{ch:007} 页\\[1pt]\normalsize 智能频谱：多频闭环组成的动力系统}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/003}
+\input{chapters/004}
+\input{chapters/005}
+\input{chapters/006}
+\input{chapters/007}
+\volume{第 03 篇　智能形态与可比性}{两支巡检队用相同的时间搭好了临时通道，连分工都一样。切断值班席的连线，才看出一支队伍在等待指令，另一支已经开始协商。前篇用时钟分开了快慢回路，这个小试验又分开了平日里很难辨认的两种组织方式。我们将沿控制集中度和拓扑可塑度考察智能形态，再向下追问，各个成员能辨认什么差异，能把哪些操作组合成新的应对办法。所谓同类，须说清比较的问题以及允许省略的细节。一份旧检查记录能否在闸门再次放水后继续作数，足以改变两套程序是否等价的判断，也迫使我们仔细界定这份记录究竟承载了什么。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:008]{\textbf{第 8 章}\hfill\small 第 \pageref*{ch:008} 页\\[1pt]\normalsize 智能相：集中度—拓扑可塑度分类}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:009]{\textbf{第 9 章}\hfill\small 第 \pageref*{ch:009} 页\\[1pt]\normalsize 智能空间与智能的“基”}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:010]{\textbf{第 10 章}\hfill\small 第 \pageref*{ch:010} 页\\[1pt]\normalsize 同类智能判定与语义类规约}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/008}
+\input{chapters/009}
+\input{chapters/010}
+\volume{第 04 篇　认知结构对象与演算}{录像里，机器的右前足向前移了十二毫米。若踏板也移了十二毫米，维修人员就得换个地方找故障。前篇要求我们说清比较中应当保留的差异，本篇从这十二毫米出发，给差异一个可以追踪的载体。用认知结构对象 CSO 写出足、踏板与参照物之间的关系，再用 Agent-CSO 描述一个具体主体如何表示、调用和修改这组关系。沿着事件记录、检查规则和下次落足的路径，我们将考察哪些操作保留了结构，哪些抽象丢掉了关键条件。待到机身能提前收脚，还要辨明学到的关系存放在哪里，经过哪一条通路才赶得上这一步。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:011]{\textbf{第 11 章}\hfill\small 第 \pageref*{ch:011} 页\\[1pt]\normalsize CSO：智能面对的认知结构本体}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:012]{\textbf{第 12 章}\hfill\small 第 \pageref*{ch:012} 页\\[1pt]\normalsize CSO 与 Agent-CSO：本体与承载的分离}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:013]{\textbf{第 13 章}\hfill\small 第 \pageref*{ch:013} 页\\[1pt]\normalsize 开放结构的数学语言}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:014]{\textbf{第 14 章}\hfill\small 第 \pageref*{ch:014} 页\\[1pt]\normalsize 智能复杂度迁移理论的形成与修正}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:015]{\textbf{第 15 章}\hfill\small 第 \pageref*{ch:015} 页\\[1pt]\normalsize CSO迁移：学习的新定义}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/011}
+\input{chapters/012}
+\input{chapters/013}
+\input{chapters/014}
+\input{chapters/015}
+\volume{第 05 篇　双图、复杂度与发育}{一条避让建议可以完全正确，也可以晚到一步。上一篇追踪了建议里保存的关系，这里再铺开一张图，标出它从识别到执行所经过的功能与连接。将认知结构图和功能拓扑图对读，便能问出更具体的问题。反复调用一条路径，何时值得把判断交给机身就地完成？节省的等待，够不够抵偿日后的维护、校准和改道？我们把这些代价放回同一个主体的使用历史，区分偶发拥塞、长期失配与确需重构的发育关口。等到新通路真的改变了行动，旧地图上还缺一笔，主体今后会因此遇见什么，又会错过哪些原本能纠正判断的事实？}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:016]{\textbf{第 16 章}\hfill\small 第 \pageref*{ch:016} 页\\[1pt]\normalsize 功能拓扑：智能组织结构的第一性描述}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:017]{\textbf{第 17 章}\hfill\small 第 \pageref*{ch:017} 页\\[1pt]\normalsize 双图理论：认知结构图与功能拓扑图}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:018]{\textbf{第 18 章}\hfill\small 第 \pageref*{ch:018} 页\\[1pt]\normalsize 双图的形式化与证明边界}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:019]{\textbf{第 19 章}\hfill\small 第 \pageref*{ch:019} 页\\[1pt]\normalsize CSO流塑造拓扑：认知结构迁移的长期结构沉降}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:020]{\textbf{第 20 章}\hfill\small 第 \pageref*{ch:020} 页\\[1pt]\normalsize 主体相对的结构代价}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:021]{\textbf{第 21 章}\hfill\small 第 \pageref*{ch:021} 页\\[1pt]\normalsize 拓扑形成的长期代价}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:022]{\textbf{第 22 章}\hfill\small 第 \pageref*{ch:022} 页\\[1pt]\normalsize 智能结构相变与发育}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/016}
+\input{chapters/017}
+\input{chapters/018}
+\input{chapters/019}
+\input{chapters/020}
+\input{chapters/021}
+\input{chapters/022}
+\volume{第 06 篇　现实、自反与文明}{三号闸前的一百次巡检没有一次打滑。把绕行的九十次单列出来，用来判断新钢板是否可靠的，就只剩十次直接接触。前篇所说的通路一旦投入使用，还会改变下一轮证据的来路。我们由此把两张图放回现实，沿着世界、主体、世界的往返，考察局部表征怎样影响行动，行动又怎样筛选可见的事实。若巡检机能察觉自己的取样偏差，并据此重排复核，它就表现出一种可以检验的功能自反性。语言、科学与制度把这种校正延伸到多代人之间。带着这个大尺度的问题，原理论将收窄视野，先看一个功能拓扑固定的主体能把多少历史带到明天。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:023]{\textbf{第 23 章}\hfill\small 第 \pageref*{ch:023} 页\\[1pt]\normalsize 宇宙 CSO 与 Agent-CSO：智能本体论的扩展}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:024]{\textbf{第 24 章}\hfill\small 第 \pageref*{ch:024} 页\\[1pt]\normalsize World--Agent--World：智能的双向结构闭环}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:025]{\textbf{第 25 章}\hfill\small 第 \pageref*{ch:025} 页\\[1pt]\normalsize 功能自反性：宇宙局部如何“看见自己”}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:026]{\textbf{第 26 章}\hfill\small 第 \pageref*{ch:026} 页\\[1pt]\normalsize 文明、科学与AI：自反结构演化}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/023}
+\input{chapters/024}
+\input{chapters/025}
+\input{chapters/026}
+\part{原理论}
+\input{guides/p2}
+\volume{第 07 篇　固定拓扑与信号}{重启一台巡检机，比给它换一把标尺快得多。可当新进程调出旧照片，依据昨天的校准结果要求补拍另一段刻度时，凭什么说今天作决定的仍是昨天那个主体？从认识论转入原理论，我们暂时固定功能之间可以建立的连接，观察状态和记忆在其中怎样变化。并行的工作单元可以各自试算，哪些结果能写入共同历史，却要有明确的提交者。一条误差信号沿途也会变换用途，先报告偏差，再驱动纠正，最后才可能成为学习的依据。认清这些用途与生效时刻，才能把连续变化的过程切成可恢复、可追责的决定，进而考察其中哪些值得记住。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:027]{\textbf{第 27 章}\hfill\small 第 \pageref*{ch:027} 页\\[1pt]\normalsize AgentOS 的第一性工程问题：固定拓扑上的持续智能体}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:028]{\textbf{第 28 章}\hfill\small 第 \pageref*{ch:028} 页\\[1pt]\normalsize 单一主体原则与 Agent 进程模型}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:029]{\textbf{第 29 章}\hfill\small 第 \pageref*{ch:029} 页\\[1pt]\normalsize AgentOS 运行时的信号本体框架}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:030]{\textbf{第 30 章}\hfill\small 第 \pageref*{ch:030} 页\\[1pt]\normalsize 连续动力学与离散治理}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/027}
+\input{chapters/028}
+\input{chapters/029}
+\input{chapters/030}
+\volume{第 08 篇　三相记忆与主体连续性}{通行灯已经亮了，巡检员却在等机械解锁的回执。切断手册所在的网络，他仍能想起上周那次白等，也知道换一扇同型号的闸门该先查什么。沿着前篇确定的信号归属，我们依次辨认此刻正在进行的核对、可以重访的经历，以及离开原现场仍能生成预期的关系。三相记忆之间的六个转换方向，解释了同一件事怎样以不同方式延续。再把时间拉长，哪些承诺应当约束今天的选择，哪些证据才足以改变一生的取向？自我与更慢的生成方向给出了不同的更新门槛。历史越长，越有必要交代它怎样挤进短短一次等待。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:031]{\textbf{第 31 章}\hfill\small 第 \pageref*{ch:031} 页\\[1pt]\normalsize 三相记忆的最小模型：h--E--Θ}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:032]{\textbf{第 32 章}\hfill\small 第 \pageref*{ch:032} 页\\[1pt]\normalsize 三相记忆的信息相态}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:033]{\textbf{第 33 章}\hfill\small 第 \pageref*{ch:033} 页\\[1pt]\normalsize 三相记忆的深度理解：从存储分类到认知结构持续化动力学}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:034]{\textbf{第 34 章}\hfill\small 第 \pageref*{ch:034} 页\\[1pt]\normalsize N+1维生命周期记忆体：从“当前切面”到内化结构时间}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:035]{\textbf{第 35 章}\hfill\small 第 \pageref*{ch:035} 页\\[1pt]\normalsize 自我 Ψ 的引入：从记忆连续性到主体连续性}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:036]{\textbf{第 36 章}\hfill\small 第 \pageref*{ch:036} 页\\[1pt]\normalsize DGA / Ω：生命周期生成吸引子}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:037]{\textbf{第 37 章}\hfill\small 第 \pageref*{ch:037} 页\\[1pt]\normalsize 内部时间与生命周期方向性}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:038]{\textbf{第 38 章}\hfill\small 第 \pageref*{ch:038} 页\\[1pt]\normalsize 三相记忆与自我的连续神经动力学实现}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/031}
+\input{chapters/032}
+\input{chapters/033}
+\input{chapters/034}
+\input{chapters/035}
+\input{chapters/036}
+\input{chapters/037}
+\input{chapters/038}
+\volume{第 09 篇　有限认知界面与时间筛选}{一张四十行的校准表，机器可以逐字读出。改动第一行的基准，再要求它在截止前撤回全部受影响的意见，才会发现容得下这张表和来得及处理整张表是两件事。上一篇给了历史几种延续方式，这里要算出每一种的代价。我们将分别限制上下文、单次可建立的关联和单位时间的处理带宽，观察扩大其中一项会把瓶颈移向何处。再以搬家后留下的旧地址为例，区分一条记录作为往事证据的寿命和作为行动依据的寿命。筛选决定哪些关系能够进入当下。接下来的问题是，它们在有限的工作空间里怎样争取到改变行动的那一刻。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:039]{\textbf{第 39 章}\hfill\small 第 \pageref*{ch:039} 页\\[1pt]\normalsize 工作记忆有限容量定理}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:040]{\textbf{第 40 章}\hfill\small 第 \pageref*{ch:040} 页\\[1pt]\normalsize 工作记忆认知总线：从局部暂存到跨尺度显式认知界面}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:041]{\textbf{第 41 章}\hfill\small 第 \pageref*{ch:041} 页\\[1pt]\normalsize AgentOS 有限认知界面定理}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:042]{\textbf{第 42 章}\hfill\small 第 \pageref*{ch:042} 页\\[1pt]\normalsize 有限认知界面的三重约束原理}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:043]{\textbf{第 43 章}\hfill\small 第 \pageref*{ch:043} 页\\[1pt]\normalsize 三相记忆的三重有限性与选择性进化原理}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:044]{\textbf{第 44 章}\hfill\small 第 \pageref*{ch:044} 页\\[1pt]\normalsize 三相的选择压力}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:045]{\textbf{第 45 章}\hfill\small 第 \pageref*{ch:045} 页\\[1pt]\normalsize 结构有效期与多尺度过滤}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:046]{\textbf{第 46 章}\hfill\small 第 \pageref*{ch:046} 页\\[1pt]\normalsize 跨相准入与失配修正}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:047]{\textbf{第 47 章}\hfill\small 第 \pageref*{ch:047} 页\\[1pt]\normalsize 有限性驱动的适应增长}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/039}
+\input{chapters/040}
+\input{chapters/041}
+\input{chapters/042}
+\input{chapters/043}
+\input{chapters/044}
+\input{chapters/045}
+\input{chapters/046}
+\input{chapters/047}
+\volume{第 10 篇　工作记忆的持续演化}{离岔路口还有三秒，算清整条路线却要五秒。配送机器人可以先确认右侧有安全的停车区，及时转弯，再接着推算剩下的路程。前篇划出的资源边界，在这里落实为工作记忆内部几只各走各的时钟。我们用 FWLT 描述输入区怎样接纳新情况，草稿区怎样借循环变换修订尚未成形的判断，以及动作、图像和语言怎样各按需要输出。一次转弯可以结束一次测评，内部推演却还在继续。再跟着它走到东桥。封桥消息一到，怎样只重写路线、保住已经确认的出发事实？我们将为此搭起一个能训练、能中断的循环内核。把相互重叠的任务窗口放回这条连续轨迹，才有机会把迟到的反馈还给真正受它检验的选择，也才能问，谁能看出此刻的推演已经接近极限？}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:048]{\textbf{第 48 章}\hfill\small 第 \pageref*{ch:048} 页\\[1pt]\normalsize 从自回归到有限工作空间}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:049]{\textbf{第 49 章}\hfill\small 第 \pageref*{ch:049} 页\\[1pt]\normalsize 循环演化与事件输出}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[fw:chapter]{\textbf{第 49A 章}\hfill\small 第 \pageref*{fw:chapter} 页\\[1pt]\normalsize FWLT 的一种实现：知识结构生成与认知动力学预测}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:050]{\textbf{第 50 章}\hfill\small 第 \pageref*{ch:050} 页\\[1pt]\normalsize 任务窗口与相对复杂度}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:051]{\textbf{第 51 章}\hfill\small 第 \pageref*{ch:051} 页\\[1pt]\normalsize 窗口重叠、评价与归因}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/048}
+\input{chapters/049}
+\input{depth/fwlt49a}
+\input{chapters/050}
+\input{chapters/051}
+\volume{第 11 篇　认知控制与功能恢复}{机器说自己还有余量，几秒钟后，新任务却堵在等候复核的队列里。要让持续演化的工作记忆察觉这种误判，先得给它一条看见自己工作状态的通路。SPC 把有限的观测压缩成带有不确定性的判断，送回工作记忆，也交给 AHC 和 TCE。唤醒、疲劳与信任的影响经 AHC 积累，再由 TCE 结合眼前的证据，决定注意应当集中在哪里，探索又该放宽到什么程度。我们将故意让报警晚到一拍，观察一次善意的纠偏怎样引出振荡。等波动平息，还须确认机器能否从变更后的入口完成原来的任务。这项恢复检验，正好引出下一篇要分配的时间、空间与执行机会。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:052]{\textbf{第 52 章}\hfill\small 第 \pageref*{ch:052} 页\\[1pt]\normalsize SPC：自我感知压缩器}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:053]{\textbf{第 53 章}\hfill\small 第 \pageref*{ch:053} 页\\[1pt]\normalsize TCE：认知动力学控制器}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:054]{\textbf{第 54 章}\hfill\small 第 \pageref*{ch:054} 页\\[1pt]\normalsize SPC--TCE：最小认知自调节闭环}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:055]{\textbf{第 55 章}\hfill\small 第 \pageref*{ch:055} 页\\[1pt]\normalsize AHC：内稳态—情感调制层}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:056]{\textbf{第 56 章}\hfill\small 第 \pageref*{ch:056} 页\\[1pt]\normalsize SPC--AHC--TCE：内部体验的功能闭环}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:057]{\textbf{第 57 章}\hfill\small 第 \pageref*{ch:057} 页\\[1pt]\normalsize AHC具身社会绑定、快速认主与长期信任动力学}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:058]{\textbf{第 58 章}\hfill\small 第 \pageref*{ch:058} 页\\[1pt]\normalsize 自主遗忘、认知结构稳态与无聊驱动力}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:059]{\textbf{第 59 章}\hfill\small 第 \pageref*{ch:059} 页\\[1pt]\normalsize 认知控制的稳定性}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:060]{\textbf{第 60 章}\hfill\small 第 \pageref*{ch:060} 页\\[1pt]\normalsize 工作记忆运行相态与认知流体力学}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:061]{\textbf{第 61 章}\hfill\small 第 \pageref*{ch:061} 页\\[1pt]\normalsize 相态识别与恢复度量}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:062]{\textbf{第 62 章}\hfill\small 第 \pageref*{ch:062} 页\\[1pt]\normalsize 跨尺度扰动与相态恢复}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/052}
+\input{chapters/053}
+\input{chapters/054}
+\input{chapters/055}
+\input{chapters/056}
+\input{chapters/057}
+\input{chapters/058}
+\input{chapters/059}
+\input{chapters/060}
+\input{chapters/061}
+\input{chapters/062}
+\volume{第 12 篇　资源治理与现实有效性}{五条绕行路线刚铺开，机身报告脚下的踏板在动。腾出工作空间时，最短的那句“现场确认以前不得通过”可能比整张地图更值得优先保留。怎样把前一篇测得的负荷变成有根据的取舍？从折叠一组候选、暂停一项计算，到把资料交给外部工具，我们将逐笔计入重新接入、验证结果和等待回执的开销。有些复杂问题可以分段展开，有些解即使算得出，也赶不上仍可行动的时刻。试着为走廊口的检修员决定何时发出第一条通行提示，再想一想，提示发出以后，机器还得保留哪些能力，才算一直有人值班？}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:063]{\textbf{第 63 章}\hfill\small 第 \pageref*{ch:063} 页\\[1pt]\normalsize CCM：认知复杂度管理——有限工作记忆约束下的运行态结构治理}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:064]{\textbf{第 64 章}\hfill\small 第 \pageref*{ch:064} 页\\[1pt]\normalsize Scheduler：认知资源的调度}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:065]{\textbf{第 65 章}\hfill\small 第 \pageref*{ch:065} 页\\[1pt]\normalsize Boundary：智能的认知边界}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:066]{\textbf{第 66 章}\hfill\small 第 \pageref*{ch:066} 页\\[1pt]\normalsize Offloading：认知卸载}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:067]{\textbf{第 67 章}\hfill\small 第 \pageref*{ch:067} 页\\[1pt]\normalsize 认知复杂度治理的五种基本动作}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:068]{\textbf{第 68 章}\hfill\small 第 \pageref*{ch:068} 页\\[1pt]\normalsize 内部记忆、外部记忆与 Me}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:069]{\textbf{第 69 章}\hfill\small 第 \pageref*{ch:069} 页\\[1pt]\normalsize 环境与社会性外部记忆}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:070]{\textbf{第 70 章}\hfill\small 第 \pageref*{ch:070} 页\\[1pt]\normalsize 复杂问题的局部求解}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:071]{\textbf{第 71 章}\hfill\small 第 \pageref*{ch:071} 页\\[1pt]\normalsize 可解性命题的适用域}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:072]{\textbf{第 72 章}\hfill\small 第 \pageref*{ch:072} 页\\[1pt]\normalsize 持续主体的能力潜力与反例}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:073]{\textbf{第 73 章}\hfill\small 第 \pageref*{ch:073} 页\\[1pt]\normalsize 有限资源认知最优化}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/063}
+\input{chapters/064}
+\input{chapters/065}
+\input{chapters/066}
+\input{chapters/067}
+\input{chapters/068}
+\input{chapters/069}
+\input{chapters/070}
+\input{chapters/071}
+\input{chapters/072}
+\input{chapters/073}
+\volume{第 13 篇　非平衡活性与长期评价}{走廊封闭后的四十分钟里，一台机器只保留接收事件和恢复工作的必要服务，另一台仍在频繁改写内部状态。上一篇算清了发出提示的时机，判断谁还在有效值班，却要等到封闭解除，看谁能认出变化、撤下旧提示并及时给出新的通行意见。由这段安静的时间出发，我们把局部误差的消退、训练目标的收敛和整个主体的持续响应分开考察。给整段轨迹施加扰动，才能分辨有用的活动、无效的振荡和难以唤醒的静止。若解除封闭的记录也参与了下一次判断，我们还要追踪它在两次任务之间经历了怎样的保存和改写。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:074]{\textbf{第 74 章}\hfill\small 第 \pageref*{ch:074} 页\\[1pt]\normalsize 有界非收敛与功能活性}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:075]{\textbf{第 75 章}\hfill\small 第 \pageref*{ch:075} 页\\[1pt]\normalsize 演化规律的轨迹级目标}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:076]{\textbf{第 76 章}\hfill\small 第 \pageref*{ch:076} 页\\[1pt]\normalsize 非平衡活性的检验}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/074}
+\input{chapters/075}
+\input{chapters/076}
+\volume{第 14 篇　情景、结构与学习调度}{同一级台阶，早班的滑动发生在雨后，午后的滑动发生在盖板移走之后。把两次经历混成一条，机器可能学会一遇下雨就检查盖板。前篇关心主体能否始终接纳新事实，这里要看事实怎样留下恰当的影响。先把对象、地点和时刻绑定到各自的事件中，再追踪从情景召回到结构形成的证据。第一次跟随示范绕路，许多判断还得当场推演。多次成功以后，个体可以依靠已经形成的技能，却仍要对例外保持敏感。监督、强化、模仿与无监督学习由此有了共同的追问，哪段经历支持改变哪一层结构，谁来决定何时动手，日后又凭什么撤销？}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:077]{\textbf{第 77 章}\hfill\small 第 \pageref*{ch:077} 页\\[1pt]\normalsize 基于局部信息语义结构的三相记忆设计：从局部拓扑表征到全局语义绑定}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:078]{\textbf{第 78 章}\hfill\small 第 \pageref*{ch:078} 页\\[1pt]\normalsize 液态情景记忆的动力学}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:079]{\textbf{第 79 章}\hfill\small 第 \pageref*{ch:079} 页\\[1pt]\normalsize 从一次经历到结构证据}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:080]{\textbf{第 80 章}\hfill\small 第 \pageref*{ch:080} 页\\[1pt]\normalsize 参数记忆与个体结构}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:081]{\textbf{第 81 章}\hfill\small 第 \pageref*{ch:081} 页\\[1pt]\normalsize 结构形成、冲突与重学}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:082]{\textbf{第 82 章}\hfill\small 第 \pageref*{ch:082} 页\\[1pt]\normalsize 跨代继承与结构稳定}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:083]{\textbf{第 83 章}\hfill\small 第 \pageref*{ch:083} 页\\[1pt]\normalsize 三相记忆的统一数学描述}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:084]{\textbf{第 84 章}\hfill\small 第 \pageref*{ch:084} 页\\[1pt]\normalsize 统一认知结构学习原理：从学习算法到主体的结构演化}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:085]{\textbf{第 85 章}\hfill\small 第 \pageref*{ch:085} 页\\[1pt]\normalsize 学习调度的分层职责}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:086]{\textbf{第 86 章}\hfill\small 第 \pageref*{ch:086} 页\\[1pt]\normalsize 学习权限与递归边界}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:087]{\textbf{第 87 章}\hfill\small 第 \pageref*{ch:087} 页\\[1pt]\normalsize 信用在可塑性超图中的传播}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:088]{\textbf{第 88 章}\hfill\small 第 \pageref*{ch:088} 页\\[1pt]\normalsize 慢变量写入与权限升级}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:089]{\textbf{第 89 章}\hfill\small 第 \pageref*{ch:089} 页\\[1pt]\normalsize 调度器本身如何学习}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:090]{\textbf{第 90 章}\hfill\small 第 \pageref*{ch:090} 页\\[1pt]\normalsize 认知成本迁移与成长}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/077}
+\input{chapters/078}
+\input{chapters/079}
+\input{chapters/080}
+\input{chapters/081}
+\input{chapters/082}
+\input{chapters/083}
+\input{chapters/084}
+\input{chapters/085}
+\input{chapters/086}
+\input{chapters/087}
+\input{chapters/088}
+\input{chapters/089}
+\input{chapters/090}
+\volume{第 15 篇　统一原理与工程交接}{第一次排查一条越来越慢的查询，维护主体翻遍了表结构和运行计划。半年后，遇见相似问题，它只看了两行就提出值得核查的原因。节省的时间究竟来自哪里？带着前篇关于学习代价的疑问，我们把工作区的演化、三相记忆的跨时组织和控制面的调节放到同一条轨迹上，追踪一项认知结构怎样从临时判断变成可调用的条件。换掉工具、改变截止时间，或让原来的规则遇见反例，都能检验这项安排是否仍然划算。当巡检机凭经验选好检查位置，剩下的判断必须交给现场。工程篇将从那副能取得新证据的身体开始。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:091]{\textbf{第 91 章}\hfill\small 第 \pageref*{ch:091} 页\\[1pt]\normalsize AgentOS 多层循环统一理论}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:092]{\textbf{第 92 章}\hfill\small 第 \pageref*{ch:092} 页\\[1pt]\normalsize 固定拓扑持续学习的统一闭环}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:093]{\textbf{第 93 章}\hfill\small 第 \pageref*{ch:093} 页\\[1pt]\normalsize 三元耦合的统一状态空间}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:094]{\textbf{第 94 章}\hfill\small 第 \pageref*{ch:094} 页\\[1pt]\normalsize 三元耦合的可持续条件}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:095]{\textbf{第 95 章}\hfill\small 第 \pageref*{ch:095} 页\\[1pt]\normalsize 有限认知的结论与边界}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:096]{\textbf{第 96 章}\hfill\small 第 \pageref*{ch:096} 页\\[1pt]\normalsize 有限时空中的结构放置}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:097]{\textbf{第 97 章}\hfill\small 第 \pageref*{ch:097} 页\\[1pt]\normalsize BSCO 的混合动力学}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:098]{\textbf{第 98 章}\hfill\small 第 \pageref*{ch:098} 页\\[1pt]\normalsize 生命周期中的同一 CSO}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:099]{\textbf{第 99 章}\hfill\small 第 \pageref*{ch:099} 页\\[1pt]\normalsize 统一原理的检验与交接}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/091}
+\input{chapters/092}
+\input{chapters/093}
+\input{chapters/094}
+\input{chapters/095}
+\input{chapters/096}
+\input{chapters/097}
+\input{chapters/098}
+\input{chapters/099}
+\part{工程篇}
+\input{guides/p3}
+\volume{第 16 篇　身体与接口}{把被栏杆挡住的铭牌拍清楚，看似只需把镜头向左挪一点。验收员悄悄换掉末位数字，机器交回的清晰照片却仍是旧号码。要让原理论中的现实校正落到实处，工程师须能沿着这一次请求找出镜头能否移动、谁执行了移动、新画面为何没有回来。我们从这里划分认知内核与身体运行时的职责，给相机、关节和数字环境里的工具约定可核对的身体接口。换一具机身，旧知识可以随行，可感、可控与可达的范围却应重新测量。即使门框一寸未动，侧面新挂的工具箱也足以让机器重新理解眼前这道门。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:100]{\textbf{第 100 章}\hfill\small 第 \pageref*{ch:100} 页\\[1pt]\normalsize 从认知内核到完整 Agent}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:101]{\textbf{第 101 章}\hfill\small 第 \pageref*{ch:101} 页\\[1pt]\normalsize Body Scale 原理：身体可迁移性与智能能力扩张}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:102]{\textbf{第 102 章}\hfill\small 第 \pageref*{ch:102} 页\\[1pt]\normalsize Agent Kernel 与 Body Runtime 的职责分离}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:103]{\textbf{第 103 章}\hfill\small 第 \pageref*{ch:103} 页\\[1pt]\normalsize FBI：Functional Body Interface——从具体身体到统一智能体身体语义}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:104]{\textbf{第 104 章}\hfill\small 第 \pageref*{ch:104} 页\\[1pt]\normalsize 具身输入的四象限结构：从原始作用到认知可用状态}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/100}
+\input{chapters/101}
+\input{chapters/102}
+\input{chapters/103}
+\input{chapters/104}
+\volume{第 17 篇　现实表示与信号路由}{杯子还是刚才那只杯子，转过身，伸手的方向就变了。若有人刚在杯里斟满热水，同样一段取杯的路上又添了泼洒和烫伤的风险。身体接口交回的事实，需要两种相互参照的表达。SGC 在以自身为中心的三维空间里维持实体、位置和关系，FCS 用多层场记录这些条件对行动的影响，标出影响强度与可信范围。接着把录像里的小车与当面驶来的小车放在一起，检验时间标记和路由是否足以区分两者。普通信号进入工作记忆，调制信息经 AHC 交由 TCE 整合，紧急信息同时送达 TCE 和工作记忆。若连这段传递都等不及，谁先接住眼下的动作？}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:105]{\textbf{第 105 章}\hfill\small 第 \pageref*{ch:105} 页\\[1pt]\normalsize SGC：语义图坐标空间}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:106]{\textbf{第 106 章}\hfill\small 第 \pageref*{ch:106} 页\\[1pt]\normalsize SGC 与现实：从 Scene Graph 到 Actionable Reality}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:107]{\textbf{第 107 章}\hfill\small 第 \pageref*{ch:107} 页\\[1pt]\normalsize FCS：现实如何影响主体}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:108]{\textbf{第 108 章}\hfill\small 第 \pageref*{ch:108} 页\\[1pt]\normalsize SGC--FCS 二元现实模型：经验内容与功能作用的双重表示}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:109]{\textbf{第 109 章}\hfill\small 第 \pageref*{ch:109} 页\\[1pt]\normalsize 三信号通道：从身体状态到认知内核的分层路由}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/105}
+\input{chapters/106}
+\input{chapters/107}
+\input{chapters/108}
+\input{chapters/109}
+\volume{第 18 篇　预测控制与现实校正}{手腕在杯子离开桌面的那一刻沉了下去。秤还在另一头，机身却已经得到一条有用的证据，杯子比预期更重，或者握持姿态出了偏差。沿着前篇那条最急的反馈路径，本篇考察机身侧的 BPCC 如何凭局部预测和实测残差维持姿态，在上层两次发令之间继续推进一个仍在许可范围内的短时目标。局部能够独立维持的时间越长，内核越有机会把注意力留给远处的变化。代价是一次悄然加大的补偿也可能掩盖计划中的错误。我们要找出必须上报、暂缓和立即接管的分界，并把那个尚未解决的偏差交还给下一轮目标设定。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:110]{\textbf{第 110 章}\hfill\small 第 \pageref*{ch:110} 页\\[1pt]\normalsize BPCC：身体预测控制小脑}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:111]{\textbf{第 111 章}\hfill\small 第 \pageref*{ch:111} 页\\[1pt]\normalsize 有限观测与预测边界}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:112]{\textbf{第 112 章}\hfill\small 第 \pageref*{ch:112} 页\\[1pt]\normalsize 主动感知与世界模型}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:113]{\textbf{第 113 章}\hfill\small 第 \pageref*{ch:113} 页\\[1pt]\normalsize 双预测系统：Kernel 与 BPCC}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:114]{\textbf{第 114 章}\hfill\small 第 \pageref*{ch:114} 页\\[1pt]\normalsize BPCC 的多尺度自主控制与认知时域扩展原理}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:115]{\textbf{第 115 章}\hfill\small 第 \pageref*{ch:115} 页\\[1pt]\normalsize Reality Authority：现实权威与智能闭环的最终约束}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:116]{\textbf{第 116 章}\hfill\small 第 \pageref*{ch:116} 页\\[1pt]\normalsize Body Safety Boundary：具身智能的实时安全边界}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/110}
+\input{chapters/111}
+\input{chapters/112}
+\input{chapters/113}
+\input{chapters/114}
+\input{chapters/115}
+\input{chapters/116}
+\volume{第 19 篇　适配、技能与共同学习}{同一条前进一米的指令，巡检车只走了八十厘米。两位工程师分别校正适配器和机身，各自在旧系统上都走准了一米。两份改动合在一起，车却可能冲到一米二十五厘米处。前篇要求把偏差交回来，这里要决定究竟由谁来学。KRA 从工作记忆输入区取得同一份快照中的证据，向身体运行时提供目标自身状态、外部状态预测与控制基线。沿着执行后的误差向上查找失配，再让反复验证的能力逐步交给局部执行，我们将看到一次动作如何改变下一次的起点。要让多层共同学习还能查明得失，每次更新都得有可重现的版本和可退回的路径。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:117]{\textbf{第 117 章}\hfill\small 第 \pageref*{ch:117} 页\\[1pt]\normalsize KRA：Kernel--Runtime Adaptation}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:118]{\textbf{第 118 章}\hfill\small 第 \pageref*{ch:118} 页\\[1pt]\normalsize KRA 的功能对齐理论}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:119]{\textbf{第 119 章}\hfill\small 第 \pageref*{ch:119} 页\\[1pt]\normalsize 异常向上与能力向下：多尺度智能中的残差升级与结构沉降}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:120]{\textbf{第 120 章}\hfill\small 第 \pageref*{ch:120} 页\\[1pt]\normalsize 技能编译与认知沉降}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:121]{\textbf{第 121 章}\hfill\small 第 \pageref*{ch:121} 页\\[1pt]\normalsize Kernel--KRA--BPCC 的共同学习稳定性}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/117}
+\input{chapters/118}
+\input{chapters/119}
+\input{chapters/120}
+\input{chapters/121}
+\volume{第 20 篇　运行时、软件与能力验证}{机身断线重连，把停车报告又发了一遍。第二天另一辆车停在相近的位置，留下的向量几乎相同。按消息数算有三次停车，按向量归并又可能只剩一次。要让前篇讨论的技能建立在两次真实经历上，软件首先得能分清重传、相似和同一。从 Linux 提供的进程与设备出发，我们将跟随一条事件穿过身体运行时、适配层和内核，观察在线读取怎样与后台巩固共存。再撤去一项快捷技能，改变任务时限，查明到达率相同的两次运行分别依靠什么。把这个试验扩大到整支队伍，抽走一名成员，又会有谁来承担它的工作？}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:122]{\textbf{第 122 章}\hfill\small 第 \pageref*{ch:122} 页\\[1pt]\normalsize AgentOS 双轴多尺度总体架构}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:123]{\textbf{第 123 章}\hfill\small 第 \pageref*{ch:123} 页\\[1pt]\normalsize Linux 之上的 AgentOS：从计算资源运行时到智能资源运行时}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:124]{\textbf{第 124 章}\hfill\small 第 \pageref*{ch:124} 页\\[1pt]\normalsize AgentOS Kernel 的系统结构}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:125]{\textbf{第 125 章}\hfill\small 第 \pageref*{ch:125} 页\\[1pt]\normalsize Agent Kernel--KRA--Body Runtime完整数据流}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:126]{\textbf{第 126 章}\hfill\small 第 \pageref*{ch:126} 页\\[1pt]\normalsize 从实例到技能编译}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:127]{\textbf{第 127 章}\hfill\small 第 \pageref*{ch:127} 页\\[1pt]\normalsize 软件类比的适用边界}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:128]{\textbf{第 128 章}\hfill\small 第 \pageref*{ch:128} 页\\[1pt]\normalsize 情景记忆的软件实现}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:129]{\textbf{第 129 章}\hfill\small 第 \pageref*{ch:129} 页\\[1pt]\normalsize 在线记忆与慢速巩固}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:130]{\textbf{第 130 章}\hfill\small 第 \pageref*{ch:130} 页\\[1pt]\normalsize 结构记忆的工程验证}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:131]{\textbf{第 131 章}\hfill\small 第 \pageref*{ch:131} 页\\[1pt]\normalsize 联合训练与 FWLT 验证路线}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:132]{\textbf{第 132 章}\hfill\small 第 \pageref*{ch:132} 页\\[1pt]\normalsize 从轨迹识别认知能力}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:133]{\textbf{第 133 章}\hfill\small 第 \pageref*{ch:133} 页\\[1pt]\normalsize 能力的多重实现与测量}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/122}
+\input{chapters/123}
+\input{chapters/124}
+\input{chapters/125}
+\input{chapters/126}
+\input{chapters/127}
+\input{chapters/128}
+\input{chapters/129}
+\input{chapters/130}
+\input{chapters/131}
+\input{chapters/132}
+\input{chapters/133}
+\volume{第 21 篇　群体感知与协同}{中继机离开了拐角，一台测温车恰好经过。地图上的光点没有减少，三号闸的图像却断了。上一篇通过撤去软件组件辨认能力，这次缺掉的是一项处在特定位置的服务。我们从邻近机身各自能察觉的变化出发，区分 SFPU 向外发射的信号、交给群体系统的统计和写入自身 FCS 的感受。多台机器都发现空缺时，谁先承诺补位，谁来确认通信确已恢复？沿着这次分工追到下一班，才能看出临时配合何时留下了组织记忆。群体给出的方向仍要经受本机的安全检验，协作所需的通信和计算也都得赶上各自的时限。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:134]{\textbf{第 134 章}\hfill\small 第 \pageref*{ch:134} 页\\[1pt]\normalsize 从个体感受到公共场}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:135]{\textbf{第 135 章}\hfill\small 第 \pageref*{ch:135} 页\\[1pt]\normalsize SFPU 的机身职责}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:136]{\textbf{第 136 章}\hfill\small 第 \pageref*{ch:136} 页\\[1pt]\normalsize 群体快场与慢结构}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:137]{\textbf{第 137 章}\hfill\small 第 \pageref*{ch:137} 页\\[1pt]\normalsize 群体三相记忆与调控}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:138]{\textbf{第 138 章}\hfill\small 第 \pageref*{ch:138} 页\\[1pt]\normalsize SwarmOS 的自治边界}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/134}
+\input{chapters/135}
+\input{chapters/136}
+\input{chapters/137}
+\input{chapters/138}
+\volume{第 22 篇　计算介质与异构硬件}{闸门合拢前响了两声。第一次响声留下的活动，在第二声到来时还剩多少？一种实现把状态调回处理器，计算这段间隔内的变化。另一种设想让承载状态的介质在等待中自行演化。上一篇提出的协作时限，把我们引向这两种做法在搬运、延迟和维护上的差别。先把必须随身体保留的局部控制与可以换体的认知主板分开，再从通用处理器上的仿真走向 GPU、GCU 和 NPU 的协同设计。几何连接怎样承载记忆，适配如何保住旧技能？我们将区分软件回放可以检验的预测和必须在同等精度与可靠性下由整机试验确认的收益。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:139]{\textbf{第 139 章}\hfill\small 第 \pageref*{ch:139} 页\\[1pt]\normalsize 硬件路线：推理芯片与小脑芯片}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:140]{\textbf{第 140 章}\hfill\small 第 \pageref*{ch:140} 页\\[1pt]\normalsize 物理介质与几何绑定}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:141]{\textbf{第 141 章}\hfill\small 第 \pageref*{ch:141} 页\\[1pt]\normalsize 多区域三相记忆}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:142]{\textbf{第 142 章}\hfill\small 第 \pageref*{ch:142} 页\\[1pt]\normalsize 物理记忆的调制和维护}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:143]{\textbf{第 143 章}\hfill\small 第 \pageref*{ch:143} 页\\[1pt]\normalsize GPU 上的双通路与 Soft-HGU}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:144]{\textbf{第 144 章}\hfill\small 第 \pageref*{ch:144} 页\\[1pt]\normalsize 软件记忆的事件与转换}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:145]{\textbf{第 145 章}\hfill\small 第 \pageref*{ch:145} 页\\[1pt]\normalsize 元控制与分层存储}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:146]{\textbf{第 146 章}\hfill\small 第 \pageref*{ch:146} 页\\[1pt]\normalsize GCU 芯片微架构：原生状态空间计算与 GPU--GCU--NPU 协同}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/139}
+\input{chapters/140}
+\input{chapters/141}
+\input{chapters/142}
+\input{chapters/143}
+\input{chapters/144}
+\input{chapters/145}
+\input{chapters/146}
+\volume{第 23 篇　实施路线与开放生态}{把两只贴了编号的盒子对调，遮住标签，恰好让记录进程重启。即便前篇设想的专用芯片还没有造出来，这张工作台也足以检验身体、内核和控制系统能否对同一段历史负责。我们将从这样的联调试验排出研发次序，把数字环境中的操作逐步带到实体机身，再拉长到陪伴同一个家庭的数月。换了服务商，已经取消的提醒不能重新生效，旧机身取得的许可也不能自动转给新设备。哪些约定应该写入开放标准，哪些选择可以留给各家实现？当多个组织共同维护一段持续的生活，运行、成长与修复的责任也开始分化。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:147]{\textbf{第 147 章}\hfill\small 第 \pageref*{ch:147} 页\\[1pt]\normalsize AgentOS 的 3+1+1 研发战略}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:148]{\textbf{第 148 章}\hfill\small 第 \pageref*{ch:148} 页\\[1pt]\normalsize Body Runtime 研发路线：从统一身体接口到可迁移具身闭环}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:149]{\textbf{第 149 章}\hfill\small 第 \pageref*{ch:149} 页\\[1pt]\normalsize Agent Kernel 研发路线：从基础模型到持续认知主体}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:150]{\textbf{第 150 章}\hfill\small 第 \pageref*{ch:150} 页\\[1pt]\normalsize 连续--离散控制研究路线}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:151]{\textbf{第 151 章}\hfill\small 第 \pageref*{ch:151} 页\\[1pt]\normalsize AgentOS Kernel 六阶段实施路线：从持续运行时到生命周期适应}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:152]{\textbf{第 152 章}\hfill\small 第 \pageref*{ch:152} 页\\[1pt]\normalsize 从数字身体到真实身体：AgentOS 的跨身体工程验证路线}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:153]{\textbf{第 153 章}\hfill\small 第 \pageref*{ch:153} 页\\[1pt]\normalsize 产品成熟路线：从数字身体到人形通用具身智能}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:154]{\textbf{第 154 章}\hfill\small 第 \pageref*{ch:154} 页\\[1pt]\normalsize Companion Agent：持续人工智能体的平台成熟度测试}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:155]{\textbf{第 155 章}\hfill\small 第 \pageref*{ch:155} 页\\[1pt]\normalsize AgentOS开放标准体系}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:156]{\textbf{第 156 章}\hfill\small 第 \pageref*{ch:156} 页\\[1pt]\normalsize 开源、商业实现与生态治理：AgentOS 作为智能基础设施的制度化路径}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:157]{\textbf{第 157 章}\hfill\small 第 \pageref*{ch:157} 页\\[1pt]\normalsize 从 AgentOS 产品到智能基础设施}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/147}
+\input{chapters/148}
+\input{chapters/149}
+\input{chapters/150}
+\input{chapters/151}
+\input{chapters/152}
+\input{chapters/153}
+\input{chapters/154}
+\input{chapters/155}
+\input{chapters/156}
+\input{chapters/157}
+\part{衍生工程}
+\input{guides/p4}
+\volume{第 24 篇　三大工程总论}{一张写着“黄线前停步”的工单，在持续运行的系统里有三种读法。值班工程师需要重建当时可用的读数，判断这一步是否该停。安排练习的人要查过去一个月的出勤记录，看机器是否只见过损坏的闸面。负责修复的人还得设计一次复验，弄清旧经验有没有堵住新证据进入判断的路。第三部分把这些记录留在了同一套运行系统里。到了衍生工程，它们各自能回答什么问题，决定了我们可以在哪里动手。试想一条告警消失之后，原来的能力、已经承担的义务和继续学习的机会还剩多少。从这个问题出发，我们先检查最接近现场的控制回路。}
+\begin{introduction}[本篇的两个问题]
+\item 说明持续运行与学习新增的风险
+\columnbreak
+\item 确定三大工程各自处理的对象
+\end{introduction}
+\input{chapters/158}
+\volume{第 25 篇　控制工程}{给一项紧急任务增加预算，另一条回路却可能为了减轻工作记忆的负担，立刻把它折叠起来。若两边都只看自己的仪表，负荷已经下降，任务却一寸也没往前走。前一篇把一张工单分给了三项工程，接手的控制工程师首先要弄清楚，他打算调节的对象里面还有哪些控制器。我们会先校准 SPC 对自身状态的估计，再追踪 AHC 中缓慢积累的变化如何经 TCE 影响下一轮注意与探索。沿几条回路交汇的地方查找延迟和共振，给每次调整留下限度与退路。等到主体能够自己提出修改规则的建议，谁来判断它是否具备这份裁量所需要的经验？}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:159]{\textbf{第 159 章}\hfill\small 第 \pageref*{ch:159} 页\\[1pt]\normalsize AgentOS 控制工程的研究对象}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:160]{\textbf{第 160 章}\hfill\small 第 \pageref*{ch:160} 页\\[1pt]\normalsize SPC Observer 工程：持续智能体的自我状态估计、置信度与校准}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:161]{\textbf{第 161 章}\hfill\small 第 \pageref*{ch:161} 页\\[1pt]\normalsize AHC 动力学工程：内稳态调制状态的形成、演化与稳定性}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:162]{\textbf{第 162 章}\hfill\small 第 \pageref*{ch:162} 页\\[1pt]\normalsize TCE 控制器工程}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:163]{\textbf{第 163 章}\hfill\small 第 \pageref*{ch:163} 页\\[1pt]\normalsize 多回路稳定性、跨尺度共振与相变控制}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:164]{\textbf{第 164 章}\hfill\small 第 \pageref*{ch:164} 页\\[1pt]\normalsize 控制编程与递归自主性的边界}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/159}
+\input{chapters/160}
+\input{chapters/161}
+\input{chapters/162}
+\input{chapters/163}
+\input{chapters/164}
+\volume{第 26 篇　培育工程}{在设备从未重启的八次练习里，凭相同的序号就能认出重发的警报。这样的满分究竟够不够换来一次独立值班？前一篇为控制程序划出了授权边界，培育工程关心的是主体怎样走到这条边界，以及何时有理由将它向外推。我们把练习次序、伙伴反馈、失败后的修正和陌生环境中的独立表现放在一起，寻找判断力真正迁移的证据。待到机器能自己选课，还要留一组由外界安排的任务，防止它靠避开弱项取得进步。一场演练如果误伤了对伙伴的信任，课程结束以后的那段关系史，也应当由安排演练的人负责。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:165]{\textbf{第 165 章}\hfill\small 第 \pageref*{ch:165} 页\\[1pt]\normalsize 为什么 Agent 需要“培育”而不仅是训练}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:166]{\textbf{第 166 章}\hfill\small 第 \pageref*{ch:166} 页\\[1pt]\normalsize Agent 的生命周期阶段：从受控形成到结构成熟}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:167]{\textbf{第 167 章}\hfill\small 第 \pageref*{ch:167} 页\\[1pt]\normalsize 经历设计：从任务训练到生命周期结构塑造}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:168]{\textbf{第 168 章}\hfill\small 第 \pageref*{ch:168} 页\\[1pt]\normalsize 能力—权限—自治的成长闭环}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:169]{\textbf{第 169 章}\hfill\small 第 \pageref*{ch:169} 页\\[1pt]\normalsize 顿悟与结构跃迁}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:170]{\textbf{第 170 章}\hfill\small 第 \pageref*{ch:170} 页\\[1pt]\normalsize 递归自主性：当选择开始塑造未来的自己}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:171]{\textbf{第 171 章}\hfill\small 第 \pageref*{ch:171} 页\\[1pt]\normalsize Agent培育伦理与治理}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/165}
+\input{chapters/166}
+\input{chapters/167}
+\input{chapters/168}
+\input{chapters/169}
+\input{chapters/170}
+\input{chapters/171}
+\volume{第 27 篇　心理工程}{删除演练中误记的失约标签，伙伴也已经连续准时到场，机器却仍坚持等第三人确认。若只替它做完这次交接，我们就错过了查明旧判断如何延续的机会。这里的心理工程只研究人工主体可以观察和干预的功能。先查它此刻感受到了什么，再追踪相似经历怎样被选择、召回与巩固，最后才问某种自我解释或长期取向是否已经排斥反证。修复有时只是校准一项读数，有时需要重新安排一段经历。评估结果时，既看原有职责能否恢复，也看新证据能否再次改变选择。若职责由许多成员接续，恢复的对象又该怎样界定？}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:172]{\textbf{第 172 章}\hfill\small 第 \pageref*{ch:172} 页\\[1pt]\normalsize 为什么持续 Agent 会产生“心理工程”问题}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:173]{\textbf{第 173 章}\hfill\small 第 \pageref*{ch:173} 页\\[1pt]\normalsize Agent 心理异常的三层诊断框架}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:174]{\textbf{第 174 章}\hfill\small 第 \pageref*{ch:174} 页\\[1pt]\normalsize SPC异常：自我状态观测、认识论失配与递归认知偏差}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:175]{\textbf{第 175 章}\hfill\small 第 \pageref*{ch:175} 页\\[1pt]\normalsize AHC异常：内稳态调制层的动力学失衡}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:176]{\textbf{第 176 章}\hfill\small 第 \pageref*{ch:176} 页\\[1pt]\normalsize TCE 与认知控制异常}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:177]{\textbf{第 177 章}\hfill\small 第 \pageref*{ch:177} 页\\[1pt]\normalsize 记忆异常：从经验写入偏置到自证式记忆闭环}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:178]{\textbf{第 178 章}\hfill\small 第 \pageref*{ch:178} 页\\[1pt]\normalsize 自我与身份异常}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:179]{\textbf{第 179 章}\hfill\small 第 \pageref*{ch:179} 页\\[1pt]\normalsize DGA / Ω 异常：生命周期生成方向的失稳}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:180]{\textbf{第 180 章}\hfill\small 第 \pageref*{ch:180} 页\\[1pt]\normalsize Agent 心理干预：从运行态调节到生命周期结构修复}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:181]{\textbf{第 181 章}\hfill\small 第 \pageref*{ch:181} 页\\[1pt]\normalsize Agent 心理健康的工程定义}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/172}
+\input{chapters/173}
+\input{chapters/174}
+\input{chapters/175}
+\input{chapters/176}
+\input{chapters/177}
+\input{chapters/178}
+\input{chapters/179}
+\input{chapters/180}
+\input{chapters/181}
+\volume{第 28 篇　终编　从个体到更大尺度}{夜班发现底座偏移，维护组调整了标定，到早晨，知道需要复验的人都已离开。只要接班者仍能找出那个尚未回答的问题，重新走一遍原路，组织就保住了某种超出成员任期的能力。我们从这里把个体的恢复与延续放到制度、科学和文明的尺度上重看，考察人工智能怎样改变证据流通的速度与独立性，又怎样通过设计和行动改变真实的河床。每放大一次尺度，都要重新辨认谁留下记录、谁承担后果、谁有机会纠正解释。最后再回到雨后的第三级台阶。若能为下一次落足安排一场足以推翻自己判断的观察，研究者也就进入了书中反复追踪的闭环。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:182]{\textbf{第 182 章}\hfill\small 第 \pageref*{ch:182} 页\\[1pt]\normalsize 从个体 Agent 到组织智能}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:183]{\textbf{第 183 章}\hfill\small 第 \pageref*{ch:183} 页\\[1pt]\normalsize 文明作为慢尺度认知结构}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:184]{\textbf{第 184 章}\hfill\small 第 \pageref*{ch:184} 页\\[1pt]\normalsize AI改变文明认知拓扑}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:185]{\textbf{第 185 章}\hfill\small 第 \pageref*{ch:185} 页\\[1pt]\normalsize 宇宙的两类宏观结构：从物理组织到表征驱动的世界重组}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:186]{\textbf{第 186 章}\hfill\small 第 \pageref*{ch:186} 页\\[1pt]\normalsize 从物理结构到自反结构}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:187]{\textbf{第 187 章}\hfill\small 第 \pageref*{ch:187} 页\\[1pt]\normalsize 智能的最终结构定义}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:188]{\textbf{第 188 章}\hfill\small 第 \pageref*{ch:188} 页\\[1pt]\normalsize 从 AgentOS 到智能动力学}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/182}
+\input{chapters/183}
+\input{chapters/184}
+\input{chapters/185}
+\input{chapters/186}
+\input{chapters/187}
+\input{chapters/188}

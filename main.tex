@@ -1,187 +1,25 @@
-\PassOptionsToPackage{fontset=fandol}{ctex}
-\documentclass[lang=cn,11pt,scheme=chinese]{elegantbook}
-\geometry{a4paper,top=24mm,bottom=24mm,inner=23mm,outer=20mm}
-% Use TeX Live's Fandol and ElegantBook's TeX Gyre and CM/AMS families.
-% Load by filename so no system font registration is needed.
-\setmonofont{DejaVuSansMono}[
-  Extension=.ttf, UprightFont=*, BoldFont=*-Bold,
-  ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique, Scale=MatchLowercase]
-% ElegantBook determines \citshape while loading the class, before the CJK
-% families are configured. Keep semantic boxes in the Chinese body face
-% instead of falling back to the Latin italic font (which drops CJK glyphs).
-\renewcommand{\citshape}{\normalfont}
-\usepackage{mathtools,eso-pic}
-\usepackage{longtable,tabularx}
-\usepackage{adjustbox}
-\usepackage{microtype}
-\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit}
-\setlength{\emergencystretch}{3em}
-% 内页默认使用浅绿护眼色。白底打印时将下行改为 \eyecarefalse。
-\newif\ifeyecare
-\eyecaretrue
-\definecolor{bookpaper}{HTML}{EDF4E9}
-\definecolor{bodyink}{HTML}{263733}
-\definecolor{deepblue}{HTML}{173932}
-\definecolor{cyanink}{HTML}{21645C}
-\definecolor{warmgold}{HTML}{80551F}
-\definecolor{statementbg}{HTML}{DFECE5}
-\definecolor{statementrule}{HTML}{537E72}
-\definecolor{formulabg}{HTML}{F7EFD8}
-\definecolor{formularule}{HTML}{A47A38}
-\definecolor{formulaink}{HTML}{49351B}
-\ifeyecare\else
-  \colorlet{bodyink}{black}
-  \colorlet{statementbg}{statementrule!7}
-  \colorlet{formulabg}{formularule!9}
-\fi
-\colorlet{structurecolor}{deepblue}
-\colorlet{main}{cyanink}
-\colorlet{second}{warmgold}
-\colorlet{third}{statementrule}
-\hypersetup{unicode=true,colorlinks=true,linkcolor=cyanink,citecolor=warmgold,urlcolor=cyanink,pdftitle={智能动力学与 AgentOS},pdfauthor={XuEn}}
-% Preserve ElegantBook's heading sizes and alignment.
-\titleformat{\section}[hang]{\bfseries\Large\color{cyanink}}
-  {\thesection\enspace}{1pt}{\filright}
-\titleformat{\subsection}[hang]{\bfseries\large\color{bodyink}}
-  {\textcolor{cyanink}{\thesubsection}\enspace}{1pt}{\filright}
-% Place only at the start of an ordinary full-width paragraph.
-% Anchor to its first line, always at the physical right of the text block.
-\newcommand{\thinknote}[1]{%
-  \leavevmode\vadjust{\vbox to 0pt{%
-    \vskip-3.3mm
-    \hbox to 0pt{\hskip\textwidth\hskip1.75mm%
-      \begin{tikzpicture}
-        \node[anchor=north west,rounded corners=1.4mm,fill=statementbg,
-          text=deepblue,inner xsep=.85mm,inner ysep=1.5mm,
-          font=\normalfont\fontsize{7.6}{11}\selectfont,
-          text width=13.5mm,align=left] (q) at (0,0)
-          {{\color{cyanink}\sffamily\bfseries 想一想}\par\smallskip #1};
-        \fill[statementbg] ([yshift=-2mm]q.north west)
-          --(-1.1mm,-3.2mm)--([yshift=-4.4mm]q.north west)--cycle;
-        \fill[warmgold] ([xshift=.1mm,yshift=-3.2mm]q.north west) circle (.43mm);
-      \end{tikzpicture}\hss}\vss}}%
-}
-\linespread{1.06}
-\setlength{\parindent}{2em}
-\setlength{\parskip}{0pt plus .3pt}
-\clubpenalty=10000
-\widowpenalty=10000
-\displaywidowpenalty=10000
-\interfootnotelinepenalty=10000
-% Keep tables and captions visually consistent across the book while retaining
-% ElegantBook's typography and numbering conventions.
-\renewcommand{\arraystretch}{1.16}
-\setlength{\tabcolsep}{5pt}
-\setlength{\LTpre}{8pt plus 2pt minus 2pt}
-\setlength{\LTpost}{8pt plus 2pt minus 2pt}
-\captionsetup{
-  font=small,
-  labelfont={bf,color=deepblue},
-  textfont={color=deepblue},
-  labelsep=quad
-}
-% Prose statements use a breakable, full-width card so long text wraps
-% naturally. Mathematical \boxed expressions use a distinct warm palette.
-\newtcolorbox{statementbox}{
-  enhanced,
-  breakable,
-  colback=statementbg,
-  colframe=statementrule,
-  boxrule=0pt,
-  borderline west={2.2pt}{0pt}{statementrule},
-  arc=1.5mm,
-  outer arc=1.5mm,
-  left=4mm,
-  right=4mm,
-  top=2.5mm,
-  bottom=2.5mm,
-  before skip=8pt plus 2pt,
-  after skip=8pt plus 2pt,
-  fontupper=\small\color{deepblue},
-  before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{.45em}}
-}
-% A chapter lead is editorial front matter, not a boxed statement.  Keep it
-% open on the page and borrow ElegantBook's ornamental vocabulary instead.
-\newenvironment{chapterlead}{%
-  \par\addvspace{8pt}%
-  \begingroup
-  \small\color{deepblue}%
-  \noindent\makebox[\linewidth][c]{%
-    \textcolor{warmgold}{\rule[.5ex]{.15\linewidth}{.45pt}\enspace
-      \adftripleflourishleft\enspace\textcolor{deepblue}{\sffamily\bfseries 导读}\enspace
-      \rule[.5ex]{.15\linewidth}{.45pt}}}\par\nobreak\smallskip
-  \setlength{\leftskip}{1.4em}%
-  \setlength{\rightskip}{1.4em}%
-  \addtolength{\linewidth}{-2.8em}%
-  \setlength{\parindent}{0pt}%
-  \setlength{\parskip}{.55em}%
-}{%
-  \par\nobreak\smallskip
-  \endgroup
-  \noindent\makebox[\linewidth][c]{\textcolor{warmgold}{\rule{.34\linewidth}{.45pt}}}\par
-  \addvspace{10pt}%
-}
-\renewcommand{\boxed}[1]{%
-  \adjustbox{max width=.96\linewidth}{%
-    \fcolorbox{formularule}{formulabg}{%
-      \color{formulaink}\(\displaystyle #1\)}}}
-\newcommand{\fitdisplay}[1]{%
-  \adjustbox{max width=.96\linewidth}{\(\displaystyle #1\)}}
-\newenvironment{narration}{\begin{quote}\color{cyanink}\itshape}{\end{quote}}
-\newenvironment{thought}{\par\smallskip\noindent\color{warmgold}\textbf{思想实验}\quad}{\par\smallskip}
-\newenvironment{bookproposition}{\begin{proposition*}}{\end{proposition*}}
-\newenvironment{proofidea}{\begin{custom}{论证思路}\quad}{\end{custom}}
-\newenvironment{readercheck}{\par\smallskip\noindent\color{cyanink}\textbf{读者检验}\quad}{\par\smallskip}
-\newcommand{\partvoice}[1]{\clearpage\thispagestyle{empty}\vspace*{.28\textheight}\begin{center}\begin{minipage}{.72\textwidth}\Large\color{cyanink}\itshape #1\end{minipage}\end{center}\clearpage}
-\title{智能动力学与 AgentOS}
-\subtitle{从认知结构到持续人工智能生命体\\[3mm]\large 多尺度智能、认知结构动力学、具身运行时与生命周期工程的统一理论}
-\author{XuEn}
-\date{2026年8月}
-\version{1.0}
+\input{style}
 \begin{document}
-\begin{titlepage}
-\AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{images/cover-front.png}}
-\definecolor{coverink}{HTML}{173932}
-\AddToShipoutPictureFG*{\AtPageUpperLeft{%
-  \put(\LenToUnit{137mm},\LenToUnit{-62mm}){%
-    \makebox(0,0){\shortstack[c]{%
-      \color{coverink}\fontsize{51}{62}\selectfont 智能动力学\\[7mm]
-      \color{coverink}\fontsize{46}{56}\selectfont 与\,AgentOS}}}%
-  \put(\LenToUnit{137mm},\LenToUnit{-96mm}){%
-    \makebox(0,0){\color{coverink}\fontsize{17}{22}\selectfont 从认知结构到持续人工智能生命体}}%
-  \put(\LenToUnit{137mm},\LenToUnit{-109mm}){%
-    \makebox(0,0){\color{coverink}\fontsize{13}{16}\selectfont XuEn\quad 著}}%
-}}
-\null
-\end{titlepage}
-\ifeyecare\pagecolor{bookpaper}\fi
-\color{bodyink}
-\makeatletter
-\let\default@color\current@color
-\makeatother
-\frontmatter
+\paintedcover{从一次落足到持续主体}
+\markboth{前言}{}
 \input{preface}
-\chapter*{致读者}
-我想邀请你把“智能”暂时从排行榜和单次回答中拿出来，放回时间。一个主体若要持续存在，就必须在有限容量中选择，在现实误差中修正，在记忆相变中保存，在身体约束中行动，并在改变自己的同时仍保持某种身份连续。本书从成熟的控制论、信息论、快慢系统、持续学习和具身认知出发，提出一套可讨论、可质疑、也应当被实验修正的 AgentOS 理论骨架。
-
-书中的物理隐喻均有边界。“相态”“频谱”“地貌”“引力”帮助我们看见关系，却不自动成为自然定律；只有当状态、度量、干预和失败条件被写清楚，它们才获得工程意义。我们会一路保持这种克制。
-\tableofcontents
+\bookcontents
 \mainmatter
 \input{includes}
-\appendix
-\input{appendices}
-\backmatter
-\input{references}
 \clearpage
-\ifeyecare\nopagecolor\fi
-\begin{titlepage}
-\AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{images/cover-back.png}}
-\color{white}\vspace*{25mm}\begin{center}\begin{minipage}{.72\textwidth}
-{\Large\bfseries 一本关于“持续存在”的智能理论}\par\vspace{10mm}
-本书把智能视为有限承载条件下的多尺度自反动力过程。它从认知结构对象出发，经由三相记忆、自我与方向慢变量、认知控制、具身运行时和现实验证，最终抵达 Agent 的控制、培育、心理以及文明尺度工程。
-\par\vspace{8mm}
-这里没有把一次推理误认为一生，也没有把优美隐喻误认为证据。我们真正关心的是：一个人工主体怎样经历时间，怎样把经验变成结构，怎样通过身体回到现实，又怎样在成长中仍然是它自己。
-\end{minipage}\end{center}\vfill
-\begin{center}\small XuEn · nanhangxuen@139.com\\[2mm]AgentOS · Intelligent Dynamics · Persistent Artificial Life\end{center}\vspace{16mm}
-\end{titlepage}
+\appendix
+\markboth{技术附录}{}
+\input{cards}
+\backmatter
+\markboth{参考文献与理论锚点}{}
+\input{sources}
+\input{concordance}
+\clearpage
+\thispagestyle{empty}
+\vspace*{45mm}
+{\sffamily\color{deepblue}\LARGE 研究说明\par}
+\bigskip
+本书将可验证的运行机制与关于主体的理论假说分开。若两个实现对现有测试给出同一答案，下一步就应寻找能让它们产生不同预测的条件。\par
+\vfill
+\noindent 智能动力学与 AgentOS \hfill XuEn
 \end{document}

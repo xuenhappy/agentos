@@ -1,0 +1,98 @@
+{
+  "fields": [
+    "bytes",
+    "routes",
+    "ops",
+    "transfer",
+    "updates"
+  ],
+  "supply": [
+    640,
+    160,
+    480,
+    128,
+    32
+  ],
+  "reserve": [
+    40,
+    10,
+    30,
+    8,
+    2
+  ],
+  "probe": {
+    "chain": {
+      "nodes": 40,
+      "arcs": 39,
+      "dirty": 3,
+      "demand": [
+        398,
+        39,
+        128,
+        12,
+        3
+      ],
+      "slack": [
+        202,
+        111,
+        322,
+        108,
+        27
+      ],
+      "excess": []
+    },
+    "star": {
+      "nodes": 40,
+      "arcs": 39,
+      "dirty": 40,
+      "demand": [
+        398,
+        39,
+        239,
+        160,
+        40
+      ],
+      "slack": [
+        202,
+        111,
+        211,
+        -40,
+        -10
+      ],
+      "excess": [
+        "transfer",
+        "updates"
+      ]
+    },
+    "dense": {
+      "nodes": 40,
+      "arcs": 780,
+      "dirty": 40,
+      "demand": [
+        1880,
+        780,
+        980,
+        160,
+        40
+      ],
+      "slack": [
+        -1280,
+        -630,
+        -530,
+        -40,
+        -10
+      ],
+      "excess": [
+        "bytes",
+        "routes",
+        "ops",
+        "transfer",
+        "updates"
+      ]
+    }
+  },
+  "all_dirty_limits": [
+    30,
+    17
+  ]
+}

@@ -1,0 +1,28 @@
+% chapters/ch_principle_048h:4981
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.95\linewidth}{
+\begin{tikzpicture}[>=Stealth,font=\small,
+  b/.style={draw,rounded corners=4pt,align=center,minimum height=.88cm,minimum width=3.22cm},legacyflow]
+\node[b,draw=teal!75!black,fill=teal!7] (learn) at (0,5.6) {人类慢尺度认知与学习\\$Z^H_n,\ \mathcal L_{H\to M}$};
+\node[b,draw=teal!75!black,fill=teal!5] (code) at (5.9,5.6) {验证、提交与结构版本\\$\Gamma_M,\ \Theta^M_{n+1}$};
+\node[b,draw=orange!85!black,fill=orange!7] (hist) at (0,2.8) {运行历史与事件证据\\$E^M_{n+1}$};
+\node[b,draw=purple!75!black,fill=purple!7] (run) at (5.9,2.8) {机器快尺度执行\\$F_M,\ x_k$};
+\node[b,draw=gray!65,fill=gray!5,minimum width=4.11cm] (world) at (5.9,0) {现实环境与用户需求 $w_k$};
+\draw[->,thick,teal!75!black] (learn)--(code) node[midway,above,font=\scriptsize]{候选更新};
+\draw[->,thick,teal!75!black] (code)--(run) node[midway,right,font=\scriptsize]{生成条件};
+\draw[->,thick,orange!85!black] (run)--(hist) node[midway,above,font=\scriptsize]{记录与筛选};
+\draw[->,thick,orange!85!black] (hist)--(learn) node[midway,left,font=\scriptsize]{证据};
+\draw[->,thick,blue!65!black] ([xshift=-.65cm]run.south)--([xshift=-.65cm]world.north) node[midway,left,font=\scriptsize]{行动};
+\draw[->,thick,blue!65!black] ([xshift=.65cm]world.north)--([xshift=.65cm]run.south) node[midway,right,font=\scriptsize]{反馈};
+\draw[gray!65,dashed,rounded corners=6pt] (-2.6,1.76) rectangle (8.6,6.45);
+\node[font=\scriptsize,fill=white,text=gray!65!black] at (3,6.45) {人机耦合边界};
+\draw[gray!60,densely dotted,rounded corners=5pt] (3.45,1.95) rectangle (8.35,6.18);
+\node[font=\scriptsize,fill=white,text=gray!65!black] at (7.68,1.95) {机器边界};
+\node[font=\scriptsize,align=center,text=gray!65!black] at (.0,.1) {历史证据可跨载体组织；\\快慢闭环不必同步。};
+\end{tikzpicture}}
+\end{adjustbox}
+\caption{传统软件系统的跨边界快慢闭环。机器承担高频现实交互，人类及其工具承担部分低频结构学习；日志与证据承接快尺度经历，经过验证的结构版本反向组织后续执行。实际系统可以在机器内部继续嵌套其他学习闭环。}
+\label{fig:bsco-se-human-machine-loops}
+\end{figure}

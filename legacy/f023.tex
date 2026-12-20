@@ -1,0 +1,21 @@
+% chapters/ch_epistemology_011a:826
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.97\linewidth}{\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->] (0,0)--(12,0) node[right,font=\scriptsize]{未来时间（天，对数轴）};
+\draw[->] (0,0)--(0,4.6) node[above]{$r_C(s)$};
+\foreach \y/\n in {0/0,1/{1/4},2/{1/2},3/{3/4},4/1}{\draw[gray!30] (0,\y)--(11.3,\y);\node[left,font=\scriptsize] at (0,\y) {$\n$};}
+\foreach \d/\lab in {1/1,3/3,7/7,30/30,90/90,365/365,1095/1095}{\pgfmathsetmacro{\xx}{3.7*ln(\d)/ln(10)}\draw (\xx,0)--(\xx,-.13) node[below,font=\scriptsize]{\lab};}
+\foreach \h/\col in {3/purple,60/warmgold,365/teal}{
+\draw[\col,very thick,domain=0:11.25,samples=150] plot(\x,{4*exp(-ln(2)*exp(\x*ln(10)/3.7)/\h)});
+\pgfmathsetmacro{\xx}{3.7*ln(\h)/ln(10)}\draw[\col,dashed] (\xx,0)--(\xx,2);\fill[\col] (\xx,2) circle(2pt);}
+\draw[gray,dashed] (0,2)--(11.3,2);
+\node[purple,anchor=west] at (.3,4.65) {$h$: 3 天};
+\node[warmgold,anchor=west] at (4,4.65) {$E$: 60 天};
+\node[teal,anchor=west] at (8.1,4.65) {$\Theta$: 365 天};
+\end{tikzpicture}}
+\end{adjustbox}
+\caption{三个目标记忆尺度下的半衰期示例。横轴从一天开始，初始零时刻不在对数轴上。数值仅用于说明模型，不是经验测量或固定记忆期限。}
+\label{fig:ivhl-spectrum}
+\end{figure}

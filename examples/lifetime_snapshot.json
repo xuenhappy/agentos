@@ -1,0 +1,89 @@
+{
+  "before": {
+    "version": 0,
+    "correction": 0,
+    "epoch": 0,
+    "allowed": true,
+    "pending": [
+      {
+        "key": "j3",
+        "context": "A",
+        "baseline": 10,
+        "version": 0,
+        "applied": 0
+      }
+    ],
+    "receipts": [
+      {
+        "action": {
+          "key": "j2",
+          "context": "B",
+          "baseline": 10,
+          "version": 0,
+          "applied": 0
+        },
+        "observed": 7
+      },
+      {
+        "action": {
+          "key": "j1",
+          "context": "A",
+          "baseline": 10,
+          "version": 0,
+          "applied": 0
+        },
+        "observed": 7
+      }
+    ],
+    "subject": "D1"
+  },
+  "after": {
+    "version": 1,
+    "correction": -3,
+    "epoch": 0,
+    "allowed": true,
+    "pending": [],
+    "receipts": [
+      {
+        "action": {
+          "key": "j2",
+          "context": "B",
+          "baseline": 10,
+          "version": 0,
+          "applied": 0
+        },
+        "observed": 7
+      },
+      {
+        "action": {
+          "key": "j1",
+          "context": "A",
+          "baseline": 10,
+          "version": 0,
+          "applied": 0
+        },
+        "observed": 7
+      },
+      {
+        "action": {
+          "key": "j3",
+          "context": "A",
+          "baseline": 10,
+          "version": 0,
+          "applied": 0
+        },
+        "observed": 8
+      }
+    ],
+    "subject": "D1"
+  },
+  "holdout": [
+    [
+      "C",
+      10,
+      7
+    ]
+  ],
+  "predicted_before": 10,
+  "predicted_after": 7
+}

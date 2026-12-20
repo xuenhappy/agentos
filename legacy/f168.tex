@@ -1,0 +1,17 @@
+% chapters/ch_design_071b:678
+\begin{figure}[!htbp]\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,align=center,minimum height=5.95mm,minimum width=39mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink},legacyflow]
+\node[b,minimum width=85mm] (gpu) at (0,4.51) {GPU：公共教师、GCU-S 与 NPU 联合学生训练};
+\node[b,minimum width=85mm] (ir) at (0,2.95) {GeoIR + 张量图：功能分区、跨域接口、学习权限};
+\node[b] (geo) at (-2.91,1.2) {GeoCompiler\\放置、布线、场合成};
+\node[b,draw=warmgold] (mod) at (2.91,1.2) {NPU Backend\\算子、内存、Adapter};
+\node[b,minimum width=85mm] (test) at (0,-.55) {联合验证：功能、时延、功耗、学习、版本兼容};
+\node[b,minimum width=85mm] (rel) at (0,-2.03) {签名部署包：公共几何 + 公共权重 + ABI + 状态迁移};
+\draw[a](gpu)--(ir);\draw[a](ir)--(geo);\draw[a](ir)--(mod);\draw[a](geo)--(test);\draw[a](mod)--(test);\draw[a](test)--(rel);
+\draw[a,dashed,warmgold](test.west)--++(-.65,0)|-(gpu.west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{双目标编译在发布前合验几何镜像和张量图。跨域接口不合格时重新进行离线设计}
+\label{fig:gcu-tri-compile}
+\end{figure}

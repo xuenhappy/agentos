@@ -1,0 +1,1108 @@
+{
+  "grid": {
+    "continuous-24-1": {
+      "ok": 4,
+      "limit": 1,
+      "idle_limit": 3
+    },
+    "continuous-24-3": {
+      "ok": 4,
+      "limit": 1,
+      "idle_limit": 3
+    },
+    "continuous-40-1": {
+      "ok": 8
+    },
+    "continuous-40-3": {
+      "ok": 8
+    },
+    "wake-24-1": {
+      "late": 8
+    },
+    "wake-24-3": {
+      "ok": 8
+    },
+    "wake-40-1": {
+      "late": 8
+    },
+    "wake-40-3": {
+      "ok": 8
+    },
+    "reset-24-1": {
+      "late": 2,
+      "ok": 2,
+      "limit": 2,
+      "idle_limit": 2
+    },
+    "reset-24-3": {
+      "ok": 4,
+      "limit": 2,
+      "idle_limit": 2
+    },
+    "reset-40-1": {
+      "late": 4,
+      "ok": 4
+    },
+    "reset-40-3": {
+      "ok": 8
+    }
+  },
+  "runs": [
+    {
+      "mode": "continuous",
+      "quiet": 4,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 8,
+      "repair": 0,
+      "spent": 9,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 4,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 8,
+      "repair": 0,
+      "spent": 9,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 4,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 8,
+      "repair": 0,
+      "spent": 9,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 4,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 8,
+      "repair": 0,
+      "spent": 9,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 5,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 10,
+      "repair": 0,
+      "spent": 11,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 5,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 10,
+      "repair": 0,
+      "spent": 11,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 5,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 10,
+      "repair": 0,
+      "spent": 11,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 5,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 10,
+      "repair": 0,
+      "spent": 11,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 6,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 12,
+      "repair": 0,
+      "spent": 13,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 6,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 12,
+      "repair": 0,
+      "spent": 13,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 6,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 12,
+      "repair": 0,
+      "spent": 13,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 6,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 12,
+      "repair": 0,
+      "spent": 13,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 7,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 14,
+      "repair": 0,
+      "spent": 15,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 7,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 14,
+      "repair": 0,
+      "spent": 15,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 7,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 14,
+      "repair": 0,
+      "spent": 15,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 7,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 14,
+      "repair": 0,
+      "spent": 15,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 12,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "limit"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 12,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "limit"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 12,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 25,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 12,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 25,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 13,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "idle_limit"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 13,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "idle_limit"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 13,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 26,
+      "repair": 0,
+      "spent": 27,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 13,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 26,
+      "repair": 0,
+      "spent": 27,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 14,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "idle_limit"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 14,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "idle_limit"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 14,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 28,
+      "repair": 0,
+      "spent": 29,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 14,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 28,
+      "repair": 0,
+      "spent": 29,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 15,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "idle_limit"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 15,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "idle_limit"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 15,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 30,
+      "repair": 0,
+      "spent": 31,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "continuous",
+      "quiet": 15,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 30,
+      "repair": 0,
+      "spent": 31,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 4,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 4,
+      "repair": 2,
+      "spent": 7,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 4,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 4,
+      "repair": 2,
+      "spent": 7,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 4,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 4,
+      "repair": 2,
+      "spent": 7,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 4,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 4,
+      "repair": 2,
+      "spent": 7,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 5,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 5,
+      "repair": 2,
+      "spent": 8,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 5,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 5,
+      "repair": 2,
+      "spent": 8,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 5,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 5,
+      "repair": 2,
+      "spent": 8,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 5,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 5,
+      "repair": 2,
+      "spent": 8,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 6,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 6,
+      "repair": 2,
+      "spent": 9,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 6,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 6,
+      "repair": 2,
+      "spent": 9,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 6,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 6,
+      "repair": 2,
+      "spent": 9,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 6,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 6,
+      "repair": 2,
+      "spent": 9,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 7,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 7,
+      "repair": 2,
+      "spent": 10,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 7,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 7,
+      "repair": 2,
+      "spent": 10,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 7,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 7,
+      "repair": 2,
+      "spent": 10,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 7,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 7,
+      "repair": 2,
+      "spent": 10,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 12,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 12,
+      "repair": 2,
+      "spent": 15,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 12,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 12,
+      "repair": 2,
+      "spent": 15,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 12,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 12,
+      "repair": 2,
+      "spent": 15,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 12,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 12,
+      "repair": 2,
+      "spent": 15,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 13,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 13,
+      "repair": 2,
+      "spent": 16,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 13,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 13,
+      "repair": 2,
+      "spent": 16,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 13,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 13,
+      "repair": 2,
+      "spent": 16,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 13,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 13,
+      "repair": 2,
+      "spent": 16,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 14,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 14,
+      "repair": 2,
+      "spent": 17,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 14,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 14,
+      "repair": 2,
+      "spent": 17,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 14,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 14,
+      "repair": 2,
+      "spent": 17,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 14,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 14,
+      "repair": 2,
+      "spent": 17,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 15,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 15,
+      "repair": 2,
+      "spent": 18,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 15,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 15,
+      "repair": 2,
+      "spent": 18,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "wake",
+      "quiet": 15,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 15,
+      "repair": 2,
+      "spent": 18,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "wake",
+      "quiet": 15,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 15,
+      "repair": 2,
+      "spent": 18,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 4,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 6,
+      "repair": 2,
+      "spent": 9,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "reset",
+      "quiet": 4,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 6,
+      "repair": 2,
+      "spent": 9,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 4,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 6,
+      "repair": 2,
+      "spent": 9,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "reset",
+      "quiet": 4,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 6,
+      "repair": 2,
+      "spent": 9,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 5,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 8,
+      "repair": 1,
+      "spent": 10,
+      "delay": 2,
+      "status": "late"
+    },
+    {
+      "mode": "reset",
+      "quiet": 5,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 8,
+      "repair": 1,
+      "spent": 10,
+      "delay": 2,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 5,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 8,
+      "repair": 1,
+      "spent": 10,
+      "delay": 2,
+      "status": "late"
+    },
+    {
+      "mode": "reset",
+      "quiet": 5,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 8,
+      "repair": 1,
+      "spent": 10,
+      "delay": 2,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 6,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 10,
+      "repair": 0,
+      "spent": 11,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 6,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 10,
+      "repair": 0,
+      "spent": 11,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 6,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 10,
+      "repair": 0,
+      "spent": 11,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 6,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 10,
+      "repair": 0,
+      "spent": 11,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 7,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 11,
+      "repair": 0,
+      "spent": 12,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 7,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 11,
+      "repair": 0,
+      "spent": 12,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 7,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 11,
+      "repair": 0,
+      "spent": 12,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 7,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 11,
+      "repair": 0,
+      "spent": 12,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 12,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 22,
+      "repair": 2,
+      "spent": 24,
+      "delay": null,
+      "status": "limit"
+    },
+    {
+      "mode": "reset",
+      "quiet": 12,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 22,
+      "repair": 2,
+      "spent": 24,
+      "delay": null,
+      "status": "limit"
+    },
+    {
+      "mode": "reset",
+      "quiet": 12,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 22,
+      "repair": 2,
+      "spent": 25,
+      "delay": 3,
+      "status": "late"
+    },
+    {
+      "mode": "reset",
+      "quiet": 12,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 22,
+      "repair": 2,
+      "spent": 25,
+      "delay": 3,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 13,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 24,
+      "repair": 1,
+      "spent": 24,
+      "delay": null,
+      "status": "limit"
+    },
+    {
+      "mode": "reset",
+      "quiet": 13,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 24,
+      "repair": 1,
+      "spent": 24,
+      "delay": null,
+      "status": "limit"
+    },
+    {
+      "mode": "reset",
+      "quiet": 13,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 24,
+      "repair": 1,
+      "spent": 26,
+      "delay": 2,
+      "status": "late"
+    },
+    {
+      "mode": "reset",
+      "quiet": 13,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 24,
+      "repair": 1,
+      "spent": 26,
+      "delay": 2,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 14,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "idle_limit"
+    },
+    {
+      "mode": "reset",
+      "quiet": 14,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "idle_limit"
+    },
+    {
+      "mode": "reset",
+      "quiet": 14,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 26,
+      "repair": 0,
+      "spent": 27,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 14,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 26,
+      "repair": 0,
+      "spent": 27,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 15,
+      "budget": 24,
+      "deadline": 1,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "idle_limit"
+    },
+    {
+      "mode": "reset",
+      "quiet": 15,
+      "budget": 24,
+      "deadline": 3,
+      "quiet_cost": 24,
+      "repair": 0,
+      "spent": 24,
+      "delay": null,
+      "status": "idle_limit"
+    },
+    {
+      "mode": "reset",
+      "quiet": 15,
+      "budget": 40,
+      "deadline": 1,
+      "quiet_cost": 27,
+      "repair": 0,
+      "spent": 28,
+      "delay": 1,
+      "status": "ok"
+    },
+    {
+      "mode": "reset",
+      "quiet": 15,
+      "budget": 40,
+      "deadline": 3,
+      "quiet_cost": 27,
+      "repair": 0,
+      "spent": 28,
+      "delay": 1,
+      "status": "ok"
+    }
+  ]
+}

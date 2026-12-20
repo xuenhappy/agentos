@@ -1,0 +1,11 @@
+162	chapters/ch_control_088.tex	1–9	ch162domain	回执问题、运行层分工、受控动力学
+162	chapters/ch_control_088.tex	10–186	ch162domain	观察误差、九组控制量与权限可行集
+162	chapters/ch_control_088.tex	187–327	ch162gain,ch162integral	比例增益、参照符号、灵敏度、相态调度、积分饱和
+162	chapters/ch_control_088.tex	328–473	ch162temp	吉布斯分布、熵导数、温度回落与失效边界
+162	chapters/ch_control_088.tex	474–621	ch162att	注意宽度、集中度、关系成本与约束
+162	chapters/ch_control_088.tex	622–771	ch162explore	策略混合、探索预算、持续残差和差值置信
+162	chapters/ch_control_088.tex	772–931	ch162depth	树节点数、边际比较的反例、剩余期限与技能重展开
+162	chapters/ch_control_088.tex	932–1067	ch162commit	行动承诺、能力余量、价值方向与可逆性
+162	chapters/ch_control_088.tex	1068–1238	ch162overshoot	延迟调节、平衡点补偿、过冲、稳定时间与控制成本
+162	chapters/ch_control_088.tex	1239–1443	ch162margin,ch162semantic	特征方程、增益与时延裕度、语义振荡、迟滞、慢量保护
+162	chapters/ch_control_088.tex	1444–1715	ch162deploy	有限时域目标、四项近似、候选扫描、最低进展与必要干预

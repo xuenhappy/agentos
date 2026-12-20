@@ -1,0 +1,13 @@
+% chapters/ch_principle_048f:12242
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=1cm,y=1cm,legacyflow]
+\foreach \y/\a/\b/\p/\q in {0/控制面/工作面/激活、计算与局部速度/工作残差、冲突与消耗,-1.9/记忆/工作面/召回、规律与技能/经历候选及其依据,-3.8/控制面/记忆/查询范围、保留与修改许可/历史基准、策略与先验}{
+\node[ew,minimum width=13.1mm,minimum height=6.3mm](a)at(0,\y){\a};
+\node[ew,minimum width=13.1mm,minimum height=6.3mm](b)at(7.3,\y){\b};
+\draw[->,cyanink]([yshift=1.45mm]a.east)--node[above]{\p}([yshift=1.45mm]b.west);
+\draw[<-,warmgold]([yshift=-1.45mm]a.east)--node[below]{\q}([yshift=-1.45mm]b.west);}
+\end{tikzpicture}
+\caption{三对接口共有六种方向。每一条都可以通过受限摘要、结构引用、连续信号或离散事件实现。同名端点表示同一功能角色。}
+\label{fig:agentos-six-directional-couplings}
+\end{figure}

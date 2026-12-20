@@ -1,0 +1,29 @@
+% chapters/ch_epistemology_011a:538
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\node (x) at (0,2.2) {$X$};\node (y) at (4,2.2) {$X$};
+\node (z) at (0,0) {$Z$};\node (w) at (4,0) {$Z$};
+\draw[->,thick] (x)--node[above]{$F_u$}(y);\draw[->] (x)--node[left]{$p$}(z);\draw[->] (y)--node[right]{$p$}(w);
+\draw[->,thick,cyanink] (z)--node[below]{$\bar F_u$}(w);
+\node[font=\scriptsize,align=center] at (2,1.1) {$p\circ F_u=\bar F_u\circ p$};
+\end{tikzpicture}
+\par\smallskip\textbf{(a) 闭合的粗尺度动力学}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\node[circle,draw=cyanink] (x) at (-1.4,2.2) {$x$};\node[circle,draw=cyanink] (y) at (1.4,2.2) {$y$};
+\node[draw=warmgold,rounded corners] (z) at (0,1.1) {$p(x)=p(y)$};
+\node[draw=cyanink,rounded corners] (a) at (-1.4,-.2) {$z_1$};\node[draw=cyanink,rounded corners] (b) at (1.4,-.2) {$z_2$};
+\draw[->] (x)--(z);\draw[->] (y)--(z);
+\draw[->,dashed,warmgold] (z)--(a);\draw[->,dashed,warmgold] (z)--(b);
+\node[font=\scriptsize] at (0,-.75) {$z_1\ne z_2$：粗状态不足};
+\end{tikzpicture}
+\par\smallskip\textbf{(b) 纤维条件失败}
+\end{minipage}
+\end{adjustbox}
+\caption{精确降阶的交换图及反例。当前观测相同的两种细状态可能具有不同未来，必须扩充状态或保留记忆。}
+\label{fig:csof-lump}
+\end{figure}

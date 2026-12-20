@@ -1,0 +1,21 @@
+% chapters/ch_principle_048f:69
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[x=1.85cm,y=1cm,>=Stealth,font=\small]
+\fill[warmgold!9] (3,0) rectangle (5.5,2.95);
+\draw[->] (0,0)--(5.6,0) node[right]{秒};
+\foreach \x in {0,...,5} \draw (\x,.08)--(\x,-.08) node[below] {$\x$};
+\foreach \y/\name in {2.25/等完整方案,1/分阶段行动}
+ \node[left] at (0,\y) {\name};
+\draw[very thick,->,gray,shorten >=3.5pt] (0,2.25)--(5,2.25) node[midway,above]{全程规划};
+\draw[very thick,->,cyanink,shorten >=3.5pt] (0,1)--(2,1) node[midway,above]{验证并转向};
+\draw[thick,->,cyanink,dashed,shorten <=3.5pt] (2,1)--(5,1) node[pos=.65,above]{继续规划};
+\draw[thick,warmgold,dashed] (3,0)--(3,3) node[above,text=warmgold!80!black]{支路选择截止};
+\fill[cyanink] (2,1) circle (2pt) node[below]{动作完成};
+\fill[gray] (5,2.25) circle (2pt) node[below]{已超时};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{相同的规划终点可以对应不同的行动结果。图中分阶段方案以局部验证足以授权转向为前提。}
+\label{fig:fwlt-deadline-fork}
+\end{figure}

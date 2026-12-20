@@ -1,0 +1,111 @@
+{
+  "examples": {
+    "AAAAAAAA": {
+      "trace": [
+        [
+          "AA",
+          false,
+          2,
+          0
+        ],
+        [
+          "AA",
+          false,
+          4,
+          0
+        ],
+        [
+          "AA",
+          false,
+          6,
+          0
+        ],
+        [
+          "AA",
+          false,
+          8,
+          0
+        ]
+      ],
+      "practice": 8,
+      "transfer": 2
+    },
+    "AAAABBBB": {
+      "trace": [
+        [
+          "AA",
+          false,
+          2,
+          0
+        ],
+        [
+          "AA",
+          false,
+          4,
+          0
+        ],
+        [
+          "BB",
+          false,
+          4,
+          0
+        ],
+        [
+          "BB",
+          false,
+          4,
+          0
+        ]
+      ],
+      "practice": 4,
+      "transfer": 2
+    },
+    "ABBAABBA": {
+      "trace": [
+        [
+          "AB",
+          false,
+          1,
+          1
+        ],
+        [
+          "BA",
+          false,
+          2,
+          2
+        ],
+        [
+          "AB",
+          true,
+          4,
+          3
+        ],
+        [
+          "BA",
+          true,
+          6,
+          4
+        ]
+      ],
+      "practice": 6,
+      "transfer": 4
+    }
+  },
+  "histogram": [
+    {
+      "practice": 4,
+      "transfer": 2,
+      "count": 6
+    },
+    {
+      "practice": 4,
+      "transfer": 4,
+      "count": 32
+    },
+    {
+      "practice": 6,
+      "transfer": 4,
+      "count": 32
+    }
+  ]
+}

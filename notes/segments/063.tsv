@@ -1,0 +1,16 @@
+063	chapters/ch_principle_038.tex	1–39	ch063capacity,ch063loop,ch063sufficient	CCM 定义、工作记忆分工及复杂度原图要点与治理范围
+063	chapters/ch_principle_038.tex	40–186	ch063capacity	最小充分、绑定负担、容量边界及应急预留
+063	chapters/ch_principle_038.tex	187–335	ch063probe	输入探测、条件耦合、程序循环、五假设三目标两工具
+063	chapters/ch_principle_038.tex	336–474	ch063preview	结构记忆预模拟、五条路线四指标、峰值和前馈
+063	chapters/ch_principle_038.tex	475–688	ch063runtime	高阶关系、动态风险、分来源监控与变化率
+063	chapters/ch_principle_038.tex	689–827	ch063diagnose	HODog 历史术语、图形态五类与可计算诊断
+063	chapters/ch_principle_038.tex	828–987	ch063split	七类分解方向、全局稀疏接口、重组峰值反例
+063	chapters/ch_principle_038.tex	988–1106	ch063merge	合并耦合比、驾驶案例、目标充分性和复用
+063	chapters/ch_principle_038.tex	1107–1236	ch063dedup	表达与证据去重、循环空转、冗余率
+063	chapters/ch_principle_038.tex	1237–1360	ch063fold	折叠、恢复指针、发布次序与费用门槛
+063	chapters/ch_principle_038.tex	1361–1500	ch063branches	分支评分、温度激活、预算与四层候选
+063	chapters/ch_principle_038.tex	1501–1659	ch063pause	检查点、恢复损失、外部动作去重、切换成本
+063	chapters/ch_principle_038.tex	1660–1788	ch063transform	五种表示重构和递归例
+063	chapters/ch_principle_038.tex	1789–1927	ch063offload	微卸载、索引与净节省
+063	chapters/ch_principle_038.tex	1928–2158	ch063loop	统一控制、约束、迟滞、八类操作与实现复杂度
+063	chapters/ch_principle_038.tex	2159–2322	ch063sufficient	可运行性命题证明、选择性激活、有效率与调度边界

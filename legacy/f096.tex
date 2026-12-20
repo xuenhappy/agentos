@@ -1,0 +1,17 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](a)at(0,3.2){湿面短步成功};\node[ew](b)at(0,.2){湿面长步滑移};
+\node[eo](c)at(4,1.7){短步候选};\node[ew](d)at(8,3.2){反复验证};\node[ew](e)at(8,.2){干面反例};
+\node[eo](f)at(12.5,3.2){湿面保留短步};
+\node[eo](g)at(12.5,.2){干面恢复常步};
+\draw[->](a)--(c);\draw[->](b)--(c);\draw[->](c)--(d);\draw[->](c)--(e);
+\draw[->](d)--(f);\draw[->](e)--(g);\draw[->,dashed](e)--node[above,sloped]{限制范围}(f);
+\node[below]at(0,-.55){经历材料};\node[below]at(4,-.55){形成晶核};\node[below]at(8,-.55){识别边界};
+\node[below]at(12.5,-.55){局部重组};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{晶核、稳定约束与局部重组。早期可比较的经历提出短步假设，干面上的反例缩小其适用范围，已验证部分得以保留。}
+\label{fig:sm-crystallization-reorganization}
+\end{figure}

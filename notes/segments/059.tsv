@@ -1,0 +1,12 @@
+059	chapters/ch_principle_037.tex	1–7	ch059family	闸门案例与稳定性导入
+059	chapters/ch_principle_037.tex	8–112	ch059family	状态向量、轨迹族与允许域
+059	chapters/ch_principle_037.tex	113–212	ch059observation	观察延迟界、可靠度与最小充分摘要
+059	chapters/ch_principle_037.tex	213–346	ch059delay,ch059prediction	四段延迟、跨尺度控制、在途操作与误差界
+059	chapters/ch_principle_037.tex	347–491	ch059gain	多控制增益、时滞特征方程及最小充分干预
+059	chapters/ch_principle_037.tex	492–619	ch059overshoot,ch059projection	反向过冲、流形距离与重新投影
+059	chapters/ch_principle_037.tex	620–777	ch059oscillation	调制自激、监控回路、耗散与小增益
+059	chapters/ch_principle_037.tex	778–893	ch059discrete,ch059margin	时延与增益余量、相态与切换反例
+059	chapters/ch_principle_037.tex	894–1009	ch059sweep,ch059recovery	安定与恢复窗口、有限扫描、慢结构保护
+059	chapters/ch_principle_037.tex	1010–1170	ch059projection,ch059contraction	Bregman投影证明、移动集合、均值收缩及界
+059	chapters/ch_principle_037.tex	1171–1294	ch059govern	五判据、可行族与稳定可塑性
+059	chapters/ch_principle_037.tex	1295–1426	ch059govern	四类失稳归因、现实复核与最小充分控制

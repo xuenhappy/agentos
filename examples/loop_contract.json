@@ -1,0 +1,131 @@
+{
+  "sparse": {
+    "checked": 600,
+    "state_mismatch": 0,
+    "emit_mismatch": 0,
+    "witness": null
+  },
+  "inplace": {
+    "checked": 600,
+    "state_mismatch": 320,
+    "emit_mismatch": 10,
+    "witness": {
+      "state": [
+        0,
+        -2
+      ],
+      "inputs": [
+        1,
+        true,
+        true,
+        true
+      ],
+      "expected": [
+        [
+          1,
+          0
+        ],
+        false
+      ],
+      "actual": [
+        [
+          1,
+          1
+        ],
+        true
+      ]
+    }
+  },
+  "traces": {
+    "dense": [
+      {
+        "state": [
+          1,
+          0
+        ],
+        "emit": false
+      },
+      {
+        "state": [
+          1,
+          1
+        ],
+        "emit": true
+      },
+      {
+        "state": [
+          0,
+          1
+        ],
+        "emit": true
+      },
+      {
+        "state": [
+          0,
+          0
+        ],
+        "emit": false
+      }
+    ],
+    "sparse": [
+      {
+        "state": [
+          1,
+          0
+        ],
+        "emit": false
+      },
+      {
+        "state": [
+          1,
+          1
+        ],
+        "emit": true
+      },
+      {
+        "state": [
+          0,
+          1
+        ],
+        "emit": true
+      },
+      {
+        "state": [
+          0,
+          0
+        ],
+        "emit": false
+      }
+    ],
+    "inplace": [
+      {
+        "state": [
+          1,
+          1
+        ],
+        "emit": true
+      },
+      {
+        "state": [
+          1,
+          1
+        ],
+        "emit": true
+      },
+      {
+        "state": [
+          0,
+          0
+        ],
+        "emit": false
+      },
+      {
+        "state": [
+          0,
+          0
+        ],
+        "emit": false
+      }
+    ]
+  }
+}

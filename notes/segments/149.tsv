@@ -1,0 +1,15 @@
+149	chapters/ch_roadmap_074.tex	1–60	ch149model	执行器与模型更换、权限独立
+149	chapters/ch_roadmap_074.tex	61–117	ch149runtime	持续进程与未决事件恢复
+149	chapters/ch_roadmap_074.tex	118–196	ch149work	有限工作面和有效关系负荷
+149	chapters/ch_roadmap_074.tex	197–274	ch149episode	情景轨迹、选择性写入与重建
+149	chapters/ch_roadmap_074.tex	275–349	ch149structure	结构学习目标、双向解释和未来先验
+149	chapters/ch_roadmap_074.tex	350–426	ch149identity	自我慢约束与身份连续
+149	chapters/ch_roadmap_074.tex	427–514	ch149direction	发展方向和跨期目标偏好
+149	chapters/ch_roadmap_074.tex	515–602	ch149spc	自我观测、压缩和不确定性
+149	chapters/ch_roadmap_074.tex	603–670	ch149ahc	内稳态调制积分与时间常数
+149	chapters/ch_roadmap_074.tex	671–746	ch149tce	三通道控制、参数反馈和延迟稳定性
+149	chapters/ch_roadmap_074.tex	747–814	ch149ccm	关系成本、工作集治理和可逆压缩
+149	chapters/ch_roadmap_074.tex	815–891	ch149schedule	任务调度、抢占恢复和防止饥饿
+149	chapters/ch_roadmap_074.tex	892–962	ch149boundary	内外责任、四类边界和关键异常
+149	chapters/ch_roadmap_074.tex	963–1042	ch149offload	载体迁移、索引重入及复用成本
+149	chapters/ch_roadmap_074.tex	1043–1188	ch149accept	阶段扩展、四项验收和生命周期双重来源

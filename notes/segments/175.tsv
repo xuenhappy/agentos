@@ -1,0 +1,10 @@
+175	chapters/ch_psyche_101.tex	1–104	ch175vector	八个内稳态维度、语境与自适应及失配判据
+175	chapters/ch_psyche_101.tex	105–212	ch175normal	积分、精确更新、有界性、饱和、资源与恢复
+175	chapters/ch_psyche_101.tex	213–316	ch175persist,ch175coupling	单项时间常数、调制与事件留存、双通道慢模态
+175	chapters/ch_psyche_101.tex	317–409	ch175gain	威胁放大、四条路径、独立紧急保护
+175	chapters/ch_psyche_101.tex	410–497	ch175sat	唤醒分辨率、饱和与积分回算
+175	chapters/ch_psyche_101.tex	498–581	ch175baseline	参照自适应、漂移与身份隔离
+175	chapters/ch_psyche_101.tex	582–676	ch175mapping	SGC 与 FCS、热通道、映射的四类错误与矩阵手算
+175	chapters/ch_psyche_101.tex	677–775	ch175coupling	信任回路、动力特征、观察分布、相态和记忆
+175	chapters/ch_psyche_101.tex	776–870	ch175diagnose	恢复、饱和率、增益、基线及六项综合指标
+175	chapters/ch_psyche_101.tex	871–997	ch175restore,ch175sat	现实核验、最小干预、回算、保护和跨尺度验收

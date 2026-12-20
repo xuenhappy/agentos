@@ -1,0 +1,306 @@
+{
+  "states": [
+    {
+      "bits": [
+        0,
+        0,
+        0
+      ],
+      "answer": 0
+    },
+    {
+      "bits": [
+        0,
+        0,
+        1
+      ],
+      "answer": 0
+    },
+    {
+      "bits": [
+        0,
+        1,
+        0
+      ],
+      "answer": 0
+    },
+    {
+      "bits": [
+        0,
+        1,
+        1
+      ],
+      "answer": 0
+    },
+    {
+      "bits": [
+        1,
+        0,
+        0
+      ],
+      "answer": 0
+    },
+    {
+      "bits": [
+        1,
+        0,
+        1
+      ],
+      "answer": 0
+    },
+    {
+      "bits": [
+        1,
+        1,
+        0
+      ],
+      "answer": 1
+    },
+    {
+      "bits": [
+        1,
+        1,
+        1
+      ],
+      "answer": 2
+    }
+  ],
+  "signatures": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      2,
+      2
+    ]
+  ],
+  "plans": {
+    "6/4": {
+      "hits": 8,
+      "sum_ticks": 24,
+      "mean": "3",
+      "worst": 6,
+      "peak": 4,
+      "tree": [
+        "P",
+        0,
+        [
+          "V",
+          0,
+          [
+            "A",
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    "5/4": {
+      "hits": 6,
+      "sum_ticks": 20,
+      "mean": "5/2",
+      "worst": 4,
+      "peak": 4,
+      "tree": [
+        "P",
+        0,
+        [
+          "V",
+          0,
+          null
+        ]
+      ]
+    },
+    "5/5": {
+      "hits": 8,
+      "sum_ticks": 28,
+      "mean": "7/2",
+      "worst": 5,
+      "peak": 5,
+      "tree": [
+        "B",
+        0,
+        [
+          "A",
+          1,
+          2
+        ]
+      ]
+    },
+    "4/5": {
+      "hits": 6,
+      "sum_ticks": 20,
+      "mean": "5/2",
+      "worst": 4,
+      "peak": 4,
+      "tree": [
+        "P",
+        0,
+        [
+          "V",
+          0,
+          null
+        ]
+      ]
+    },
+    "3/5": {
+      "hits": 6,
+      "sum_ticks": 24,
+      "mean": "3",
+      "worst": 3,
+      "peak": 5,
+      "tree": [
+        "B",
+        0,
+        null
+      ]
+    },
+    "2/5": {
+      "hits": 4,
+      "sum_ticks": 8,
+      "mean": "1",
+      "worst": 1,
+      "peak": 1,
+      "tree": [
+        "P",
+        0,
+        null
+      ]
+    },
+    "6/3": {
+      "hits": 8,
+      "sum_ticks": 36,
+      "mean": "9/2",
+      "worst": 6,
+      "peak": 3,
+      "tree": [
+        "V",
+        0,
+        [
+          "A",
+          [
+            "P",
+            0,
+            1
+          ],
+          [
+            "P",
+            0,
+            2
+          ]
+        ]
+      ]
+    }
+  },
+  "paths": [
+    {
+      "row": 0,
+      "path": "B",
+      "ticks": 3,
+      "peak": 5,
+      "slot_ticks": 15,
+      "answer": 0
+    },
+    {
+      "row": 1,
+      "path": "B",
+      "ticks": 3,
+      "peak": 5,
+      "slot_ticks": 15,
+      "answer": 0
+    },
+    {
+      "row": 2,
+      "path": "B",
+      "ticks": 3,
+      "peak": 5,
+      "slot_ticks": 15,
+      "answer": 0
+    },
+    {
+      "row": 3,
+      "path": "B",
+      "ticks": 3,
+      "peak": 5,
+      "slot_ticks": 15,
+      "answer": 0
+    },
+    {
+      "row": 4,
+      "path": "B",
+      "ticks": 3,
+      "peak": 5,
+      "slot_ticks": 15,
+      "answer": 0
+    },
+    {
+      "row": 5,
+      "path": "B",
+      "ticks": 3,
+      "peak": 5,
+      "slot_ticks": 15,
+      "answer": 0
+    },
+    {
+      "row": 6,
+      "path": "BA",
+      "ticks": 5,
+      "peak": 5,
+      "slot_ticks": 21,
+      "answer": 1
+    },
+    {
+      "row": 7,
+      "path": "BA",
+      "ticks": 5,
+      "peak": 5,
+      "slot_ticks": 21,
+      "answer": 2
+    }
+  ],
+  "example_verdict": [
+    "resolved",
+    2
+  ]
+}

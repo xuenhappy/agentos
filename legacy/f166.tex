@@ -1,0 +1,17 @@
+% chapters/ch_design_071b:514
+\begin{figure}[!htbp]\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,align=center,fill=statementbg,minimum width=40mm,minimum height=5.95mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink},legacyflow]
+\node[b,minimum width=88mm] (rel) at (0,2.95) {签名公共版本 $\mathcal D^{(g)}$：几何配置、公共模型、共同契约};
+\node[b] (g) at (-2.91,1.15) {GCU 基础几何 $\xi_G^{(g)}$\\受保护配置 bank};
+\node[b,draw=warmgold] (n) at (2.91,1.15) {NPU 公共权重 $\theta_{N,0}^{(g)}$\\只读模型区};
+\node[b] (gs) at (-2.91,-.75) {个体活动与历史痕迹\\有界局部适应 $\delta\xi_{G,i}$};
+\node[b,draw=warmgold] (ns) at (2.91,-.75) {私有 Adapter / 技能参数\\$\alpha_i(t)$ 与优化器状态};
+\node[b,minimum width=88mm] (m) at (0,-2.56) {个体记忆 $\mathcal M_i$、事件身份、版本及本地持久化};
+\draw[a](rel)--(g);\draw[a](rel)--(n);\draw[a](g)--(gs);\draw[a](n)--(ns);
+\draw[<->,thick,warmgold](gs)--(ns);\draw[<->,thick,cyanink](gs)--(m);\draw[<->,thick,cyanink](ns)--(m);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{公共生成规律与私有结构的硬件放置。两块受保护区域装入同代模板，下方两路状态按各自经历改变}
+\label{fig:gcu-tri-public-private}
+\end{figure}

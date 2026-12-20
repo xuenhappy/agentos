@@ -1,0 +1,15 @@
+% chapters/ch_principle_048g:8460
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=1cm,y=1.42cm,legacyflow]
+\foreach \y/\s/\a/\b/\c in {2/$h$/对象、目标、约束、预测/临时组合/换目标后解开,1/$E$/时间、地点、反馈/历史合并/保留独立事件身份,0/$\Theta$/不同经历间的条件差异/生成性合并/新情境中调用}{
+\node at(0,\y){\s};
+\node[ew,minimum width=40mm](x\y)at(3.2,\y){\a};
+\node[eo,minimum width=23mm](m\y)at(7.7,\y){\b};
+\node[ew,minimum width=33mm](b\y)at(12,\y){\c};
+\draw[->](x\y)--(m\y);\draw[->](m\y)--(b\y);}
+\end{tikzpicture}
+\caption{合并后的用途决定哪些区别必须保留。临时组合可随焦点解体，事件要能被重新识别，生成结构要能处理新的条件。}
+\label{fig:cso-mfsc-three-merge-types}
+
+\end{figure}

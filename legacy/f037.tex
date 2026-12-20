@@ -1,0 +1,18 @@
+% chapters/ch_principle_030b:141
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay]
+\draw[->] (0,0)--(9,0) node[right] {$I$ 接纳负载};
+\draw[->] (0,0)--(0,4.6) node[above] {$C$ 活跃复杂度};
+\fill[cyanink!12] (0,0)--(8,0) .. controls (6,3) and (3,4) .. (0,4)--cycle;
+\draw[very thick,cyanink] (8,0) .. controls (6,3) and (3,4) .. (0,4);
+\draw[thick,warmgold,dashed] (6,0) .. controls (4.7,2) and (2,3) .. (0,3);
+\fill[cyanink] (4.6,1.8) circle (2pt);
+\draw[->](8,2.3)--(4.7,1.83);
+\node[right,align=left] at (8,2.3) {原切片可行\\要求加快后越界};
+\fill[warmgold] (6.4,3.3) circle (2pt) node[right] {两种要求下都越界};
+\node[align=left] at (2.15,1.1){两种要求\\都能满足};
+\end{tikzpicture}
+\caption{假设提高交付要求会挤占接纳与联合处理的资源，边界就可能从实线缩至虚线。曲线形状只作示意。}
+\label{fig:feasible_slice}
+\end{figure}

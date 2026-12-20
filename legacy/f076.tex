@@ -1,0 +1,21 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](a)at(0,1.5){工作状态 $h$};
+\node[ew](b)at(4,1.5){情景 $E$};
+\node[ew](c)at(8,1.5){结构 $\Theta$};
+\node[eo](d)at(12,1.5){技能或控制器};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](c)--(d);
+\node[above]at(0,2){现场解释};\node[above]at(4,2){保留原文};\node[above]at(8,2){提取区间关系};\node[above]at(12,2){执行比较};
+\node[ew](e)at(4,-.5){下次草稿的初态};
+\draw[->,dashed](b)--(e);\draw[->,dashed](c)--(e);
+\node[eo](f)at(12,-.5){异常交回显式判断};
+\draw[->](d)--(f);\draw[->,warmgold](f)--(e);
+\draw[->](e)--(0,-.5)--(a);
+\node at(0,-1.25){灵活，现场计算较多};\node at(11.6,-1.25){常规开销低，适用条件明确};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{一次显式构造经情景整理、规则抽象和专门化，成为局部可用的技能。虚线标出复用时对草稿初态的影响。}
+\label{fig:fwlt-cost-migration}
+\end{figure}

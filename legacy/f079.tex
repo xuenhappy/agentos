@@ -1,0 +1,75 @@
+% chapters/ch_principle_048f:10627
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.97\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    block/.style={
+        draw,
+        rounded corners=4pt,
+        align=center
+    }
+,legacyflow]
+
+\node[block,fill=blue!8,draw=blue!65!black,
+    minimum width=11cm,
+    minimum height=1.3cm]
+    (LLM) at (0,6.5)
+    {集中式认知边界探索\\[4pt]
+    大型 LLM / 科研智能 / 深度搜索与复杂问题求解};
+
+\node[block,fill=teal!7,draw=teal!65!black,
+    minimum width=11cm,
+    minimum height=2.0cm]
+    (agents) at (0,1.85)
+    {};
+
+\node[font=\bfseries] at (0,2.45)
+    {分布式 AgentOS 持续主体};
+
+\foreach \x/\name in {
+    -4.1/NPC,
+    -1.35/机器人,
+    1.35/个人助手,
+    4.1/专业 Agent
+}{
+    \node[block,
+        fill=teal!12,
+        draw=teal!65!black,
+        minimum width=2.35cm,
+        minimum height=.65cm]
+        at (\x,1.6) {\name};
+}
+
+\draw[->,very thick,blue!70!black]
+    ([xshift=-3.95cm]LLM.south)--([xshift=-3.95cm]agents.north);
+
+\draw[->,very thick,teal!75!black]
+    ([xshift=3.95cm]agents.north)--([xshift=3.95cm]LLM.south);
+
+\node[align=center,blue!70!black]
+    at (-1.7,4.35)
+    {知识下行\\方法、模型、技能\\复杂问题解决方案};
+
+\node[align=center,teal!75!black]
+    at (1.9,4.35)
+    {经验上行\\真实问题、失败案例\\资源约束下的轨迹};
+
+\node[block,fill=orange!9,draw=orange!80!black,
+    minimum width=11cm,
+    minimum height=.78cm]
+    (world) at (0,-.4)
+    {真实世界 / 数字世界 / 持续变化的环境};
+
+\draw[<->,very thick,orange!80!black]
+    (agents)--(world);
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{集中式认知探索与分布式具身适应的双向智能循环。
+两条路线具有独立优化目标，但通过知识下行、经验上行与现实验证形成长期耦合。}
+\label{fig:fwlt-intelligence-ecology}
+\end{figure}

@@ -1,0 +1,197 @@
+{
+  "exact": {
+    "reverse_KL_checks": 6,
+    "independent_illegal": 0.5,
+    "two_step_illegal": 0.25,
+    "sequential_illegal": 0,
+    "control_cases": 3025,
+    "worst_gap": 0.4,
+    "events": 2
+  },
+  "grad_abs": {
+    "film": 1.0179357357031904e-11,
+    "attention": 6.726445789251301e-12,
+    "draft": 3.80110873332562e-12,
+    "readout": 7.11890268956239e-12
+  },
+  "film": {
+    "warm": {
+      "parallel": 0.9856770833333334,
+      "sequential": 1.0,
+      "reopen_first": 1.0,
+      "reopen_second": 1.0,
+      "no_recall": 0.25,
+      "flip_conflict": 0.0
+    },
+    "ar": {
+      "parallel": 0.9622395833333334,
+      "sequential": 1.0,
+      "reopen_first": 1.0,
+      "reopen_second": 1.0,
+      "no_recall": 0.25,
+      "flip_conflict": 0.0
+    },
+    "mix": {
+      "parallel": 1.0,
+      "sequential": 1.0,
+      "reopen_first": 1.0,
+      "reopen_second": 1.0,
+      "no_recall": 0.25,
+      "flip_conflict": 0.0
+    }
+  },
+  "token": {
+    "warm": {
+      "parallel": 0.9583333333333334,
+      "sequential": 1.0,
+      "reopen_first": 0.91796875,
+      "reopen_second": 1.0,
+      "no_recall": 0.25,
+      "flip_conflict": 0.0
+    },
+    "mix": {
+      "parallel": 1.0,
+      "sequential": 1.0,
+      "reopen_first": 1.0,
+      "reopen_second": 1.0,
+      "no_recall": 0.25,
+      "flip_conflict": 0.0
+    }
+  },
+  "none": {
+    "warm": {
+      "parallel": 0.5494791666666666,
+      "sequential": 0.625,
+      "reopen_first": 0.7473958333333334,
+      "reopen_second": 0.875,
+      "no_recall": 0.25,
+      "flip_conflict": 0.5
+    },
+    "mix": {
+      "parallel": 0.5494791666666666,
+      "sequential": 0.625,
+      "reopen_first": 0.75,
+      "reopen_second": 0.875,
+      "no_recall": 0.25,
+      "flip_conflict": 0.5
+    }
+  },
+  "fair": {
+    "order": {
+      "parallel": 0.9674479166666666,
+      "sequential": 1.0,
+      "reopen_first": 1.0,
+      "reopen_second": 1.0,
+      "no_recall": 0.25,
+      "flip_conflict": 0.0,
+      "exact_reverse": 0.9746510011738241
+    },
+    "alternating": {
+      "parallel": 1.0,
+      "sequential": 1.0,
+      "reopen_first": 1.0,
+      "reopen_second": 1.0,
+      "no_recall": 0.25,
+      "flip_conflict": 0.0,
+      "exact_reverse": 0.9999763496651555
+    }
+  },
+  "dynamics": {
+    "copy/1": {
+      "mse": 1.4516182740529378,
+      "relative": 1.0
+    },
+    "copy/2": {
+      "mse": 4.139680067698161,
+      "relative": 1.0
+    },
+    "copy/4": {
+      "mse": 13.111104647318522,
+      "relative": 1.0
+    },
+    "blind/1": {
+      "mse": 0.2874542499581973,
+      "relative": 0.19574418167273203
+    },
+    "blind/2": {
+      "mse": 1.8863635063171387,
+      "relative": 0.4829535484313965
+    },
+    "blind/4": {
+      "mse": 88.04595184326172,
+      "relative": 7.052004774411519
+    },
+    "action/1": {
+      "mse": 0.0014876743856196601,
+      "relative": 0.0010292700414235394
+    },
+    "action/2": {
+      "mse": 1.8507789770762126,
+      "relative": 0.4757051169872284
+    },
+    "action/4": {
+      "mse": 108.24600474039714,
+      "relative": 8.685731887817383
+    },
+    "coverage/1": {
+      "mse": 0.004653051262721419,
+      "relative": 0.0032155034132301807
+    },
+    "coverage/2": {
+      "mse": 0.013852741879721483,
+      "relative": 0.003473295054088036
+    },
+    "coverage/4": {
+      "mse": 0.07382418091098468,
+      "relative": 0.0061365882866084576
+    },
+    "unroll/1": {
+      "mse": 0.01840973738580942,
+      "relative": 0.01265287088851134
+    },
+    "unroll/2": {
+      "mse": 0.015662667341530323,
+      "relative": 0.003969226265326142
+    },
+    "unroll/4": {
+      "mse": 0.037993586932619415,
+      "relative": 0.003193721369219323
+    },
+    "blind_floor/1": {
+      "mse": 0.2713785419861476,
+      "relative": 0.18518551687399545
+    }
+  },
+  "control": {
+    "always0": {
+      "success": 0.625,
+      "use1": 0.0,
+      "utility": 0.625
+    },
+    "always1": {
+      "success": 0.625,
+      "use1": 1.0,
+      "utility": 0.47499999999999987
+    },
+    "hint": {
+      "success": 0.8125,
+      "use1": 0.5,
+      "utility": 0.7374999999999999
+    },
+    "predict": {
+      "success": 0.8125,
+      "use1": 0.375,
+      "utility": 0.75625
+    },
+    "direct": {
+      "success": 0.8125,
+      "use1": 0.375,
+      "utility": 0.75625
+    },
+    "oracle": {
+      "success": 1.0,
+      "use1": 0.375,
+      "utility": 0.9437499999999999
+    }
+  }
+}

@@ -1,0 +1,11 @@
+\inlinechart{\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\foreach \k/\n/\a/\b/\c in {0/局部负担/1/1/teal,1/通行风险/3/2/orange,2/不确定度/2/3/violet}{
+\begin{scope}[shift={(4.5*\k,0)}]
+\foreach \i in {0,...,5}{\foreach \j in {0,...,4}{
+\pgfmathtruncatemacro{\tone}{8+90*exp(-((\i-\a)^2+(\j-\b)^2)/2)}
+\filldraw[fill=\c!\tone,draw=white](.55*\i,.55*\j) rectangle ++(.55,.55);}}
+\node at (1.65,-.38){\n};
+\fill[gray!45](2.75,2.2) rectangle ++(.55,.55);
+\draw (2.75,2.2)--(3.3,2.75) (2.75,2.75)--(3.3,2.2);
+\end{scope}}
+\end{tikzpicture}}{同一位置网格的三层 FCS 示例。各层独立归一，叉号为缺测，颜色深浅只在同层内可比。}

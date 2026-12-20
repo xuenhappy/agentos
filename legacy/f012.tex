@@ -1,0 +1,18 @@
+% chapters/ch_epistemology_011:426
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[>=Stealth,font=\small,
+ box/.style={draw=cyanink,fill=cyanink!5,rounded corners,align=center,minimum width=3.26cm,minimum height=.94cm},legacyflow]
+\node[box] (a) at (0,0) {图像标注\\$C_0$：$t_0$ 时通道关闭};
+\node[box] (b) at (8,0) {地图中的历史条目\\仍可核对 $C_0$};
+\node[box] (c) at (0,-2.4) {其他路口的经历\\通行条件与行动结果};
+\node[box,draw=warmgold,fill=warmgold!9] (d) at (8,-2.4) {候选规则 $C_1$\\先估计剩余决策时间};
+\draw[->,thick,cyanink] (a)--node[above]{保持型迁移} node[below,font=\footnotesize]{核对同一事件}(b);
+\draw[->,thick,warmgold] (b)--node[right]{提供证据}(d);
+\draw[->,thick,warmgold] (c)--node[above]{跨经历归纳}(d);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{两种变化的判据。上行只改变承载形式，下行产生需要独立验证的新规则。}
+\label{fig:acso-event-rule}
+\end{figure}

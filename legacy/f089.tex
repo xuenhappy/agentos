@@ -1,0 +1,117 @@
+% chapters/ch_principle_048f:16733
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.97\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\draw[->,thick] (0,0)--(12.5,0)
+    node[right] {$t$};
+
+\draw[->,thick] (0,0)--(0,6.4)
+    node[above right] {现实功能质量};
+
+\draw[gray!25] (0,1)--(12,1);
+\draw[gray!25] (0,2)--(12,2);
+\draw[gray!25] (0,3)--(12,3);
+\draw[gray!25] (0,4)--(12,4);
+
+\draw[gray!80,dashed,thick]
+    (0,5.3)--(12,5.3);
+
+\node[gray!61!black,anchor=east]
+    at (12,5.65)
+    {参考功能水平 $Q_{\mathrm{ref}}$};
+
+\draw[teal!70!black,dashed]
+    (0,4.5)--(12,4.5);
+
+\node[teal!70!black,anchor=east,font=\scriptsize]
+    at (12,4.15)
+    {最低功能恢复要求};
+
+% 学习前功能退化面积
+
+\fill[purple!10]
+    (2.5,5.3)
+    .. controls (2.7,2.0) and (3.0,.9) ..
+    (3.7,1.2)
+    .. controls (5.0,1.6) and (6.2,3.1) ..
+    (7.7,4.5)
+    .. controls (9.2,5.1) and (10.7,5.3) ..
+    (12,5.3)
+    -- (2.5,5.3)
+    -- cycle;
+
+\draw[purple!75!black,very thick]
+    (0,5.3)--(2.5,5.3)
+    .. controls (2.7,2.0) and (3.0,.9) ..
+    (3.7,1.2)
+    .. controls (5.0,1.6) and (6.2,3.1) ..
+    (7.7,4.5)
+    .. controls (9.2,5.1) and (10.7,5.3) ..
+    (12,5.3);
+
+% 学习后的恢复
+
+\draw[teal!80!black,very thick]
+    (0,5.3)--(2.5,5.3)
+    .. controls (2.7,3.0) and (3.1,2.7) ..
+    (3.5,3.1)
+    .. controls (4.0,3.6) and (4.4,4.2) ..
+    (4.9,4.5)
+    .. controls (5.8,5.2) and (7.1,5.3) ..
+    (12,5.3);
+
+\draw[orange!85!black,dashed,thick]
+    (2.5,0)--(2.5,5.9);
+
+\node[orange!85!black,above]
+    at (2.5,5.9)
+    {现实扰动 $t_d$};
+
+\draw[teal!70!black,dashed]
+    (4.9,0)--(4.9,4.5);
+
+\draw[purple!70!black,dashed]
+    (7.7,0)--(7.7,4.5);
+
+\fill[teal!80!black] (4.9,4.5) circle (2.8pt);
+\fill[purple!75!black] (7.7,4.5) circle (2.8pt);
+
+\node[purple!75!black,align=center]
+    at (6.22,1.25)
+    {功能退化损失\\
+    $L_{\mathrm{disruption}}$};
+
+\node[teal!80!black]
+    at (6.0,3.95)
+    {学习后};
+
+\node[purple!75!black]
+    at (9.5,3.5)
+    {学习前};
+
+\draw[<->,teal!80!black,thick]
+    (2.5,-.55)--(4.9,-.55)
+    node[midway,below,font=\scriptsize]
+    {$T_{\mathrm{rec}}^{(1)}$};
+
+\draw[<->,purple!75!black,thick]
+    (2.5,-1.25)--(7.7,-1.25)
+    node[midway,below,font=\scriptsize]
+    {$T_{\mathrm{rec}}^{(0)}$};
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{认知功能退化与恢复能力的理论评价示意。
+恢复能力的改善可以表现为较小的功能退化幅度、
+较短的恢复时间以及较低的累积功能损失。
+实际恢复判定仍然需要满足保持时间与其他治理条件。
+图中曲线为示意性轨迹，不代表学习必然产生单调改善。}
+\label{fig:cpar-recovery-functional-loss}
+\end{figure}

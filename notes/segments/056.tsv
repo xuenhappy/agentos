@@ -1,0 +1,10 @@
+056	chapters/ch_principle_036.tex	1–31	ch056criterion,ch056spc,ch056tick,ch056episode	功能体验问题、原图重绘自感、控制与记忆环
+056	chapters/ch_principle_036.tex	32–145	ch056criterion	遥测、三项最低条件与反例
+056	chapters/ch_principle_036.tex	146–274	ch056spc	SPC压缩、自我估计误差与Agent-CSO
+056	chapters/ch_principle_036.tex	275–441	ch056time	AHC积分、耦合、饱和与同值反向轨迹
+056	chapters/ch_principle_036.tex	442–641	ch056control	控制向量、任务和自我约束及因果效力
+056	chapters/ch_principle_036.tex	642–801	ch056tick	离散时序、闭环组合、自反算子
+056	chapters/ch_principle_036.tex	802–898	ch056replay,ch056cuts,ch056rollout,ch056audit,ch056oscillation	增益与延迟、手算复核、四种切边、反馈回放和证据闭合
+056	chapters/ch_principle_036.tex	899–1152	ch056ownership,ch056scales,ch056episode	主体归属、体验轨迹、低电量及变为经历的条件
+056	chapters/ch_principle_036.tex	1153–1426	ch056scales,ch056episode	多尺度方程、慢变量保护与趋势预测
+056	chapters/ch_principle_036.tex	1427–1688	ch056boundary	功能与现象意识边界、双主体、语言报告与相遇

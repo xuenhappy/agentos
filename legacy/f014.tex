@@ -1,0 +1,18 @@
+% chapters/ch_epistemology_011a:50
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[>=Stealth,font=\small,
+  lev/.style={draw=cyanink,rounded corners=3pt,fill=cyanink!5,minimum width=8.15cm,minimum height=.55cm,align=center},legacyflow]
+\node[lev] (a) at (0,4.8) {\textbf{结构语言}\quad 类型、关系、边界与内部状态};
+\node[lev] (b) at (0,3.2) {\textbf{语义语言}\quad 指称、逻辑满足、预测、可观察功能};
+\node[lev] (c) at (0,1.6) {\textbf{演算语言}\quad 映射、粘合、重写、抽象、生成};
+\node[lev,draw=warmgold,fill=warmgold!8] (d) at (0,0) {\textbf{主体实现}\quad Agent-CSO、承载、资源与混合动力学};
+\foreach \x/\y in {a/b,b/c,c/d}{\draw[->,thick] (\x)--(\y);}
+\draw[->,dashed,thick,warmgold] (d.east)--++(.55,0)|-(b.east);
+\node[rotate=90,font=\scriptsize,anchor=north] at (4.91,1.65) {现实验证与反馈};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{形式语言与主体实现的分层。数学结构不是物理编码，语义也不是结构连边的同义词。}
+\label{fig:csof-levels}
+\end{figure}

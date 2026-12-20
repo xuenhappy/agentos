@@ -1,0 +1,20 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay]
+\begin{scope}[x=.16cm,y=.011cm]
+\draw[->](0,0)--(66,0)node[right]{天};\draw[->](0,0)--(0,450)node[above]{毛节约};
+\foreach \x in {0,15,30,45,60}{\node[below]at(\x,0){\x};}
+\foreach \y in {100,180,300,400}{\node[left]at(0,\y){\y};}
+\draw[dashed](0,180)--(61,180)node[right]{固定投入};
+\draw[cyanink,very thick,domain=0:60,samples=80]plot(\x,{360*(1-exp(-ln(2)*\x/30))/ln(2)})node[right]{三十天};
+\draw[warmgold,very thick,domain=0:60,samples=80]plot(\x,{60*(1-exp(-ln(2)*\x/5))/ln(2)})node[right]{五天};
+\fill[deepblue](18.4171,180)circle(2.2pt);
+\draw[->](12,290)node[above]{约 $18.42$ 天}--(18.4171,190);
+\draw[dotted](60,0)--(60,389.5);
+\end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{每日四次、每次省三点，固定投入一百八十。上方曲线约在第 $18.42$ 天收回投入，另一条的极限也低于成本线。}
+\label{fig:ucsl-payback}
+\end{figure}

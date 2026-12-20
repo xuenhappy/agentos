@@ -1,0 +1,20 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew,minimum width=3.32cm](h)at(0,3.7){工作状态 $h_i$};\node[ew,minimum width=3.32cm](e)at(8,3.7){情景轨迹 $E_i$};
+\node[eo,minimum width=3.32cm](p)at(0,0){公共参数 $\vartheta_f^{(g)}$};
+\node[eo,minimum width=3.32cm](s)at(8,0){个体生成结构 $\Theta_i$};
+\node[draw=warmgold,dashed,rounded corners,fit=(p)(s),inner sep=6pt](frame){};
+\draw[->](h)to[bend left=18]node[above]{事件形成}(e);
+\draw[->](e.west)to[bend left=12]node[above]{召回}(h.east);
+\draw[->,legacybridge](p)--node[left]{基础变换}(h);
+\draw[->,legacybridge](e)--node[right]{验证后内化}(s);
+\draw[->,legacybridge]([xshift=-8mm]s.north)--node[above,sloped,pos=.46]{个体条件化}([xshift=6mm]h.south);
+\draw[<->](p)--node[above]{功能耦合}(s);
+\node[below]at(frame.south){广义生成相 $\overline\Theta_i^{(g)}=\vartheta_f^{(g)}\bowtie\Theta_i$};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{工作区形成经历并按需召回。公共参数与个体结构都影响生成，个体经历进入慢更新还需验证和授权。}
+\label{fig:sm-generalized-three-phase-memory}
+\end{figure}

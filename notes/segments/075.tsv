@@ -1,0 +1,10 @@
+075	chapters/ch_principle_048f.tex	7524–7628	ch075task,ch075operator	任务八元组、联合轨迹和演化算子优化
+075	chapters/ch_principle_048f.tex	7629–7690	ch075loss	六项候选损失、量纲、梯度冲突与治理
+075	chapters/ch_principle_048f.tex	7691–7748	ch075ground	事前分布与距离损失、延迟核验和修订
+075	chapters/ch_principle_048f.tex	7749–7802	ch075function	分尺度功能损失与内容时机覆盖后果
+075	chapters/ch_principle_048f.tex	7803–7855	ch075resource	共享费用结算及休眠反例
+075	chapters/ch_principle_048f.tex	7856–7917	ch075order	语义保持及真实变化双干预、无关振荡
+075	chapters/ch_principle_048f.tex	7918–8050	ch075activity	扰动探测、恢复损失、截断和模式约束
+075	chapters/ch_principle_048f.tex	8051–8135	ch075control	线性化与局部可控Gramian推导、方向正则与幅度限制
+075	chapters/ch_principle_048f.tex	8136–8198	ch075continuity	事件连续性与经历自我方向的证据条件
+075	chapters/ch_principle_048f.tex	8199–8357	ch075multi,ch075protocol	多时标聚合、两策略手算、评价器执行次序及复杂度

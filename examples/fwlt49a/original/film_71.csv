@@ -1,0 +1,4 @@
+seed,mode,phase,n,sequential,parallel,reopen_first,reopen_second,no_recall,flip_conflict
+71,film,warm,4096,1.0,0.984375,1.0,1.0,0.25,0.0
+71,film,ar,4096,1.0,0.9375,1.0,1.0,0.25,0.0
+71,film,mix,4096,1.0,1.0,1.0,1.0,0.25,0.0

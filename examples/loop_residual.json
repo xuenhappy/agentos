@@ -1,0 +1,62 @@
+[
+  {
+    "episode": 0,
+    "kind": "event",
+    "residual": -1,
+    "priority": 2,
+    "direct": [],
+    "promote": false,
+    "review_started": false,
+    "review_ended": false,
+    "streak": 0,
+    "review": false
+  },
+  {
+    "episode": 1,
+    "kind": "event",
+    "residual": -3,
+    "priority": 5,
+    "direct": [],
+    "promote": false,
+    "review_started": false,
+    "review_ended": false,
+    "streak": 1,
+    "review": false
+  },
+  {
+    "episode": 2,
+    "kind": "event",
+    "residual": -3,
+    "priority": 6,
+    "direct": [],
+    "promote": true,
+    "review_started": false,
+    "review_ended": false,
+    "streak": 2,
+    "review": false
+  },
+  {
+    "episode": 3,
+    "kind": "event",
+    "residual": -3,
+    "priority": 6,
+    "direct": [],
+    "promote": true,
+    "review_started": true,
+    "review_ended": false,
+    "streak": 3,
+    "review": true
+  },
+  {
+    "episode": 4,
+    "kind": "event",
+    "residual": 0,
+    "priority": 1,
+    "direct": [],
+    "promote": false,
+    "review_started": false,
+    "review_ended": true,
+    "streak": 0,
+    "review": false
+  }
+]

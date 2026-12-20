@@ -1,0 +1,25 @@
+013	chapters/ch_epistemology_011a.tex	1–38	ch013levels	形式语言的目标、证据边界、原五元描述与固定尺度
+013	chapters/ch_epistemology_011a.tex	39–70	ch013levels	结构语义演算实现四层、有限骨架与异构连续装饰
+013	chapters/ch_epistemology_011a.tex	71–139	ch013roles	签名与类型化超图、转交与引用、属性、类型检查
+013	chapters/ch_epistemology_011a.tex	140–187	ch013ports	端口余跨度、完整 CSO、状态操作与载体边界
+013	chapters/ch_epistemology_011a.tex	188–207	ch013ports	模型满足集、开放世界、概率核、干预与现实证据
+013	chapters/ch_epistemology_011a.tex	208–242	ch013maps	同态同构、范畴与端口证明、指称和逻辑解释
+013	chapters/ch_epistemology_011a.tex	243–267	ch013context	可观察语义、测试单调性、拒绝和概率结果
+013	chapters/ch_epistemology_011a.tex	268–294	ch013context	上下文等价、最大稳定性定理证明与重复调用反例
+013	chapters/ch_epistemology_011a.tex	295–352	ch013glue	并置绑定与推出构造、良定义、泛性质和单射证明
+013	chapters/ch_epistemology_011a.tex	353–378	ch013compose	演算判断、结合性、单位、Frobenius 限制、锁门冲突
+013	chapters/ch_epistemology_011a.tex	379–421	ch013rewrite	双推出及悬挂条件、局部边界保持和不相交更新
+013	chapters/ch_epistemology_011a.tex	422–442	ch013rewrite	运算对照、语义和治理责任
+013	chapters/ch_epistemology_011a.tex	443–510	ch013profile	最粗充分划分、商双射、固定位数、左逆反证
+013	chapters/ch_epistemology_011a.tex	511–578	ch013future	精确降阶存在唯一和轨迹证明、有限细化算法、核与向量场
+013	chapters/ch_epistemology_011a.tex	579–628	ch013errors	开环闭环误差递推、几何和、门控裕量和复测
+013	chapters/ch_epistemology_011a.tex	629–654	ch013measures	规模信息、自信息与熵、伪度量和编辑代价
+013	chapters/ch_epistemology_011a.tex	655–682	ch013codes	条件码长、候选扩充单调性和共享编码上界
+013	chapters/ch_epistemology_011a.tex	683–715	ch013horizon	闭合度、有效窗口与端点、边际联合区别、准入嵌套
+013	chapters/ch_epistemology_011a.tex	716–789	ch013half	固定评价版本、相对半衰期下确界与曲线偏序、非单调反例
+013	chapters/ch_epistemology_011a.tex	790–844	ch013exp	常率和非齐次衰减、指数准入等价证明与边界值
+013	chapters/ch_epistemology_011a.tex	845–887	ch013serial	串联可靠性与逆半衰期、稳定特征抽取的条件证明
+013	chapters/ch_epistemology_011a.tex	888–916	ch013benefit	折扣收益积分及单调性、保真度与行为时间的差别
+013	chapters/ch_epistemology_011a.tex	917–935	ch013witness	采样估计、右删失、离散 Lean 见证和全窗命题、缺测扫描
+013	chapters/ch_epistemology_011a.tex	936–953	ch013filter	多尺度映射一致性、嵌套商、生成器与残差码长
+013	chapters/ch_epistemology_011a.tex	954–983	ch013filter	低频平均假设及方差推导、共同误差与身份错配

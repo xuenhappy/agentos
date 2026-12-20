@@ -1,0 +1,16 @@
+% chapters/ch_design_071b:263
+\begin{figure}[!htbp]\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,align=center,minimum width=39mm,minimum height=9.4mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink},legacyflow]
+\node[b,draw=warmgold] (top) at (-3.02,2.59) {Topology Image\\路由、权重、延迟、通道};
+\node[b] (field) at (3.02,2.59) {Field Command\\基场系数、偏置、增益};
+\node[b] (slow) at (-3.02,.86) {Shadow Bank / Commit\\慢配置与保护};
+\node[b] (fast) at (3.02,.86) {Field DAC / Broadcast\\有界快速调制};
+\node[b,minimum width=94mm] (array) at (0,-1.02) {持续 GDC 阵列及 NoC\\局部动力学、选择性共振、受控学习};
+\node[b,minimum width=94mm] (monitor) at (0,-2.68) {状态观测、功耗/温度监测、异常上报};
+\draw[a](top)--(slow);\draw[a](field)--(fast);\draw[a](slow)--(array);\draw[a](fast)--(array);\draw[a](array)--(monitor);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{结构切换经过影子区，场系数可在运行中更新。两路均受独立硬件保护}
+\label{fig:gcu-dual-landscape}
+\end{figure}

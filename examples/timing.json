@@ -1,0 +1,63 @@
+{
+  "boundary": [
+    [
+      "rp",
+      "pr"
+    ],
+    []
+  ],
+  "round_trip_ms": 75,
+  "pipeline_ms": [
+    71,
+    67
+  ],
+  "minimum_cut": {
+    "capacity": 5,
+    "source_side": [
+      "s",
+      "u",
+      "v"
+    ]
+  },
+  "placements": {
+    "AB": 1,
+    "AC": 16,
+    "AD": 17
+  },
+  "payload": [
+    {
+      "finish_ms": 34.0,
+      "feasible": false,
+      "load": 1.2
+    },
+    {
+      "finish_ms": 26.0,
+      "feasible": true,
+      "load": 0.8
+    },
+    {
+      "finish_ms": 32.0,
+      "feasible": false,
+      "load": 1.1428571428571428
+    }
+  ],
+  "consensus_s": [
+    2.303,
+    0.768
+  ],
+  "speedup": 2.247,
+  "expected_success_ms": [
+    250.0,
+    200.0
+  ],
+  "risk": [
+    "4",
+    "9/4",
+    "7/3",
+    "13/4",
+    "24/5",
+    "83/12",
+    "67/7"
+  ],
+  "best_window": 2
+}

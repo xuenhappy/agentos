@@ -1,0 +1,18 @@
+% chapters/ch_principle_048f:19201
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay]
+\foreach \x/\s in {0/GPU 同步循环,5.2/异步多速率,10.4/连续时间模型}{
+\draw[rounded corners,deepblue](\x-2.32,-.5)rectangle(\x+2.32,2.25);
+\node at(\x,1.8){\s};}
+\foreach \x in {-1.8,-.88,.04,.96}\fill[cyanink!55](\x,-.1)rectangle(\x+.7,1.18);
+\foreach \y in {0,.53,1.06}\draw[gray](3.25,\y)--(7.15,\y);
+\foreach \x in {3.5,4,4.4,5.5,6.3,6.85}\fill[cyanink](\x,0)circle(2.3pt);
+\foreach \x in {4.35,5.68,6.92}\fill[deepblue](\x,.53)circle(2.3pt);
+\foreach \x in {3.5,6.2}\fill[warmgold](\x,1.06)circle(2.3pt);
+\draw[thick,cyanink,domain=8.42:12.35,samples=100]plot(\x,{.54+.57*sin(145*\x)});
+\node at(5.2,-1.1){有限工作界面、持续状态、局部调制和事件输出};
+\end{tikzpicture}
+\caption{方块是整轮发布，点是按局部时钟与条件提交，曲线是一种状态描述。左、中两种调度都可用来近似右侧模型，三图没有必然的技术先后次序。}
+\label{fig:fwlt-evolution-roadmap}
+\end{figure}

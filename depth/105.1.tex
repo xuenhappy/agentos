@@ -1,0 +1,11 @@
+\inlinechart{\begin{tikzpicture}[x={(2.1cm,.3cm)},y={(-1.1cm,.85cm)},z={(0cm,1.5cm)},>=Stealth,font=\small]
+\foreach \x in {0,...,4}{\draw[gray!35](\x,-2,0)--(\x,2,0);}
+\foreach \y in {-2,...,2}{\draw[gray!35](0,\y,0)--(4,\y,0);}
+\draw[->,thick] (0,0,0)--(4.5,0,0) node[right]{前};
+\draw[->,thick] (0,0,0)--(0,2.3,0) node[left]{左};
+\draw[->,thick] (0,0,0)--(0,0,2.1) node[above]{上};
+\fill[cyanink] (0,0,0) circle(3pt) node[below left]{身体原点};
+\foreach \x/\y/\z/\txt in {2/1/1/阀门,3/-1/1.5/标牌,3/1/0.2/台阶}{
+\draw[warmgold,dashed](\x,\y,0)--(\x,\y,\z);
+\fill[warmgold] (\x,\y,\z) circle(2.2pt) node[above]{\txt};}
+\end{tikzpicture}}{机身三维语义空间。网格为水平参考面，虚线标出各语义点的高度。}

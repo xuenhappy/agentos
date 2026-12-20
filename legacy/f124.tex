@@ -1,0 +1,17 @@
+% chapters/ch_principle_048ga:380
+\begin{figure}[!htbp]\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](a)at(0,1.65){首次封路};
+\node[eo](b)at(4.95,1.65){询问、示范、实践};
+\node[ew](c)at(10.52,1.65){有来源的情景 $E$};
+\node[ew](d)at(10.52,0){多算子生成候选};
+\node[eo](e)at(4.95,0){联合验证，提交 $\Theta$};
+\node[ew](f)at(0,0){新路口调用};
+\node[eo](g)at(4.95,-1.65){异常、残差与长期成效};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g}\draw[->](\x)--(\y);
+\draw[->,dashed](g)-|node[pos=.25,below]{修正规则}(d);
+\draw[->,dashed](g.west)--(-2,-1.65)--(-2,2.8)-|node[pos=.3,above]{调整学习方式与准入}(b.north);
+\end{tikzpicture}
+\caption{封路经历既能支持下一次规划，也能改变以后向谁求证、先问什么。两条反馈各需验证。有了新经历便可调度学习，不要求整段认知在任务末尾停下。}
+\label{fig:ucsl-case}
+\end{figure}

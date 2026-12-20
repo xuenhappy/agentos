@@ -1,0 +1,127 @@
+{
+  "fixed": [
+    {
+      "quality": [
+        90,
+        81,
+        72,
+        60
+      ],
+      "witness": [
+        "basic",
+        "basic",
+        "basic",
+        "basic"
+      ],
+      "solved": [
+        "sign",
+        "period"
+      ]
+    },
+    {
+      "quality": [
+        90,
+        81,
+        84,
+        60
+      ],
+      "witness": [
+        "basic",
+        "basic",
+        "compact",
+        "basic"
+      ],
+      "solved": [
+        "sign",
+        "period",
+        "route"
+      ]
+    },
+    {
+      "quality": [
+        95,
+        79,
+        91,
+        88
+      ],
+      "witness": [
+        "revised",
+        "revised",
+        "revised",
+        "revised"
+      ],
+      "solved": [
+        "sign",
+        "route",
+        "terrain"
+      ]
+    }
+  ],
+  "extra_compute": [
+    {
+      "quality": [
+        90,
+        81,
+        92,
+        60
+      ],
+      "witness": [
+        "basic",
+        "basic",
+        "slow",
+        "basic"
+      ],
+      "solved": [
+        "sign",
+        "period",
+        "route"
+      ]
+    },
+    {
+      "quality": [
+        90,
+        81,
+        92,
+        60
+      ],
+      "witness": [
+        "basic",
+        "basic",
+        "slow",
+        "basic"
+      ],
+      "solved": [
+        "sign",
+        "period",
+        "route"
+      ]
+    }
+  ],
+  "averages": [
+    75.75,
+    78.75,
+    88.25
+  ],
+  "adaptation": [
+    5.0,
+    -0.4
+  ],
+  "first_in_band": 2,
+  "stable_then_confirmed": [
+    4,
+    6
+  ],
+  "change_with_components": [
+    -0.7,
+    0.5,
+    -1.2
+  ],
+  "isolated_and_sustained": [
+    0.0387420489,
+    0.6513215599
+  ],
+  "taskwise_vs_one_model": [
+    100.0,
+    50.0
+  ]
+}

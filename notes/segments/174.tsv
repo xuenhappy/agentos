@@ -1,0 +1,10 @@
+174	chapters/ch_psyche_100.tex	1–144	ch174separate	内部状态、采样压缩与任务投影误差
+174	chapters/ch_psyche_100.tex	145–321	ch174lag	延迟比例、低估与过校正、时滞特征根、补偿及时间元数据
+174	chapters/ch_psyche_100.tex	322–539	ch174bias	数值、结构和归因偏差，未来行为校准
+174	chapters/ch_psyche_100.tex	540–744	ch174monitor	监控自激、占用公式、稀疏提升与迟滞
+174	chapters/ch_psyche_100.tex	745–938	ch174under	覆盖率、干预余量与多尺度观察
+174	chapters/ch_psyche_100.tex	939–1155	ch174cal	过度与不足置信、多源后验和分箱抵消
+174	chapters/ch_psyche_100.tex	1156–1395	ch174scale	快中慢自我表示、局部角色切换、反思和连续性
+174	chapters/ch_psyche_100.tex	1396–1590	ch174limits	容量、延迟、私有分布状态、反作用与自我熵
+174	chapters/ch_psyche_100.tex	1591–1893	ch174test,ch174accept	统一估计和准入链、六类异常、七项量、投影可观测性与病态性
+174	chapters/ch_psyche_100.tex	1894–1991	ch174accept	准确、时效、校准、稀疏、稳定、证伪与多目标验收

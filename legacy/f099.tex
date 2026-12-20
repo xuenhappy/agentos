@@ -1,0 +1,23 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew,minimum width=3.67cm](a)at(0,5){第 $g$ 代公共内核};
+\node[eo,minimum width=3.67cm](b)at(9.8,5){第 $g+1$ 代候选};
+\node[ew,minimum width=3.67cm](c)at(4.9,5){基础版本与训练条件};
+\draw[->](a)--(c);\draw[->](c)--(b);
+\node[ew,minimum width=9.35cm](d)at(3.1,3.8){向同族分发知识与能力};
+\draw[->](a)--(d.north-|a.south);
+\foreach \x/\i in {-.5/1,3.1/2,6.7/3}{\node[eo,minimum width=3.03cm](e\i)at(\x,2.4){主体 \i　$E_{\i}\rightleftarrows\Theta_{\i}$};
+\draw[->](d.south-|e\i.north)--(e\i.north);}
+\node[ew,minimum width=9.35cm](f)at(3.1,1){核查来源、授权、独立性与代表性};
+\foreach \i in {1,2,3}{\draw[->](e\i)--(f.north-|e\i.south);}
+\node[ew](g)at(.15,-.6){共享知识与协作协议};\node[eo](h)at(6.1,-.6){公共训练材料};
+\draw[->](f.south-|g.north)--(g.north);\draw[->](f.south-|h.north)--(h.north);
+\draw[->](h.east)-|(b.south);
+\node[rotate=90]at(10.3,2.1){验证后用于训练};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{公共能力分发给同族主体。个体经验上行前先确认共享资格，再区分协作使用和公共训练两类用途。}
+\label{fig:sm-cross-generational-learning}
+\end{figure}

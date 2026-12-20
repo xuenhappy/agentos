@@ -1,0 +1,15 @@
+% chapters/ch_principle_048h:5668
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](a)at(0,0){入口与总预算冻结};
+\node[eo](s)at(4.4,0){改变放置\\与组合};
+\node[ew](b)at(8.3,1.48){更复杂的任务};
+\node[ew](c)at(8.3,0){更短的耗时};
+\node[ew](d)at(8.3,-1.48){更可靠的结果};
+\node[eo](e)at(12,0){生命周期\\统一验收};
+\draw[->](a)--(s);\foreach \n in {b,c,d}{\draw[->](s)--(\n);\draw[->](\n)--(e);}
+\end{tikzpicture}
+\caption{同一资源下的三个改进方向。更复杂、更快、更可靠可以分别发生，也会彼此牵制。最终还要检验学习费用与旧能力损失。}
+\label{fig:bsco-growth-three-dimensions}
+\end{figure}

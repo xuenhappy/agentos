@@ -1,0 +1,12 @@
+084	chapters/ch_principle_048ga.tex	1–39	ch084subject	配送机器人、统计学习与强化学习，Reflexion、Voyager 和研究对象
+084	chapters/ch_principle_048ga.tex	40–85	ch084axes	描述符七坐标与十类学习维度，重绘 f119
+084	chapters/ch_principle_048ga.tex	86–105	ch084cso	CSO、Agent-CSO、实现放置及持久变化与收益
+084	chapters/ch_principle_048ga.tex	106–183	ch084op,ch084composition	部分算子、结构演算、契约组合命题及归纳，重绘 f120
+084	chapters/ch_principle_048ga.tex	184–233	ch084label,ch084self,ch084rl,ch084imit,ch084choose	监督、无监督、自监督、强化、模仿、迁移主动及元学习边界
+084	chapters/ch_principle_048ga.tex	234–272	ch084clock	三相与FWLT、受控混合系统、时间有效性，重绘 f121
+084	chapters/ch_principle_048ga.tex	273–317	ch084schedule	学习信用、操作图、计划与自指反馈，原图移至085
+084	chapters/ch_principle_048ga.tex	318–357	ch084value	生命周期净值与半衰期30天及5天摊销演算，原图移至090
+084	chapters/ch_principle_048ga.tex	358–400	ch084case	七阶段绕行技能和载荷条件，原图移至098
+084	chapters/ch_principle_048ga.tex	401–432	ch084proof,ch084case	适配构造、Hoeffding 与并合界、局部改进反例
+084	chapters/ch_principle_048ga.tex	433–453	ch084eval	四类工程接口、六组实验、禁示范检索干预
+084	chapters/ch_principle_048ga.tex	454–467	ch084principle	UCSL 条件、五层分工与 BSCO 衔接

@@ -1,0 +1,10 @@
+160	chapters/ch_control_086.tex	1–9	ch160scope,ch160shadow	观察者职责与实际干预对风险标签的影响
+160	chapters/ch_control_086.tex	10–132	ch160scope,ch160field	联合内部状态、条件估计、压缩、原始量和证据质量
+160	chapters/ch_control_086.tex	133–290	ch160field,ch160filter,ch160fss	结构负载、动态观测器、相态概率与保留控制差别的信息约束
+160	chapters/ch_control_086.tex	291–428	ch160attribution	四个归属关系、电池与远端温度、贝叶斯递推、快中慢时域
+160	chapters/ch_control_086.tex	429–578	ch160lag	五段延迟、窗口滞后推导、采样、自报带宽、预测不确定性
+160	chapters/ch_control_086.tex	579–712	ch160quality,ch160bins,ch160threshold	观测、模型、覆盖和一致性、正确率与事件概率、校准及决策
+160	chapters/ch_control_086.tex	713–848	ch160drift	四类漂移、新息、容量变更、滞回与现实锚点
+160	chapters/ch_control_086.tex	849–988	ch160fss	五类误判、注意自证、识别恢复、身份隔离
+160	chapters/ch_control_086.tex	989–1145	ch160candidate,ch160shadow	延迟外部标签、三档校准、功能损失、候选切换与检查点
+160	chapters/ch_control_086.tex	1146–1418	ch160interface	六组入口、联合状态、分时更新与七项判据

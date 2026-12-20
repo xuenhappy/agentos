@@ -1,0 +1,5 @@
+095	chapters/ch_principle_048f.tex	19075–19187	ch095early,ch095workspace,ch095window,ch095alive,ch095contract,ch095finite,ch095precision	十二项原则、持续状态与事件，替换契约、枚举证明和数值误差界
+095	chapters/ch_principle_048f.tex	19188–19290	ch095loop,ch095limits	GPU 同步、异步多速率和连续近似，事件与功能稳定性
+095	chapters/ch_principle_048f.tex	19291–19315	ch095limits,ch095evidence	可计算性、物理效率、审计要求和退化风险
+095	chapters/ch_principle_048f.tex	19316–19396	ch095body,ch095two	固定拓扑内核、机身运行时分工和实测边界
+095	chapters/ch_principle_048f.tex	19397–19459	ch095two	认知边界与有限适应、跨情境学习、向结构放置过渡

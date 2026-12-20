@@ -1,0 +1,102 @@
+{
+  "suffix": {
+    "left": [
+      "change",
+      "idle",
+      "idle",
+      "idle"
+    ],
+    "right": [
+      "idle",
+      "idle",
+      "idle",
+      "idle"
+    ],
+    "labels": [
+      "inspect",
+      "ready"
+    ]
+  },
+  "q0": {
+    "fields": [
+      "pending"
+    ],
+    "conflicts": [
+      [
+        [],
+        [],
+        [
+          "change"
+        ]
+      ]
+    ]
+  },
+  "both_1": {
+    "fields": null,
+    "conflicts": [
+      [
+        [],
+        [],
+        [
+          "change"
+        ]
+      ],
+      [
+        [
+          "pending"
+        ],
+        [],
+        [
+          "alarm"
+        ]
+      ],
+      [
+        [
+          "alarm"
+        ],
+        [],
+        [
+          "change"
+        ]
+      ]
+    ]
+  },
+  "both_2": {
+    "fields": [
+      "pending",
+      "alarm"
+    ],
+    "conflicts": [
+      [
+        [],
+        [],
+        [
+          "change"
+        ]
+      ],
+      [
+        [
+          "pending"
+        ],
+        [],
+        [
+          "alarm"
+        ]
+      ],
+      [
+        [
+          "alarm"
+        ],
+        [],
+        [
+          "change"
+        ]
+      ]
+    ]
+  },
+  "repair": [
+    "unknown",
+    "inspect",
+    "unknown"
+  ]
+}

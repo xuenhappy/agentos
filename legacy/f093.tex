@@ -1,0 +1,18 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew,minimum width=11.6cm](base)at(0,5){第 $g$ 代第 $f$ 族公共参数记忆 $\vartheta_f^{(g)}$　知识、技能、基础认知变换};
+\foreach \x/\i/\skill in {-4.65/1/先算决策时间,0/2/先查支路宽度,4.65/3/先查剩余电量}{
+\node[ew,minimum width=3.2cm](p\i)at(\x,3.6){同版内核};
+\node[eo,minimum width=3.2cm](s\i)at(\x,2){$\Theta_{\i}$　\skill};
+\node[ew,minimum width=3.2cm](h\i)at(\x,.4){主体 \i 的 $h_{\i},E_{\i}$};
+\draw[->](base.south-|p\i.north)--(p\i.north);
+\draw[<->](p\i)--(s\i);
+\draw[<->](s\i)--(h\i);
+}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{同族三个主体继承相同的公共内核，各自的通行记录只更新本主体获准修改的生成结构。}
+\label{fig:sm-public-private-memory}
+\end{figure}

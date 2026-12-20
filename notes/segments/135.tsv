@@ -1,0 +1,9 @@
+135	chapters/ch_design_057a.tex	693–758	ch135device	特殊机身驱动与场网络的三个平面
+135	chapters/ch_design_057a.tex	759–818	ch135frames,ch135align,ch135cost	场帧操作、顺序与时钟、配准、传播和邻域成本
+135	chapters/ch_design_057a.tex	819–870	ch135potential	战略绑定、目标、SDM 操作和版本回退
+135	chapters/ch_design_057a.tex	871–974	ch135surface	梯度六项及 0.82 与 0.13 方向算例
+135	chapters/ch_design_057a.tex	975–1023	ch135surface	FCS 注册、视觉影响与对象内容、工作记忆限容
+135	chapters/ch_design_057a.tex	1024–1085	ch135local	北向六种拒绝依据、主体最终行动与权限
+135	chapters/ch_design_057a.tex	1086–1132	ch135reflex	安全反射事件、认知隔离、时限预算
+135	chapters/ch_design_057a.tex	1133–1248	ch135derive,ch135cost,ch135bind	势能微分、误差与置信、程序及驱动映射
+135	chapters/ch_design_057a.tex	1249–1306	ch135bind	三域换能与故障注入

@@ -1,0 +1,20 @@
+% chapters/ch_principle_048h:3894
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](p)at(0,3.64){数据库异常};
+\node[ew](h)at(5.3,3.64){工作区核对查询与计划};
+\node[ew](e)at(11.07,3.64){绑定历史事件};
+\node[eo](a)at(0,1.72){新请求的诊断};
+\node[eo](k)at(5.3,2.16){局部只读技能};
+\node[eo](x)at(5.3,.69){外部报告与知识};
+\node[ew](r)at(11.07,1.72){条件化生成规律};
+\node[ew](s)at(5.3,-.83){学习选择、保留、固化与调用次序};
+\foreach \u/\v in {p/h,h/e,e/r,r/k,r/x,k/a,x/a,a/s}\draw[->](\u)--(\v);
+\draw[->,dashed](a.north)--(0,2.83)-|(h.south);
+\draw[->,dashed](s.east)--(13.49,-.83)|-(e.east);
+\end{tikzpicture}
+\caption{查询从当前异常进入历史，跨案例产生规律，技能与外部载体分别承担取证和延续。新请求改变眼下工作，还可能通过自指学习改变以后如何保留经历。}
+\label{fig:bsco-integrated-cso-lifecycle}
+
+\end{figure}

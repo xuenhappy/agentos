@@ -1,0 +1,30 @@
+% chapters/ch_principle_048f:17271
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew,minimum width=2.52cm] (s) at (0,6){SPC\\有限观测};
+\node[ew,minimum width=2.52cm] (a) at (5,6){AHC\\压力调节};
+\node[ew,minimum width=2.52cm] (t) at (5,3.45){TCE\\整合调制};
+\node[eo,minimum width=3.4cm] (c) at (5,.85){CCM、调度与边界\\核准可行动作};
+\node[ew,minimum width=2.52cm] (f) at (0,.85){工作记忆 $h$\\FWLT 演化};
+\node[ew,minimum width=2.66cm] (m) at (10,3.45){$E$ 与 $\Theta$\\历史与生成};
+\node[ew,minimum width=2.66cm] (l) at (10,-1.65){自指学习调度\\候选结构修改};
+\node[eo,minimum width=2.52cm] (w) at (0,-1.65){机身与现实};
+\draw[->] (s)--(a) node[midway,above]{估计};
+\draw[->] (a)--(t) node[midway,right]{建议};
+\draw[->] (s.south east)--(t.north west) node[midway,sloped,above]{直接估计};
+\draw[->] (t)--(c) node[midway,right]{候选控制};
+\draw[->] (c)--(f) node[midway,above]{执行};
+\draw[->,cyanink] ([xshift=-.62cm]s.south)--([xshift=-.62cm]f.north) node[midway,sloped,above]{自我感受};
+\draw[->,cyanink] ([xshift=.36cm]f.north)--([xshift=.36cm]s.south) node[midway,sloped,above]{活动与消耗};
+\draw[->] (m)--(t) node[midway,above]{摘要};
+\draw[<->,cyanink] (m.south west)--(8,-.36)-|(f.south east) node[pos=.32,below]{受控访问和迁移};
+\draw[<->] (f)--(w) node[midway,left]{输入与输出};
+\draw[->] (w)--(l) node[midway,below]{现实验证与残差};
+\draw[->,dashed,warmgold] (l)--(m) node[midway,right]{学习准入};
+\draw[->,dashed,warmgold] (l.east)--++(.62,0)|-(7.15,7.15)--(7.15,4.56)--(t.north east);
+\node[warmgold] at (8.7,7.56){经核准的调制策略更新};
+\end{tikzpicture}
+\caption{SPC 的三个输出分别到达工作记忆、AHC 和 TCE。AHC 的调节建议经 TCE 整合后接受资源与权限检查。虚线表示较慢的更新，世界输入的通道分工另见正文。}
+\label{fig:cpar-spc-ahc-tce-control-loop}
+\end{figure}

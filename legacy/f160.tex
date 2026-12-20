@@ -1,0 +1,23 @@
+% chapters/ch_design_071b:60
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,align=center,minimum height=5.7mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink},legacyflow]
+\node[b,minimum width=96mm] (host) at (0,4.35) {本地主机、NPU 与 AgentOS 运行时共享 DMA、命令队列及事件接口};
+\node[b,minimum width=96mm,draw=warmgold] (ctl) at (0,2.9) {控制面管理配置、区域场、时钟与电源、校准和保护};
+\foreach \x in {-4.5,-1.5,1.5,4.5}{
+ \foreach \y in {0,-1.8}{
+  \draw[cyanink,rounded corners,fill=statementbg] (\x-1.25,\y-.62) rectangle (\x+1.25,\y+.62);
+  \node[font=\scriptsize] at (\x,\y+.40) {GDC Tile};
+  \foreach \i in {-0.72,-0.24,0.24,0.72}{\foreach \j in {-0.32,0.05}{\fill[cyanink!65] (\x+\i,\y+\j) circle (.075);}}
+ }}
+\foreach \x in {-4.5,-1.5,1.5,4.5}{\draw[thick,cyanink] (\x,.62)--(\x,1.45);\draw[thick,cyanink] (\x,-.62)--(\x,-1.18);\draw[thick,warmgold] (\x,-2.42)--(\x,-3.05);}
+\draw[thick,cyanink] (-5.8,1.45)--(5.8,1.45) node[above,pos=.27,font=\scriptsize]{区域事件 NoC};
+\foreach \y in {-3.05,-3.22,-3.39}{\draw[thick,warmgold] (-5.8,\y)--(5.8,\y);}
+\node[font=\scriptsize] at (0,-3.73) {共享频率/相位通道与跨区域选择性耦合};
+\draw[a] (host)--(ctl);\draw[a] (ctl)--(0,1.52);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{局部阵列用事件网络送标签和时标，底部共享总线承载有限条共振通道。图中只画出八个块}
+\label{fig:gcu-chip-floorplan}
+\end{figure}

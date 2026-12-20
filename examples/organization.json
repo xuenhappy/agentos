@@ -1,0 +1,90 @@
+{
+  "ranking": [
+    {
+      "status": "ok",
+      "N": 4,
+      "entropy": 0.6931471805599453,
+      "effective": 2.0,
+      "squares": 0.5,
+      "C": 0.5
+    },
+    {
+      "status": "ok",
+      "N": 4,
+      "entropy": 0.9404479886553263,
+      "effective": 2.5611285178871386,
+      "squares": 0.5199999999999999,
+      "C": 0.3216101752764803
+    }
+  ],
+  "measures": [
+    {
+      "activity": {
+        "status": "ok",
+        "N": 4,
+        "entropy": 1.3862943611198906,
+        "effective": 4.0,
+        "squares": 0.25,
+        "C": 0.0
+      },
+      "impact": {
+        "status": "ok",
+        "N": 4,
+        "entropy": 0.5875009311062074,
+        "effective": 1.799485752639783,
+        "squares": 0.7299999999999999,
+        "C": 0.5762076600877131
+      },
+      "alpha": 0.25,
+      "C": 0.4321557450657848
+    },
+    {
+      "activity": {
+        "status": "ok",
+        "N": 4,
+        "entropy": 1.3862943611198906,
+        "effective": 4.0,
+        "squares": 0.25,
+        "C": 0.0
+      },
+      "impact": {
+        "status": "ok",
+        "N": 4,
+        "entropy": 0.5875009311062074,
+        "effective": 1.799485752639783,
+        "squares": 0.7299999999999999,
+        "C": 0.5762076600877131
+      },
+      "alpha": 0.75,
+      "C": 0.14405191502192827
+    }
+  ],
+  "change": {
+    "terms": [
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ],
+    "D": 0.4,
+    "common": 3
+  },
+  "plasticity": {
+    "rate": 0.2,
+    "experience": 0.5,
+    "retention_gain": 0.7200000000000001,
+    "mandatory": true,
+    "per_week": 0.07200000000000001,
+    "normalized": 0.28800000000000003
+  },
+  "edits": [
+    [
+      3,
+      true
+    ],
+    [
+      8,
+      false
+    ]
+  ]
+}

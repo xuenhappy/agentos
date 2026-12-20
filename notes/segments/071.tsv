@@ -1,0 +1,11 @@
+071	chapters/ch_principle_048a.tex	1369–1462	ch071witness,ch071proof	相容的十项义务、有限步骤构造、双重归纳证明与成本检查
+071	chapters/ch_principle_048a.tex	1463–1503	ch071extent	有限工作上限和任意规模实例的量词、路线标志例
+071	chapters/ch_principle_048a.tex	1504–1547	ch071computer	有限控制器、顺序带与具身交互计算的模拟前提
+071	chapters/ch_principle_048a.tex	1548–1600	ch071search	状态图的公平探索、BFS复杂度、外存队列与一致恢复
+071	chapters/ch_principle_048a.tex	1601–1640	ch071hard	NP困难、子集枚举、剪枝上界与近似质量
+071	chapters/ch_principle_048a.tex	1641–1658	ch071undecidable	一般停机不可判定的对角化证明和有界检查
+071	chapters/ch_principle_048a.tex	1659–1705	ch071body	岩石、机身与工具行动可达域、三重限制
+071	chapters/ch_principle_048a.tex	1706–1742	ch071observe	观测等价与保证成功上界、主动侧移、SGC
+071	chapters/ch_principle_048a.tex	1743–1793	ch071self	自我约束、DGA方向与能力四方面
+071	chapters/ch_principle_048a.tex	1794–1850	ch071growth	旧执行图保守模拟、宽度和相对可解域单调扩张条件
+071	chapters/ch_principle_048a.tex	1851–1942	ch071loop	快慢循环完整链条、重试核验、跨次学习

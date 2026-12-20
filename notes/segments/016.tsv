@@ -1,0 +1,10 @@
+016	chapters/ch_epistemology_014.tex	1–29	ch016unit	笔记与功能拓扑的理论动机
+016	chapters/ch_epistemology_014.tex	30–133	ch016unit	模型与多服务、SPC 分布实现、跨组件规划
+016	chapters/ch_epistemology_014.tex	134–296	ch016node,ch016scale	局部连续与离散动力学、AHC、时间尺度与权限、功能等价与粗粒化
+016	chapters/ch_epistemology_014.tex	297–506	ch016edge,ch016delay	边属性与类型、干预、动态权重、频率和延迟反例
+016	chapters/ch_epistemology_014.tex	507–720	ch016loop	多重闭环、残差向量、可行域与分层协调
+016	chapters/ch_epistemology_014.tex	721–856	ch016join	工作记忆与机身共享、隶属矩阵、枢纽、注意、控制冲突
+016	chapters/ch_epistemology_014.tex	857–1012	ch016hyper	行动联合约束、有向超边、多层语义、邻接张量
+016	chapters/ch_epistemology_014.tex	1013–1172	ch016cluster	结构凝聚、模块比值与评分、技能、泛化及迟滞
+016	chapters/ch_epistemology_014.tex	1173–1341	ch016impl	实现映射、规划迁移、本地闭环、同构及跨机身契约
+016	chapters/ch_epistemology_014.tex	1342–1505	ch016bridge	重组判断、慢快反馈、双图过渡

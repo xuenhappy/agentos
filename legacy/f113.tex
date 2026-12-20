@@ -1,0 +1,19 @@
+% chapters/ch_principle_048g:12363
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](a)at(0,0){现实输入};
+\node[ew](b)at(3.7,0){工作 $h$\\瞬时至数天};
+\node[ew](c)at(8.25,0){情景 $E$\\数周至数月};
+\node[ew](d)at(12.57,0){结构 $\Theta$\\季度至数年};
+\draw[->](a)--(b);\draw[->](b)--node[above]{沉淀}(c);\draw[->](c)--node[above]{固化}(d);
+\node[eo](x)at(3.7,-1.9){释放临时结构};
+\node[eo](y)at(8.25,-1.9){遗忘或外部归档};
+\node[eo](z)at(12.57,-1.9){代际公用 $\vartheta$};
+\draw[->,dashed](b)--(x);\draw[->,dashed](c)--(y);\draw[<->](d)--node[left]{继承}(z);
+\draw[->](2.35,1)--node[above]{典型目标尺度延长}(13.97,1);
+\end{tikzpicture}
+\caption{当前材料按照不同的功能期限取得资格。三段时间是设计先验，来源筛选逐步收窄，并不要求新生成的对象数量单调减少。}
+\label{fig:tvhs-temporal-selection-funnel}
+
+\end{figure}

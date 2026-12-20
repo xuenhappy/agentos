@@ -1,0 +1,31 @@
+% chapters/ch_principle_048f:10107
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[essay,x=1cm,y=1cm,legacyflow]
+\node[ew,minimum width=4.35cm] (w) at(0,5.3){现实、机身与目标约束};
+\node[ew](p) at(-4.4,3.75){SPC 自状态};
+\node[eo](a) at(0,3.75){AHC 积分};
+\node[ew](t) at(4.4,3.75){TCE 调制};
+\draw[->](p)--(a);\draw[->](a)--(t);
+\draw[->](p.north)--++(0,.42)-|(t.north);
+\draw[->,warmgold,legacybridge](w.south)--(a.north);
+\node[ew,minimum width=6.44cm](g)at(1.55,2.42){Boundary、CCM、调度与卸载};
+\draw[->](t.south)--(t.south|-g.north);
+\node[ew,minimum width=9.55cm](h)at(0,1.06){FWLT 工作空间 $H=(I,D_F,O)$ 与循环变换};
+\draw[->](g.south)--(g.south|-h.north);
+\draw[<->](p.south)--node[left]{自我感受}node[right]{有限摘要}(p.south|-h.north);
+\node[eo](e)at(-3.3,-.36){情景 $E$、成本与证据};
+\node[ew](o)at(3.3,-.36){按需输出文字、行动或工具请求};
+\draw[->](h.south-|e.north)--(e);\draw[->](h.south-|o.north)--(o);
+\node[eo](l)at(-3.3,-1.76){自指学习调度与信用分配};
+\node[eo](s)at(3.3,-1.76){慢结构与策略 $\Theta,\Phi,\Psi,\Omega$};
+\draw[->,warmgold](e)--(l);\draw[->,warmgold](l)--(s);
+\draw[->,cyanink](o.east)--(6.45,-.36)|-(w.east);
+\draw[->,dashed,warmgold](s.south)--(3.3,-2.69)--(-6.55,-2.69)|-(p.west);
+\draw[->,dashed,warmgold,legacybridge](w.west)--(-6.17,5.3)|-(e.west);
+\node[rotate=90,cyanink]at(6.8,2.52){行动与现实回读};
+\node[warmgold]at(-2.25,-3.07){经检验后影响后续调制};
+\end{tikzpicture}
+\caption{一次输出和一次学习可以在不同时间发生。图中展示控制面和学习的主要依赖，外界的信号与紧急直达通道另由准入规则处理。}
+\label{fig:fwlt-bcro-learning-loop}
+\end{figure}

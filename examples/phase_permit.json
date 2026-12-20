@@ -1,0 +1,21 @@
+{
+  "decline": [
+    "time",
+    "value",
+    "boundary"
+  ],
+  "before": true,
+  "changed_body": false,
+  "blocked": [
+    "L1",
+    "R1",
+    "S1",
+    "T1"
+  ],
+  "can_run_after": false,
+  "independent": true,
+  "voluntary": [
+    false,
+    true
+  ]
+}

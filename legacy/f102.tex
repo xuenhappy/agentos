@@ -1,0 +1,23 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](w)at(5.8,7.8){现实观测、行动反馈、扰动与检验};\node[ew](h)at(5.8,6.1){工作状态 $h$};
+\node[eo](e)at(0,1.9){情景历史 $E$};\node[eo](t)at(11.6,1.9){长期生成 $\overline\Theta$};
+\node[ew](c)at(5.8,3.6){控制、调度与 BCRO};
+\node[ew](p)at(11.6,-.3){公共参数 $\vartheta$};
+\draw[<->](w)--(h);\draw[->](h.south west)--node[above,sloped]{事件形成}(e.north east);
+\draw[->](e.north)|-node[pos=.26,rotate=90,above]{召回与补全}(h.west);
+\draw[->](t.north west)--node[above,sloped]{预测与生成}(h.south east);
+\draw[->,dashed](h.east)-|node[pos=.75,rotate=90,below]{受限直接学习}(t.north);
+\draw[->](e.south east)to[bend right=17]node[below]{证据内化}(t.south west);
+\draw[->,dashed]([yshift=-1.2mm]t.west)--node[below]{重新解释}([yshift=-1.2mm]e.east);
+\draw[->](p)--node[right]{继承}(t);
+\draw[<->,statementrule](c)--(h);
+\draw[<->,statementrule](c.south west)--([yshift=1.2mm]e.east);
+\draw[<->,statementrule](c.south east)--([yshift=1.2mm]t.west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{三相转换与外部回路。控制面、学习调度和认知资源优化共同限制每条通道，直接学习只在验证与授权具备时发生。}
+\label{fig:three-phase-memory-unified-transition}
+\end{figure}

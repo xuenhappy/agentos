@@ -1,0 +1,384 @@
+{
+  "A": {
+    "rows": [
+      {
+        "site": "old",
+        "body": "A",
+        "wet": false,
+        "policy": "never",
+        "probe": false,
+        "miss": false,
+        "cost": 0
+      },
+      {
+        "site": "old",
+        "body": "A",
+        "wet": false,
+        "policy": "place",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "A",
+        "wet": false,
+        "policy": "always",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "A",
+        "wet": false,
+        "policy": "relation",
+        "probe": false,
+        "miss": false,
+        "cost": 0
+      },
+      {
+        "site": "old",
+        "body": "A",
+        "wet": false,
+        "policy": "versioned",
+        "probe": false,
+        "miss": false,
+        "cost": 0
+      },
+      {
+        "site": "old",
+        "body": "A",
+        "wet": true,
+        "policy": "never",
+        "probe": false,
+        "miss": true,
+        "cost": 4
+      },
+      {
+        "site": "old",
+        "body": "A",
+        "wet": true,
+        "policy": "place",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "A",
+        "wet": true,
+        "policy": "always",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "A",
+        "wet": true,
+        "policy": "relation",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "A",
+        "wet": true,
+        "policy": "versioned",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "new",
+        "body": "A",
+        "wet": false,
+        "policy": "never",
+        "probe": false,
+        "miss": false,
+        "cost": 0
+      },
+      {
+        "site": "new",
+        "body": "A",
+        "wet": false,
+        "policy": "place",
+        "probe": false,
+        "miss": false,
+        "cost": 0
+      },
+      {
+        "site": "new",
+        "body": "A",
+        "wet": false,
+        "policy": "always",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "new",
+        "body": "A",
+        "wet": false,
+        "policy": "relation",
+        "probe": false,
+        "miss": false,
+        "cost": 0
+      },
+      {
+        "site": "new",
+        "body": "A",
+        "wet": false,
+        "policy": "versioned",
+        "probe": false,
+        "miss": false,
+        "cost": 0
+      },
+      {
+        "site": "new",
+        "body": "A",
+        "wet": true,
+        "policy": "never",
+        "probe": false,
+        "miss": true,
+        "cost": 4
+      },
+      {
+        "site": "new",
+        "body": "A",
+        "wet": true,
+        "policy": "place",
+        "probe": false,
+        "miss": true,
+        "cost": 4
+      },
+      {
+        "site": "new",
+        "body": "A",
+        "wet": true,
+        "policy": "always",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "new",
+        "body": "A",
+        "wet": true,
+        "policy": "relation",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "new",
+        "body": "A",
+        "wet": true,
+        "policy": "versioned",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      }
+    ],
+    "means": {
+      "never": 2,
+      "place": 1.5,
+      "always": 1,
+      "relation": 0.5,
+      "versioned": 0.5
+    }
+  },
+  "B": {
+    "rows": [
+      {
+        "site": "old",
+        "body": "B",
+        "wet": false,
+        "policy": "never",
+        "probe": false,
+        "miss": true,
+        "cost": 4
+      },
+      {
+        "site": "old",
+        "body": "B",
+        "wet": false,
+        "policy": "place",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "B",
+        "wet": false,
+        "policy": "always",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "B",
+        "wet": false,
+        "policy": "relation",
+        "probe": false,
+        "miss": true,
+        "cost": 4
+      },
+      {
+        "site": "old",
+        "body": "B",
+        "wet": false,
+        "policy": "versioned",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "B",
+        "wet": true,
+        "policy": "never",
+        "probe": false,
+        "miss": false,
+        "cost": 0
+      },
+      {
+        "site": "old",
+        "body": "B",
+        "wet": true,
+        "policy": "place",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "B",
+        "wet": true,
+        "policy": "always",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "B",
+        "wet": true,
+        "policy": "relation",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "old",
+        "body": "B",
+        "wet": true,
+        "policy": "versioned",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "new",
+        "body": "B",
+        "wet": false,
+        "policy": "never",
+        "probe": false,
+        "miss": true,
+        "cost": 4
+      },
+      {
+        "site": "new",
+        "body": "B",
+        "wet": false,
+        "policy": "place",
+        "probe": false,
+        "miss": true,
+        "cost": 4
+      },
+      {
+        "site": "new",
+        "body": "B",
+        "wet": false,
+        "policy": "always",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "new",
+        "body": "B",
+        "wet": false,
+        "policy": "relation",
+        "probe": false,
+        "miss": true,
+        "cost": 4
+      },
+      {
+        "site": "new",
+        "body": "B",
+        "wet": false,
+        "policy": "versioned",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "new",
+        "body": "B",
+        "wet": true,
+        "policy": "never",
+        "probe": false,
+        "miss": false,
+        "cost": 0
+      },
+      {
+        "site": "new",
+        "body": "B",
+        "wet": true,
+        "policy": "place",
+        "probe": false,
+        "miss": false,
+        "cost": 0
+      },
+      {
+        "site": "new",
+        "body": "B",
+        "wet": true,
+        "policy": "always",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "new",
+        "body": "B",
+        "wet": true,
+        "policy": "relation",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      },
+      {
+        "site": "new",
+        "body": "B",
+        "wet": true,
+        "policy": "versioned",
+        "probe": true,
+        "miss": false,
+        "cost": 1
+      }
+    ],
+    "means": {
+      "never": 2,
+      "place": 1.5,
+      "always": 1,
+      "relation": 2.5,
+      "versioned": 1
+    }
+  }
+}

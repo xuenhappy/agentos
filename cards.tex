@@ -1,0 +1,219 @@
+\chapter*{附录　符号、协议与复现实验}
+\addcontentsline{toc}{chapter}{附录　符号、协议与复现实验}
+\begingroup
+\fancyhead[R]{\small\sffamily\color{cyanink}技术附录}
+\newcounter{appunit}
+\let\oldsubsection\subsection
+\RenewDocumentCommand{\subsection}{sm}{%
+\Needspace{7\baselineskip}\phantomsection\stepcounter{appunit}%
+\label{au:\appkey.\arabic{appunit}}\addcontentsline{toc}{subsection}{#2}%
+\oldsubsection*{#2}}
+
+\def\appkey{A}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{A.\arabic{figure}}\renewcommand{\theHfigure}{appA.\arabic{figure}}
+\phantomsection
+\section*{A　统一符号、对象与术语体系}
+\label{ap:A}\addcontentsline{toc}{section}{附录 A　统一符号、对象与术语体系}
+\input{appendix/A}
+\clearpage
+\def\appkey{B}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{B.\arabic{figure}}\renewcommand{\theHfigure}{appB.\arabic{figure}}
+\phantomsection
+\section*{B　AgentOS 多时间尺度统一表}
+\label{ap:B}\addcontentsline{toc}{section}{附录 B　AgentOS 多时间尺度统一表}
+\input{appendix/B}
+\clearpage
+\def\appkey{C}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{C.\arabic{figure}}\renewcommand{\theHfigure}{appC.\arabic{figure}}
+\phantomsection
+\section*{C　AgentOS 多层闭环统一规范}
+\label{ap:C}\addcontentsline{toc}{section}{附录 C　AgentOS 多层闭环统一规范}
+\input{appendix/C}
+\input{appendix/clab}
+\clearpage
+\def\appkey{D}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{D.\arabic{figure}}\renewcommand{\theHfigure}{appD.\arabic{figure}}
+\phantomsection
+\section*{D　AgentOS 全组件信号与模块规范}
+\label{ap:D}\addcontentsline{toc}{section}{附录 D　AgentOS 全组件信号与模块规范}
+\input{appendix/D}
+\input{appendix/dlab}
+\clearpage
+\def\appkey{E}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{E.\arabic{figure}}\renewcommand{\theHfigure}{appE.\arabic{figure}}
+\phantomsection
+\section*{E　三相记忆双向转换算法规范}
+\label{ap:E}\addcontentsline{toc}{section}{附录 E　三相记忆双向转换算法规范}
+\input{appendix/E}
+\clearpage
+\def\appkey{F}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{F.\arabic{figure}}\renewcommand{\theHfigure}{appF.\arabic{figure}}
+\phantomsection
+\section*{F　工作记忆容量与工程复杂度模型}
+\label{ap:F}\addcontentsline{toc}{section}{附录 F　工作记忆容量与工程复杂度模型}
+\input{appendix/F}
+\clearpage
+\def\appkey{G}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{G.\arabic{figure}}\renewcommand{\theHfigure}{appG.\arabic{figure}}
+\phantomsection
+\section*{G　工作记忆运行相态与判定指标}
+\label{ap:G}\addcontentsline{toc}{section}{附录 G　工作记忆运行相态与判定指标}
+\input{appendix/G}
+\clearpage
+\def\appkey{H}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{H.\arabic{figure}}\renewcommand{\theHfigure}{appH.\arabic{figure}}
+\phantomsection
+\section*{H　SPC--AHC--TCE 稳定性与控制指标}
+\label{ap:H}\addcontentsline{toc}{section}{附录 H　SPC--AHC--TCE 稳定性与控制指标}
+\input{appendix/H}
+\input{appendix/hlab}
+\clearpage
+\def\appkey{I}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{I.\arabic{figure}}\renewcommand{\theHfigure}{appI.\arabic{figure}}
+\phantomsection
+\section*{I　SGC 数据与认识论状态规范}
+\label{ap:I}\addcontentsline{toc}{section}{附录 I　SGC 数据与认识论状态规范}
+\input{appendix/I}
+\clearpage
+\def\appkey{J}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{J.\arabic{figure}}\renewcommand{\theHfigure}{appJ.\arabic{figure}}
+\phantomsection
+\section*{J　FCS 功能影响场规范}
+\label{ap:J}\addcontentsline{toc}{section}{附录 J　FCS 功能影响场规范}
+\input{appendix/J}
+\clearpage
+\def\appkey{K}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{K.\arabic{figure}}\renewcommand{\theHfigure}{appK.\arabic{figure}}
+\phantomsection
+\section*{K　BPCC 公共接口与快速身体控制规范}
+\label{ap:K}\addcontentsline{toc}{section}{附录 K　BPCC 公共接口与快速身体控制规范}
+\input{appendix/K}
+\clearpage
+\def\appkey{L}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{L.\arabic{figure}}\renewcommand{\theHfigure}{appL.\arabic{figure}}
+\phantomsection
+\section*{L　KRA 语义适配与校准协议}
+\label{ap:L}\addcontentsline{toc}{section}{附录 L　KRA 语义适配与校准协议}
+\input{appendix/L}
+\input{appendix/llab}
+\clearpage
+\def\appkey{M}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{M.\arabic{figure}}\renewcommand{\theHfigure}{appM.\arabic{figure}}
+\phantomsection
+\section*{M　Kernel--KRA--BPCC 联合学习协议}
+\label{ap:M}\addcontentsline{toc}{section}{附录 M　Kernel--KRA--BPCC 联合学习协议}
+\input{appendix/M}
+\clearpage
+\def\appkey{N}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{N.\arabic{figure}}\renewcommand{\theHfigure}{appN.\arabic{figure}}
+\phantomsection
+\section*{N　Agent Body Capability Descriptor}
+\label{ap:N}\addcontentsline{toc}{section}{附录 N　Agent Body Capability Descriptor}
+\input{appendix/N}
+\clearpage
+\def\appkey{O}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{O.\arabic{figure}}\renewcommand{\theHfigure}{appO.\arabic{figure}}
+\phantomsection
+\section*{O　AgentOS Linux Runtime 与 Kernel ABI 草案}
+\label{ap:O}\addcontentsline{toc}{section}{附录 O　AgentOS Linux Runtime 与 Kernel ABI 草案}
+\input{appendix/O}
+\clearpage
+\def\appkey{P}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{P.\arabic{figure}}\renewcommand{\theHfigure}{appP.\arabic{figure}}
+\phantomsection
+\section*{P　AgentOS 六阶段研发验收规范}
+\label{ap:P}\addcontentsline{toc}{section}{附录 P　AgentOS 六阶段研发验收规范}
+\input{appendix/P}
+\input{appendix/plab}
+\clearpage
+\def\appkey{Q}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{Q.\arabic{figure}}\renewcommand{\theHfigure}{appQ.\arabic{figure}}
+\phantomsection
+\section*{Q　Agent 培育阶段与生命周期评价体系}
+\label{ap:Q}\addcontentsline{toc}{section}{附录 Q　Agent 培育阶段与生命周期评价体系}
+\input{appendix/Q}
+\clearpage
+\def\appkey{R}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{R.\arabic{figure}}\renewcommand{\theHfigure}{appR.\arabic{figure}}
+\phantomsection
+\section*{R　Agent 心理工程诊断坐标}
+\label{ap:R}\addcontentsline{toc}{section}{附录 R　Agent 心理工程诊断坐标}
+\input{appendix/R}
+\clearpage
+\def\appkey{S}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{S.\arabic{figure}}\renewcommand{\theHfigure}{appS.\arabic{figure}}
+\phantomsection
+\section*{S　AgentOS 控制工程统一指标}
+\label{ap:S}\addcontentsline{toc}{section}{附录 S　AgentOS 控制工程统一指标}
+\input{appendix/S}
+\clearpage
+\def\appkey{T}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{T.\arabic{figure}}\renewcommand{\theHfigure}{appT.\arabic{figure}}
+\phantomsection
+\section*{T　AgentOS 工程数据记录与可解释性规范}
+\label{ap:T}\addcontentsline{toc}{section}{附录 T　AgentOS 工程数据记录与可解释性规范}
+\input{appendix/T}
+\clearpage
+\def\appkey{U}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{U.\arabic{figure}}\renewcommand{\theHfigure}{appU.\arabic{figure}}
+\phantomsection
+\section*{U　CSO 迁移与功能拓扑学习数学补充}
+\label{ap:U}\addcontentsline{toc}{section}{附录 U　CSO 迁移与功能拓扑学习数学补充}
+\input{appendix/U}
+\clearpage
+\def\appkey{V}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{V.\arabic{figure}}\renewcommand{\theHfigure}{appV.\arabic{figure}}
+\phantomsection
+\section*{V　World--Agent--World 与现实验证补充}
+\label{ap:V}\addcontentsline{toc}{section}{附录 V　World--Agent--World 与现实验证补充}
+\input{appendix/V}
+\clearpage
+\def\appkey{W}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{W.\arabic{figure}}\renewcommand{\theHfigure}{appW.\arabic{figure}}
+\phantomsection
+\section*{W　AgentOS 标准化接口与生态兼容原则}
+\label{ap:W}\addcontentsline{toc}{section}{附录 W　AgentOS 标准化接口与生态兼容原则}
+\input{appendix/W}
+\input{appendix/wlab}
+\clearpage
+\def\appkey{X}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{X.\arabic{figure}}\renewcommand{\theHfigure}{appX.\arabic{figure}}
+\phantomsection
+\section*{X　理论边界、可证伪性与研究方法}
+\label{ap:X}\addcontentsline{toc}{section}{附录 X　理论边界、可证伪性与研究方法}
+\input{appendix/X}
+\clearpage
+\def\appkey{Y}
+\setcounter{appunit}{0}\setcounter{figure}{0}
+\renewcommand{\thefigure}{Y.\arabic{figure}}\renewcommand{\theHfigure}{appY.\arabic{figure}}
+\phantomsection
+\section*{Y　总附录：从理论变量到工程系统的统一映射}
+\label{ap:Y}\addcontentsline{toc}{section}{附录 Y　总附录：从理论变量到工程系统的统一映射}
+\input{appendix/Y}
+\label{ap:finish}
+\clearpage
+\endgroup

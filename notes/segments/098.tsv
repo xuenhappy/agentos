@@ -1,0 +1,9 @@
+098	chapters/ch_principle_048h.tex	3757–3790	ch098ticket	软件维护主体边界、数据库问题和三类同一性
+098	chapters/ch_principle_048h.tex	3791–3800	ch098working,ch098fixture	有限工作区的选择、取证与内存数据库对照实测
+098	chapters/ch_principle_048h.tex	3801–3812	ch098episode	历史绑定、迟到证据、来源和独立性
+098	chapters/ch_principle_048h.tex	3813–3827	ch098relation	跨案例生成关系、查询条件和全表反例
+098	chapters/ch_principle_048h.tex	3828–3841	ch098program	只读技能、版本检查、修改权限与测试
+098	chapters/ch_principle_048h.tex	3842–3854	ch098external	外部报告、访问权与跨时间记忆条件
+098	chapters/ch_principle_048h.tex	3855–3868	ch098learning	自指学习、访问次序和转交阈值计算
+098	chapters/ch_principle_048h.tex	3869–4064	ch098stairs,ch098transfer,ch098return	新环境重验、台阶与封路跨情境复用、数据库完整生命周期
+098	chapters/ch_principle_048h.tex	4065–4220	ch098os	两种操作系统的八项对应及适用边界

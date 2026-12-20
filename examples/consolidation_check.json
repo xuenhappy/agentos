@@ -1,0 +1,51 @@
+{
+  "minimum": 14.45652503791925,
+  "dip": {
+    "sample_pass": false,
+    "certified": false
+  },
+  "mismatch": {
+    "merged": 0.5,
+    "strata": {
+      "dry": {
+        "groups": 4,
+        "local": 0.25,
+        "loss_split": 0.1875,
+        "loss_merged": 0.25,
+        "delta": 0.0625
+      },
+      "wet": {
+        "groups": 4,
+        "local": 0.75,
+        "loss_split": 0.1875,
+        "loss_merged": 0.25,
+        "delta": 0.0625
+      }
+    },
+    "accept": false
+  },
+  "matched": {
+    "merged": 0.25,
+    "strata": {
+      "dry": {
+        "groups": 4,
+        "local": 0.25,
+        "loss_split": 0.1875,
+        "loss_merged": 0.1875,
+        "delta": 0.0
+      },
+      "wet": {
+        "groups": 4,
+        "local": 0.25,
+        "loss_split": 0.1875,
+        "loss_merged": 0.1875,
+        "delta": 0.0
+      }
+    },
+    "accept": true
+  },
+  "pulse": [
+    0.09516258196404043,
+    0.014233335986022364
+  ]
+}

@@ -1,44 +1,42 @@
 SHELL := /bin/bash
-
-ENGINE := xelatex
-MAIN := main
-BUILD_DIR := build
-PDF := $(BUILD_DIR)/$(MAIN).pdf
-RELEASE_PDF := 智能动力学与AgentOS.pdf
-TEX_SOURCES := $(MAIN).tex includes.tex preface.tex appendices.tex references.tex $(wildcard chapters/*.tex)
-IMAGE_SOURCES := $(shell find images -type f 2>/dev/null)
-COMPILE = $(ENGINE) -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD_DIR) $(MAIN).tex
-
-.PHONY: all pdf quick release check clean distclean
-.DELETE_ON_ERROR:
-
-all: pdf release
-
-pdf: $(PDF)
-
-$(PDF): $(TEX_SOURCES) $(IMAGE_SOURCES) | $(BUILD_DIR)
-	$(COMPILE)
-	$(COMPILE)
-	@if grep -Eq 'Rerun to get (cross-references|outlines) right' $(BUILD_DIR)/$(MAIN).log; then $(COMPILE); fi
-
-quick: | $(BUILD_DIR)
-	$(COMPILE)
-
-release: $(PDF)
-	cp $(PDF) $(RELEASE_PDF)
-
-check: $(PDF)
-	@! grep -E '^!|undefined references|File .* not found|Overfull \\[hv]box|Missing character:' $(BUILD_DIR)/$(MAIN).log
-	@pdfinfo $(PDF) | grep -E "Pages|Page size|File size"
-
-$(BUILD_DIR):
-	mkdir -p $(BUILD_DIR)
-
+export LC_MESSAGES := C
+.PHONY: all figures test check pdf clean excerpt epistemology parts release indexes fwlt
+all: pdf
+test:
+	python3 tools/edition.py
+	python3 -m unittest discover -s tests
+	python3 -m unittest discover -s examples/fwlt49a
+	python3 tools/check.py
+	python3 tools/editorial_check.py
+figures:
+	python3 tools/concordance.py
+	python3 tools/diagrams.py
+	python3 tools/plots.py
+	python3 tools/lifeplot.py
+	python3 tools/editorial_check.py --figures
+pdf: test figures
+	bash tools/typeset.sh main
+	python3 tools/check.py --built
+check: test
+	python3 tools/check.py --built
+	python3 tools/editorial_check.py --figures --print
+excerpt: test figures
+	bash tools/typeset.sh first
+epistemology: test figures
+	bash tools/typeset.sh epistemology
+parts: test figures
+	@for k in 2 3 4; do bash tools/typeset.sh part$$k || exit 1; done
+fwlt:
+	bash tools/typeset.sh fwlt
+release: pdf excerpt epistemology parts fwlt
+	$(MAKE) indexes
+indexes:
+	python3 tools/part_index.py
+	python3 tools/appendix_index.py
+	python3 tools/pages.py
+	python3 tools/long_index.py
+	python3 tools/report.py
+	@if test -f ../main.tex; then python3 tools/evidence.py; fi
+	python3 tools/editorial_check.py --figures --print
 clean:
-	$(RM) $(BUILD_DIR)/$(MAIN).aux $(BUILD_DIR)/$(MAIN).log \
-		$(BUILD_DIR)/$(MAIN).out $(BUILD_DIR)/$(MAIN).toc \
-		$(BUILD_DIR)/$(MAIN).bbl $(BUILD_DIR)/$(MAIN).bcf \
-		$(BUILD_DIR)/$(MAIN).blg $(BUILD_DIR)/$(MAIN).run.xml
-
-distclean: clean
-	$(RM) $(PDF) $(RELEASE_PDF)
+	rm -rf build

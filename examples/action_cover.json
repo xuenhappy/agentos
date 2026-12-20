@@ -1,0 +1,136 @@
+{
+  "blind": {
+    "remaining": 4,
+    "blocks": [
+      {
+        "reading": 0,
+        "states": [
+          1,
+          2,
+          3
+        ],
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "common": [],
+        "certified": null
+      }
+    ],
+    "uniform_upper_bound": "2/3",
+    "sufficient": false
+  },
+  "work": {
+    "remaining": 3,
+    "blocks": [
+      {
+        "reading": 0,
+        "states": [
+          1,
+          2
+        ],
+        "counts": [
+          1,
+          2,
+          1
+        ],
+        "common": [
+          "B"
+        ],
+        "certified": "B"
+      },
+      {
+        "reading": 1,
+        "states": [
+          3
+        ],
+        "counts": [
+          1,
+          0,
+          1
+        ],
+        "common": [
+          "A",
+          "C"
+        ],
+        "certified": "A"
+      }
+    ],
+    "uniform_upper_bound": "1",
+    "sufficient": true
+  },
+  "episode": {
+    "remaining": 2,
+    "blocks": [
+      {
+        "reading": 0,
+        "states": [
+          1,
+          2
+        ],
+        "counts": [
+          1,
+          2,
+          1
+        ],
+        "common": [
+          "B"
+        ],
+        "certified": "B"
+      },
+      {
+        "reading": 1,
+        "states": [
+          3
+        ],
+        "counts": [
+          1,
+          0,
+          1
+        ],
+        "common": [
+          "A",
+          "C"
+        ],
+        "certified": "A"
+      }
+    ],
+    "uniform_upper_bound": "1",
+    "sufficient": true
+  },
+  "external": {
+    "remaining": 1,
+    "blocks": [
+      {
+        "reading": 0,
+        "states": [
+          1,
+          2
+        ],
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "common": [],
+        "certified": null
+      },
+      {
+        "reading": 1,
+        "states": [
+          3
+        ],
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "common": [],
+        "certified": null
+      }
+    ],
+    "uniform_upper_bound": "0",
+    "sufficient": false
+  }
+}

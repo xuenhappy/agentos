@@ -1,0 +1,3 @@
+seed,mode,phase,n,sequential,parallel,reopen_first,reopen_second,no_recall,flip_conflict,exact_reverse
+71,film,order,4096,1.0,0.953125,1.0,1.0,0.25,0.0,0.9652835291145059
+71,film,alternating,4096,1.0,1.0,1.0,1.0,0.25,0.0,0.9999892439770487

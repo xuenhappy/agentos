@@ -1,0 +1,21 @@
+% chapters/ch_epistemology_011a:1065
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\draw[cyanink,fill=cyanink!3,rounded corners] (-5.7,1.25) rectangle (5.7,3.4);
+\node[font=\bfseries,text=cyanink] at (0,3.05) {认知结构图 $\mathcal G_C$};
+\foreach \x/\n in {-3.8/1,0/2,3.8/3}{\node[circle,draw=cyanink,fill=white,minimum size=9mm] (c\n) at (\x,2.1) {$C_\n$};}
+\draw[thick,cyanink] (c1)--(c2)--(c3);\draw[cyanink] (c1) to[bend left=15] (c3);
+\draw[warmgold,fill=warmgold!4,rounded corners] (-5.7,-2.1) rectangle (5.7,0);
+\foreach \x/\n/\s in {-4/a/h,-2/b/E,0/c/\Theta,2/d/Skill,4/e/Body}{
+\node[draw=warmgold,fill=white,rounded corners,minimum width=1.35cm] (\n) at (\x,-.7) {$\s$};}
+\draw[->,warmgold] (a)--(b);\draw[->,warmgold] (b)--(c);\draw[->,warmgold] (c)--(d);\draw[->,warmgold] (d)--(e);
+\node[font=\bfseries,text=warmgold] at (0,-1.65) {功能拓扑图 $\mathcal G_F$};
+\foreach \i/\j in {1/a,1/b,2/a,2/c,3/c,3/d,3/e}{\draw[dashed,cyanink!65] (c\i.south)--(\j.north);}
+\node[fill=white,font=\scriptsize] at (1.05,.61) {动态承载关系 $\mu_t$};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{双图及其多值承载关系。认知结构变化不必改变核心功能拓扑；虚线是承载，不是语义边。}
+\label{fig:csof-dual}
+\end{figure}

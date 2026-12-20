@@ -1,0 +1,18 @@
+% chapters/ch_principle_048f:15692
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew,minimum width=2.58cm] (g) at (5.7,5.7){基态\\低成本维持};
+\node[ew,minimum width=2.58cm] (c) at (0,0){临界态\\对扰动敏感};
+\node[eo,minimum width=2.58cm] (t) at (11.4,0){湍流态\\竞争与重组};
+\node[align=center] at (5.7,2.5){输入与目标\\资源与调制};
+\draw[->] (g.west) to[out=180,in=90] node[midway,above left]{新颖输入或失配} (c.north);
+\draw[->,cyanink] (c.north east) to[bend right=6] node[midway,sloped,below]{结构形成，活动回落} (g.south west);
+\draw[->] (g.east) to[out=0,in=90] node[midway,above right]{突发扰动} (t.north);
+\draw[->,cyanink] (t.north west) to[bend left=6] node[midway,sloped,below]{经验重用，快速恢复} (g.south east);
+\draw[->] ([yshift=.17cm]c.east)--([yshift=.17cm]t.west) node[midway,above]{扩大重组与探索};
+\draw[->,cyanink] ([yshift=-.17cm]t.west)--([yshift=-.17cm]c.east) node[midway,below]{重新组织与选择性抑制};
+\end{tikzpicture}
+\caption{展开三类组织之间的往返条件。箭头表示可能路径，能否直接到达要看当时的资源、记忆与控制能力。没有要求每项任务依次经过三个区域。}
+\label{fig:cpar-phase-transition-graph}
+\end{figure}

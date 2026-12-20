@@ -1,0 +1,9 @@
+150	chapters/ch_roadmap_075.tex	1–121	ch150flow	连续坐标、机身包络、激活量、泄漏积分与采样误差
+150	chapters/ch_roadmap_075.tex	122–254	ch150slow	多时间尺度学习与窗口统计
+150	chapters/ch_roadmap_075.tex	255–365	ch150hybrid	混杂模型、守卫、复位和离散提交
+150	chapters/ch_roadmap_075.tex	366–458	ch150phase	五类运行相态、概率滤波与迟滞
+150	chapters/ch_roadmap_075.tex	459–576	ch150stable,ch150bounded	延迟特征方程、切换反例、驻留证明与输入状态界
+150	chapters/ch_roadmap_075.tex	577–685	ch150authority	有限写权限、世代和授权条件
+150	chapters/ch_roadmap_075.tex	686–786	ch150checkpoint	分级检查点、恢复代价及外部事实合并
+150	chapters/ch_roadmap_075.tex	787–915	ch150modify	有限自修改、连续变化率和离散验证
+150	chapters/ch_roadmap_075.tex	916–1091	ch150topology	功能拓扑压力、最小重组、迟滞与受控发育

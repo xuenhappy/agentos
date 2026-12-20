@@ -1,0 +1,12 @@
+% ch_principle_048f, knowledge exchange in its new location.
+\inlinechart{\begin{tikzpicture}[essay,x=1cm,y=1cm,legacyflow]
+\node[ew] (a) at (0,2.65){前沿研究\\知识、算法与模型};
+\node[ew] (b) at (5.05,2.65){交付条件\\版本、范围、期限};
+\node[eo] (c) at (10.2,2.65){现场运行\\预测、选择与回执};
+\node[ew] (d) at (10.2,0){失配记录\\漏测与主动回避};
+\node[ew] (e) at (5.05,0){独立复核\\对齐身体和场地};
+\node[ew] (f) at (0,0){新问题\\足垫改变了什么};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+\draw[->] (d)--(e);\draw[->] (e)--(f);\draw[->] (f)--(a);
+\draw[->,warmgold] (e)--node[right]{仅修订本地规则}(b);
+\end{tikzpicture}}{LLM 等前沿路线向现场传递可执行条件，AgentOS 把受过选择的经验送回研究。部分失配只须修订本地规则。\label{fig:fwlt-two-intelligence-directions}}

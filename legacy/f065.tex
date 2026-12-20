@@ -1,0 +1,144 @@
+% chapters/ch_principle_048f:1937
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    task/.style={
+        draw=blue!65!black,
+        fill=blue!6,
+        rounded corners=3pt,
+        minimum width=3.05cm,
+        minimum height=1.35cm,
+        align=center
+    }
+]
+
+% ---------------------------------------------------------
+% 传统任务模型
+% ---------------------------------------------------------
+
+\node[anchor=west,font=\bfseries]
+    at (0,8.25)
+    {（a）传统任务型计算：任务规定计算的起止边界};
+
+\foreach \x/\i in {2/1,5.8/2,9.6/3}{
+    \node[task] at (\x,7.0)
+        {任务 $\mathcal T_{\i}$\\[3pt]
+        输入 $\rightarrow$ 计算 $\rightarrow$ 输出};
+
+    \fill[blue!70!black]
+        ({\x-1.43},6.05) circle (2pt);
+
+    \fill[blue!70!black]
+        ({\x+1.43},6.05) circle (2pt);
+
+    \draw[->,blue!70!black,thick,shorten <=3.3pt,shorten >=3.3pt]
+        ({\x-1.43},6.05)--({\x+1.43},6.05);
+}
+
+\node[gray!61!black,align=center]
+    at (5.8,5.55)
+    {任务之间可以重新初始化计算状态};
+
+\draw[gray!40] (0,5.05)--(11.7,5.05);
+
+% ---------------------------------------------------------
+% FWLT 持续认知轨迹
+% ---------------------------------------------------------
+
+\node[anchor=west,font=\bfseries]
+    at (0,4.65)
+    {（b）FWLT：任务是持续认知轨迹的局部评价切片};
+
+\node[anchor=east] at (1.0,3.9) {输入};
+
+\foreach \x in {1.45,2.3,3.1,4.85,6.1,7.4,8.9,10.5}{
+    \draw[->,blue!70!black,thick]
+        (\x,4.15)--(\x,3.62);
+}
+
+\draw[draw=purple!65!black,
+    fill=purple!5,
+    rounded corners=3pt]
+    (1.25,2.65) rectangle (11.55,3.6);
+
+\draw[purple!75!black,very thick,smooth,
+    samples=180,domain=1.3:11.5]
+    plot (\x,{3.1+.20*sin(125*\x)+.09*sin(330*\x)});
+
+\node[anchor=east,align=right]
+    at (1.0,3.1)
+    {持续\\认知};
+
+\node[anchor=east] at (1.0,2.15) {输出};
+
+\foreach \x in {1.8,2.1,3.5,4.1,5.5,5.8,6.1,8.0,9.8,10.2,11.2}{
+    \draw[->,teal!75!black,thick]
+        (\x,2.65)--(\x,2.22);
+    \fill[teal!75!black] (\x,2.15) circle (1.8pt);
+}
+
+% 评价窗口 A
+
+\draw[blue!70!black,dashed]
+    (1.65,3.6)--(1.65,1.55);
+
+\draw[blue!70!black,dashed]
+    (4.35,3.6)--(4.35,1.55);
+
+\draw[draw=blue!70!black,fill=blue!10,
+    rounded corners=2pt]
+    (1.65,1.05) rectangle (4.35,1.55);
+
+\node[blue!70!black]
+    at (3.0,1.30)
+    {$\mathcal W_1$：局部响应};
+
+% 评价窗口 B
+
+\draw[teal!70!black,dashed]
+    (3.3,3.6)--(3.3,.85);
+
+\draw[teal!70!black,dashed]
+    (8.5,3.6)--(8.5,.85);
+
+\draw[draw=teal!70!black,fill=teal!10,
+    rounded corners=2pt]
+    (3.3,.35) rectangle (8.5,.85);
+
+\node[teal!70!black]
+    at (5.9,.60)
+    {$\mathcal W_2$：连续目标过程};
+
+% 评价窗口 C
+
+\draw[orange!80!black,dashed]
+    (1.45,3.6)--(1.45,.15);
+
+\draw[orange!80!black,dashed]
+    (11.25,3.6)--(11.25,.15);
+
+\draw[draw=orange!80!black,fill=orange!10,
+    rounded corners=2pt]
+    (1.45,-.35) rectangle (11.25,.15);
+
+\node[orange!80!black]
+    at (6.35,-.10)
+    {$\mathcal W_3$：长期适应性与资源效率};
+
+\draw[->,thick]
+    (1.25,-.85)--(11.8,-.85)
+    node[right] {$t$};
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{传统任务型计算与 FWLT 时域截取评价的区别。
+在传统计算抽象中，任务通常规定计算过程的起止边界；
+在 FWLT 中，任务可以是对同一持续认知轨迹的不同时间截取。
+不同任务窗口允许重叠、嵌套或相互分离，而不会因此要求底层认知状态重新初始化。}
+\label{fig:fwlt-temporal-task-slicing}
+\end{figure}

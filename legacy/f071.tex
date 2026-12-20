@@ -1,0 +1,28 @@
+% chapters/ch_principle_048f:6368
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[essay]
+\foreach \x in {0,7}{
+\begin{scope}[xshift=\x cm]
+\draw[->,deepblue!50](-2.45,0)--(2.55,0)node[right]{$z_1$};
+\draw[->,deepblue!50](0,-2.39)--(0,2.4)node[above]{$z_2$};
+\end{scope}}
+\node at(0,3.24){局部模型 $\dot z=-z$};
+\foreach \a in {20,60,...,340}{\draw[->,cyanink](\a:2.1)--(\a:.19);}
+\fill[deepblue](0,0)circle(2.1pt);
+\begin{scope}[xshift=7cm]
+\node at(0,3.24){径向恢复与匀速旋转};
+\draw[dashed,deepblue](0,0)circle(1.5cm);
+\foreach \a/\v in {10/-.55,180/3.0}{
+\draw[cyanink,very thick,domain=0:1.22,samples=160,variable=\t,->]
+plot({1.50*cos(\a+360*\t)/sqrt(1+\v*exp(-5*\t))},
+     {1.50*sin(\a+360*\t)/sqrt(1+\v*exp(-5*\t))});
+\fill[warmgold]({1.50*cos(\a)/sqrt(1+\v)},{1.50*sin(\a)/sqrt(1+\v)})circle(2.4pt);}
+\fill[white,draw=deepblue](0,0)circle(2.1pt);
+\end{scope}
+\node at(0,-2.69){非零初态趋向原点};
+\node at(7,-2.69){非零初态趋向同一个圆};
+\end{tikzpicture}
+\caption{两幅相图都含有收缩。右图按径向方程的解绘制，橙点为不同初态，虚线圆为吸引的周期轨道。圆心是另一个不稳定平衡点。}
+\label{fig:fwlt-non-equilibrium-limit-cycle}
+\end{figure}

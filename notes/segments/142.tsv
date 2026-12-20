@@ -1,0 +1,11 @@
+142	chapters/ch_roadmap_080a.tex	1174–1223	ch142ontology	本体与承载、迁移功能判据
+142	chapters/ch_roadmap_080a.tex	1224–1270	ch142spectrum	结构频谱迁移、频率尺度与测量代理
+142	chapters/ch_roadmap_080a.tex	1271–1321	ch142temperature	势垒逃逸近似、探索与学习隔离
+142	chapters/ch_roadmap_080a.tex	1322–1360	ch142modulate	TCE四项调制、耦合响应与部署
+142	chapters/ch_roadmap_080a.tex	1361–1408	ch142versions	GCU-S、GCU-H、GCU-L三种配置
+142	chapters/ch_roadmap_080a.tex	1409–1450	ch142sleep,ch142snapshot	睡眠隔离、截点、重放和更正
+142	chapters/ch_roadmap_080a.tex	1451–1467	ch142sleep,ch142cost,ch142drift	分布式维护、成本、漂移和功能连续
+142	chapters/ch_roadmap_080a.tex	1468–1513	ch142split	单体分体、开销和同等任务比较
+142	chapters/ch_roadmap_080a.tex	1514–1586	ch142agent	物理记忆与三路输入、SPC反馈和KRA
+142	chapters/ch_roadmap_080a.tex	1587–1679	ch142limits	三类作用与两条实现路线
+142	chapters/ch_roadmap_080a.tex	1680–1698	ch142limits	理论参照、工程推导与五项可反驳假设

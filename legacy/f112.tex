@@ -1,0 +1,17 @@
+% chapters/ch_principle_048g:12106
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=3.5cm,y=.95cm]
+\node[left]at(0,3.6){现实脉冲};\node[left]at(0,1.76){滤波响应};\node[left]at(0,.3){生成条件};
+\draw[deepblue](0,3.25)--(.4,3.25)--(.4,4.25)--(.5,4.25)--(.5,3.25)--(3,3.25);
+\draw[warmgold,very thick](0,1.28)--(.4,1.28)plot[domain=.4:.5](\x,{1.28+10*(1-exp(-(\x-.4)))})plot[domain=.5:3](\x,{1.28+10*(1-exp(-.1))*exp(-(\x-.5))});
+\draw[cyanink,very thick](0,-.42)--(1.53,-.42)--(1.53,.58)--(3,.58);
+\draw[gray,dashed](.4,-.62)--(.4,4.47);\draw[gray,dashed](1.53,-.62)--(1.53,3.6);
+\draw[<->](.4,-.87)--node[below]{核验与提交延迟}(1.53,-.87);
+\node[above]at(2.2,1.83){脉冲消失后继续衰减};
+\node[below]at(2.25,.51){改版后持续有效};
+\end{tikzpicture}
+\caption{同一短事件走过两条不同的路径。中行按一秒时间常数计算，纵向放大十倍。下行为核验后切换版本的假设情形。}
+\label{fig:tvhs-transient-event-longterm-structure}
+
+\end{figure}

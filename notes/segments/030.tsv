@@ -1,0 +1,9 @@
+030	chapters/ch_principle_045.tex	1–70	ch030state	程序状态与连续状态、规划案例、七分量和治理模式可行域
+030	chapters/ch_principle_045.tex	71–183	ch030scales,ch030integrate	多尺度排序、慢调快与残差反馈、模型调用、分段解析更新和稳定性
+030	chapters/ch_principle_045.tex	184–277	ch030guards	稀疏状态机、守卫、局部重置、可行域、治理日志
+030	chapters/ch_principle_045.tex	278–378	ch030goals	可能未来与承诺、六字段目标、准入和机会成本、迟滞与闭合
+030	chapters/ch_principle_045.tex	379–486	ch030skill	成熟度方程、显式成本迁移、技能编译条件、验证、异常升级与原子切换
+030	chapters/ch_principle_045.tex	487–589	ch030authority	能力估计与信任、授权扩张和降权、自主边界与内部修改权限
+030	chapters/ch_principle_045.tex	590–685	ch030checkpoint	最小恢复充分集、一致清单、事件触发与成本、世界不回滚及重新校准
+030	chapters/ch_principle_045.tex	686–791	ch030safety	安全集合与风险预测、快速保护和慢速认知、迟滞与受限退出
+030	chapters/ch_principle_045.tex	792–949	ch030hybrid,ch030cpu	混合系统八元组、可行轨迹交集、离散成本、驻留界、八事件同刻排序和快照试验

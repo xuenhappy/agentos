@@ -1,0 +1,8 @@
+028	chapters/ch_principle_046.tex	1–86	ch028owner,ch028compact	主体与进程三层次、八元组、睡眠与分布式归属，原图四治理位置五操作重绘
+028	chapters/ch_principle_046.tex	87–239	ch028projection	单一主体多任务、四项并行案例、内核与权限投影、任务状态及所有者
+028	chapters/ch_principle_046.tex	240–376	ch028domains	主体和任务双域、生成代码时的三类干扰、故障隔离、心跳上界
+028	chapters/ch_principle_046.tex	377–523	ch028request,ch028compact	异步请求、终态竞争、候选事件准入与信念整合、摘要和可回取性
+028	chapters/ch_principle_046.tex	524–680	ch028roles	五维主体判据、技能授权、内部工作单元与外部主体、Agent-CSO回流
+028	chapters/ch_principle_046.tex	681–824	ch028branch	复制分叉、创建和删除的治理层、四种停止、检查点回退和经历丢失
+028	chapters/ch_principle_046.tex	825–984	ch028commit,ch028crash,ch028identity	唯一历史与根权限、六项连续性、SQLite事务和接管、故障注入及外部去重反例
+028	chapters/ch_principle_046.tex	985–1118	ch028scope	四组不变量、并发与单一主体边界、多尺度归属、经历记忆决定和成长

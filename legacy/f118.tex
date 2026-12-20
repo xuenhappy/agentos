@@ -1,0 +1,18 @@
+% chapters/ch_principle_048g:15919
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](a)at(0,0){三相资源压力};
+\node[ew](b)at(4.5,0){SPC 压缩};
+\node[eo](c)at(9.8,0){调制、选择、权限};
+\node[ew](d)at(9.8,-1.7){FWLT 与记忆演化};
+\node[eo](e)at(4.5,-1.7){实际结果与耗费};
+\node[ew](f)at(0,-1.7){自指学习候选};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](c)--(d);\draw[->](d)--(e);\draw[->](e)--(f);
+\draw[->,dashed](f.west)--++(-.69,0)|-node[above,pos=.69]{独立验证以后修正下一轮选择}(4.5,1.3)-|(c.north);
+\draw[->](e)--(b);
+\end{tikzpicture}
+\caption{SPC 提供有限观测，候选控制还须经过治理。现实反馈既能修正下一拍的调度，也能成为修改调度规律的证据。}
+\label{fig:fcsa-finitude-to-adaptive-intelligence}
+
+\end{figure}

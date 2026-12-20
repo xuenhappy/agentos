@@ -1,0 +1,322 @@
+{
+  "flip": {
+    "changes": 7,
+    "active": 8,
+    "sent": 0,
+    "valid": 0,
+    "missed": 0,
+    "transfer": 0,
+    "trace": [
+      {
+        "t": 0,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 1,
+        "route": "B",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 2,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 3,
+        "route": "B",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 4,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 5,
+        "route": "B",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 6,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 7,
+        "route": "B",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      }
+    ]
+  },
+  "freeze": {
+    "changes": 0,
+    "active": 8,
+    "sent": 0,
+    "valid": 0,
+    "missed": 0,
+    "transfer": 0,
+    "trace": [
+      {
+        "t": 0,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 1,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 2,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 3,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 4,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 5,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 6,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 7,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      }
+    ]
+  },
+  "query": {
+    "changes": 0,
+    "active": 2,
+    "sent": 1,
+    "valid": 1,
+    "missed": 0,
+    "transfer": 0,
+    "trace": [
+      {
+        "t": 0,
+        "route": "A",
+        "send": true,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 1,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 0
+      },
+      {
+        "t": 2,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 0
+      },
+      {
+        "t": 3,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 0
+      },
+      {
+        "t": 4,
+        "route": "A",
+        "send": false,
+        "read": true,
+        "move": true,
+        "handover": false,
+        "active": 1
+      }
+    ]
+  },
+  "unchecked": {
+    "changes": 0,
+    "active": 1,
+    "sent": 0,
+    "valid": 0,
+    "missed": 1,
+    "transfer": 0,
+    "trace": [
+      {
+        "t": 0,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": true,
+        "handover": false,
+        "active": 1
+      }
+    ]
+  },
+  "lost": {
+    "changes": 0,
+    "active": 2,
+    "sent": 1,
+    "valid": 0,
+    "missed": 0,
+    "transfer": 1,
+    "trace": [
+      {
+        "t": 0,
+        "route": "A",
+        "send": true,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 1
+      },
+      {
+        "t": 1,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 0
+      },
+      {
+        "t": 2,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 0
+      },
+      {
+        "t": 3,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 0
+      },
+      {
+        "t": 4,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 0
+      },
+      {
+        "t": 5,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 0
+      },
+      {
+        "t": 6,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": false,
+        "active": 0
+      },
+      {
+        "t": 7,
+        "route": "A",
+        "send": false,
+        "read": false,
+        "move": false,
+        "handover": true,
+        "active": 1
+      }
+    ]
+  }
+}

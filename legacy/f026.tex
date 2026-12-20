@@ -1,0 +1,18 @@
+% chapters/ch_epistemology_011a:1000
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\node[draw=cyanink,fill=cyanink!5,rounded corners,minimum width=3cm] (c) at (0,3.1) {抽象结构 $C$};
+\node[draw=cyanink,rounded corners,align=center,minimum width=3.52cm] (z) at (-3.6,1) {实现 $z$\\$h$：活动表示};
+\node[draw=warmgold,rounded corners,align=center,minimum width=3.52cm] (w) at (3.6,1) {实现 $z'$\\$\Theta$/Skill：生成或执行};
+\draw[->] (z)--node[left,font=\scriptsize]{$\operatorname{Sem}_A$}(c);
+\draw[->] (w)--node[right,font=\scriptsize]{$\operatorname{Sem}_A$}(c);
+\draw[->,very thick,cyanink] (z)--node[above]{迁移 $m$}(w);
+\node[draw=warmgold,fill=warmgold!7,rounded corners,align=center,minimum width=8.4cm] (q) at (0,-1) {上下文功能保持、资源核算、现实验证};
+\draw[->] (z.south)--(z.south|-q.north);\draw[->] (w.south)--(w.south|-q.north);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{保持型迁移要求语义图在指定功能等价意义下交换。结构形成与内容修正则可以改变上层对象。}
+\label{fig:csof-placement}
+\end{figure}

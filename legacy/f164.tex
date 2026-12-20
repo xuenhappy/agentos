@@ -1,0 +1,18 @@
+% chapters/ch_design_071b:388
+\begin{figure}[!htbp]\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,minimum width=34.5mm,align=center,minimum height=9.4mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink},legacyflow]
+\node[b] (s) at (-4.7,2.6) {GPU / GCU-S\\训练与参考轨迹};
+\node[b] (ir) at (0,2.6) {GeoIR\\逻辑动力学};
+\node[b] (cap) at (4.7,2.6) {Target Model\\容量、PDK、校准};
+\node[b] (red) at (-4.7,.7) {降阶 / 稀疏化\\量化及约束};
+\node[b] (map) at (0,.7) {Placement / Routing\\通道分配};
+\node[b] (syn) at (4.7,.7) {景观合成\\偏置与校准};
+\node[b,minimum width=58mm,draw=warmgold] (verify) at (0,-1.1) {功能及动力学验证\\资源、稳定性、轨迹与长期学习};
+\node[b,minimum width=58mm] (out) at (0,-2.8) {签名配置镜像 + 状态映射\\GCU-H / GCU-L};
+\draw[a](s)--(ir);\draw[a](ir)--(red);\draw[a](red)--(map);\draw[a](map)--(syn);\draw[a](cap)--(syn);\draw[a](cap)--(map);\draw[a](syn)--(verify);\draw[a](verify)--(out);\draw[a,dashed](verify.west)-|(red.south);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{单域编译先对齐轨迹与能力文件。验证失败的候选沿虚线退回，重新选择降阶和映射方案}
+\label{fig:gcu-compiler-flow}
+\end{figure}

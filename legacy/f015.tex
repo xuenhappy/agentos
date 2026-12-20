@@ -1,0 +1,33 @@
+% chapters/ch_epistemology_011a:104
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Stealth, every node/.style={align=center},legacyflow]
+\node[draw=cyanink,rounded corners] (a) at (-2.25,1.8) {Alice};
+\node[draw=cyanink,rounded corners] (b) at (2.25,1.8) {Bob};
+\node[draw=cyanink,rounded corners] (o) at (-2.25,-1.8) {书};
+\node[draw=cyanink,rounded corners] (t) at (2.25,-1.8) {$t_1$};
+\node[draw=warmgold,fill=warmgold!12,rounded corners] (e) at (0,0) {$e_1$\\Transfer};
+\draw[->] (e)--(a) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{给予者};
+\draw[->] (e)--(b) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{接收者};
+\draw[->] (e)--(o) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{物品};
+\draw[->] (e)--(t) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{时间};
+\end{tikzpicture}
+\par\smallskip\textbf{(a) 角色化的多元关系}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Stealth,legacyflow]
+\node[draw=cyanink,rounded corners] (e) at (-1.6,1.3) {$\mathrm{ref}(e_1)$};
+\node[draw=cyanink,rounded corners] (p) at (1.6,1.3) {$\mathrm{ref}(e_2)$};
+\node[draw=warmgold,fill=warmgold!12,rounded corners] (r) at (0,-.2) {Causes};
+\draw[->] (r)--(e) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{原因};
+\draw[->] (r)--(p) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{结果};
+\node[font=\scriptsize,align=center] at (0,-1.45) {关系实例可以成为\\其他关系的指称对象};
+\end{tikzpicture}
+\par\smallskip\textbf{(b) 关系对象化}
+\end{minipage}
+\end{adjustbox}
+\caption{二元边只是多元角色关系的特例。类型和角色规定语法，因果是否真实则由语义和证据决定。}
+\label{fig:csof-rolegraph}
+\end{figure}

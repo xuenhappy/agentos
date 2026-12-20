@@ -1,0 +1,13 @@
+143	chapters/ch_roadmap_080b.tex	1–10	ch143substrate	软件验证与物理动力学的关系
+143	chapters/ch_roadmap_080b.tex	11–52	ch143substrate	模型时间、执行介质与连续状态的数值推进
+143	chapters/ch_roadmap_080b.tex	53–114	ch143state	四类状态、显存布局、稀疏图和相位
+143	chapters/ch_roadmap_080b.tex	115–183	ch143identity	蓝杯厨房卧室的可重组表示和存储对照
+143	chapters/ch_roadmap_080b.tex	184–243	ch143projection	流到What、Where和两级投影
+143	chapters/ch_roadmap_080b.tex	244–288	ch143dynamics	双向耦合、同步次序与步长稳定性
+143	chapters/ch_roadmap_080b.tex	289–336	ch143need	当前快照反例和Soft-HGU职责
+143	chapters/ch_roadmap_080b.tex	337–430	ch143kv	最小键值、厨房右侧与加权补全
+143	chapters/ch_roadmap_080b.tex	431–482	ch143when	时空键、早晚冲突和自我语境
+143	chapters/ch_roadmap_080b.tex	483–538	ch143value	事件内容、版本、关系和结果
+143	chapters/ch_roadmap_080b.tex	539–602	ch143bidirectional,ch143publish	双向入口、复杂度、原子发布和可见性试验
+143	chapters/ch_roadmap_080b.tex	603–652	ch143working	活动态定义、引用与显存区分
+143	chapters/ch_roadmap_080b.tex	653–718	ch143trajectory	轨迹摘要、三点反例与转折保留

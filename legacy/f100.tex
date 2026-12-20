@@ -1,0 +1,18 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay]
+\draw[->](0,0)--(11.5,0)node[right]{时间};
+\foreach \y/\t in {1/公共版本,2.5/个体结构,4/情景历史,5.5/工作活动}{
+\node[left]at(0,\y){\t};\draw[dotted](0,\y)--(11,\y);}
+\draw[cyanink,very thick,domain=0:11,samples=230]plot(\x,{5.5+.22*sin(520*\x)+.13*sin(135*\x)});
+\draw[warmgold,very thick](0,4)--(1.4,4)--(1.4,4.3)--(3,4.3)--(3,3.8)--(5.2,3.8)--(5.2,4.15)--(9.8,4.15)--(9.8,4.4)--(11,4.4);
+\draw[cyanink,very thick](0,2.5)--(3,2.5)to[out=0,in=180](4.6,2.85)--(6.5,2.85)--(6.5,2.3)--(8,2.3)to[out=0,in=180](9,2.65)--(11,2.65);
+\draw[warmgold,very thick](0,1)--(8,1)--(8,1.4)--(11,1.4);
+\draw[dashed](8,.5)--(8,6);
+\node[above]at(8,6){换代并检查迁移};\node[above]at(3.8,1){第 $g$ 代};\node[above]at(9.5,1.4){第 $g+1$ 代};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{四条示意轨迹共享时间轴，各自行内的幅值含义不同。即使公共版本不变，私有结构也能局部调整，部分历史还能跨过换版时刻。}
+\label{fig:sm-multiscale-evolution}
+\end{figure}

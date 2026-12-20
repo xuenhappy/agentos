@@ -1,0 +1,23 @@
+% chapters/ch_epistemology_011a:758
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.96\linewidth}{\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->] (0,0)--(12,0) node[right]{$s$};
+\draw[->] (0,0)--(0,4.8) node[above]{$p_C(s)$};
+\draw[gray!65,dashed] (0,4)--(11.4,4) node[right,font=\scriptsize]{$p_C(0)$};
+\draw[gray!65,dashed] (0,2)--(11.4,2) node[right,font=\scriptsize]{$p_C(0)/2$};
+\draw[warmgold,dashed] (0,3)--(11.4,3) node[right,font=\scriptsize]{$\alpha$};
+\draw[cyanink,very thick,domain=0:11.4,samples=100] plot(\x,{4*exp(-ln(2)*\x/4)});
+\pgfmathsetmacro{\tv}{4*ln(4/3)/ln(2)}
+\draw[warmgold,dashed] (\tv,0)--(\tv,3); \fill[warmgold] (\tv,3) circle(2pt);
+\draw[cyanink,dashed] (4,0)--(4,2); \fill[cyanink] (4,2) circle(2pt);
+\node[below,text=warmgold] at (\tv,0) {$T_{\rm valid}$};
+\node[below,text=cyanink] at (4,0) {$H_C$};
+\node[align=center,font=\footnotesize] at (8,3.5) {相对衰减速度与\\绝对功能准入是不同问题};
+\node[left] at (0,0) {$0$};
+\end{tikzpicture}}
+\end{adjustbox}
+\caption{同一有效性曲线上的两种时间度量。图取 $p_C(0)=1$、绝对阈值 $\alpha=3/4$，故有效窗口短于半衰期，阈值改变时二者的先后关系也可以改变。}
+\label{fig:ivhl-thresholds}
+\end{figure}

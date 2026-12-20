@@ -1,0 +1,17 @@
+% chapters/ch_principle_048h:1756
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=1.01cm,y=.76cm]
+\draw[->](0,0)--(12.6,0)node[right]{次数};
+\draw[->](0,0)--(0,7.4)node[above]{累计成本};
+\draw[cyanink,very thick](0,0)--(11,6.38)node[right]{重复在线};
+\draw[deepblue,very thick](0,2)--(11,3.98)node[right]{形成后调用};
+\draw[gray,dashed](5,0)node[below]{5}--(5,2.9)--(0,2.9)node[left]{2.9};
+\fill[deepblue](5,2.9)circle(2.3pt)node[above left]{持平};
+\draw[<->,warmgold,thick](10,3.8)--node[left]{节省 2}(10,5.8);
+\node[left]at(0,2){2};\node[below]at(10,0){10};
+\end{tikzpicture}
+\caption{两条成本线分别为 $0.58N$ 和 $2+0.18N$。形成和首次验证预付两份，五次持平，十次节省两份。曲线暂未加入额外维护、环境变化与失效处理。}
+\label{fig:bsco-learning-amortization}
+
+\end{figure}

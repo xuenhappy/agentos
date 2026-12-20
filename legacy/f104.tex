@@ -1,0 +1,21 @@
+% chapters/ch_principle_048g:8001
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew,minimum width=66mm](a)at(0,0){现实候选与有限准入};
+\node[ew,minimum width=61mm](h)at(0,-1.4){工作 $h$，活动 CSO，瞬时至数天};
+\node[ew,minimum width=56mm](e)at(0,-3.3){历史 $E$，事件身份，数周至数月};
+\node[ew,minimum width=52mm](t)at(0,-5.2){个体 $\Theta$，规律，季度至数年};
+\node[eo,minimum width=52mm](v)at(0,-6.85){代际公用的参数记忆 $\vartheta$};
+\node[eo](x)at(-6,-1.4){解除激活};
+\node[eo](y)at(-6,-3.3){归档或遗忘};
+\draw[->](a)--(h);\draw[->](h)--node[right]{筛选、时空绑定与合并}(e);
+\draw[->](e)--node[right]{匹配、抽象和核验}(t);
+\draw[->](v)--node[right]{共同生成}(t);
+\draw[->,dashed](h)--(x);\draw[->,dashed](e)--(y);
+\draw[->,cyanink](t.east)--(5.1,-5.2)--node[right,align=left]{条件约束\\与应用}(5.1,-1.4)--(h.east);
+\end{tikzpicture}
+\caption{典型路径中，选择逐步缩小参与学习的来源范围。合并和抽象可以创造新的结构，不能据框宽推断对象总数或信息量单调递减。}
+\label{fig:cso-mfsc-hierarchical-consolidation}
+
+\end{figure}

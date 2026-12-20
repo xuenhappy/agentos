@@ -1,0 +1,16 @@
+% chapters/ch_principle_048g:11830
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\foreach \x/\y in {0/1,1/-1,2/1,3/-1,4/1,5/-1,6/1,7/-1,8/1}
+{\fill[cyanink](1.3*\x,.6*\y)circle(2.5pt);\node[above]at(1.3*\x,.6*\y){$\y$};}
+\draw[dotted](0,0)--(10.4,0);
+\node[ew](a)at(1.8,-2.25){每两步求均值\\$0,0,0,0$};
+\node[eo](b)at(8.6,-2.25){辨认生成关系\\$x_{k+1}=-x_k$};
+\draw[->](2.3,-.87)--(a);\draw[->](8.3,-.87)--(b);
+\node at(1.8,-3.46){不能区分静止与交替};\node at(8.6,-3.46){从末值预测下一步为 $-1$};
+\end{tikzpicture}
+\caption{前八个样本的两步均值均为零。右侧按相邻变化辨认规则，第九个点用于复核，接下来的预测仍需等待观测。}
+\label{fig:tvhs-filtering-versus-generator-extraction}
+
+\end{figure}

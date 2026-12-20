@@ -1,0 +1,16 @@
+041	chapters/ch_principle_030a.tex	1–10	ch041history,ch041theorem,ch041limit	三相记忆、有限总线、两种上界和推论
+041	chapters/ch_principle_030a.tex	11–90	ch041history	开放历史、熵增、长期状态及当前投影
+041	chapters/ch_principle_030a.tex	91–165	ch041definition	当前认知界面、直接参与的计量边界
+041	chapters/ch_principle_030a.tex	166–226	ch041theorem	统一有限条件、逐点有界反例
+041	chapters/ch_principle_030a.tex	227–321	ch041proof	计算成本下界、全历史反证
+041	chapters/ch_principle_030a.tex	322–385	ch041proof	响应时限、并行通道和预取
+041	chapters/ch_principle_030a.tex	386–454	ch041section	长期记忆与本轮分离、占比趋零的条件
+041	chapters/ch_principle_030a.tex	455–501	ch041window	固定尾窗与待校准位
+041	chapters/ch_principle_030a.tex	502–552	ch041state	递推状态与摘要、三日四态
+041	chapters/ch_principle_030a.tex	553–616	ch041collision,ch041queries,ch041select,ch041run	互信息、最小字段和失真见证
+041	chapters/ch_principle_030a.tex	617–665	ch041implement	十分钟与十年、固定模型接口
+041	chapters/ch_principle_030a.tex	666–738	ch041implement,ch041section	输入输出与有限逐次闭合
+041	chapters/ch_principle_030a.tex	739–794	ch041section,ch041queries	三相回访及可追踪事件
+041	chapters/ch_principle_030a.tex	795–837	ch041section	生命周期结构的有限截面
+041	chapters/ch_principle_030a.tex	838–917	ch041limit	长期状态与输入解耦、查询映射、扩展方向
+041	chapters/ch_principle_030a.tex	918–962	ch041limit	规模到关联复杂度及带宽

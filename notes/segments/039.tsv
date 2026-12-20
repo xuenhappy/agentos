@@ -1,0 +1,10 @@
+039	chapters/ch_principle_029.tex	1–22	ch039surface,ch039theorem	形式化适用条件、相干容量和工作界面
+039	chapters/ch_principle_029.tex	23–80	ch039surface	活动图、十项事实与依赖、四类必要成本
+039	chapters/ch_principle_029.tex	81–149	ch039layers,ch039degree	百万token、三个容量层次、约束及高阶关系代价
+039	chapters/ch_principle_029.tex	150–239	ch039degree,ch039dirty	稀疏与稠密、活跃权重、传播、雅可比与分块
+039	chapters/ch_principle_029.tex	240–342	ch039quality	五维相干、约束违反、目标相关及早期限制
+039	chapters/ch_principle_029.tex	343–464	ch039budget,ch039inverse	五项异质预算、专家抽象、线性近似、容量裕度
+039	chapters/ch_principle_029.tex	465–603	ch039theorem,ch039inverse,ch039runtime	有限复杂度证明、独立结构与资源下界、激活代价、可执行四十点复算
+039	chapters/ch_principle_029.tex	604–707	ch039failure	过载率与退化、相似干扰、选择性遗忘、局部冲突及滞后
+039	chapters/ch_principle_029.tex	708–797	ch039choice,ch039runtime	七项推论、准入与预留、趋势控制和时序换空间
+039	chapters/ch_principle_029.tex	798–920	ch039choice	长期损失约束、抽象分层、技能、外化与注意

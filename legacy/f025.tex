@@ -1,0 +1,23 @@
+% chapters/ch_epistemology_011a:963
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\draw[->,gray] (-.2,0)--(11.8,0) node[right,font=\scriptsize]{$t$};
+\draw[->,gray] (0,-.3)--(0,3.5) node[above,font=\scriptsize]{特征};
+\draw[cyanink,thin,domain=0:11.4,samples=220] plot(\x,{1.6+.25*sin(25*\x)+.45*sin(270*\x)+.2*sin(630*\x)});
+\draw[warmgold,very thick,domain=0:11.4,samples=100] plot(\x,{1.6+.25*sin(25*\x)});
+\node[fill=white,font=\scriptsize,text=cyanink] at (2.25,3.1) {活动特征（示意）};
+\node[fill=white,font=\scriptsize,text=warmgold] at (8.6,3.1) {估计的慢变化成分};
+\draw[->,thick] (5.7,-.35)--(5.7,-1.0);
+\node[draw=cyanink,fill=cyanink!5,rounded corners,align=center] (a) at (1.75,-1.7) {$h$：活动 CSO\\选择与准入};
+\node[draw=warmgold,fill=warmgold!8,rounded corners,align=center] (b) at (5.7,-1.7) {$E$：历史 CSO\\身份与时间绑定};
+\node[draw=cyanink,fill=cyanink!9,rounded corners,align=center] (c) at (9.65,-1.7) {$\Theta$：生成 CSO\\抽象与验证};
+\draw[->,thick] (a)--(b);\draw[->,thick] (b)--(c);
+\draw[->,dashed,cyanink] (c.south)--++(0,-.58)-|(a.south);
+\node[font=\scriptsize,fill=white] at (5.7,-2.75) {长期生成条件反向塑造活动认知};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{数值特征的低通示意与语义结构过滤的区别。上图不是整个 CSO 的 Fourier 分解，下图涉及历史身份、生成抽象及真实验证。}
+\label{fig:csof-filter}
+\end{figure}

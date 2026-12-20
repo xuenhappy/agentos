@@ -1,0 +1,11 @@
+159	chapters/ch_control_085.tex	1–23	ch159loops,ch159contract	夜班工单与研究对象，区分既有理论、工程假设和待验规律
+159	chapters/ch_control_085.tex	24–89	ch159loops,ch159hyper	队列不可行性、闭环超图、五重交叠、耦合线性算例的充要条件
+159	chapters/ch_control_085.tex	90–232	ch159blocks,ch159scales,ch159residual	十块状态、奇异摄动条件、跟踪界、可塑度矩阵、承载层选择
+159	chapters/ch_control_085.tex	233–340	ch159future	移动中心、状态分布、五项损失、硬预算与平均成本
+159	chapters/ch_control_085.tex	341–492	ch159surface	SPC、AHC、TCE、CCM 与调度器的测量、冲突和联合提交
+159	chapters/ch_control_085.tex	493–603	ch159residual	分层闭合、工具重试、残差升级与局部技能迁移
+159	chapters/ch_control_085.tex	604–707	ch159stable	六类检验面与七个稳定条件，兼容性与反例
+159	chapters/ch_control_085.tex	708–823	ch159witness	机身闭合、区分预测与观测、现实复验、保护优先与唯一写者
+159	chapters/ch_control_085.tex	824–943	ch159hybrid	切换、证据积分、迟滞、防抖界及控制权限矩阵
+159	chapters/ch_control_085.tex	944–1097	ch159recovery,ch159cost	有限步恢复策略和归纳证明、扰动界、恢复时间成本和损伤
+159	chapters/ch_control_085.tex	1098–1225	ch159contract	全局约束、六项代价、分层实现、学科边界和七条控制原则

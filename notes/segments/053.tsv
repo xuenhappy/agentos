@@ -1,0 +1,13 @@
+053	chapters/ch_principle_032.tex	1–20	ch053state,ch053runtime,ch053accept	TCE 的边界，原图五种变量、认知状态与行动间接联系
+053	chapters/ch_principle_032.tex	21–85	ch053state	外部框架、动态记忆六成分与观测到控制的跃迁
+053	chapters/ch_principle_032.tex	86–185	ch053temp,ch053reach	软最大温度、宏观探索坐标与非单调阶段
+053	chapters/ch_principle_032.tex	186–257	ch053vector	八维控制、局部增益、响应实验与势函数适用条件
+053	chapters/ch_principle_032.tex	258–365	ch053reach,ch053cost	认知可达集合、三段控制、认知成本和动态目标
+053	chapters/ch_principle_032.tex	366–438	ch053activity	促进抑制方程、激活上限、故障竞争、阈值准入
+053	chapters/ch_principle_032.tex	439–542	ch053depth	边际停止、置信差风险门、采样节奏与计算内存限制
+053	chapters/ch_principle_032.tex	543–651	ch053law,ch053cost,ch053limits	七项估计、反馈控制律、终端收益与可行域
+053	chapters/ch_principle_032.tex	652–754	ch053delay,ch053runtime	延迟与增益、连续谱横坐标和离散谱半径、迟滞与实测稳定量
+053	chapters/ch_principle_032.tex	755–845	ch053limits	慢参照与快操作互相限定、硬边界和执行投影
+053	chapters/ch_principle_032.tex	846–939	ch053reality	自证回路、现实残差与不可关闭的反证通道
+053	chapters/ch_principle_032.tex	940–1066	ch053law,ch053limits,ch053runtime	标准化、线性控制、五模式、受限学习和有限时域预测控制
+053	chapters/ch_principle_032.tex	1067–1147	ch053accept	四类约束、可持续运行域与最小认知自调节闭环

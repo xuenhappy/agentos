@@ -1,0 +1,17 @@
+% chapters/ch_epistemology_011a:474
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\foreach \x/\n in {-4.5/1,-2.7/2,-.9/3,.9/4,2.7/5,4.5/6}{
+\node[circle,draw=cyanink,fill=cyanink!5] (x\n) at (\x,2.5) {$x_\n$};}
+\foreach \x/\n in {-3.6/1,0/2,3.6/3}{\node[draw=warmgold,fill=warmgold!9,rounded corners] (z\n) at (\x,.5) {$[x]_\n$};}
+\foreach \a/\b in {1/1,2/1,3/2,4/2,5/3,6/3}{\draw[->,cyanink!65] (x\a)--(z\b);}
+\node[draw=cyanink,rounded corners,fill=cyanink!5,minimum width=8.15cm] (q) at (0,-1.2) {按测试集 $Q$ 保留不同观察剖面};
+\foreach \i in {1,2,3}{\draw[->] (z\i.south)--(z\i.south|-q.north);}
+\node[font=\scriptsize] at (0,3.25) {不同细结构与历史实例};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{充分抽象通过观察剖面形成商划分。历史实例身份可在原始情景中单独保存，不能从粗尺度商类唯一恢复。}
+\label{fig:csof-quotient}
+\end{figure}

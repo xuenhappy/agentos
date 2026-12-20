@@ -1,0 +1,148 @@
+{
+  "ordinary": {
+    "values": [
+      [
+        6
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    ],
+    "policy": [
+      {
+        "6": "brief"
+      },
+      {
+        "4": "brief",
+        "5": "full",
+        "6": "full"
+      },
+      {
+        "2": "brief",
+        "3": "full",
+        "4": "full",
+        "5": "full",
+        "6": "full"
+      }
+    ]
+  },
+  "withdrawn": {
+    "values": [
+      [],
+      [
+        5,
+        6
+      ],
+      [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    ],
+    "policy": [
+      {},
+      {
+        "5": "full",
+        "6": "full"
+      },
+      {
+        "2": "brief",
+        "3": "full",
+        "4": "full",
+        "5": "full",
+        "6": "full"
+      }
+    ]
+  },
+  "light": {
+    "scores": {
+      "00": {
+        "reads": 0,
+        "hits": 2,
+        "cost": 0,
+        "value": 20
+      },
+      "01": {
+        "reads": 0,
+        "hits": 2,
+        "cost": 10,
+        "value": 10
+      },
+      "10": {
+        "reads": 8,
+        "hits": 6,
+        "cost": 20,
+        "value": 40
+      },
+      "11": {
+        "reads": 6,
+        "hits": 8,
+        "cost": 26,
+        "value": 54
+      }
+    },
+    "interaction": 24
+  },
+  "heavy": {
+    "scores": {
+      "00": {
+        "reads": 0,
+        "hits": 2,
+        "cost": 0,
+        "value": 20
+      },
+      "01": {
+        "reads": 0,
+        "hits": 2,
+        "cost": 10,
+        "value": 10
+      },
+      "10": {
+        "reads": 8,
+        "hits": 6,
+        "cost": 20,
+        "value": 40
+      },
+      "11": {
+        "reads": 6,
+        "hits": 8,
+        "cost": 56,
+        "value": 24
+      }
+    },
+    "interaction": -6
+  },
+  "review": [
+    false,
+    true
+  ]
+}

@@ -1,0 +1,22 @@
+% chapters/ch_principle_048f:17920
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=1.38cm,y=.45cm]
+\fill[cyanink!10] (5,9)--(6,9)--(6,7)--(8,7)--(8,15)--(5,15)--cycle;
+\fill[warmgold!18] (3,10)--(5,10)--(5,15)--(3,15)--cycle;
+\foreach \i in {7,9,10,12,15}{\draw[gray!35] (0,\i)--(8,\i);\node[left] at (0,\i){\i};}
+\draw[->] (0,0)--(8.65,0) node[right]{期限 $T$};
+\draw[->] (0,0)--(0,16) node[above]{计算预算};
+\foreach \i in {1,...,8}{\node[below] at (\i,0){\i};}
+\draw[cyanink,very thick] (5,15)--(5,9)--(6,9)--(6,7)--(8,7);
+\draw[warmgold,very thick] (3,15)--(3,10)--(5,10);
+\draw[dashed] (0,12)--(4,12)--(4,0);
+\fill[deepblue] (4,12) circle (2.8pt);
+\node at (6.55,12.75){原有可行域};
+\node at (4,14){新增};
+\node at (5.3,4.2){现有策略均无法满足};
+\draw[->] (2.5,6.2) node[below]{固定点 $(4,12)$}--(3.94,11.78);
+\end{tikzpicture}
+\caption{可穷举的三策略例。旧策略需求为 $(5,9)$ 和 $(6,7)$，增加需求为 $(3,10)$ 的策略后，金色部分变为可行。假定多余额度允许闲置且其他约束均不变。}
+\label{fig:cpar-recovery-resource-frontier}
+\end{figure}

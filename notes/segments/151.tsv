@@ -1,0 +1,10 @@
+151	chapters/ch_roadmap_076.tex	1–104	ch151stages	技术演化图重绘、六阶段验收、迁移与不变量
+151	chapters/ch_roadmap_076.tex	105–186	ch151one	单主体运行、任务隔离和检查点恢复
+151	chapters/ch_roadmap_076.tex	187–369	ch151two	三相记忆、来源、召回与结构净收益
+151	chapters/ch_roadmap_076.tex	370–551	ch151three	自我、方向、自调节与控制稳定
+151	chapters/ch_roadmap_076.tex	552–742	ch151four	外部运行、索引、技能重入与回读指标
+151	chapters/ch_roadmap_076.tex	743–946	ch151five	机身语义、高频控制、现实重入和独立保护
+151	chapters/ch_roadmap_076.tex	947–1184	ch151six	KRA 双向对应、交替适应、权限成长与技能下沉
+151	chapters/ch_roadmap_076.tex	1185–1289	ch151invariants	七项不变量与逐版回归
+151	chapters/ch_roadmap_076.tex	1290–1379	ch151diagnose	验收向量、最早失效与分层回退
+151	chapters/ch_roadmap_076.tex	1380–1490	ch151continuity	承载扩展与发育连续

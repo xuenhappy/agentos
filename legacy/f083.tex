@@ -1,0 +1,18 @@
+% chapters/ch_principle_048f:13222
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew,minimum width=8.95cm](a)at(5.4,2.1){当前过程\qquad 认知调制、FWLT、三相记忆};
+\node[ew](b)at(2.65,.55){机身与世界的实际结果};
+\node[ew](c)at(8.45,.55){多尺度轨迹与耗费评价};
+\node[eo,minimum width=8.95cm](d)at(5.4,-1){可塑性超图 $\mathcal H_L$、信用分配、学习资格与批准};
+\draw[->](a.south-|b.north)--(b);\draw[->](b)--(c);\draw[->](c)--(d.north-|c.south);
+\foreach \x/\s in {0/公共内核,3.6/经历与规律,7.2/控制策略,10.8/自我与方向}{
+\node[ew,minimum width=2.45cm](z)at(\x,-2.65){\s};
+\draw[->](d.south)--(z.north);}
+\draw[->,dashed](12.1,-2.65)--(12.95,-2.65)|-(a.east);
+\draw[->,dashed](-1.3,-2.65)--(-2.1,-2.65)|-(a.west);
+\end{tikzpicture}
+\caption{现实结果产生学习信号。不同候选沿相应权限路径改变未来演化。公共内核可留到受控的代际训练，自我与方向的变化另有严格证据要求。}
+\label{fig:agentos-triadic-self-referential-learning}
+\end{figure}

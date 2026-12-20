@@ -1,0 +1,14 @@
+% chapters/ch_principle_030c:32
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\foreach \x/\m/\p/\q in {0/$h$/当前判断/接纳、联合、时限,5/$E$/可追溯经历/保真、定位、召回,10/$\Theta$/生成与重组/规模、冲突、更新}{
+\node[ew,minimum width=29mm,minimum height=9.2mm] (a\x) at (\x,1.6){\m\quad\p\\\q};
+\node[eo,minimum width=29mm] (b\x) at (\x,0){\ifnum\x=0 选择此刻的证据\else\ifnum\x=5 选择历史分辨率\else 选择共享与例外\fi\fi};
+\draw[->](a\x)--(b\x);}
+\node[ew,minimum width=119mm](c) at(5,-1.35){估计贡献，实施选择，检查压缩和抽象损失，再据反馈修订};
+\foreach \x in {0,5,10}\draw[->](b\x)--(b\x|-c.north);
+\end{tikzpicture}
+\caption{面对相同的维护材料，每一相需要保住的区别各有侧重。长期效果还要靠事后检验。}
+\label{fig:three-finitude-overview}
+\end{figure}

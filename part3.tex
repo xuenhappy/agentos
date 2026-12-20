@@ -1,0 +1,157 @@
+\input{style}
+\hypersetup{pdftitle={智能动力学与 AgentOS · 第三部分　工程篇}}
+\begin{document}
+\paintedcover{第三部分　工程篇}
+\bookcontents
+\mainmatter
+\setcounter{chapter}{99}
+\input{guides/p3}
+\volume{第 16 篇　身体与接口}{把被栏杆挡住的铭牌拍清楚，看似只需把镜头向左挪一点。验收员悄悄换掉末位数字，机器交回的清晰照片却仍是旧号码。要让原理论中的现实校正落到实处，工程师须能沿着这一次请求找出镜头能否移动、谁执行了移动、新画面为何没有回来。我们从这里划分认知内核与身体运行时的职责，给相机、关节和数字环境里的工具约定可核对的身体接口。换一具机身，旧知识可以随行，可感、可控与可达的范围却应重新测量。即使门框一寸未动，侧面新挂的工具箱也足以让机器重新理解眼前这道门。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:100]{\textbf{第 100 章}\hfill\small 第 \pageref*{ch:100} 页\\[1pt]\normalsize 从认知内核到完整 Agent}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:101]{\textbf{第 101 章}\hfill\small 第 \pageref*{ch:101} 页\\[1pt]\normalsize Body Scale 原理：身体可迁移性与智能能力扩张}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:102]{\textbf{第 102 章}\hfill\small 第 \pageref*{ch:102} 页\\[1pt]\normalsize Agent Kernel 与 Body Runtime 的职责分离}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:103]{\textbf{第 103 章}\hfill\small 第 \pageref*{ch:103} 页\\[1pt]\normalsize FBI：Functional Body Interface——从具体身体到统一智能体身体语义}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:104]{\textbf{第 104 章}\hfill\small 第 \pageref*{ch:104} 页\\[1pt]\normalsize 具身输入的四象限结构：从原始作用到认知可用状态}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/100}
+\input{chapters/101}
+\input{chapters/102}
+\input{chapters/103}
+\input{chapters/104}
+\volume{第 17 篇　现实表示与信号路由}{杯子还是刚才那只杯子，转过身，伸手的方向就变了。若有人刚在杯里斟满热水，同样一段取杯的路上又添了泼洒和烫伤的风险。身体接口交回的事实，需要两种相互参照的表达。SGC 在以自身为中心的三维空间里维持实体、位置和关系，FCS 用多层场记录这些条件对行动的影响，标出影响强度与可信范围。接着把录像里的小车与当面驶来的小车放在一起，检验时间标记和路由是否足以区分两者。普通信号进入工作记忆，调制信息经 AHC 交由 TCE 整合，紧急信息同时送达 TCE 和工作记忆。若连这段传递都等不及，谁先接住眼下的动作？}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:105]{\textbf{第 105 章}\hfill\small 第 \pageref*{ch:105} 页\\[1pt]\normalsize SGC：语义图坐标空间}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:106]{\textbf{第 106 章}\hfill\small 第 \pageref*{ch:106} 页\\[1pt]\normalsize SGC 与现实：从 Scene Graph 到 Actionable Reality}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:107]{\textbf{第 107 章}\hfill\small 第 \pageref*{ch:107} 页\\[1pt]\normalsize FCS：现实如何影响主体}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:108]{\textbf{第 108 章}\hfill\small 第 \pageref*{ch:108} 页\\[1pt]\normalsize SGC--FCS 二元现实模型：经验内容与功能作用的双重表示}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:109]{\textbf{第 109 章}\hfill\small 第 \pageref*{ch:109} 页\\[1pt]\normalsize 三信号通道：从身体状态到认知内核的分层路由}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/105}
+\input{chapters/106}
+\input{chapters/107}
+\input{chapters/108}
+\input{chapters/109}
+\volume{第 18 篇　预测控制与现实校正}{手腕在杯子离开桌面的那一刻沉了下去。秤还在另一头，机身却已经得到一条有用的证据，杯子比预期更重，或者握持姿态出了偏差。沿着前篇那条最急的反馈路径，本篇考察机身侧的 BPCC 如何凭局部预测和实测残差维持姿态，在上层两次发令之间继续推进一个仍在许可范围内的短时目标。局部能够独立维持的时间越长，内核越有机会把注意力留给远处的变化。代价是一次悄然加大的补偿也可能掩盖计划中的错误。我们要找出必须上报、暂缓和立即接管的分界，并把那个尚未解决的偏差交还给下一轮目标设定。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:110]{\textbf{第 110 章}\hfill\small 第 \pageref*{ch:110} 页\\[1pt]\normalsize BPCC：身体预测控制小脑}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:111]{\textbf{第 111 章}\hfill\small 第 \pageref*{ch:111} 页\\[1pt]\normalsize 有限观测与预测边界}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:112]{\textbf{第 112 章}\hfill\small 第 \pageref*{ch:112} 页\\[1pt]\normalsize 主动感知与世界模型}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:113]{\textbf{第 113 章}\hfill\small 第 \pageref*{ch:113} 页\\[1pt]\normalsize 双预测系统：Kernel 与 BPCC}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:114]{\textbf{第 114 章}\hfill\small 第 \pageref*{ch:114} 页\\[1pt]\normalsize BPCC 的多尺度自主控制与认知时域扩展原理}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:115]{\textbf{第 115 章}\hfill\small 第 \pageref*{ch:115} 页\\[1pt]\normalsize Reality Authority：现实权威与智能闭环的最终约束}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:116]{\textbf{第 116 章}\hfill\small 第 \pageref*{ch:116} 页\\[1pt]\normalsize Body Safety Boundary：具身智能的实时安全边界}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/110}
+\input{chapters/111}
+\input{chapters/112}
+\input{chapters/113}
+\input{chapters/114}
+\input{chapters/115}
+\input{chapters/116}
+\volume{第 19 篇　适配、技能与共同学习}{同一条前进一米的指令，巡检车只走了八十厘米。两位工程师分别校正适配器和机身，各自在旧系统上都走准了一米。两份改动合在一起，车却可能冲到一米二十五厘米处。前篇要求把偏差交回来，这里要决定究竟由谁来学。KRA 从工作记忆输入区取得同一份快照中的证据，向身体运行时提供目标自身状态、外部状态预测与控制基线。沿着执行后的误差向上查找失配，再让反复验证的能力逐步交给局部执行，我们将看到一次动作如何改变下一次的起点。要让多层共同学习还能查明得失，每次更新都得有可重现的版本和可退回的路径。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:117]{\textbf{第 117 章}\hfill\small 第 \pageref*{ch:117} 页\\[1pt]\normalsize KRA：Kernel--Runtime Adaptation}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:118]{\textbf{第 118 章}\hfill\small 第 \pageref*{ch:118} 页\\[1pt]\normalsize KRA 的功能对齐理论}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:119]{\textbf{第 119 章}\hfill\small 第 \pageref*{ch:119} 页\\[1pt]\normalsize 异常向上与能力向下：多尺度智能中的残差升级与结构沉降}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:120]{\textbf{第 120 章}\hfill\small 第 \pageref*{ch:120} 页\\[1pt]\normalsize 技能编译与认知沉降}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:121]{\textbf{第 121 章}\hfill\small 第 \pageref*{ch:121} 页\\[1pt]\normalsize Kernel--KRA--BPCC 的共同学习稳定性}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/117}
+\input{chapters/118}
+\input{chapters/119}
+\input{chapters/120}
+\input{chapters/121}
+\volume{第 20 篇　运行时、软件与能力验证}{机身断线重连，把停车报告又发了一遍。第二天另一辆车停在相近的位置，留下的向量几乎相同。按消息数算有三次停车，按向量归并又可能只剩一次。要让前篇讨论的技能建立在两次真实经历上，软件首先得能分清重传、相似和同一。从 Linux 提供的进程与设备出发，我们将跟随一条事件穿过身体运行时、适配层和内核，观察在线读取怎样与后台巩固共存。再撤去一项快捷技能，改变任务时限，查明到达率相同的两次运行分别依靠什么。把这个试验扩大到整支队伍，抽走一名成员，又会有谁来承担它的工作？}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:122]{\textbf{第 122 章}\hfill\small 第 \pageref*{ch:122} 页\\[1pt]\normalsize AgentOS 双轴多尺度总体架构}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:123]{\textbf{第 123 章}\hfill\small 第 \pageref*{ch:123} 页\\[1pt]\normalsize Linux 之上的 AgentOS：从计算资源运行时到智能资源运行时}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:124]{\textbf{第 124 章}\hfill\small 第 \pageref*{ch:124} 页\\[1pt]\normalsize AgentOS Kernel 的系统结构}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:125]{\textbf{第 125 章}\hfill\small 第 \pageref*{ch:125} 页\\[1pt]\normalsize Agent Kernel--KRA--Body Runtime完整数据流}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:126]{\textbf{第 126 章}\hfill\small 第 \pageref*{ch:126} 页\\[1pt]\normalsize 从实例到技能编译}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:127]{\textbf{第 127 章}\hfill\small 第 \pageref*{ch:127} 页\\[1pt]\normalsize 软件类比的适用边界}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:128]{\textbf{第 128 章}\hfill\small 第 \pageref*{ch:128} 页\\[1pt]\normalsize 情景记忆的软件实现}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:129]{\textbf{第 129 章}\hfill\small 第 \pageref*{ch:129} 页\\[1pt]\normalsize 在线记忆与慢速巩固}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:130]{\textbf{第 130 章}\hfill\small 第 \pageref*{ch:130} 页\\[1pt]\normalsize 结构记忆的工程验证}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:131]{\textbf{第 131 章}\hfill\small 第 \pageref*{ch:131} 页\\[1pt]\normalsize 联合训练与 FWLT 验证路线}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:132]{\textbf{第 132 章}\hfill\small 第 \pageref*{ch:132} 页\\[1pt]\normalsize 从轨迹识别认知能力}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:133]{\textbf{第 133 章}\hfill\small 第 \pageref*{ch:133} 页\\[1pt]\normalsize 能力的多重实现与测量}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/122}
+\input{chapters/123}
+\input{chapters/124}
+\input{chapters/125}
+\input{chapters/126}
+\input{chapters/127}
+\input{chapters/128}
+\input{chapters/129}
+\input{chapters/130}
+\input{chapters/131}
+\input{chapters/132}
+\input{chapters/133}
+\volume{第 21 篇　群体感知与协同}{中继机离开了拐角，一台测温车恰好经过。地图上的光点没有减少，三号闸的图像却断了。上一篇通过撤去软件组件辨认能力，这次缺掉的是一项处在特定位置的服务。我们从邻近机身各自能察觉的变化出发，区分 SFPU 向外发射的信号、交给群体系统的统计和写入自身 FCS 的感受。多台机器都发现空缺时，谁先承诺补位，谁来确认通信确已恢复？沿着这次分工追到下一班，才能看出临时配合何时留下了组织记忆。群体给出的方向仍要经受本机的安全检验，协作所需的通信和计算也都得赶上各自的时限。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:134]{\textbf{第 134 章}\hfill\small 第 \pageref*{ch:134} 页\\[1pt]\normalsize 从个体感受到公共场}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:135]{\textbf{第 135 章}\hfill\small 第 \pageref*{ch:135} 页\\[1pt]\normalsize SFPU 的机身职责}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:136]{\textbf{第 136 章}\hfill\small 第 \pageref*{ch:136} 页\\[1pt]\normalsize 群体快场与慢结构}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:137]{\textbf{第 137 章}\hfill\small 第 \pageref*{ch:137} 页\\[1pt]\normalsize 群体三相记忆与调控}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:138]{\textbf{第 138 章}\hfill\small 第 \pageref*{ch:138} 页\\[1pt]\normalsize SwarmOS 的自治边界}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/134}
+\input{chapters/135}
+\input{chapters/136}
+\input{chapters/137}
+\input{chapters/138}
+\volume{第 22 篇　计算介质与异构硬件}{闸门合拢前响了两声。第一次响声留下的活动，在第二声到来时还剩多少？一种实现把状态调回处理器，计算这段间隔内的变化。另一种设想让承载状态的介质在等待中自行演化。上一篇提出的协作时限，把我们引向这两种做法在搬运、延迟和维护上的差别。先把必须随身体保留的局部控制与可以换体的认知主板分开，再从通用处理器上的仿真走向 GPU、GCU 和 NPU 的协同设计。几何连接怎样承载记忆，适配如何保住旧技能？我们将区分软件回放可以检验的预测和必须在同等精度与可靠性下由整机试验确认的收益。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:139]{\textbf{第 139 章}\hfill\small 第 \pageref*{ch:139} 页\\[1pt]\normalsize 硬件路线：推理芯片与小脑芯片}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:140]{\textbf{第 140 章}\hfill\small 第 \pageref*{ch:140} 页\\[1pt]\normalsize 物理介质与几何绑定}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:141]{\textbf{第 141 章}\hfill\small 第 \pageref*{ch:141} 页\\[1pt]\normalsize 多区域三相记忆}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:142]{\textbf{第 142 章}\hfill\small 第 \pageref*{ch:142} 页\\[1pt]\normalsize 物理记忆的调制和维护}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:143]{\textbf{第 143 章}\hfill\small 第 \pageref*{ch:143} 页\\[1pt]\normalsize GPU 上的双通路与 Soft-HGU}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:144]{\textbf{第 144 章}\hfill\small 第 \pageref*{ch:144} 页\\[1pt]\normalsize 软件记忆的事件与转换}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:145]{\textbf{第 145 章}\hfill\small 第 \pageref*{ch:145} 页\\[1pt]\normalsize 元控制与分层存储}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:146]{\textbf{第 146 章}\hfill\small 第 \pageref*{ch:146} 页\\[1pt]\normalsize GCU 芯片微架构：原生状态空间计算与 GPU--GCU--NPU 协同}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/139}
+\input{chapters/140}
+\input{chapters/141}
+\input{chapters/142}
+\input{chapters/143}
+\input{chapters/144}
+\input{chapters/145}
+\input{chapters/146}
+\volume{第 23 篇　实施路线与开放生态}{把两只贴了编号的盒子对调，遮住标签，恰好让记录进程重启。即便前篇设想的专用芯片还没有造出来，这张工作台也足以检验身体、内核和控制系统能否对同一段历史负责。我们将从这样的联调试验排出研发次序，把数字环境中的操作逐步带到实体机身，再拉长到陪伴同一个家庭的数月。换了服务商，已经取消的提醒不能重新生效，旧机身取得的许可也不能自动转给新设备。哪些约定应该写入开放标准，哪些选择可以留给各家实现？当多个组织共同维护一段持续的生活，运行、成长与修复的责任也开始分化。}
+\begin{introduction}[本篇章节]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:147]{\textbf{第 147 章}\hfill\small 第 \pageref*{ch:147} 页\\[1pt]\normalsize AgentOS 的 3+1+1 研发战略}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:148]{\textbf{第 148 章}\hfill\small 第 \pageref*{ch:148} 页\\[1pt]\normalsize Body Runtime 研发路线：从统一身体接口到可迁移具身闭环}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:149]{\textbf{第 149 章}\hfill\small 第 \pageref*{ch:149} 页\\[1pt]\normalsize Agent Kernel 研发路线：从基础模型到持续认知主体}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:150]{\textbf{第 150 章}\hfill\small 第 \pageref*{ch:150} 页\\[1pt]\normalsize 连续--离散控制研究路线}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:151]{\textbf{第 151 章}\hfill\small 第 \pageref*{ch:151} 页\\[1pt]\normalsize AgentOS Kernel 六阶段实施路线：从持续运行时到生命周期适应}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:152]{\textbf{第 152 章}\hfill\small 第 \pageref*{ch:152} 页\\[1pt]\normalsize 从数字身体到真实身体：AgentOS 的跨身体工程验证路线}\strut}\par\smallskip
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:153]{\textbf{第 153 章}\hfill\small 第 \pageref*{ch:153} 页\\[1pt]\normalsize 产品成熟路线：从数字身体到人形通用具身智能}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:154]{\textbf{第 154 章}\hfill\small 第 \pageref*{ch:154} 页\\[1pt]\normalsize Companion Agent：持续人工智能体的平台成熟度测试}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:155]{\textbf{第 155 章}\hfill\small 第 \pageref*{ch:155} 页\\[1pt]\normalsize AgentOS开放标准体系}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:156]{\textbf{第 156 章}\hfill\small 第 \pageref*{ch:156} 页\\[1pt]\normalsize 开源、商业实现与生态治理：AgentOS 作为智能基础设施的制度化路径}\strut}\par\smallskip
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[ch:157]{\textbf{第 157 章}\hfill\small 第 \pageref*{ch:157} 页\\[1pt]\normalsize 从 AgentOS 产品到智能基础设施}\strut}\par\smallskip
+\end{introduction}
+\input{chapters/147}
+\input{chapters/148}
+\input{chapters/149}
+\input{chapters/150}
+\input{chapters/151}
+\input{chapters/152}
+\input{chapters/153}
+\input{chapters/154}
+\input{chapters/155}
+\input{chapters/156}
+\input{chapters/157}
+\end{document}

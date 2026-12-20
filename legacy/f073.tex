@@ -1,0 +1,21 @@
+% chapters/ch_principle_048f:6882
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[essay,x=1.08cm,y=.94cm]
+\draw[rounded corners,deepblue!45](-.5,-.5)rectangle(12.8,5.49);
+\node at(6.12,5.06){增广状态空间};
+\draw[rounded corners,draw=cyanink,fill=cyanink!5](0,0)rectangle(12.3,4.58);
+\node[anchor=east] at(12,4.08){当前可接受 $\mathcal S_{\rm adm}$};
+\draw[rounded corners,draw=cyanink,fill=cyanink!12](.45,.38)rectangle(9.5,3.63);
+\node[anchor=east]at(9.25,3.13){可按时响应 $\mathcal V_{\rm cog}$};
+\draw[rounded corners,draw=deepblue,fill=bookpaper](.91,.72)rectangle(6.58,2.57);
+\node at(3.75,2.18){能再维持两拍};
+\draw[->,cyanink,very thick](1.4,1.23).. controls (3,2.9) and(4.3,.3)..(6,1.6);
+\fill[deepblue](1.4,1.23)circle(2.2pt);
+\draw[->,dashed,warmgold](1.6,4.14)node[right]{现实扰动}--(2.55,1.75);
+\fill[warmgold](8,1.84)circle(2.5pt);\node at(8,1.17){只够一拍};
+\fill[warmgold](10.92,2.09)circle(2.5pt);\node[align=center]at(10.92,1.22){保有记录\\无力恢复};
+\end{tikzpicture}
+\caption{同一时点的几层检查。集合嵌套只表示包含关系，区域面积没有概率含义。目标切换、扰动范围和预算都能改变边界。}
+\label{fig:fwlt-cognitive-viability-domain}
+\end{figure}

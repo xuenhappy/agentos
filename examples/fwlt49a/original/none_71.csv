@@ -1,0 +1,3 @@
+seed,mode,phase,n,sequential,parallel,reopen_first,reopen_second,no_recall,flip_conflict
+71,none,warm,4096,0.625,0.55859375,0.7421875,0.875,0.25,0.5
+71,none,mix,4096,0.625,0.515625,0.75,0.875,0.25,0.5

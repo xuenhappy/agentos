@@ -1,0 +1,21 @@
+% chapters/ch_principle_048h:2754
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\foreach \x/\n/\u/\v in {0/早期/1.65/.55,8.35/学习后/.55/1.65}{
+\node at(\x+2.32,1.95){\n};
+\node[ew,minimum width=1.29cm](r)at(\x,0){请求};
+\node[ew,minimum width=1.29cm](e)at(\x+2.32,1.08){检索};
+\node[ew,minimum width=1.29cm](s)at(\x+2.32,-1.08){技能};
+\node[ew,minimum width=1.29cm](v)at(\x+4.64,0){核验};
+\draw[->,cyanink,line width=\u pt](r)--(e);
+\draw[->,cyanink,line width=\u pt](e)--(v);
+\draw[->,warmgold,line width=\v pt](r)--(s);
+\draw[->,warmgold,line width=\v pt](s)--(v);}
+\draw[->](5.72,0)--(7.29,0);
+\draw[->,dashed](10.67,-1.68)--(10.67,-2.1)--node[below]{形成的分工影响后续调用}(2.32,-2.1)--(2.32,-1.68);
+\end{tikzpicture}
+\caption{核心角色与可用连接完全相同。粗线表示当前较常使用的通路，新增的是稳定的协作方式。某次具体请求仍要经核验。}
+\label{fig:bsco-cso-flow-functional-topology}
+
+\end{figure}

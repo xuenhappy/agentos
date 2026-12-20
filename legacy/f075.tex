@@ -1,0 +1,22 @@
+% chapters/ch_principle_048f:8253
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[essay,x=1cm,y=.92cm,legacyflow]
+\node[ew](s)at(0,5.35){短窗\\响应、内容、时机};
+\node[ew](m)at(4.55,5.35){中窗\\异步目标与资源};
+\node[ew](l)at(9.1,5.35){长窗\\跨期承诺与恢复};
+\node[ew,minimum width=11.9cm](a)at(4.55,3.65){按各窗协议计分，核对共享费用和现实结果};
+\foreach \p in {s,m,l}{\draw[->](\p.south)--(\p.south |- a.north);}
+\node[eo,minimum width=8.2cm](b)at(4.55,2.32){用轨迹损失评价演化 $F_\vartheta$、调制 $\pi_\Phi$ 和提交条件 $\chi$};
+\draw[->](a)--(b);
+\fill[cyanink!8](-1.38,.12)rectangle(10.5,1.33);
+\draw[cyanink,very thick,samples=175,domain=-1.28:10.35]plot(\x,{.72+.28*sin(138*\x)+.16*sin(375*\x)});
+\draw[->](b)--(4.55,1.44);
+\node[ew,minimum width=11.9cm](w)at(4.55,-1.3){按需输出，等待现实回读，形成下一次评价的依据};
+\foreach \x in {-.8,.35,.75,3.8,6.7,7.2,9.5}{\draw[->,cyanink](\x,.1)--(\x,.1 |- w.north);}
+\draw[->,warmgold,dashed](w.east)--++(.81,0)|-(a.east);
+\node[rotate=90,warmgold]at(11.69,1.12){核验与归因};
+\end{tikzpicture}
+\caption{三种尺度共同评价一套演化规律。中部曲线示意下一轮持续轨迹，向下的箭头表示稀疏输出，虚线表示实测结果返回评价环节。}
+\label{fig:fwlt-multiscale-dynamics-training}
+\end{figure}

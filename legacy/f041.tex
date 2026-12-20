@@ -1,0 +1,18 @@
+% chapters/ch_principle_030c:154
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\foreach \y/\s/\q/\j in {1.45/木屋/木材与连接条件/1,0/钢结构/构件与连接条件/2,-1.45/火星基地/重力与环境条件/3}{
+\node[ew,minimum width=21mm](a\j) at(0,\y){\s};
+\node[eo,minimum width=30mm](b\j) at(4.1,\y){\q};
+\draw[->](a\j)--(b\j);}
+\node[ew,minimum width=32mm](m) at(9.5,.68){共享生成结构\\荷载传递、强度\\施工与安全余度};
+\node[eo](p) at(9.5,-1.45){另验生命保障与尘埃};
+\draw[->](b1.east)--([yshift=4mm]m.west);
+\draw[->](b2.east)--(m.west);
+\draw[->](b3.east)--([yshift=-4mm]m.west);
+\draw[->](b3.east)--(p.west);
+\end{tikzpicture}
+\caption{将三个独立程序拆出可迁移的共用关系，并为局部参数和新增约束分别留出位置。}
+\label{fig:theta-restructure}
+\end{figure}

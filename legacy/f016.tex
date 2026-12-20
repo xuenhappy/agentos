@@ -1,0 +1,21 @@
+% chapters/ch_epistemology_011a:169
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\draw[draw=cyanink,fill=cyanink!3,rounded corners=5pt,dashed] (-4.5,-1.8) rectangle (4.5,1.9);
+\node[font=\bfseries,text=cyanink] at (0,1.55) {开放 CSO};
+\foreach \x/\y/\n in {-2.6/.65/a,0/.65/b,2.6/.65/c,-1.4/-.55/d,1.4/-.55/e}{
+\node[circle,draw=cyanink,fill=white,minimum size=7mm] (\n) at (\x,\y) {$\n$};}
+\draw[thick,cyanink!60] (a)--(b)--(c)--(e)--(d)--(a) (b)--(d) (b)--(e);
+\foreach \y in {.65,-.55}{\fill[cyanink] (-4.5,\y) circle (2pt);\fill[cyanink] (4.5,\y) circle (2pt);}
+\draw[->,thick] (-5.3,.65)--(-4.5,.65)--(a);\draw[->,thick] (c)--(4.5,.65)--(5.3,.65);
+\draw[->,thick] (-5.3,-.55)--(-4.5,-.55)--(d);\draw[->,thick] (e)--(4.5,-.55)--(5.3,-.55);
+\node[align=center,font=\scriptsize] at (-5.4,1.35) {输入\\接口};
+\node[align=center,font=\scriptsize] at (5.4,1.35) {输出\\接口};
+\node[draw=warmgold,fill=warmgold!10,rounded corners,minimum width=7.5cm] at (0,-1.35) {$X,\mathcal S,\mathcal D,\mathcal A$：状态、解释、动力学、操作契约};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{结构骨架通过开放接口组成更大对象；状态与语义装饰可保留异构数学类型。}
+\label{fig:csof-open}
+\end{figure}

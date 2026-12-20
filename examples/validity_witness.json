@@ -1,0 +1,111 @@
+[
+  {
+    "rows": [
+      [
+        10,
+        10
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        9,
+        10
+      ]
+    ],
+    "alpha": "4/5",
+    "result": {
+      "horizon": 2,
+      "half_status": "right_censored",
+      "earliest_possible": 3,
+      "first_observed": null,
+      "through_status": "fail",
+      "first_failure_observed": 1,
+      "first_missing": null
+    }
+  },
+  {
+    "rows": [
+      [
+        10,
+        10
+      ],
+      [
+        8,
+        10
+      ],
+      null,
+      [
+        4,
+        10
+      ],
+      [
+        7,
+        10
+      ]
+    ],
+    "alpha": "4/5",
+    "result": {
+      "horizon": 4,
+      "half_status": "interval",
+      "earliest_possible": 2,
+      "first_observed": 3,
+      "through_status": "fail",
+      "first_failure_observed": 3,
+      "first_missing": 2
+    }
+  },
+  {
+    "rows": [
+      [
+        9,
+        10
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        4,
+        10
+      ]
+    ],
+    "alpha": "4/5",
+    "result": {
+      "horizon": 2,
+      "half_status": "exact",
+      "earliest_possible": 2,
+      "first_observed": 2,
+      "through_status": "fail",
+      "first_failure_observed": 1,
+      "first_missing": null
+    }
+  },
+  {
+    "rows": [
+      [
+        10,
+        10
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        8,
+        10
+      ]
+    ],
+    "alpha": "4/5",
+    "result": {
+      "horizon": 2,
+      "half_status": "right_censored",
+      "earliest_possible": 3,
+      "first_observed": null,
+      "through_status": "pass",
+      "first_failure_observed": null,
+      "first_missing": null
+    }
+  }
+]

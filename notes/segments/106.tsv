@@ -1,0 +1,12 @@
+106	chapters/ch_design_055.tex	1–139	ch106scene	两幅场景图不辨识身份、持续实体及结构元组
+106	chapters/ch_design_055.tex	140–280	ch106frame	三重坐标、传感与全局融合、身体和楼梯
+106	chapters/ch_design_055.tex	281–285	ch106polar	原SGC身体示意图六组极坐标重绘、四组语义及输入输出
+106	chapters/ch_design_055.tex	286–423	ch106identity	持续身份、遮挡与替身、驾车关系线索、双椅分配及记忆
+106	chapters/ch_design_055.tex	424–560	ch106fusion	多模态车辆、滤波推导、门与深度冲突、主动复测
+106	chapters/ch_design_055.tex	561–705	ch106relation	人钥匙门、追踪与关系语义及时间交集
+106	chapters/ch_design_055.tex	706–823	ch106forecast	预测与行动分支、行人与车辆、最近时刻计算、证据权限
+106	chapters/ch_design_055.tex	824–954	ch106action	门与文件、数字与物理可供性、可行动边
+106	chapters/ch_design_055.tex	955–978	ch106budget	满足行动阈值的最小成本表示
+106	chapters/ch_design_055.tex	979–1084	ch106machine	《疑犯追踪》Machine View影视类比、投影与主体位置
+106	chapters/ch_design_055.tex	1085–1237	ch106ground	厨房杯子、多对多绑定、接近危险区证据追溯
+106	chapters/ch_design_055.tex	1238–1516	ch106check	SGC误差及可校验性、八项回放、六组完整表示

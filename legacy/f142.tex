@@ -1,0 +1,21 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay]
+\begin{scope}[x=.106cm,y=.005cm]
+\draw[->](0,0)--(113,0)node[right]{次数};\draw[->](0,-650)--(0,325)node[above]{累计净节约};
+\draw[very thick,cyanink](0,-600)--(105,240);
+\draw[dashed](60,0)--(60,-120)--(0,-120);
+\draw[dashed](100,0)--(100,200)--(0,200);
+\foreach \x/\y in {0/-600,60/-120,75/0,100/200}{\fill[warmgold](\x,\y)circle(2.5pt);}
+\foreach \y in {-600,-120,200}{\node[left]at(0,\y){$\y$};}
+\node[above]at(60,0){60};\node[below right]at(75,0){75};\node[below]at(100,0){100};
+\node at(26,-490){$8N-600$};
+\node at(82,-265){提前失效，后段收益无法实现};
+\draw[->,warmgold](69,-222)--(61,-129);
+\end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{同一笔固定投入，若第六十次就过时，亏一百二十。若沿用到第一百次，节省二百。频率和寿命要合起来估计。}
+\label{fig:bsco-growth-amortization}
+\end{figure}

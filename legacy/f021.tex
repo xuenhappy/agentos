@@ -1,0 +1,21 @@
+% chapters/ch_epistemology_011a:608
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[>=Stealth,font=\small,
+ b/.style={draw=cyanink,rounded corners,fill=cyanink!5,minimum width=1.85cm,minimum height=.56cm,align=center},legacyflow]
+\node[b] (s) at (0,0) {状态偏差 $e_k$};
+\node[b] (a) at (4.6,1.03) {状态传播};
+\node[b,draw=warmgold,fill=warmgold!8] (u) at (4.6,-1.03) {动作偏差};
+\node[b] (n) at (9.4,0) {下一步 $e_{k+1}$};
+\draw[->,thick,cyanink] (s) |- (a);
+\draw[->,thick,cyanink] (a) -| node[pos=.25,above] {$\lambda e_k$} (n);
+\draw[->,thick,warmgold] (s) |- node[pos=.75,below] {$L_\pi e_k$} (u);
+\draw[->,thick,warmgold] (u) -| node[pos=.25,below] {$L_uL_\pi e_k$} (n);
+\node at (4.6,0) {单步误差 $\epsilon$};
+\draw[->,densely dashed] (6,0)--(n);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{闭环中误差沿两条路径传播。若两条轨迹始终采用相同动作，下方的动作差异项为零。}
+\label{fig:csof-feedback-error}
+\end{figure}

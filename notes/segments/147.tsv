@@ -1,0 +1,8 @@
+147	chapters/ch_roadmap_072.tex	1–27	ch147body	研究组织、三线两支撑及台架联调
+147	chapters/ch_roadmap_072.tex	28–185	ch147body,ch147contract	机身时标、FBI、BPCC、公开语义与四种迁移
+147	chapters/ch_roadmap_072.tex	186–328	ch147kernel,ch147regulation	持续认知状态和运行控制的需求推导
+147	chapters/ch_roadmap_072.tex	329–508	ch147hybrid,ch147phase	混合动力学、升级沉降、相态与自修改包络
+147	chapters/ch_roadmap_072.tex	509–620	ch147os,ch147checkpoint	OS资源映射、单一持续主体、最小核心和故障恢复
+147	chapters/ch_roadmap_072.tex	621–758	ch147hardware	快中慢任务、两种计算目标与渐进硬件定制
+147	chapters/ch_roadmap_072.tex	759–904	ch147parallel,ch147joint	契约兼容、耦合矩阵、参考模拟器与共同实验
+147	chapters/ch_roadmap_072.tex	905–1075	ch147bottleneck	瓶颈上界、逐层注入约束和八类评价

@@ -1,0 +1,81 @@
+% chapters/ch_principle_048f:3306
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\draw[->,thick] (0,0)--(10.8,0)
+    node[right] {$t$};
+
+\draw[->,thick] (0,0)--(0,6.0)
+    node[above right]{累计可用计算资源};
+
+\foreach \x in {2,4,6,8,10}{
+    \draw[gray!18] (\x,0)--(\x,5.5);
+}
+
+\foreach \y in {1,2,3,4,5}{
+    \draw[gray!18] (0,\y)--(10,\y);
+}
+
+% 相同最终预算，不同资源到达过程
+
+\draw[blue!75!black,very thick]
+    (0,0)--(3,3.6)--(10,5.2);
+
+\draw[orange!85!black,very thick]
+    (0,0)--(6,1.4)--(10,5.2);
+
+% 关键行动截止
+
+\draw[dashed,gray!80,thick]
+    (5,0)--(5,5.65);
+
+\node[below,align=center]
+    at (5,0)
+    {$d_i$\\关键行动截止};
+
+% 资源需求阈值
+
+\draw[dashed,purple!70!black,thick]
+    (0,3.15)--(5,3.15);
+
+\node[anchor=east,purple!70!black]
+    at (0,3.15)
+    {$Q_i^{\mathrm{req}}$};
+
+% 截止时的资源点
+
+\fill[blue!75!black]
+    (5,4.057) circle (2.8pt);
+
+\fill[orange!85!black]
+    (5,1.167) circle (2.8pt);
+
+\node[blue!75!black,align=left]
+    at (6.6,5.27)
+    {资源过程 A\\截止前资源充足};
+
+\node[orange!85!black,align=left]
+    at (8.68,1.25)
+    {资源过程 B\\截止前资源不足};
+
+\fill[gray!70] (10,5.2) circle (2.5pt);
+
+\node[align=center,gray!61!black]
+    at (8.5,6.32)
+    {最终累计预算相同};
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{相同累计计算预算下的不同资源时间分布。
+对于具有行动截止条件的任务，资源过程 A 在关键时刻之前已经满足假设的累计计算需求，
+而资源过程 B 虽然最终获得相同资源总量，却可能错过有效行动窗口。
+该图只展示资源供给必要条件，资源充足并不单独保证任务成功。}
+\label{fig:fwlt-resource-arrival}
+\end{figure}

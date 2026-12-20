@@ -1,0 +1,71 @@
+{
+  "attempts": [
+    {
+      "time": 1,
+      "proposal": {
+        "name": "a",
+        "base": 0,
+        "epoch": 0,
+        "delta": 1,
+        "until": 12
+      },
+      "result": "applied",
+      "version": 1,
+      "value": 1,
+      "epoch": 0,
+      "authorized": true,
+      "spent": 1
+    },
+    {
+      "time": 2,
+      "proposal": {
+        "name": "b",
+        "base": 0,
+        "epoch": 0,
+        "delta": 1,
+        "until": 12
+      },
+      "result": "stale base",
+      "version": 1,
+      "value": 1,
+      "epoch": 0,
+      "authorized": true,
+      "spent": 1
+    },
+    {
+      "time": 3,
+      "proposal": {
+        "name": "a",
+        "base": 0,
+        "epoch": 0,
+        "delta": 1,
+        "until": 12
+      },
+      "result": "replay:applied",
+      "version": 1,
+      "value": 1,
+      "epoch": 0,
+      "authorized": true,
+      "spent": 1
+    },
+    {
+      "time": 6,
+      "proposal": {
+        "name": "c",
+        "base": 2,
+        "epoch": 2,
+        "delta": 1,
+        "until": 12
+      },
+      "result": "no authority",
+      "version": 2,
+      "value": 0,
+      "epoch": 2,
+      "authorized": false,
+      "spent": 2
+    }
+  ],
+  "receipts": [
+    "reboot"
+  ]
+}

@@ -1,0 +1,58 @@
+% chapters/ch_principle_048f:1630
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\node[anchor=east] at (2.7,6.0) {感知输入};
+\node[anchor=east] at (2.7,4.8) {草稿认知};
+\node[anchor=east] at (2.7,3.6) {语言输出};
+\node[anchor=east] at (2.7,2.4) {动作输出};
+\node[anchor=east] at (2.7,1.2) {工具事件};
+
+\foreach \y in {6.0,4.8,3.6,2.4,1.2}{
+    \draw[gray!35] (3,\y)--(13,\y);
+}
+
+\draw[blue!70!black,thick,smooth,
+    samples=160,domain=3:13]
+    plot (\x,{6+.15*sin(350*\x)+.08*sin(780*\x)});
+
+\draw[purple!70!black,very thick,smooth,
+    samples=160,domain=3:13]
+    plot (\x,{4.8+.26*sin(95*\x)+.09*sin(290*\x)});
+
+\foreach \x in {3.5,3.75,4.0,4.25,6.5,6.75,7.0,
+    7.25,7.5,10.2,10.45,10.7,11.0,11.25,11.5}{
+    \draw[teal!70!black,thick] (\x,3.6)--(\x,4.0);
+    \fill[teal!70!black] (\x,4.0) circle (1.7pt);
+}
+
+\foreach \x in {3.3,5.2,6.1,8.4,9.5,12.4}{
+    \draw[orange!85!black,thick] (\x,2.4)--(\x,2.8);
+    \fill[orange!85!black] (\x,2.8) circle (2pt);
+}
+
+\foreach \x in {4.7,8.8,11.9}{
+    \draw[red!65!black,thick] (\x,1.2)--(\x,1.6);
+    \fill[red!65!black] (\x,1.6) circle (2pt);
+}
+
+\foreach \x in {5,8,11}{
+    \draw[dashed,gray!45] (\x,.65)--(\x,6.5);
+}
+
+\draw[->,thick] (3,.4)--(13.3,.4)
+    node[right] {$t$};
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{FWLT 多模态异步输出的概念性时间结构。
+感知、隐空间演化、语言、动作与工具事件不需要共享同一输出节律。}
+\label{fig:fwlt-multirate-emission}
+\end{figure}

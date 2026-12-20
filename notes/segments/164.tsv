@@ -1,0 +1,11 @@
+164	chapters/ch_control_090.tex	1–155	ch164causal	递归自主三层、路径检验及非零偏导不能保证复合影响的反例
+164	chapters/ch_control_090.tex	156–304	ch164scope	状态乘积、修改权分区、可塑谱与身份互信息的限制
+164	chapters/ch_control_090.tex	305–471	ch164goals	四类目标、可行投影、授权、评分与自我反馈
+164	chapters/ch_control_090.tex	472–636	ch164permission	能力信任风险、权限偏序与滞回、紧急撤销
+164	chapters/ch_control_090.tex	637–815	ch164identity	身份五重作用、持续证据、反证采样和慢更新
+164	chapters/ch_control_090.tex	816–969	ch164direction	长期生成方向分布、跨期责任及逐步授权
+164	chapters/ch_control_090.tex	970–1143	ch164checkpoint,ch164verdict	分层恢复、三档风险、保留经历并重释、可恢复折减
+164	chapters/ch_control_090.tex	1144–1354	ch164envelope	五项动态包络、元治理和权限包含不变量
+164	chapters/ch_control_090.tex	1355–1549	ch164program,ch164replay	控制编程七元组、两种字段策略、并发提交与约束优化
+164	chapters/ch_control_090.tex	1550–1746	ch164rate	四尺度稳定性、增益与窗口关系、变差限速
+164	chapters/ch_control_090.tex	1747–1874	ch164verdict	历史条件分布、五维自主性与折减评价、三份提案决策

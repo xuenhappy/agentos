@@ -1,0 +1,142 @@
+{
+  "opening_only": {
+    "status": "conflict",
+    "checked": 3,
+    "witness": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      "open",
+      [
+        "reject",
+        0
+      ],
+      [
+        "ok",
+        1
+      ]
+    ],
+    "coarse": []
+  },
+  "full": {
+    "status": "pass",
+    "checked": 6,
+    "witness": [],
+    "coarse": [
+      [
+        [
+          [
+            0,
+            1
+          ],
+          "open"
+        ],
+        [
+          "reject",
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            1
+          ],
+          "unlock"
+        ],
+        [
+          "ok",
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            0
+          ],
+          "open"
+        ],
+        [
+          "ok",
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            0
+          ],
+          "unlock"
+        ],
+        [
+          "reject",
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            0
+          ],
+          "open"
+        ],
+        [
+          "reject",
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            0
+          ],
+          "unlock"
+        ],
+        [
+          "reject",
+          [
+            1,
+            0
+          ]
+        ]
+      ]
+    ]
+  },
+  "insufficient_budget": {
+    "status": "unknown",
+    "checked": 5,
+    "witness": [
+      "budget",
+      [
+        1,
+        0
+      ],
+      "unlock"
+    ],
+    "coarse": []
+  }
+}

@@ -1,0 +1,17 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](d)at(0,5.8){同行示范};\node[ew](o)at(5,5.8){历史观测};\node[ew](l)at(10,5.8){外部纠正};
+\node[eo](i)at(0,4.3){适配动作};\node[eo](s)at(5,4.3){聚类与预测};\node[eo](t)at(10,4.3){修正禁行条件};
+\node[ew](c)at(5,2.5){候选技能及前件};
+\node[ew](r)at(0,.4){受限试验};\node[eo](v)at(5,.4){联合验证};\node[ew](g)at(10,.4){提交或保留旧版};
+\draw[->](d)--(i);\draw[->](o)--(s);\draw[->](l)--(t);\foreach \name in {i,s,t}{\draw[->](\name)--(c);}
+\draw[->](c)--(r);\draw[->](c)--(v);\draw[->](r)--(v);\draw[->](v)--(g);
+\draw[->,dashed,warmgold](v.south)--++(0,-.7)--++(-7,0)|-(i.west);
+\node[below]at(1.75,-.7){带新材料重做适配};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{同一绕行技能的三个候选来源。联合验证还要结合受限实践结果，失败只在有补充证据和预算时进入下一轮。}
+\label{fig:ucsl-operation-graph}
+\end{figure}

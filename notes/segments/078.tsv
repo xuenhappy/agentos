@@ -1,0 +1,15 @@
+078	chapters/ch_principle_048b.tex	1–81	ch078trace,ch078system	三相记忆、八类动态与离散实现分工
+078	chapters/ch_principle_048b.tex	82–189	ch078time	有界时间函数、端点差、上下文与局部关系图
+078	chapters/ch_principle_048b.tex	190–284	ch078cut	事件边界、状态流分段与绑定
+078	chapters/ch_principle_048b.tex	285–346	ch078measure	点测度与解释坐标的移动
+078	chapters/ch_principle_048b.tex	347–439	ch078mass	蒸发、激活、独立复核及分段精确解
+078	chapters/ch_principle_048b.tex	440–509	ch078edges	五种跨事件关系与完整系统
+078	chapters/ch_principle_048b.tex	510–607	ch078merge	凝聚核、层级宏情景与质量守恒
+078	chapters/ch_principle_048b.tex	608–653	ch078split	不一致度及带惩罚单断点
+078	chapters/ch_principle_048b.tex	654–709	ch078split	观测与推断分离、图重写的版本条件
+078	chapters/ch_principle_048b.tex	710–761	ch078flow	输运、凝聚、碎裂、蒸发、沉降的弱形式
+078	chapters/ch_principle_048b.tex	762–863	ch078learn	轨迹转移与结构生成模型的学习目标
+078	chapters/ch_principle_048b.tex	864–976	ch078sample,ch078trial	巩固采样、稳定统计与充分性边界
+078	chapters/ch_principle_048b.tex	977–1041	ch078return	残差对蒸发的反调及保留率
+078	chapters/ch_principle_048b.tex	1042–1079	ch078return	双向闭环、重分簇与独立检验
+078	chapters/ch_principle_048b.tex	1080–1159	ch078system	三相联合快慢动力与四类更新时机

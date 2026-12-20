@@ -1,0 +1,21 @@
+% chapters/ch_principle_023:2654
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small,>=Stealth,inner xsep=3pt,inner ysep=2pt]
+\foreach \x/\txt in {0/经历,2.5/当前观测 $h$,5.4/事件查询 $E$,8.4/频率估计 $\Theta$}
+  \node[font=\small\bfseries] at (\x,0.87) {\txt};
+\foreach \y/\seq/\first in {0/100/1,-.98/010/2}{
+ \node at (0,\y) {$\seq$};
+ \node[rounded corners,draw=cyanink,fill=cyanink!5,minimum width=1.90cm,minimum height=.6cm] at (2.5,\y) {当前开放};
+ \node[rounded corners,draw=warmgold,fill=warmgold!10,minimum width=2.15cm,minimum height=.6cm] at (5.4,\y) {第 $\first$ 次关闭};
+ \node[rounded corners,draw=cyanink,fill=cyanink!5,minimum width=1.90cm,minimum height=.6cm] at (8.4,\y) {$m_3=1/3$};
+}
+\node[text=cyanink] at (2.5,-1.77) {相同};
+\node[text=warmgold!75!black] at (5.4,-1.77) {必须区分};
+\node[text=cyanink] at (8.4,-1.77) {相同};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{两段经历在三类查询下的差别。数字 $1$ 表示关闭，$0$ 表示开放。这里用频率估计作为预测生成器的唯一参数。}
+\label{fig:memory-query-separation}
+\end{figure}

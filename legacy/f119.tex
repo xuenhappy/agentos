@@ -1,0 +1,14 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](a)at(0,4){自身观测与示范};\node[ew](b)at(5,4){标签、残差与回报};\node[ew](c)at(10,4){在线或离线更新};
+\node[eo](d)at(0,2){道路关系和技能};\node[ew](e)at(5,2){学习描述符 $\ell$};
+\node[eo](f)at(10,2){绑定、重写与迁移};
+\node[ew](g)at(5,0){按评价与预算选取算子};
+\foreach \name in {a,b,c,d,f}{\draw[->](\name)--(e);}\draw[->](e)--(g);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{学习问题的不同坐标可以组合。拟合专家动作同时用到模仿证据和监督目标，运行期间继续拟合又具有在线时间特征。}
+\label{fig:ucsl-classification}
+\end{figure}

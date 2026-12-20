@@ -1,0 +1,28 @@
+% chapters/ch_principle_030b:198
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](src) at (0,0){世界、$E,\Theta,M_e$\\输入与召回};
+\node[ew](h) at (4.45,0){工作记忆 $h(t)$\\输入 $I$、复杂度 $C$、带宽 $B$};
+\node[ew](end) at (10.88,0){行动、记忆更新\\任务继续};
+\node[ew](sp) at (0,-1.97){SPC 观察\\自我状态};
+\node[ew](cc) at (4.45,-1.97){CCM 测量与整理\\$I,C,B,Q_c$};
+\node[eo](sc) at (10.88,-1.97){Scheduler\\分配与派发};
+\node[ew](tc) at (0,-3.98){TCE 整合\\调制与节奏};
+\node[eo](ext) at (7.55,-3.98){Boundary 与 Offloading\\过滤、分块、外化、延迟与复用};
+\draw[->](src)--(h);\draw[->](h)--(end);
+\draw[->](h.south west)--(sp.north);
+\draw[->](h)--(cc);\draw[->](cc)--(sc);
+\draw[->](sc.north west)--(h.south east);
+\draw[->](sp)--(tc);
+\draw[->](sp.south east)--++(.8,-.42)-|([xshift=-7mm]sc.south);
+\draw[->](tc)--(ext);
+\draw[->,legacybridge](tc.north east)--(2.55,-3.27)|-(cc.south west);
+\draw[->](sc.south)--++(0,-.72)-|(ext.north);
+\draw[->](ext.south)--++(0,-.42)-|(-2.15,0)--(src.west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{三重约束下的分配。SPC 观察自我状态，CCM 追踪输入、关系、带宽和积压，TCE 调整处理节奏，Scheduler 决定派发。改变候选与承载位置又会改变下一轮测量。图中仅列相关调度信号。}
+\label{fig:agentos_bandwidth_control}
+\end{figure}

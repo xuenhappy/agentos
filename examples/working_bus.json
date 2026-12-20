@@ -1,0 +1,46 @@
+{
+  "window": {
+    "chosen": [
+      "A",
+      "B",
+      "D"
+    ],
+    "status": {
+      "A": "base",
+      "B": "base",
+      "C": "waiting",
+      "D": "pool",
+      "E": "impossible",
+      "F": "expired"
+    },
+    "left": 1
+  },
+  "carried": [
+    [
+      "C",
+      1
+    ]
+  ],
+  "returns": [
+    [
+      "unverified",
+      "pending"
+    ],
+    [
+      "other",
+      "pending"
+    ],
+    [
+      "closed",
+      "closed"
+    ],
+    [
+      "duplicate",
+      "closed"
+    ],
+    [
+      "conflict",
+      "closed"
+    ]
+  ]
+}

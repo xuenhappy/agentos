@@ -1,0 +1,8 @@
+129	chapters/ch_principle_048b.tex	1814–1856	ch129round	维护十二步、迟到提交、分段蒸发与恢复游标
+129	chapters/ch_principle_048b.tex	1857–1921	ch129modules	三相模块接口、输入版本及候选提交契约
+129	chapters/ch_principle_048b.tex	1922–1964	ch129grad	可微边界评分求导、离散操作与私有候选隔离
+129	chapters/ch_principle_048b.tex	1965–2018	ch129tiers	热温冷载体与功能相别、八毫秒截止及迁移回收
+129	chapters/ch_principle_048b.tex	2019–2063	ch129clocks,ch129publish	双循环、积压递推、增量合并证明、事务发布与进程中断
+129	chapters/ch_principle_048b.tex	2064–2112	ch129experiment,ch129interfere,ch129metrics,ch129result	最小六部件、三组八指标、直接学习解析解、三十二种子和重放容量对照
+129	chapters/ch_principle_048b.tex	2113–2162	ch129paired	带权历史和关系图、同测度异时序反例
+129	chapters/ch_principle_048b.tex	2163–2268	ch129paired	工作轨迹到生成器及反向解释、绕行案例、可检验性与证据局限

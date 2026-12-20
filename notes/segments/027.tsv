@@ -1,0 +1,8 @@
+027	chapters/ch_principle_022.tex	1–133	ch027carrier	冻结职责、图上动力与图自身变化、时间尺度分离、固定端口检查与闭环反例
+027	chapters/ch_principle_022.tex	134–279	ch027continuity	进程与主体、五个状态面、历史差异的存在性与互信息条件、慢身份
+027	chapters/ch_principle_022.tex	280–456	ch027plastic	功能图、局部动力、CSO承载迁移、五种可塑性、代价与最小重组
+027	chapters/ch_principle_022.tex	457–622	ch027life	推理与生命周期、六轨迹耦合、七步闭环、复用率、六类中断与恢复
+027	chapters/ch_principle_022.tex	623–789	ch027ownership	多角色研究、高温与新请求、D1及D2、异步与唯一责任、主体创建边界
+027	chapters/ch_principle_022.tex	790–988	ch027runtime	计算机OS分层、认知运行时六元组、异步生命周期、治理模块与有限调度
+027	chapters/ch_principle_022.tex	989–1232	ch027reality,ch027bench,ch027audit	耦合方程、机身与观测边界、自证反例、标尺校准推导与CPU试验
+027	chapters/ch_principle_022.tex	1233–1430	ch027memory	第一性工程命题、无界历史与有限当前、三相记忆必要性、自我与方向

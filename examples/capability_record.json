@@ -1,0 +1,71 @@
+{
+  "lab": {
+    "weight": 3.0,
+    "closed": 2.0,
+    "assisted": 1.0,
+    "rate": 0.6666666666666666
+  },
+  "home": {
+    "weight": 0.0,
+    "closed": 0.0,
+    "assisted": 0.0,
+    "rate": null
+  },
+  "after_failure": 0.44444444444444453,
+  "screen": {
+    "list": {
+      "expired": false,
+      "mismatched": []
+    },
+    "move": {
+      "expired": false,
+      "mismatched": [
+        "body"
+      ]
+    },
+    "handoff": {
+      "expired": false,
+      "mismatched": []
+    }
+  },
+  "papers": [
+    {
+      "domain": "list",
+      "until": 30,
+      "requires": [
+        [
+          "format",
+          "2"
+        ]
+      ]
+    },
+    {
+      "domain": "move",
+      "until": 30,
+      "requires": [
+        [
+          "body",
+          "a"
+        ],
+        [
+          "clock",
+          "u"
+        ]
+      ]
+    },
+    {
+      "domain": "handoff",
+      "until": 30,
+      "requires": [
+        [
+          "clock",
+          "u"
+        ],
+        [
+          "format",
+          "2"
+        ]
+      ]
+    }
+  ]
+}

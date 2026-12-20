@@ -1,0 +1,18 @@
+% chapters/ch_design_071b:26
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small, b/.style={draw=cyanink,rounded corners,fill=statementbg,align=center,minimum height=5.8mm,minimum width=42mm}, a/.style={-{Latex[length=2mm]},thick,draw=cyanink},legacyflow]
+\node[b] (p) at (0,0) {GPU：模型权重与运行状态};
+\node[b] (op) at (0,-1.29) {算子调度、存储访问、数值积分};
+\node[b] (s) at (0,-2.58) {更新数字状态 $x_n\to x_{n+1}$};
+\draw[a] (p)--(op);\draw[a] (op)--(s);\draw[a] (s.west)--++(-.59,0)|-(op.west);
+\node[b,draw=warmgold] (c) at (6.12,0) {GCU：几何配置 $\xi$};
+\node[b] (g) at (6.12,-1.29) {物理节点、可调耦合与场驱动};
+\node[b] (r) at (6.12,-2.58) {持续演化 $z(t)$ 与事件读出};
+\draw[a] (c)--node[right,font=\scriptsize]{配置} (g);\draw[a] (g)--(r);\draw[a] (r.east)--++(.59,0)|-(g.east);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{参数化动力学的数值实现与原生物理实现。两种介质都具有状态和参数，差异在于演化算子的实现方式。}
+\label{fig:gcu-soft-hard-compute}
+\end{figure}

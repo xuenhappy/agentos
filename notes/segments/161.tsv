@@ -1,0 +1,14 @@
+161	chapters/ch_control_087.tex	1–12	ch161axes	相同现场不同历史，识别协处理器职责
+161	chapters/ch_control_087.tex	13–77	ch161axes	八轴、四组、多时域与个体参照
+161	chapters/ch_control_087.tex	78–172	ch161routing	六类输入、三路通道、来访者与实时保护
+161	chapters/ch_control_087.tex	173–278	ch161pulse,ch161fit	一阶响应、重复脉冲、疲劳与指数离散
+161	chapters/ch_control_087.tex	279–372	ch161saturate	饱和、积分残留、接口范围和异常锁定
+161	chapters/ch_control_087.tex	373–483	ch161couple	局部雅可比、三轴正反馈特征方程、组内外耦合
+161	chapters/ch_control_087.tex	484–574	ch161base	慢基线、个体差异与更新约束
+161	chapters/ch_control_087.tex	575–664	ch161rest	主被动恢复、首次达标、超调及回执
+161	chapters/ch_control_087.tex	665–771	ch161fcs	分层场、加权汇聚、通道映射与九格算例
+161	chapters/ch_control_087.tex	772–862	ch161trust	社会亲和、信任先验与现实风险的独立检验
+161	chapters/ch_control_087.tex	863–975	ch161bias	八组输出、TCE 整合、调度与准入下界
+161	chapters/ch_control_087.tex	976–1109	ch161lock	局部与全环稳定、小增益、异常六量、锁定和复验
+161	chapters/ch_control_087.tex	1110–1234	ch161protocol	轨迹记录、六种试验、指标和反事实版本回放
+161	chapters/ch_control_087.tex	1235–1386	ch161protocol	统一动力学、慢校准、输出和离散化约束

@@ -1,0 +1,22 @@
+% chapters/ch_design_071b:467
+\begin{figure}[!htbp]\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,align=center,minimum height=5.9mm,minimum width=39mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink},legacyflow]
+\node[b,minimum width=86mm] (gpu) at (0,4.36) {GPU 离线学习面承担公共训练、GCU-S 和全局联合优化};
+\node[b] (gc) at (-2.91,2.6) {GeoCompiler\\几何镜像与校准契约};
+\node[b,draw=warmgold] (nc) at (2.91,2.6) {ModelCompiler\\NPU 图、权重与学习契约};
+\node[b] (g) at (-2.91,.3) {GCU：通用动力学\\持续状态、关联、实时推理};
+\node[b,draw=warmgold] (n) at (2.91,.3) {NPU：个体模型\\个性化推理与参数适配};
+\node[b,minimum width=96mm] (h) at (0,-1.61) {主板 Host 管理调度、共享缓冲区、版本提交和现实接口};
+\node[b,minimum width=60mm] (w) at (0,-3.43) {感知与执行接口 / Body Runtime};
+\node[draw=cyanink,dashed,rounded corners,fit=(g)(n)(h),inner sep=3mm] (local) {};
+\node[font=\scriptsize,anchor=west,fill=white,inner sep=1.1pt] at (-4.76,-2.28) {本地在线计算面};
+\draw[a](gpu)--(gc);\draw[a](gpu)--(nc);
+\draw[a,legacybridge](gc)--node[left,font=\scriptsize,pos=.33]{发布窗口}(g);\draw[a,legacybridge](nc)--node[right,font=\scriptsize,pos=.33]{发布窗口}(n);
+\draw[<->,thick,warmgold](g)--(n);\draw[<->,thick,cyanink](g)--(h);\draw[<->,thick,cyanink](n)--(h);\draw[<->,thick,cyanink,legacybridge](h)--(w);
+\draw[a,dashed,warmgold](local.west)--++(-.66,0)|-(gpu.west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{实线标出发布与本地运行路径。虚线框内为 GCU 与 NPU 主板，回程虚线只送获准证据}
+\label{fig:gcu-tri-architecture}\label{fig:gcu-hybrid-loop}
+\end{figure}

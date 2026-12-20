@@ -1,0 +1,25 @@
+% chapters/ch_principle_048f:6514
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=1.12cm,y=.91cm]
+\foreach \dx/\dy/\lbl in {0/4.35/固定点收敛,6.75/4.35/无界发散,0/0/无功能振荡,6.75/0/功能性动态有序}{
+\begin{scope}[shift={(\dx,\dy)}]
+\draw[gray,->] (0,0)--(5.3,0) node[right]{$t$};
+\draw[gray,->] (0,0)--(0,2.8);
+\draw[gray,dashed] (0,1.32)--(5,1.32);
+\node at (2.5,3.12){\lbl};
+\end{scope}}
+\draw[cyanink] plot[domain=0:5,samples=95](\x,{5.67+1.1*exp(-.8*\x)*cos(270*\x)});
+\draw[warmgold] plot[domain=0:5,samples=95]({6.75+\x},{5.67+.08*exp(.59*\x)*sin(300*\x)});
+\draw[warmgold] plot[domain=0:5,samples=135](\x,{1.32+.68*sin(450*\x)+.23*sin(740*\x)});
+\fill[teal!10] (6.75,.59) rectangle (11.75,2.18);
+\draw[cyanink] plot[domain=0:5,samples=95]({6.75+\x},{1.32+.46*sin(205*\x)+.17*sin(435*\x)});
+\foreach \x in {7.15,8.44,10.12,11.39}{\draw[->,cyanink] (\x,.56)--(\x,.06);}
+\node at (2.5,3.82){变化逐渐消失};
+\node at (9.25,3.82){增长包络持续扩大};
+\node at (2.5,-.56){重复计算，没有有效推进};
+\node at (9.25,-.56){箭头为必要输出事件};
+\end{tikzpicture}
+\caption{四类轨迹的概念对照。左下与右下的区别要由任务后果和现实回执确认。单看状态曲线，无法判定一次振荡有没有功能价值。}
+\label{fig:fwlt-four-dynamical-regimes}
+\end{figure}

@@ -1,0 +1,12 @@
+052	chapters/ch_principle_031.tex	1–19	ch052access,ch052memory	SPC 定位及原图的自感、记忆与控制回路
+052	chapters/ch_principle_031.tex	20–94	ch052access	有限工作总线、真实内部状态、时间尺度与压缩必要性
+052	chapters/ch_principle_031.tex	95–239	ch052signals	观测估计三层、八分量与控制相关五项损失
+052	chapters/ch_principle_031.tex	240–351	ch052base,ch052bias	73%占用、18个结点、0.85负载、自我基准慢投影与偏置回路
+052	chapters/ch_principle_031.tex	352–480	ch052recursion	工作记忆竞争、准入、KL停机、控制效用与二阶表示
+052	chapters/ch_principle_031.tex	481–608	ch052post,ch052bias	先验似然后验、置信量、接单过载与可校准梯度更新
+052	chapters/ch_principle_031.tex	609–739	ch052lag	观察延迟、有限预测、快慢尺度、电量与长期价值案例
+052	chapters/ch_principle_031.tex	740–888	ch052memory	三相记忆与慢自我、情景高位趋势和回环方向
+052	chapters/ch_principle_031.tex	889–1001	ch052sufficient	信息瓶颈扩展、八字段到稀疏语义、控制效率与充分性
+052	chapters/ch_principle_031.tex	1002–1139	ch052bias,ch052calibration	五类误差、自证、现实残差、分箱校准和证据来源
+052	chapters/ch_principle_031.tex	1140–1284	ch052calibration,ch052criterion	四层工程流程、六项指标与综合损失
+052	chapters/ch_principle_031.tex	1285–1392	ch052criterion	有限滞后后验、控制充分性和反证修订

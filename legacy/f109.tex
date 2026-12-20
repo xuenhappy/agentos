@@ -1,0 +1,17 @@
+% chapters/ch_principle_048g:11122
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=.86cm,y=1cm]
+\foreach \y/\s in {4/现实候选,3/准入与活动,2/事件沉淀,1/规律固化,0/代际内核}{\node[left]at(-.35,\y){\s};\draw[gray!45,dotted](0,\y)--(11,\y);}
+\draw[deepblue,domain=0:11,samples=320]plot(\x,{4+.12*sin(590*\x)+.13*sin(370*\x)+.11*sin(72*\x)});
+\draw[cyanink,domain=0:11,samples=185]plot(\x,{3+.16*sin(180*\x)+.12*sin(77*\x)});
+\draw[warmgold,very thick,domain=0:11,samples=145]plot(\x,{2+.13*sin(69*\x)+.15*sin(18*\x)});
+\draw[cyanink,very thick,domain=0:11,samples=80]plot(\x,{1+.23*sin(19*\x)});
+\draw[deepblue,very thick](0,-.12)--(7,-.12)--(7,.17)--(11,.17);
+\draw[->,dashed](11.15,.95)--(12.05,.95)--node[right,align=left]{反向\\塑造}(12.05,3)--(11.15,3);
+\draw[->](0,-.56)--(11,-.56)node[right]{时间};
+\end{tikzpicture}
+\caption{五条概念轨迹分别表示现实输入、活动、经历、规律与公共内核的版本变化。下方的慢变化仍能调制上方的活动，纵向偏移用来分隔各行。}
+\label{fig:tvhs-multiscale-structural-filtering}
+
+\end{figure}

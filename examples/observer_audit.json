@@ -1,0 +1,119 @@
+{
+  "实际策略": {
+    "total": 100,
+    "forecast_missing": 0,
+    "label_unavailable": 0,
+    "known_ece": "2/5",
+    "known_brier": "2/5",
+    "cells": [
+      {
+        "group": "合并",
+        "bin_left": 80,
+        "count": 100,
+        "p": "4/5",
+        "observed_count": 100,
+        "rate_bounds": [
+          "2/5",
+          "2/5"
+        ],
+        "known_gap": "2/5"
+      }
+    ]
+  },
+  "原配额": {
+    "total": 100,
+    "forecast_missing": 0,
+    "label_unavailable": 40,
+    "known_ece": "3/10",
+    "known_brier": "17/50",
+    "cells": [
+      {
+        "group": "合并",
+        "bin_left": 80,
+        "count": 100,
+        "p": "4/5",
+        "observed_count": 60,
+        "rate_bounds": [
+          "3/10",
+          "7/10"
+        ],
+        "known_gap": "3/10"
+      }
+    ]
+  },
+  "原配额且假设单调": {
+    "total": 100,
+    "forecast_missing": 0,
+    "label_unavailable": 40,
+    "known_ece": "3/10",
+    "known_brier": "17/50",
+    "cells": [
+      {
+        "group": "合并",
+        "bin_left": 80,
+        "count": 100,
+        "p": "4/5",
+        "observed_count": 60,
+        "rate_bounds": [
+          "2/5",
+          "7/10"
+        ],
+        "known_gap": "3/10"
+      }
+    ]
+  },
+  "分机身": {
+    "total": 100,
+    "forecast_missing": 0,
+    "label_unavailable": 0,
+    "known_ece": "1/5",
+    "known_brier": "4/25",
+    "cells": [
+      {
+        "group": "新",
+        "bin_left": 80,
+        "count": 50,
+        "p": "4/5",
+        "observed_count": 50,
+        "rate_bounds": [
+          "1",
+          "1"
+        ],
+        "known_gap": "-1/5"
+      },
+      {
+        "group": "旧",
+        "bin_left": 80,
+        "count": 50,
+        "p": "4/5",
+        "observed_count": 50,
+        "rate_bounds": [
+          "3/5",
+          "3/5"
+        ],
+        "known_gap": "1/5"
+      }
+    ]
+  },
+  "合并": {
+    "total": 100,
+    "forecast_missing": 0,
+    "label_unavailable": 0,
+    "known_ece": "0",
+    "known_brier": "4/25",
+    "cells": [
+      {
+        "group": "合并",
+        "bin_left": 80,
+        "count": 100,
+        "p": "4/5",
+        "observed_count": 100,
+        "rate_bounds": [
+          "4/5",
+          "4/5"
+        ],
+        "known_gap": "0"
+      }
+    ]
+  }
+}

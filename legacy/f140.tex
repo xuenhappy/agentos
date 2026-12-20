@@ -1,0 +1,14 @@
+% chapters/ch_principle_048h:5413
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay]
+\foreach \x/\s/\r in {0/初始/1,5/改组后/1.35,10/再学习/1.68}{
+\draw[rounded corners,deepblue](\x-2,-1.98)rectangle(\x+2,1.98);
+\draw[cyanink,fill=cyanink!12](\x,0)circle(\r);
+\node at(\x,0){\s};}
+\draw[->](2,0)--(3,0);\draw[->](7,0)--(8,0);
+\node at(5,-2.48){外框表示相同资源条件，圆内表示达到要求的功能};
+\end{tikzpicture}
+\caption{在同一任务族上，可达功能集合嵌套扩大是一种理想情形。如果新组织损害旧功能，集合可能只部分重叠。}
+\label{fig:bsco-growth-fixed-resources}
+\end{figure}

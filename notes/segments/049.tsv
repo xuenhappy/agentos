@@ -1,0 +1,14 @@
+049	chapters/ch_principle_048f.tex	1017–1089	ch049step	离散状态、残差、非等步长与连续极限的一致性条件
+049	chapters/ch_principle_048f.tex	1090–1159	ch049clock	现实与认知时间、链式变换、区域速率、挂起及审计
+049	chapters/ch_principle_048f.tex	1160–1200	ch049clock,ch049sem	GPU 同步语义、十二轮九次位置两次支路零次目标更新
+049	chapters/ch_principle_048f.tex	1201–1216	ch049clock,ch049sem	增益与物理时间常数的推导、语义查询和信息有效性
+049	chapters/ch_principle_048f.tex	1217–1239	ch049async	局部发布、跨区版本可见性与错过路口的重验
+049	chapters/ch_principle_048f.tex	1240–1331	ch049field	局部场、Laplacian、模式补全分离、随机探索与去噪辨析
+049	chapters/ch_principle_048f.tex	1332–1379	ch049graph	固定功能拓扑上重选关联、归一化反例与稀疏内核
+049	chapters/ch_principle_048f.tex	1380–1460	ch049gate	何时与何物、需求就绪权限、外验及静默
+049	chapters/ch_principle_048f.tex	1461–1523	ch049prefix	非等间隔的自回归读出、承诺修订与语义一致
+049	chapters/ch_principle_048f.tex	1524–1603	ch049hybrid,ch049rate	运行模式、跳变、读出后续状态、Zeno 非爆炸约束
+049	chapters/ch_principle_048f.tex	1604–1700	ch049rate	多模态计数、带宽限制与机身局部高速实现
+049	chapters/ch_principle_048f.tex	1701–1743	ch049local	局部就绪、无全局收敛反例与依赖证据
+049	chapters/ch_principle_048f.tex	1744–1814	ch049budget	目标资源窗口、维持治理开销、闭合与继续
+049	chapters/ch_principle_048f.tex	1815–1838	ch049budget	时域截取与相对认知复杂度原理导入

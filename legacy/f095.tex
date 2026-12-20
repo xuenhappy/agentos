@@ -1,0 +1,20 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\foreach \x/\n/\t in {0/N/神经变换,3.6/K/知识解释,7.2/R/关系约束,10.8/P/技能程序}{
+\node[eo,minimum width=2.68cm](n\n)at(\x,5){\t $\Theta^{\n}$};}
+\node[ew,minimum width=12.5cm](g)at(5.4,3.6){按情境、绑定、依赖和资源上限选择可用结构};
+\foreach \n in {N,K,R,P}{\draw[->](n\n)--(g.north-|n\n.south);}
+\node[ew](p)at(0,1.7){公共参数};
+\node[eo,minimum width=4.95cm](h)at(5.4,1.7){FWLT 循环变换 $(I,D_F,O)$};
+\node[ew](e)at(10.8,1.7){情景摘要};
+\node[ew](c)at(0,-.2){控制与调制};
+\node[ew](w)at(5.4,-.2){现实输入};\node[ew](o)at(10.8,-.2){按需读出};
+\draw[->](g)--(h);\draw[->](p)--(h);\draw[<->](e)--(h);
+\draw[->](w)--(h);\draw[->](c)--(h.south west);\draw[->](h.south east)--(o);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{长期结构对 FWLT 的作用。基础变换、个体条件、历史证据与控制信号分路接入，条件选择不要求固定的串行次序。}
+\label{fig:sm-fwlt-generative-coupling}
+\end{figure}

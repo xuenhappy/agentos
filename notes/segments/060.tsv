@@ -1,0 +1,14 @@
+060	chapters/ch_principle_034.tex	1–16	ch060map,ch060graph	运行相态问题及温度与控制强度相图
+060	chapters/ch_principle_034.tex	17–73	ch060graph,ch060metrics	动态关系图、有效负载与六项宏观读数
+060	chapters/ch_principle_034.tex	74–147	ch060field,ch060loops	粗粒化密度、输运、源汇、回流和压力
+060	chapters/ch_principle_034.tex	148–256	ch060metrics,ch060efficiency,ch060loops	八项序参量和测量窗口、响应灵敏度与效率
+060	chapters/ch_principle_034.tex	257–292	ch060ground	基态的稳定性、响应与恢复
+060	chapters/ch_principle_034.tex	293–375	ch060ground,ch060efficiency	心流、通量方向、失配与监控开销
+060	chapters/ch_principle_034.tex	376–444	ch060turbulence	湍流、复杂证明、认知雷诺数与延迟振荡
+060	chapters/ch_principle_034.tex	445–503	ch060boundary	敏感性、竞争吸引域、顿悟与停留时间
+060	chapters/ch_principle_034.tex	504–580	ch060gas	运行气态、关系寿命、受控探索和重新凝聚
+060	chapters/ch_principle_034.tex	581–652	ch060map	认知温度与控制强度、概率和调制轨迹
+060	chapters/ch_principle_034.tex	653–737	ch060history	有效势、迟滞、亚稳态与恢复
+060	chapters/ch_principle_034.tex	738–848	ch060belief,ch060control	相态递推估计、任务条件控制和增益限制
+060	chapters/ch_principle_034.tex	849–913	ch060scale	三层相态和时间尺度
+060	chapters/ch_principle_034.tex	914–1061	ch060scale,ch060control	统一动力学模型、五项结论与持续认知评价

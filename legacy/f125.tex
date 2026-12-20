@@ -1,0 +1,18 @@
+% chapters/ch_principle_048h:358
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](w)at(0,0){现实结构};
+\node[ew](a)at(4.13,0){可访问材料};
+\node[ew](h)at(8.22,0){当前工作面};
+\node[eo](p)at(12.35,0){历史与规律};
+\draw[->](w)--node[above]{接触}(a);\draw[->](a)--node[above]{准入}(h);
+\draw[->](h)--node[above]{凝聚}(p);
+\draw[->](p.south)--++(0,-1.01)-|node[below,pos=.26]{召回与生成}(h.south);
+\node[align=center]at(2.08,-1.2){机身、时空\\权限与访问资源};
+\node[align=center]at(6,-1.2){容量、关系\\与加工带宽};
+\end{tikzpicture}
+\caption{每条箭头代表需要另查的资格。经过生成，当前结构中可以出现现实观测中没有直接给出的关系。图中的四项不能按静态集合包含来读。}
+\label{fig:bsco-bounded-spacetime-admission}
+
+\end{figure}

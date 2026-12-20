@@ -1,0 +1,19 @@
+% chapters/ch_principle_048h:4565
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[eo,minimum width=12cm](x)at(5.2,2){同一 CSO 的功能语义、适用条件和操作契约};
+\node[ew](a)at(0,0){动态推算\\FWLT 或模型};
+\node[ew](b)at(5.2,0){生成关系\\条件与规则};
+\node[ew](c)at(10.4,0){编译技能\\程序或控制器};
+\draw[->](a)--node[above]{内化}(b);\draw[->](b)--node[above]{编译}(c);
+\node[ew](d)at(0,-1.9){内核};
+\node[ew](e)at(5.2,-1.9){外部服务};
+\node[ew](f)at(10.4,-1.9){机身运行时};
+\foreach \n in {a,b,c}\draw[->](\n.north|-x.south)--(\n.north);
+\draw[->](a)--(d);\draw[->](b)--(d);\draw[->](b)--(e);\draw[->](c)--(e);\draw[->](c)--(f);
+\node at(5.2,-2.92){部署须再查现实结果、时延、权限、版本与状态承接};
+\end{tikzpicture}
+\caption{横向改变实现方式，纵向选择部署位置。相同程序可以运行在机身或外部服务，保留相同接口名仍要重验功能是否可替换。}
+\label{fig:bsco-se-deployment}
+\end{figure}

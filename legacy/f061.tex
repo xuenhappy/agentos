@@ -1,0 +1,115 @@
+% chapters/ch_principle_048f:521
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    region/.style={
+        draw,
+        rounded corners=3pt,
+        align=center,
+        minimum height=.84cm
+    },
+    mod/.style={
+        region,
+        fill=blue!7,
+        draw=blue!55!black
+    },
+    draft/.style={
+        region,
+        fill=purple!8,
+        draw=purple!65!black
+    },
+    fwlt output/.style={
+        region,
+        fill=teal!8,
+        draw=teal!65!black
+    }
+,legacyflow]
+
+\node[mod,minimum width=10.22cm] (input) at (0,5.32)
+    {有限输入区 $I$\\
+    感知切面、目标、记忆引用、自状态、现实事件};
+
+\node[draft,minimum width=4.62cm,minimum height=1.75cm]
+    (D) at (-2.8,3.1)
+    {隐空间草稿区 $D$\\[3pt]
+    关系、候选解释、预测、\\
+    计划、约束与未稳定结构};
+
+\node[fwlt output,minimum width=4.62cm,minimum height=1.75cm]
+    (O) at (2.8,3.1)
+    {多模态输出区 $O$\\[3pt]
+    语言、视觉、声音、\\
+    动作、工具、状态更新};
+
+\node[region,fill=gray!8,minimum width=10.22cm]
+    (loop) at (0,.94)
+    {Loop-Transformer\\
+    共享认知变换、状态传播、局部更新、持续演化};
+
+\node[draw=gray!70,dashed,rounded corners=5pt,
+    fit=(input)(D)(O)(loop),inner sep=9pt] (W) {};
+
+\node[above=4pt of W,xshift=-2.7cm,font=\bfseries]
+    {有限认知计算空间 $W_F$};
+
+\node[mod,minimum width=10.22cm] (control) at (0,7.75)
+    {AgentOS 认知控制面\\
+    SPC / AHC / TCE / CCM / Scheduler / Boundary};
+
+\node[fwlt output,minimum width=4.62cm] (commit) at (2.8,-1.1)
+    {事件触发与提交门控};
+
+\node[region,fill=orange!9,minimum width=4.62cm]
+    (world) at (2.8,-2.65)
+    {Body / Tool / World};
+
+\draw[->,thick,blue!65!black,legacybridge]
+    (control)--(input);
+
+\draw[->,thick] (input.south-|D.north)--(D.north);
+\draw[->,thick] (input.south-|O.north)--(O.north);
+
+\draw[<->,thick,purple!65!black] (D)--(O);
+
+\draw[<->,thick,purple!65!black]
+    (D.south)--(D.south|-loop.north);
+
+\draw[<->,thick,teal!65!black]
+    (O.south)--(O.south|-loop.north);
+
+\draw[->,thick,teal!65!black]
+    (O.east)--++(0.62,0)
+    |- (commit.east);
+
+\draw[->,thick] (commit)--(world);
+
+\draw[->,dashed,orange!80!black]
+    (world.west)--++(-6.99,0)
+    |- (input.west);
+
+\node[rotate=90,orange!80!black]
+    at (-6.92,1.6) {现实反馈};
+
+\draw[->,dashed,blue!65!black,legacybridge]
+    (control.east)--++(1.04,0)
+    |- (loop.east);
+
+\node[rotate=90,blue!65!black]
+    at (6.69,4.1) {动力学调制};
+
+\node[align=center,purple!65!black]
+    at (-2.8,-0.75)
+    {内部状态持续存在\\
+    输出不终止认知循环};
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{FWLT 的有限工作空间与 AgentOS 调制结构。
+草稿区和输出区共同参与循环认知计算，外部输出仅在事件门控允许时发生。箭头表示信息依赖，具体的同步边界由实现决定。}
+\label{fig:fwlt-architecture}
+\end{figure}

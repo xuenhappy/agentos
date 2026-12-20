@@ -1,0 +1,22 @@
+% chapters/ch_principle_048f:5129
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[essay,x=1.14cm,y=.76cm]
+\draw[->](-.08,0)--(10.9,0)node[right]{$t$};
+\draw[->](0,-1.15)--(0,6.12)node[above]{价值};
+\foreach \i in {1,2,3,4,5}{\draw(-.07,\i)node[left]{\i}--(0,\i);}
+\foreach \i in {2,4,6,8,10}{\draw(\i,0)--++(0,-.08)node[below]{\i};}
+\draw[deepblue,very thick,samples=110,domain=0:10]plot(\x,{5.15*(1-exp(-.52*\x))});
+\draw[warmgold,dashed,very thick,samples=110,domain=0:10]plot(\x,{5.2*exp(-.035*\x*\x)});
+\draw[cyanink,very thick,samples=110,domain=0:10]plot(\x,{5.15*(1-exp(-.52*\x))*exp(-.035*\x*\x)-.09*\x});
+\draw[gray,densely dashed](2.4523,0)--(2.4523,2.7861);
+\fill[cyanink](2.4523,2.7861)circle(2.3pt);
+\node[deepblue]at(8.6,5.56){质量 $Q(t)$};
+\node[warmgold]at(7.7,1.82){时效因子 $5.2A(t)$};
+\node[cyanink]at(3.8,.8){净价值 $Q(t)A(t)-0.09t$};
+\draw[<-,cyanink](2.5,2.72)--(2.98,1.75)node[right]{$t^\star\approx 2.45$};
+\node at(5.7,-1.16){认知投入时间};
+\end{tikzpicture}
+\caption{具身认知中的时效价值。曲线由本节给出的函数计算，时效因子放大到初值为 $5.2$ 以便比较。右下角的净价值已经为负。}
+\label{fig:fwlt-temporal-utility}
+\end{figure}

@@ -1,0 +1,32 @@
+\clearpage
+\phantomsection
+\addcontentsline{toc}{part}{原稿与新版专题索引}
+\markboth{原稿与新版专题索引}{}
+\begingroup
+\newcommand{\sourceheading}[2]{%
+  \par\Needspace{10\baselineskip}\addvspace{1.1em}%
+  \pdfbookmark[-1]{#1　#2}{oldsource#1}%
+  \noindent{\sffamily\bfseries\large\color{deepblue}\textcolor{warmgold}{#1}\enspace #2\par}%
+  \nopagebreak\medskip}
+\newenvironment{sourceitem}[4]{%
+  \par\noindent\begin{minipage}{\linewidth}%
+  \raggedright
+  {\bfseries\color{deepblue}#1\par}%
+  {\small\color{warmgold}\href{#3}{原稿第 #2 行}\qquad #4\par}\vspace{1pt}%
+}{\end{minipage}\par\smallskip}
+\newcommand{\newplace}[2]{%
+  \rightskip=0pt\noindent\hyperref[long:#1]{\makebox[2cm][l]{\enspace\ref*{long:#1}}#2\enspace
+    \leaders\hbox to .55em{\hss\textcolor{cyanink!46}{.}\hss}\hfill
+    \makebox[1.55cm][r]{\pageref*{long:#1}\enspace}}\par}
+{\centering\Large\sffamily\bfseries\color{deepblue}原稿与新版专题索引\par}
+\medskip
+长章拆开以后，同一条思路有时要跨越几节才能看得完整。这里沿用原稿的阅读次序，以三位数标明原稿中各篇文稿的位置。每个主题下列出新版小节及其起页。点击小节名即可回到正文。点击原稿行号可查阅原版本的上下文。公式、推证、案例和算法旁的数字标出该段首次匹配的原稿行号，仅供检索。理解一条推论还需连同前提、适用范围和反例一起阅读。\par
+\begin{introduction}[例　CSO 学习与软件工程的类比]
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[long:ch126object]{软件对象、接口与认知结构}\par\smallskip\hyperref[long:ch126rewrite]{重构、缺陷修复与学习}\par\smallskip\hyperref[long:ch098ticket]{同一张工单的半年历程}}
+\columnbreak
+\item \parbox[t]{\linewidth}{\raggedright\hyperref[long:ch126saving]{技能编译与维护成本}\par\smallskip\hyperref[long:ch126commit]{从软件开发生命周期到自指学习}\par\smallskip\hyperref[long:ch127internal]{哪些学习职责可以交给主体}}
+\end{introduction}
+\setlength{\parskip}{.07em}
+\input{build/map}
+\clearpage
+\endgroup

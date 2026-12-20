@@ -1,0 +1,19 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay]
+\begin{scope}[x=2cm,y=.95cm]
+\draw[->](0,0)--(5.55,0)node[right]{$T/H$};\draw[->](0,0)--(0,4.55)node[above]{期望毛节约};
+\foreach \x in {1,2,3,4,5}{\node[below]at(\x,0){\x};}
+\foreach \y in {1,2,3,4}{\node[left]at(0,\y){\y};}
+\draw[dashed](0,3)--(5.17,3)node[right]{投入三点};
+\draw[dotted](0,4)--(5,4);\draw[dotted](0,2)--(5,2);
+\draw[thick,cyanink,domain=0:5,samples=80]plot(\x,{4*(1-exp(-.693147*\x))})node[right]{$A=4$};
+\draw[thick,warmgold,domain=0:5,samples=80]plot(\x,{2*(1-exp(-.693147*\x))})node[right]{$A=2$};
+\draw[dashed](2,0)--(2,3);\fill[deepblue](2,3)circle(2pt);\node[above left]at(2,3){持平};
+\end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{两个部署共用半衰期 $H$，频率相差一倍。初始节约率较高时到 $2H$ 收回三点，较低时即使无限期累计也达不到三点。}
+\label{fig:sm-ivhl-payback}
+\end{figure}

@@ -1,0 +1,17 @@
+% chapters/ch_principle_048f:13614
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=1cm,y=.85cm]
+\foreach \x in {0,7.4}{\draw[->](\x,0)--(\x+5.9,0);\draw[->](\x,0)--(\x,4.7);}
+\draw[thick,->,cyanink,domain=0:755,samples=160]plot({2.9+2.58*exp(-\x/300)*cos(\x)},{2.25+1.98*exp(-\x/300)*sin(\x)});
+\fill[deepblue](2.9,2.25)circle(2.3pt);
+\draw[cyanink,fill=cyanink!8,rounded corners=10pt](7.95,.62)rectangle(12.94,4.03);
+\draw[very thick,cyanink,->](8.4,1.2)to[out=80,in=180](9.4,2.9)to[out=10,in=175](10.8,1.55)to[out=-15,in=-80](12.35,3.5);
+\foreach \x/\y in {9.4/2.9,10.8/1.55}\fill[warmgold](\x,\y)circle(3.3pt);
+\draw[->](12.46,4.55)node[above]{输入与调制}--(11.8,3.17);
+\node at(2.9,-.55){局部问题趋近固定解};
+\node at(10.36,-.55){持续演化与两次输出};
+\end{tikzpicture}
+\caption{左侧可以是一个局部求解过程，右侧表示两次局部交付之间主体仍在迁移。浅色区域仅是候选约束域的二维投影，画出其中一条轨迹无法证明它是可生存核。}
+\label{fig:agentos-triadic-nonterminal-viability}
+\end{figure}

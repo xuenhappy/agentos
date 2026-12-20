@@ -1,0 +1,82 @@
+{
+  "3": {
+    "feasible": true,
+    "initial": {
+      "decision": "send",
+      "value": "8",
+      "excluded": [
+        [
+          "change_setting",
+          "forbidden"
+        ]
+      ]
+    },
+    "after_send": {
+      "decision": "review",
+      "value": "1",
+      "excluded": []
+    }
+  },
+  "2": {
+    "feasible": true,
+    "initial": {
+      "decision": "send",
+      "value": "7",
+      "excluded": [
+        [
+          "observe",
+          "no admissible continuation: improved"
+        ],
+        [
+          "change_setting",
+          "forbidden"
+        ]
+      ]
+    },
+    "after_send": {
+      "decision": "archive_receipt",
+      "value": "0",
+      "excluded": [
+        [
+          "review",
+          "resource"
+        ]
+      ]
+    }
+  },
+  "1": {
+    "feasible": false,
+    "initial": {
+      "decision": null,
+      "value": null,
+      "excluded": [
+        [
+          "send",
+          "no admissible continuation: sent"
+        ],
+        [
+          "observe",
+          "resource"
+        ],
+        [
+          "change_setting",
+          "forbidden"
+        ]
+      ]
+    },
+    "after_send": {
+      "decision": null,
+      "value": null,
+      "excluded": [
+        [
+          "review",
+          "resource"
+        ],
+        [
+          "archive_receipt",
+          "resource"
+        ]
+      ]
+    }
+  }
+}

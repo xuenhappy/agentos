@@ -1,0 +1,18 @@
+% chapters/ch_principle_048h:4690
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[essay,x=1cm,y=1cm,legacyflow]
+\node[ew] (r) at (0,4){FWLT 与实际交互\\当前使用的版本};
+\node[ew] (t) at (5,4){轨迹、结果、负载\\偏差与证据号};
+\node[ew] (l) at (10,4){候选生成\\抽象、重写、放置};
+\node[eo] (g) at (10,1.9){联合检查\\契约、资源、权限};
+\node[eo] (f) at (5,1.9){隔离失败候选\\修订并重新对齐};
+\node[ew] (p) at (0,1.9){提交新版本\\切换承载与技能};
+\node[ew,minimum width=8.23cm] (c) at (5,-.25){认知控制面按证据、学习信用和授权调度各项工作};
+\draw[->] (r)--(t);\draw[->] (t)--(l);\draw[->] (l)--(g);
+\draw[->] (g.south)--(10,.6)--node[above,font=\footnotesize]{检查通过且活动版本未变}(0,.6)--(p.south);
+\draw[->] (p)--(r);\draw[->,dashed,warmgold] (g)--(f);\draw[->,dashed,warmgold] (f.north)--(5,2.96)-|(l.south west);
+\end{tikzpicture}
+\caption{自指学习中的版本切换。快速交互在活动版本上继续，候选可以反复修订。治理检查只对通过核验的变更开放提交。}
+\label{fig:bsco-se-reflexive-lifecycle}
+\end{figure}

@@ -1,0 +1,13 @@
+048	chapters/ch_principle_048f.tex	1–28	ch048fork,ch048state,ch048clocks	配送岔路先转后算、FWLT、BCRO、全域同步与可恢复性
+048	chapters/ch_principle_048f.tex	29–68	ch048fork	跨载体求解前提与窗口失效反例
+048	chapters/ch_principle_048f.tex	69–92	ch048fork	三秒窗口、两秒转向、五秒规划、关键路径，原时间图另见50.1
+048	chapters/ch_principle_048f.tex	93–192	ch048objectives	前沿上确界与具身适应折现目标、环境动力学与硬约束
+048	chapters/ch_principle_048f.tex	193–261	ch048objectives,ch048organ	两轴几何、研究方向交汇与前沿成果回流
+048	chapters/ch_principle_048f.tex	262–341	ch048organ	模型小型化约束与个体系统耦合
+048	chapters/ch_principle_048f.tex	342–422	ch048sequence	自回归逐层式、总计算扩展、有限运行负载与序列增长
+048	chapters/ch_principle_048f.tex	423–516	ch048state	三区、读回非可逆、内外输出与循环快照
+048	chapters/ch_principle_048f.tex	517–663	ch048state	控制面、旧输出反馈、计算与提交边界
+048	chapters/ch_principle_048f.tex	664–744	ch048admission,ch048snapshot	选择算子、异构输入、容量上界、异步准入跳变与版本检查
+048	chapters/ch_principle_048f.tex	745–806	ch048draft,ch048scalar	向量草稿的迁移验证与标量注意力复算
+048	chapters/ch_principle_048f.tex	807–879	ch048output	多模态状态、候选就绪提交三层、不可自动撤回
+048	chapters/ch_principle_048f.tex	880–1016	ch048sequence,ch048clocks	三种时序、模态EOS、任务与主体继续演化

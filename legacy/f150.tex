@@ -1,0 +1,28 @@
+% chapters/ch_design_060a:49
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[essay,x=.55cm,y=1cm]
+\draw[<->] (0,4.42)--node[above]{内核能够同时比较的未来 $H_K$}(24,4.42);
+\fill[cyanink!15] (0,3.1) rectangle (16,4);
+\fill[orange!19] (16,3.1) rectangle (24,4);
+\node at (8,3.55){同一份行走参考有效，自治段 $T_B$};
+\node at (20,3.55){下一段尚未下达};
+\foreach \x in {0,16,24}{\draw[dashed,gray] (\x,.2)--(\x,4.15);}
+\foreach \x/\y in {0/2.6,1/1.95,2/1.3,3/.65,9/2.6,10/1.95,11/1.3,12/.65}{
+\draw[->,cyanink,very thick] (\x,\y)--(\x+4,\y);
+\draw[line width=3.4pt,warmgold] (\x,\y)--(\x+1,\y);}
+\node at (8,1.68){$\cdots$};
+\node[align=center] at (20,1.8){到达门口\\核验结果后\\选择新参考};
+\draw[->] (0,.14)--(25,.14) node[right]{$t$};
+\foreach \x in {0,...,16}{\draw (\x,.14)--(\x,.02);}
+\draw[<->,warmgold] (0,-.3)--(1,-.3);
+\node[below right] at (0,-.32){执行步长 $\Delta t_B$};
+\draw[<->,cyanink] (9,-.3)--(13,-.3);
+\node[below] at (11,-.32){局部预测 $H_B$};
+\node[below] at (16,-.32){$s_{j+1}$};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{四个时间量放在同一轴上。橙色短线是已投入执行的一拍，绿色箭头是各次候选覆盖的范围。中间略去若干滚动窗口，右边的行动仍可改变。}
+\label{fig:bpcca-time}
+\end{figure}

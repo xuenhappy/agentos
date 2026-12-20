@@ -1,0 +1,24 @@
+% chapters/ch_principle_048h:4829
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.94\linewidth}{
+\begin{tikzpicture}[>=Stealth,font=\small,
+  block/.style={draw,rounded corners=4pt,align=center,minimum width=2.09cm,minimum height=.92cm},legacyflow]
+\node[block,draw=gray!70,fill=gray!5] (w) at (0,0) {现实结构\\$C$};
+\node[block,draw=purple!75!black,fill=purple!7] (h) at (4.3,0) {人类认知实现\\$z_H(C)$};
+\node[block,draw=teal!75!black,fill=teal!7] (m) at (8.6,0) {机器生成结构\\$z_M(C)$};
+\draw[->,thick] (w)--(h) node[midway,above,font=\scriptsize]{认知};
+\draw[->,thick] (h)--(m) node[midway,above,yshift=.70cm,inner sep=1pt,font=\scriptsize]{形式化与验证};
+\foreach \x/\i in {5.8/1,8.6/2,11.4/3}{
+ \node[draw=blue!65!black,fill=blue!5,rounded corners=3pt,align=center,minimum width=1.7cm,minimum height=.56cm] (a\i) at (\x,-2.4) {实例 $\i$ 的执行};
+ \draw[->,thick,blue!65!black] (m.south)--(8.6,-1.35)-|(a\i.north);
+}
+\node[align=center,font=\scriptsize,text=teal!75!black] at (8.6,-3.25) {生成结构在机器载体上的重复应用};
+\draw[->,thick,dashed,orange!85!black] (a1.west)--(2.0,-2.4)|-([yshift=-.35cm]h.west);
+\node[font=\scriptsize,align=center,text=orange!85!black] at (1.15,-1.65) {结果反馈};
+\end{tikzpicture}}
+\end{adjustbox}
+\caption{认知结构的跨载体外化。程序可以承载人类已形成的部分生成规律，并在机器上反复执行；运行结果又可以成为后续结构学习的证据。箭头不表示现实结构、人类认知及程序表示之间的无损同构。}
+\label{fig:bsco-se-human-externalization}
+\end{figure}

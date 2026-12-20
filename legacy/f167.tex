@@ -1,0 +1,24 @@
+% chapters/ch_design_071b:592
+\begin{figure}[!htbp]\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,minimum width=33mm,align=center,minimum height=5.95mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink},legacyflow]
+\node[b,draw=warmgold,minimum width=63mm] (n) at (0,3.5) {NPU：私有模型 $\alpha_i$ 与当前状态 $s_k$};
+\node[b,minimum width=82mm] (c) at (0,2.1) {Field Controller：版本、限幅、速率、权限、有效期};
+\node[b] (l) at (-3.2,.65) {个体 A：调制 $m_A$};\node[b] (r) at (3.2,.65) {个体 B：调制 $m_B$};
+\begin{scope}[shift={(-3.2,-1.65)},x=1.5cm,y=.62cm]
+\draw[->,gray] (-1.7,-.65)--(1.7,-.65) node[right,font=\scriptsize]{$z$};
+\draw[gray,dashed,domain=-1.5:1.5,samples=60] plot (\x,{(\x*\x-1)^2});
+\draw[thick,cyanink,domain=-1.5:1.5,samples=60] plot (\x,{(\x*\x-1)^2+.45*\x});
+\end{scope}
+\begin{scope}[shift={(3.2,-1.65)},x=1.5cm,y=.62cm]
+\draw[->,gray] (-1.7,-.65)--(1.7,-.65) node[right,font=\scriptsize]{$z$};
+\draw[gray,dashed,domain=-1.5:1.5,samples=60] plot (\x,{(\x*\x-1)^2});
+\draw[thick,warmgold,domain=-1.5:1.5,samples=60] plot (\x,{(\x*\x-1)^2-.45*\x});
+\end{scope}
+\node[font=\scriptsize] at (0,-2.75) {虚线给出公共双稳态势，实线分别叠加斜率相反的线性场};
+\draw[a](n)--(c);\draw[a](c)--(l);\draw[a](c)--(r);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{局部梯度例中，两个体在原点受到方向相反的驱动。该图只表示一个可用势函数描述的分量}
+\label{fig:gcu-tri-field}
+\end{figure}

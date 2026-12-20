@@ -1,0 +1,16 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](s)at(0,4.5){多源信号};\node[eo](r)at(4.9,4.5){信用路由};\node[ew](c)at(9.8,4.5){控制与限额};
+\node[ew](f)at(0,2.1){长期结果};\node[ew](g)at(9.8,2.1){本轮操作图};
+\node[ew](a)at(0,-.3){生效版本};\node[eo](v)at(4.9,-.3){功能检验};\node[ew](x)at(9.8,-.3){隔离执行};
+\draw[->](s)--(r);\draw[->](r)--(c);\draw[->](c)--(g);\draw[->](g)--(x);\draw[->](x)--(v);
+\draw[->](v)--node[above]{通过}(a);\draw[->](a)--(f);
+\draw[->](f)--node[above,sloped]{复核先前决策}(r);
+\draw[->,dashed,warmgold](v)--node[above,sloped]{失败后修订}(g);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{调度选择受影响的对象，控制给出学习办法和限额。隔离生成的候选经验证后提交，较长时间的后果再返回信用路由。}
+\label{fig:ucsl-scheduling}
+\end{figure}

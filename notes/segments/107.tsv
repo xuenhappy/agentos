@@ -1,0 +1,17 @@
+107	chapters/ch_design_056.tex	1–93	ch107origin	一米障碍、坡道、散热与共同影响映射
+107	chapters/ch_design_056.tex	94–217	ch107definition,ch107raw	功能定义、72度与0.76、20%电量两场景
+107	chapters/ch_design_056.tex	218–351	ch107raw	三级数据、能量与热压力、GPU配额及奖励区分
+107	chapters/ch_design_056.tex	352–431	ch107types	八项核心类型与扩展治理
+107	chapters/ch_design_056.tex	432–543	ch107intensity	连续强度、余量与饱和导数、10牛顿及电池非线性
+107	chapters/ch_design_056.tex	544–659	ch107trend	斜率、滤波、噪声方差、四区动态
+107	chapters/ch_design_056.tex	660–787	ch107confidence	置信来源、0.85威胁、不确定性排序
+107	chapters/ch_design_056.tex	788–894	ch107grid	多层矩阵、外部威胁、足底和关节、掩码
+107	chapters/ch_design_056.tex	895–1036	ch107domains	四域几何、双向引用、车辆与路段、叠加界
+107	chapters/ch_design_056.tex	1037–1163	ch107maintain	维持压力三通道与可存续余量、机身保护
+107	chapters/ch_design_056.tex	1164–1284	ch107risk	威胁与紧迫性、三项原值、四种处置
+107	chapters/ch_design_056.tex	1285–1388	ch107operating	激活需求、感知负载、控制失稳、队列计算
+107	chapters/ch_design_056.tex	1389–1498	ch107time	耦合恢复动力学、有界性证明、精确步进与AHC区别
+107	chapters/ch_design_056.tex	1499–1626	ch107summary	局部整机摘要三层、路径峰值、右腿R3与聚合复杂度
+107	chapters/ch_design_056.tex	1627–1772	ch107relative	主体相对性、十厘米台阶、可供性与CSO
+107	chapters/ch_design_056.tex	1773–1870	ch107tests	十条工程判据、校准与干预偏差
+107	chapters/ch_design_056.tex	1871–2010	ch107limit	现象意识、内稳态、功能状态及高层目标边界

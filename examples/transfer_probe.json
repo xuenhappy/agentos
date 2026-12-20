@@ -1,0 +1,68 @@
+{
+  "counts": {
+    "repeat_cache": {
+      "trials": 12,
+      "covered": 12,
+      "correct": 12,
+      "false_join": 0,
+      "missed": 0
+    },
+    "repeat_surface": {
+      "trials": 12,
+      "covered": 12,
+      "correct": 12,
+      "false_join": 0,
+      "missed": 0
+    },
+    "repeat_relation": {
+      "trials": 12,
+      "covered": 12,
+      "correct": 12,
+      "false_join": 0,
+      "missed": 0
+    },
+    "rename_cache": {
+      "trials": 12,
+      "covered": 0,
+      "correct": 0,
+      "false_join": 0,
+      "missed": 0
+    },
+    "rename_surface": {
+      "trials": 12,
+      "covered": 12,
+      "correct": 12,
+      "false_join": 0,
+      "missed": 0
+    },
+    "rename_relation": {
+      "trials": 12,
+      "covered": 12,
+      "correct": 12,
+      "false_join": 0,
+      "missed": 0
+    },
+    "scramble_cache": {
+      "trials": 12,
+      "covered": 0,
+      "correct": 0,
+      "false_join": 0,
+      "missed": 0
+    },
+    "scramble_surface": {
+      "trials": 12,
+      "covered": 12,
+      "correct": 4,
+      "false_join": 4,
+      "missed": 4
+    },
+    "scramble_relation": {
+      "trials": 12,
+      "covered": 12,
+      "correct": 12,
+      "false_join": 0,
+      "missed": 0
+    }
+  },
+  "impulse": 0.6442695040888964
+}

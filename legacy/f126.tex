@@ -1,0 +1,17 @@
+% chapters/ch_principle_048h:787
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay]
+\node[ew](a)at(0,1.8){时间 $\tau$\\有效期及续期};
+\node[ew](b)at(5.08,1.8){载体 $B$\\内核、机身、外部};
+\node[ew](c)at(10.16,1.8){功能 $F$\\当前、历史、生成、控制};
+\node[eo](m)at(5.08,0){决策时限关系 $C$};
+\node[ew](d)at(0,-1.65){表示 $R$\\符号、关系、参数、程序};
+\node[ew](e)at(10.16,-1.65){活动 $S$\\激活、抑制、等待、执行};
+\foreach \x in {a,b,c,d,e}\draw[-](\x)--(m);
+\node at(5.08,-2.87){联合验证功能充分性、资源、现实反馈与权限};
+\end{tikzpicture}
+\caption{五项共同决定一次放置。将公式编成机身程序就可能同时改变表示、载体和活动时序，图中连线不表示五项彼此独立。}
+\label{fig:bsco-multidimensional-placement}
+
+\end{figure}

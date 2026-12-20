@@ -1,0 +1,13 @@
+128	chapters/ch_principle_048b.tex	1160–1215	ch128identity,ch128particle	源键去重、事件表和解释版本、轨迹粒子统计、状态动作形状与内存
+128	chapters/ch_principle_048b.tex	1216–1263	ch128encode	首尾与GRU联合编码、变长打包、真实末态及近零方向
+128	chapters/ch_principle_048b.tex	1264–1340	ch128detach	独立运行状态与慢参数、固定容量缓冲区及有效位
+128	chapters/ch_principle_048b.tex	1341–1379	ch128detach,ch128identity	工作轨迹入库、计算图分离与独立复制、索引失败恢复
+128	chapters/ch_principle_048b.tex	1380–1428	ch128recall	余弦召回、稳定并列顺序、复杂度、四条二维轨迹
+128	chapters/ch_principle_048b.tex	1429–1472	ch128mass	指数蒸发和跳跃强化、重复下标、时间顺序
+128	chapters/ch_principle_048b.tex	1473–1537	ch128merge	局部相似搜索、合力方向、两槽替换的损失和可逆汇总
+128	chapters/ch_principle_048b.tex	1538–1575	ch128statistics	宏事件均值、协方差递推证明和四步校验
+128	chapters/ch_principle_048b.tex	1576–1605	ch128graph	动态图的稀疏数组、六种边的代码、方向和证据
+128	chapters/ch_principle_048b.tex	1606–1636	ch128split,ch128revision	局部二均值、组内组间分解和关系版次事务
+128	chapters/ch_principle_048b.tex	1637–1702	ch128theta	神经一步预测、私有候选训练与标量增益闭式对照
+128	chapters/ch_principle_048b.tex	1703–1758	ch128draw	非均匀巩固采样、零总权重及梯度目标校正
+128	chapters/ch_principle_048b.tex	1759–1813	ch128absorb,ch128run	吸收后蒸发率、保护例外与两套实现的复验状态

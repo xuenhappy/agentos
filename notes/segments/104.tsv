@@ -1,0 +1,12 @@
+104	chapters/ch_design_053.tex	1–141	ch104axes	四象限直积、火焰2.3米、电机78度与热压力
+104	chapters/ch_design_053.tex	142–257	ch104origin	功能边界、天气API、手与桌面、曝光不可辨识
+104	chapters/ch_design_053.tex	258–412	ch104roles	状态和作用、0.8米墙、热压力模型、多维影响
+104	chapters/ch_design_053.tex	413–523	ch104external	自运动、五类外部状态、观测推断预测与滤波
+104	chapters/ch_design_053.tex	524–659	ch104internal	身体观察器、34%电量、自我与动作归因
+104	chapters/ch_design_053.tex	660–791	ch104externalf	窄路、十二度坡、外界多维负担及趋势交点
+104	chapters/ch_design_053.tex	792–934	ch104internalf	18%电量、六类压力、积分差分、保护慢结构
+104	chapters/ch_design_053.tex	935–1081	ch104semantic	位置与身份解释、CPU占用、证据追溯与旧经历重释
+104	chapters/ch_design_053.tex	1082–1244	ch104mod	影响与调制、0.8能源、0.73疲劳、延迟振荡证明、两条出路
+104	chapters/ch_design_053.tex	1245–1422	ch104exception	事件权限、四类触发、三通道与局部保护
+104	chapters/ch_design_053.tex	1423–1559	ch104pipeline	统一映射、时间常数、记录属性及来源去重
+104	chapters/ch_design_053.tex	1560–1715	ch104pipeline	接地迁移、CSO重编码、六层边界及可执行流程

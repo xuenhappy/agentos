@@ -1,0 +1,70 @@
+% Reconstructed as live vector text and curves from the two maps in the original preface.
+\begingroup
+\definecolor{atlas}{HTML}{164772}
+\definecolor{sea}{HTML}{336E99}
+\definecolor{paperblue}{HTML}{EDF5FA}
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=-1cm,>=Stealth,
+  font=\small\sffamily\linespread{1.06}\selectfont,text=atlas,
+  band/.style={fill=atlas,text=white,align=center,font=\bfseries\sffamily,rounded corners=1.6pt,minimum height=.73cm,inner sep=1.8pt},
+  box/.style={draw=sea!55,fill=paperblue,rounded corners=2.4pt,align=center,inner sep=3.5pt,outer sep=2pt},
+  link/.style={->,line width=.65pt,draw=sea,shorten >=2.4pt,shorten <=1.2pt},
+  sub/.style={font=\footnotesize\sffamily,align=center}]
+\node[font=\LARGE\bfseries] at (8.25,.5){《智能动力学与 AgentOS》理论总图};
+\node at (8.25,1.30){从 AgentOS 到智能空气动力学、目的性复杂系统与非平衡耗散基础};
+% Layered local neighbourhood, scale-dependent waves, planetary field.
+\foreach \j/\name in {0/宏观,1/介观,2/微观}{
+ \begin{scope}[shift={(1.8,2.03+.55*\j)}]
+ \filldraw[fill=sea!15,draw=sea!55,fill opacity=.82] (-.87,0)--(-.16,-.25)--(.87,-.03)--(.15,.24)--cycle;
+ \foreach \i in {0,...,6}{\fill[sea] ({.16*(\i-3)},{.10*sin(137*\i+38*\j)})circle(1.05pt);}
+ \node[sub,left]at(-.85,0){\name};
+ \end{scope}}
+\foreach \i in {0,...,14}{\draw[sea!60,line width=.25pt,opacity=.72]plot[domain=2.75:14.35,samples=90] (\x,{2.58+(.16+.03*\i)*sin(71*\x+6*\i)+.09*cos(160*\x+10*\i)});}
+\begin{scope}[shift={(15.35,2.58)}]
+\filldraw[fill=paperblue,draw=sea] (0,0) circle (.86);
+\foreach \rx in {.24,.56,.76}{\draw[sea!65,thin](0,0)ellipse[x radius=\rx cm,y radius=.86cm];}
+\foreach \ry in {.22,.51}{\draw[sea!65,thin](0,0)ellipse[x radius=.86cm,y radius=\ry cm];}
+\foreach \a in {20,97,164,230,308}{\fill[atlas](\a:.68)circle(1.6pt);\draw[atlas,thin](\a:.68)--({\a+144}:.68);}
+\end{scope}
+\node[band,minimum width=16.36cm,font=\bfseries\large]at (8.25,4.05){核心命题　智能是时空结构的递归};
+\node at (4.13,4.93){时间递归　$h\longrightarrow E\longrightarrow\Theta$};
+\node at (12.33,4.93){空间递归　微观 $\longrightarrow$ 介观 $\longrightarrow$ 宏观};
+\node[font=\normalsize] at(8.25,5.73){统一动力学　$\dot X=-\nabla_g V+F_{\mathrm{external}}+F_{\mathrm{goal}}+F_{\Psi}+\xi$};
+\node[sub] at (8.25,6.46){状态 $\longrightarrow$ 势 $\longrightarrow$ 几何 \qquad 局部 $\longrightarrow$ 场 $\longrightarrow$ 整体};
+\foreach \x/\name in {2.65/三相记忆与空间组织,8.25/理论适用范围的层级扩展,13.85/分形递归与尺度扩展}{
+\node[band,minimum width=5.16cm]at(\x,7.29){\name};}
+\foreach \y/\name/\body in {8.4/工作记忆 $h(t)$/当前状态，快速变化，认知总线,9.93/情景记忆 $E$/历史势能，中期巩固，经验惯性,11.46/结构记忆 $\Theta$/长期结构，生成几何，未来潜势}{
+\node[box,minimum width=4.99cm,minimum height=1.08cm]at(2.65,\y){\textbf{\name}\\[-1pt]\footnotesize\body};}
+\foreach \y in {8.4,9.93}{\draw[link] (2.65,\y+.54)--(2.65,\y+.99);}
+\node at (2.65,12.45){$|\dot\Theta|\ll|\dot E|\ll|\dot h|$};
+\foreach \y/\name/\body in {13.5/宏观　SPC、TCE、CCM/全局感知、调控与复杂度管理,15.16/介观　认知场与状态传播/局部互动汇成可辨认的模式,16.82/微观　机身与边界/传感器、执行器与世界交换}{
+\node[box,minimum width=4.99cm,minimum height=1.14cm]at(2.65,\y){\textbf{\name}\\[-1pt]\footnotesize\body};}
+\foreach \y in {16.82,15.16}{\draw[link](2.65,\y-.57)--(2.65,\y-1.09);}
+\foreach \j/\name/\body in {0/AgentOS 理论/长期自治主体的认知操作系统,1/智能空气动力学理论/记忆与目标下的状态场和相变,2/目的性复杂系统理论/未来表征参与当前动力学,3/广义复杂系统理论/自组织、涌现、网络与相变,4/非平衡与耗散动力学/能量流、驱动、吸引子与稳定态}{
+\begin{scope}[shift={(8.25,8.98+1.75*\j)}]
+\filldraw[fill=sea!13,draw=sea!48]({-2.1-.10*\j},-.74)--({2.1+.10*\j},-.74)--({2.20+.10*\j},.74)--({-2.2-.10*\j},.74)--cycle;
+\node[align=center] at (0,0){\textbf{\name}\\[2pt]\footnotesize\body};
+\end{scope}}
+\node[sub] at (8.25,7.94){上层结构更完整，约束更强};
+\node[sub] at (8.25,17.33){下层约束更少，适用范围更广};
+\node[sub] at (13.85,8.14){同一组关系在不同尺度重现};
+\foreach \j/\name in {0/细胞,1/个体,2/Agent,3/SwarmOS,4/WorldOS}{
+\begin{scope}[shift={(12.46,8.96+.99*\j)}]
+\draw[sea] (0,0) circle ({.16+.046*\j});
+\foreach \k in {0,...,5}{\fill[sea]({60*\k}:{.08+.036*\j}) circle (.95pt);\draw[sea,thin] ({60*\k}:{.08+.036*\j})--({60*\k+120}:{.08+.036*\j});}
+\node[right]at(.66,0){\name};
+\end{scope}}
+\foreach \y/\name in {13.84/$T$　时间尺度,14.52/$\Omega$　空间尺度,15.2/$S$　结构尺度}{
+\node[anchor=west] at (11.48,\y){\name};\draw[link] (14.18,\y)--(16.14,\y);}
+\node[box,minimum width=5cm] at(13.85,16.23){$\mathrm{Macro}_k\longrightarrow\mathrm{Micro}_{k+1}$\\[1pt]$\Theta_k\longrightarrow h_{k+1}$};
+\node[sub]at(13.85,17.32){上一尺度的整体成为下一尺度的局部};
+\node[band,minimum width=16.36cm] at(8.25,18.22){完整智能的关键组件};
+\foreach \j/\name/\body in {0/Boundary/边界,1/$X$ 与 $h$/状态与活动,2/$E$/情景记忆,3/$\Theta$/结构记忆,4/$\Psi$/目的与价值,5/SPC/感知与预测,6/TCE/时空整合,7/CCM/复杂度管理,8/Future Model/未来模型,9/Offloading 与 Me/外部卸载与自我}{
+\node[box,minimum height=1.01cm,minimum width=3.04cm] at ({1.74+3.255*mod(\j,5)},{19.34+1.19*int(\j/5)}){\textbf{\name}\\[-1pt]\footnotesize\body};}
+\node[sub] at(8.25,21.56){按关键组件的缺失模式分类　耗散系统 $\to$ 记忆系统 $\to$ 主体系统 $\to$ 认知系统 $\to$ 目的性系统};
+\draw[sea,thin](.08,22.00)--(16.43,22.00);
+\node[font=\small\bfseries] at (8.25,22.47){在保持整体性的条件下，扩展智能所能持续维持的时间、空间与结构尺度。};
+\end{tikzpicture}
+\captionof{figure}{智能时空结构的递归。统一动力学式和递归关系表达原始构想。不同层级的变量须分别定义，能否共用同一方程仍要检验。}\label{fig:original-atlas}
+\end{minipage}
+\endgroup

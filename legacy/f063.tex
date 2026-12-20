@@ -1,0 +1,25 @@
+% chapters/ch_principle_048f:1179
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[x=.91cm,y=1cm,font=\small,>=Stealth]
+\foreach \k in {1,...,12}{
+  \draw[gray!28,dashed] (\k,-.22)--(\k,3.15);
+  \node[font=\footnotesize] at (\k,3.55) {$\k$};
+  \fill[deepblue] (\k-.13,2.87) rectangle (\k+.13,3.13);
+}
+\foreach \y/\txt in {3/整轮发布,2/位置分段,1/首选支路,0/配送目标}{
+  \node[anchor=east] at (.44,\y) {\txt};
+}
+\foreach \y in {0,1,2} \draw[gray!60] (.6,\y)--(12.38,\y);
+\foreach \k in {1,2,4,5,6,8,9,10,12} \fill[cyanink] (\k,2) circle (2.6pt);
+\foreach \k in {4,9} \fill[warmgold!85!black] (\k,1) circle (2.8pt);
+\node[fill=white,inner sep=2pt,text=deepblue] at (6.5,0) {每轮参与判断，目的地保持不变};
+\foreach \y/\n in {3/12,2/9,1/2,0/0}
+ \node[anchor=west] at (12.55,\y) {$\n$ 次};
+\node[anchor=east,font=\footnotesize] at (.44,3.55) {轮次};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{同一工作空间的十二轮同步计算。方块表示整轮结果发布，圆点表示相对上一版的语义变化。第 4、9 轮位置和支路同时改变，其他轮次也可只改变位置。初始读数取自第 0 轮，图示为假设轨迹。}
+\label{fig:fwlt-semantic-rates}
+\end{figure}

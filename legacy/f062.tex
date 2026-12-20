@@ -1,0 +1,78 @@
+% chapters/ch_principle_048f:913
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\node[anchor=west,font=\bfseries] at (0,6.4)
+    {典型自回归计算：序列推进与计算推进耦合};
+
+\foreach \x/\n in {2/1,4.1/2,6.2/3,8.3/4,10.4/5}{
+    \node[draw=blue!60!black,
+        fill=blue!8,
+        rounded corners=2pt,
+        minimum width=1.45cm,
+        minimum height=.55cm]
+        at (\x,5.55) {$y_{\n}$};
+
+    \foreach \d in {0,1,2,3}{
+        \draw[fill=gray!15,draw=gray!45]
+        ({\x-.55},{5.1-\d*.24})
+        rectangle
+        ({\x+.55},{4.94-\d*.24});
+    }
+
+    \draw[->,gray!70] (\x,4.2)--(\x,3.85);
+    \fill[blue!65!black] (\x,3.75) circle (2pt);
+}
+
+\foreach \x in {2,4.1,6.2,8.3}{
+    \draw[->,blue!65!black]
+        ({\x+.8},5.55)--({\x+1.30},5.55);
+}
+
+\draw[gray!35] (0,3.35)--(11.5,3.35);
+
+\node[anchor=west,font=\bfseries] at (0,2.95)
+    {FWLT：认知演化持续存在，输出按需发生};
+
+\node[anchor=east] at (1.4,2.2) {输入};
+
+\foreach \x in {2,3.1,5.4,7.8,10.1}{
+    \draw[->,blue!70!black,thick]
+        (\x,2.65)--(\x,2.01);
+}
+
+\draw[draw=purple!60!black,
+    fill=purple!5,
+    rounded corners=3pt]
+    (1.65,.85) rectangle (11.3,1.9);
+
+\draw[purple!75!black,very thick,smooth,
+    samples=150,domain=1.75:11.2]
+    plot (\x,{1.36+.17*sin(160*\x)+.08*sin(380*\x)});
+
+\node[anchor=east] at (1.4,1.35) {内部演化};
+
+\node[anchor=east] at (1.4,.25) {输出};
+
+\foreach \x in {2.3,2.65,3.0,5.1,6.8,7.15,7.5,10.3}{
+    \draw[->,teal!75!black,thick]
+        (\x,.77)--(\x,.35);
+    \fill[teal!75!black] (\x,.22) circle (2pt);
+}
+
+\draw[->,thick] (1.65,-.35)--(11.5,-.35)
+    node[right] {$t$};
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{序列驱动计算与持续认知演化的结构差异。
+FWLT 的认知状态可以在无输出时继续演化，也可以在短时间内产生多个输出事件。}
+\label{fig:fwlt-clock-decoupling}
+\end{figure}

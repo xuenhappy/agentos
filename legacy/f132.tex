@@ -1,0 +1,23 @@
+% chapters/ch_principle_048h:4296
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.96\linewidth}{\begin{tikzpicture}[>=Stealth,font=\small,
+ panel/.style={draw,rounded corners=5pt,minimum width=4.64cm,minimum height=6cm},
+ item/.style={draw,rounded corners=3pt,align=center,minimum width=4.03cm,minimum height=.60cm},legacyflow]
+\node[panel,draw=blue!65!black,fill=blue!3] at (-2.97,0) {};
+\node[panel,draw=teal!75!black,fill=teal!3] at (2.97,0) {};
+\node[font=\bfseries,text=blue!65!black] at (-2.97,2.60) {软件对象 / Object};
+\node[font=\bfseries,text=teal!75!black] at (2.97,2.60) {开放认知结构 / CSO};
+\foreach \y/\l/\r in {1.79/{类型与对象身份}/{类型签名与指称身份},.83/{属性、引用与状态}/{关系骨架 $\mathcal H_C$、状态 $X_C$},-.13/{Interface / API}/{开放边界 $\partial C$},-1.09/{Contract / Invariant}/{语义及约束 $\mathcal S_C$},-2.05/{Methods / State machine}/{动力学 $\mathcal D_C$、操作 $\mathcal A_C$}}{
+ \node[item,draw=blue!55!black,fill=white] (l) at (-2.97,\y) {\l};
+ \node[item,draw=teal!65!black,fill=white] (r) at (2.97,\y) {\r};
+ \draw[<->,gray!60!black] (l.east)--(r.west);
+}
+\node[align=center,font=\scriptsize,text=gray!65!black] at (0,-3.38)
+ {对象模型只是 CSO 的一种工程实现；抽象认知结构不等于代码或对象指针。};
+\end{tikzpicture}}
+\end{adjustbox}
+\caption{软件对象与 CSO 的共同组织特征：身份、结构、接口、契约及行为。}
+\label{fig:bsco-se-object}
+\end{figure}

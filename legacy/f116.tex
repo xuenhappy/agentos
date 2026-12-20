@@ -1,0 +1,17 @@
+% chapters/ch_principle_048g:14879
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](h)at(0,0){工作 $h$\\界面与带宽};
+\node[ew](a)at(-5.3,-3.2){情景 $E$\\历史覆盖};
+\node[ew](b)at(5.3,-3.2){结构 $\overline\Theta$\\可用生成容量};
+\node[eo](c)at(0,-2.05){控制与预算};
+\draw[->](h.west)-|node[above,pos=.25]{绑定经历}(a);
+\draw[->](a.east)--node[below]{多次经历提炼规律}(b.west);
+\draw[->](b.north)|-node[above,pos=.78]{按条件应用}(h.east);
+\draw[<->,dashed](c)--(a);\draw[<->,dashed](c)--(b);\draw[<->,dashed](c)--(h);
+\end{tikzpicture}
+\caption{三种压力在同一控制下发生转移。外圈选取一条便于核算的路径，召回、直接学习和反向解释仍然存在。}
+\label{fig:fcsa-finitude-driven-memory-cycle}
+
+\end{figure}

@@ -1,0 +1,9 @@
+139	chapters/ch_roadmap_080.tex	1–7	ch139objectives	硬件路线与时限、受限学习和权限
+139	chapters/ch_roadmap_080.tex	8–94	ch139objectives	双目标、两类负载与 Agent-CSO 局部承载
+139	chapters/ch_roadmap_080.tex	95–199	ch139time,ch139tail	控制周期、端到端延迟、实时指标和多时钟接口
+139	chapters/ch_roadmap_080.tex	200–285	ch139response,ch139protect	最坏计算与响应、固定优先级分析和安全层次
+139	chapters/ch_roadmap_080.tex	286–427	ch139adapt	局部残差、投影、参数层次、累计预算及上浮
+139	chapters/ch_roadmap_080.tex	428–576	ch139chip,ch139protect	小脑芯片七类单元、五类算子、预测控制和独立保护
+139	chapters/ch_roadmap_080.tex	577–663	ch139kernel	推理负载与访问节奏、弹性预算和持久状态
+139	chapters/ch_roadmap_080.tex	664–825	ch139kra,ch139place	KRA 语义接口、跨域成本、任务映射及技能编译迁移
+139	chapters/ch_roadmap_080.tex	826–992	ch139resource	Linux 与 AgentOS 分工、资源契约、热预算和隔离

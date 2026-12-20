@@ -1,0 +1,23 @@
+% chapters/ch_principle_048f:11462
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\draw[cyanink,rounded corners,fill=cyanink!4](-2,-1.6)rectangle(6.85,1.65);
+\node at(2.45,1.17){工作记忆 $h$ 内的 FWLT};
+\node[ew](i)at(-.56,0){输入 $I$};
+\node[ew](d)at(2.45,0){草稿 $D_F$};
+\node[ew](o)at(5.42,0){输出 $O$};
+\draw[<->](i)--(d);\draw[<->](d)--(o);
+\node at(2.45,-1){局部演化、关系绑定、候选形成};
+\node[eo,minimum width=13.8cm](c)at(5,3.04){控制与调制\qquad 目标 $G$、自我 $\Psi$、方向 $\Omega$、调制策略 $\Phi$};
+\node[ew,minimum width=3.69cm](e)at(9.8,.8){情景 $E$　经历与证据};
+\node[ew,minimum width=3.69cm](p)at(9.8,-.8){结构 $\Theta$　规律与技能};
+\draw[<->](e)--(p);\draw[<->](e.west)--(6.93,.8);\draw[<->](p.west)--(6.93,-.8);
+\draw[<->](c.south-|e.north)--(e.north);\draw[<->](c.south-|d.north)--(2.45,1.73);
+\node[eo,minimum width=13.8cm](w)at(5,-3.04){Body Runtime 与现实环境\qquad 有限观测、局部行动、实际反馈};
+\draw[->](w.north-|i.south)--(-.56,-1.68)node[midway,right]{观测};
+\draw[->](5.42,-1.68)--(w.north-|o.south)node[midway,right]{获准事件};
+\end{tikzpicture}
+\caption{工作记忆同时承载当前活动和三相记忆的现在。控制既能改变当前演化，也能治理记忆访问。图中的双箭头概括两种不同的作用，读写权限须分开核对。}
+\label{fig:agentos-triadic-unified-architecture}
+\end{figure}

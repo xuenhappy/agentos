@@ -1,0 +1,19 @@
+% chapters/ch_principle_048h:6722
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew,minimum width=7.16cm](k)at(0,5.74){AgentOS Kernel\\FWLT、三相记忆、控制与自指学习};
+\node[eo,minimum width=7.16cm](b)at(0,2.87){Body Runtime\\有限感知、局部功能与行动接口};
+\node[ew,minimum width=7.16cm](w)at(0,0){现实环境\\环境状态、物理规律与实际作用结果};
+\foreach \a/\c/\x/\y in {k/b/目标、约束与基线/认知输入和取证结果,b/w/现实行动/观测与反馈}{
+\draw[->,thick]([xshift=-1.44cm]\a.south)--node[left]{\x}([xshift=-1.44cm]\c.north);
+\draw[->,thick]([xshift=1.44cm]\c.north)--node[right]{\y}([xshift=1.44cm]\a.south);}
+\draw[->,dashed](k.west)--(-6.58,5.74)--(-6.58,6.98)-|([xshift=-2.52cm]k.north);
+\node at(-5.21,7.37){慢结构学习};
+\draw[->,dashed](b.east)--(6.52,2.87)--(6.52,0)--(w.east);
+\node[rotate=90]at(7.05,1.44){局部快闭环};
+\end{tikzpicture}
+\caption{从内核到机身和现实环境。中央学习与局部控制运行在不同尺度。下行说明希望发生什么，上行必须带回在有限观测内实际发生了什么。}
+\label{fig:bsco-embodied-transition}
+
+\end{figure}

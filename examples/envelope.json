@@ -1,0 +1,25 @@
+{
+  "legal": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "governance_ticks": 50,
+  "year_ms": 31536000000,
+  "windows": [
+    997,
+    -9,
+    48
+  ],
+  "decisions": [
+    "reserved",
+    "receipt:reserved",
+    "budget",
+    "prohibited",
+    "review",
+    "revoked"
+  ],
+  "remaining": 1
+}

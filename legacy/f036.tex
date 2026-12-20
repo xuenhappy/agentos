@@ -1,0 +1,18 @@
+% chapters/ch_principle_030b:91
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew] (source) at(0,0){世界与记忆\\$u_k,\ E,\ \Theta,\ M_e$};
+\node[ew] (gate) at(4.6,0){选择与接纳\\$I_k\le I_{\max}$};
+\node[ew] (state) at(9.3,0){共同保持的状态 $h_k$\\$C_k\le C_{\max}$};
+\node[eo] (time) at(9.3,-1.9){跨周期累计\\$W_c\le B_{\max}T$};
+\node[ew] (act) at(4.6,-1.9){行动与记忆更新\\留存未决任务};
+\draw[->] (source)--(gate);
+\draw[->] (gate)--(state);
+\draw[->] (state)--(time);
+\draw[->] (time)--(act);
+\draw[->,dashed] (act.west) -| node[pos=.68,right]{下一拍} (source.south);
+\end{tikzpicture}
+\caption{交付结果会影响下一拍能接触的世界和可用的记忆。图中跨周期的带宽界排除了预存工作。}
+\label{fig:triple_constraints}
+\end{figure}

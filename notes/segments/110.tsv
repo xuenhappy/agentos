@@ -1,0 +1,15 @@
+110	chapters/ch_design_059.tex	1–87	ch110time	四职责、时钟比与显式容量、局部动力式
+110	chapters/ch_design_059.tex	88–168	ch110subject	主体身份和时间尺度、控制参考、写权限
+110	chapters/ch_design_059.tex	169–265	ch110predict,ch110res	快速预测、可达性、不确定性、异常升级
+110	chapters/ch_design_059.tex	266–335	ch110fast	约束下单步控制、独立周期、熟练与参考稀疏
+110	chapters/ch_design_059.tex	336–442	ch110res	五种残差、持续性、升级阶梯、压缩率及振荡反例
+110	chapters/ch_design_059.tex	443–536	ch110adapt	适应式、受限更新、三种变化、成本与充分性
+110	chapters/ch_design_059.tex	537–632	ch110private	隐状态、坐标等价证明、公共契约与权限
+110	chapters/ch_design_059.tex	633–714	ch110public	双置信度、余量、任务充分性与举杯
+110	chapters/ch_design_059.tex	715–816	ch110decode	来源标注、窗口振荡、语义锚点与解码
+110	chapters/ch_design_059.tex	817–981	ch110mpc	滚动预测控制、二次优化证明、终端包络和端杯
+110	chapters/ch_design_059.tex	982–1047	ch110step	一拍执行、异常、求解复杂度和替代控制器
+110	chapters/ch_design_059.tex	1048–1159	ch110observe	观测状态、物理感知控制与重测
+110	chapters/ch_design_059.tex	1160–1241	ch110digital,ch110observe	窗口选区、信息收益与副作用、四类感知动作
+110	chapters/ch_design_059.tex	1242–1314	ch110digital,ch110modes	数字姿态、注意与感知、菜单及准入
+110	chapters/ch_design_059.tex	1315–1422	ch110modes	三种动作模式、预测与现实、主体和局部分工

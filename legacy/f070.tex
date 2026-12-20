@@ -1,0 +1,24 @@
+% chapters/ch_principle_048f:5658
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[essay,x=.98cm,y=.8cm,legacyflow]
+\node[left]at(-.65,4.8){局部求解};
+\node[ew](a)at(0,4.8){$H_0$};
+\node[ew](b)at(2.2,4.8){$H_1$};
+\node[ew](c)at(4.4,4.8){$H_2$};
+\node[ew](d)at(8,4.8){$H^\star$};
+\node[eo](e)at(10.8,4.8){解};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->,dashed](c)--node[above]{继续迭代}(d);
+\draw[->](d)--node[above]{读出}(e);
+\fill[cyanink!8](-.5,1.3)rectangle(11.4,2.92);
+\node[left]at(-.65,2.1){持续轨迹};
+\draw[cyanink,very thick,samples=200,domain=-.4:11.28]plot(\x,{2.12+.33*sin(119*\x)+.23*cos(250*\x)});
+\foreach \x/\s in {.6/输入,3.9/确认,7.1/目标变更,10.6/新证据}{
+\draw[->,warmgold](\x,3.45)node[above]{\s}--(\x,3.02);}
+\foreach \x/\s in {1.6/发出提示,4.9/关闭通知,8.2/调用工具}{
+\draw[->](\x,1.20)--(\x,.72)node[below]{\s};}
+\draw[->](-.5,-.25)--(11.8,-.25)node[right]{$t$};
+\end{tikzpicture}
+\caption{局部求解把有效状态交给读出接口。持续轨迹中，输出、回执、目标闭合和新的证据在不同时间到来。曲线只示意内部状态的一维投影。}
+\label{fig:fwlt-endpoint-vs-dynamics}
+\end{figure}

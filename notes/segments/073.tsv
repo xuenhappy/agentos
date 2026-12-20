@@ -1,0 +1,9 @@
+073	chapters/ch_principle_048f.tex	4678–4765	ch073limits,ch073band	资源五元组、滑动窗口、物理与有效带宽
+073	chapters/ch_principle_048f.tex	4766–4891	ch073control	SPC、AHC、TCE与八类调制量，受控区域方程
+073	chapters/ch_principle_048f.tex	4892–4948	ch073rates,ch073marginal	候选求值计费与可分凹分配推导、互补反例
+073	chapters/ch_principle_048f.tex	4949–5100	ch073objective,ch073admissible	BCRO规范目标、统一收益、学习约束及共享费用
+073	chapters/ch_principle_048f.tex	5101–5198	ch073timing	时效和质量曲线、解析求根、输出与停止解耦
+073	chapters/ch_principle_048f.tex	5199–5303	ch073hybrid,ch073qvi,ch073bellman	十二类动作、生成算子、拟变分不等式推导及可执行离散算法
+073	chapters/ch_principle_048f.tex	5304–5358	ch073goals,ch073bellman	三层治理、硬约束、两拍实例和测试
+073	chapters/ch_principle_048f.tex	5359–5414	ch073placement	承载迁移与自指学习反馈
+073	chapters/ch_principle_048f.tex	5415–5482	ch073stability	李雅普诺夫流与跳变联合上界、保留错误吸引子反例

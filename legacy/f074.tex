@@ -1,0 +1,17 @@
+% chapters/ch_principle_048f:7139
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[essay,x=1.08cm,y=.88cm]
+\draw[->](0,0)--(11.75,0)node[right]{状态坐标};
+\draw[->](0,0)--(0,4.8)node[above]{局部势};
+\draw[cyanink,very thick,domain=.22:11.45,samples=160]plot(\x,{2.1+1.23*cos(90*\x)});
+\foreach \x/\s in {2/1,6/2,10/3}{
+\fill[cyanink](\x,.87)circle(2.5pt);\node[below]at(\x,.8){$\mathcal A_{\s}$};}
+\draw[warmgold,->,dashed](2,1.18) .. controls (2.85,5.18) and (5.1,5.18)..(6,1.18);
+\node at(4,4.67){目标切换与调制};
+\draw[deepblue,->,dashed](6,1.18) .. controls (6.85,5.18) and (9.1,5.18)..(10,1.18);
+\node at(8,4.67){新证据纠正解释};
+\end{tikzpicture}
+\caption{三个局部组织状态及转移的示意。虚线代表驱动改变后的转移，不是沿固定势函数的下降轨迹。此图没有假定 FWLT 存在全局标量势。}
+\label{fig:fwlt-metastable-cognition}
+\end{figure}

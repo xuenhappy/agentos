@@ -1,0 +1,10 @@
+103	chapters/ch_design_052.tex	1–114	ch103factor	FBI必要性、三段映射、语义不可辨识证明
+103	chapters/ch_design_052.tex	115–217	ch103boundary	六项边界职责、时间偏序和驱动与控制两向分层
+103	chapters/ch_design_052.tex	218–287	ch103driver	驱动四类规范、标定与时差、页面权限及关节退化
+103	chapters/ch_design_052.tex	288–379	ch103core	状态核心、三层来源、独立演化、快照一致性
+103	chapters/ch_design_052.tex	380–451	ch103sgc	SGC六项对象、自身三维语义场、门与确认按钮
+103	chapters/ch_design_052.tex	452–525	ch103fcs	FCS多层热力矩阵、掩码与趋势、热压力及资源通道
+103	chapters/ch_design_052.tex	526–623	ch103ref	KRA与控制参考、桌旁与编辑、失败结构及权责
+103	chapters/ch_design_052.tex	624–722	ch103cap	能力描述、联立可行域、抓取与写文件、四类迁移
+103	chapters/ch_design_052.tex	723–831	ch103abi	五映射、六记录与六不变量、受理去重和结果核验
+103	chapters/ch_design_052.tex	832–886	ch103measure	五项指标、校准误差计算和架构目标

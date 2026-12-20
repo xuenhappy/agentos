@@ -1,0 +1,18 @@
+% chapters/ch_principle_048f:12778
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=1cm,y=.85cm]
+\foreach \y/\s in {4/工作 $H$,3/调制 $a$ 与 $u$,2/经历 $E$,1/规律与策略,0/自我与方向}{
+\node[left]at(-.26,\y){\s};\draw[gray!45](0,\y)--(10,\y);}
+\draw[cyanink,thick,domain=0:10,samples=210]plot(\x,{4+.31*sin(470*\x)*cos(22*\x)});
+\draw[deepblue,thick,domain=0:10,samples=100]plot(\x,{3+.24*sin(108*\x)});
+\foreach \x in {.4,1.7,3.6,4.5,5,6.2,7.5,9.1}\fill[warmgold](\x,2)circle(3pt);
+\draw[deepblue,thick](0,.78)--(5,.78)--(5,1.17)--(10,1.17);
+\draw[cyanink,thick](0,-.2)to[out=1,in=179](10,.15);
+\draw[->,warmgold](5,1.86)--(5,1.28)node[midway,right]{巩固};
+\draw[->,warmgold,dashed](9.6,1.32)--(9.6,3.64);
+\draw[->](0,-.73)--(10.4,-.73)node[right]{时间};
+\end{tikzpicture}
+\caption{每一行有自己的单位。工作变化经事件形成较慢的规律，已采纳的规律又能迅速影响工作。曲线用于安排观察时间，不能据此读出实测频谱或比较各行振幅。}
+\label{fig:agentos-triadic-multiscale-dynamics}
+\end{figure}

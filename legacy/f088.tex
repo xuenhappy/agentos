@@ -1,0 +1,98 @@
+% chapters/ch_principle_048f:16313
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\draw[->,gray!70] (0,0)--(12.2,0)
+    node[right] {$z_1$};
+
+\draw[->,gray!70] (0,0)--(0,6.6)
+    node[above] {$z_2$};
+
+\draw[
+    blue!70!black,
+    fill=blue!7,
+    dashed,
+    thick
+]
+    (3.0,3.0) ellipse (2.3cm and 2.0cm);
+
+\draw[
+    teal!70!black,
+    fill=teal!8,
+    dashed,
+    thick
+]
+    (9.0,3.25) ellipse (2.45cm and 2.35cm);
+
+\node[blue!70!black,align=center]
+    at (3,5.7)
+    {旧现实情境\\
+    $\mathcal K_h^{\mathrm{fun}}(\kappa^-)$};
+
+\node[teal!70!black,align=center]
+    at (9,5.95)
+    {新现实情境\\
+    $\mathcal K_h^{\mathrm{fun}}(\kappa^+)$};
+
+\fill[blue!75!black] (2.65,2.75) circle (3.2pt);
+
+\node[below left]
+    at (2.65,2.75)
+    {$\mathbf z^-$};
+
+\draw[->,very thick,orange!85!black]
+    (2.65,2.75)
+    .. controls (3.8,4.9) and (5.6,4.5) ..
+    (6.0,3.4);
+
+\fill[orange!85!black] (6.0,3.4) circle (3.3pt);
+
+\node[above,orange!85!black]
+    at (6.56,3.78)
+    {受扰状态};
+
+\node[orange!85!black,font=\scriptsize]
+    at (5.9,5.2)
+    {现实变化与认知扰动};
+
+\draw[->,dashed,thick,gray!75]
+    (6.0,3.4)
+    .. controls (5.4,.9) and (3.7,.75) ..
+    (2.65,2.75);
+
+\node[gray!61!black,align=center]
+    at (4.35,.65)
+    {状态复原\\未必满足新的现实要求};
+
+\draw[->,very thick,teal!80!black]
+    (6.0,3.4)
+    .. controls (7.6,1.4) and (8.0,4.5) ..
+    (9.4,3.8);
+
+\fill[teal!80!black] (9.4,3.8) circle (3.3pt);
+
+\node[above right,teal!80!black]
+    at (9.4,3.8)
+    {$\mathbf z^+$};
+
+\node[teal!80!black,align=center]
+    at (9.2,.46)
+    {适应性功能恢复\\形成新的有效认知组织};
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{状态复原与适应性功能恢复的区别。
+当现实情境发生变化时，
+扰动前的认知状态可能已经不属于新的功能可接受域。
+有效恢复可以通过记忆、认知重组与控制调制
+形成不同于原状态的新认知组织。
+二维区域仅为宏观相态空间的概念性示意。}
+\label{fig:cpar-restoration-versus-adaptive-recovery}
+\end{figure}

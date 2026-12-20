@@ -1,0 +1,36 @@
+% chapters/ch_epistemology_011a:319
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\node (k) at (0,2.2) {$K$};\node (a) at (3.7,2.2) {$H_1$};
+\node (b) at (0,0) {$H_2$};\node[draw=cyanink,fill=cyanink!6,rounded corners] (p) at (3.7,0) {$P$};
+\draw[->] (k)--node[above]{$i_1$}(a);\draw[->] (k)--node[left]{$i_2$}(b);
+\draw[->] (a)--node[right]{$j_1$}(p);\draw[->] (b)--node[below]{$j_2$}(p);
+\node (z) at (5.5,-1.5) {$Z$};
+\draw[->,dashed,warmgold,thick] (p)--node[above right]{$\exists!u$}(z);
+\draw[->,bend left=18] (a) to node[right,font=\scriptsize]{$f_1$}(z);
+\draw[->,bend right=16] (b) to node[below,font=\scriptsize]{$f_2$}(z);
+\end{tikzpicture}
+\par\smallskip\textbf{(a) 推出的泛性质}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\node[circle,draw=cyanink] (a) at (-1.6,2.1) {$a$};
+\node[circle,draw=warmgold,fill=warmgold!15] (k1) at (-.2,2.1) {$k$};
+\node[circle,draw=warmgold,fill=warmgold!15] (k2) at (.65,2.1) {$k$};
+\node[circle,draw=cyanink] (b) at (2,2.1) {$b$};
+\draw (a)--(k1) (k2)--(b);\draw[dashed,warmgold] (k1)--(k2);
+\draw[->,thick] (.2,1.65)--(.2,.85);
+\node[circle,draw=cyanink] (aa) at (-1.6,.2) {$a$};
+\node[circle,draw=warmgold,fill=warmgold!15] (kk) at (.2,.2) {$k$};
+\node[circle,draw=cyanink] (bb) at (2,.2) {$b$};\draw (aa)--(kk)--(bb);
+\node[font=\scriptsize,align=center] at (.2,-.85) {只识别共同身份；\\保留来源及关系实例};
+\end{tikzpicture}
+\par\smallskip\textbf{(b) 沿共享部分粘合}
+\end{minipage}
+\end{adjustbox}
+\caption{推出是严格定义的结构合并。它的存在不等价于合并后的逻辑一致性或现实真实性。}
+\label{fig:csof-pushout}
+\end{figure}

@@ -1,0 +1,14 @@
+085	chapters/ch_principle_048d.tex	1957–2050	ch085miss	监督、预测、回报跨更新对象与 CCM
+085	chapters/ch_principle_048d.tex	2051–2124	ch085miss,ch085act	调度、控制、适应三层功能职责
+085	chapters/ch_principle_048d.tex	2125–2239	ch085route	八类对象、门控资格与时机
+085	chapters/ch_principle_048d.tex	2240–2343	ch085control	步长、预算、掩码、回放与算子权重
+085	chapters/ch_principle_048d.tex	2344–2431	ch085act	实际更新、图与参数、跨日通知示例，重绘 f122
+085	chapters/ch_principle_048d.tex	2432–2531	ch085signals	八种信号的来源与同一经历的关联
+085	chapters/ch_principle_048d.tex	2532–2628	ch085credit	长期结构责任、资格迹、重放和反事实
+085	chapters/ch_principle_048d.tex	2629–2711	ch085meta	调度器纳入学习对象与跨窗证据
+085	chapters/ch_principle_048d.tex	2712–2802	ch085meta	时间递推与有限自指，权限不扩张
+085	chapters/ch_principle_048d.tex	2803–2888	ch085objective	五项成本与长期调度目标
+085	chapters/ch_principle_048d.tex	2889–2945	ch085controller	控制反馈较快的条件与步长验算
+085	chapters/ch_principle_048d.tex	2946–3054	ch085history	情景治理参数、异常过早蒸发、影子查询
+085	chapters/ch_principle_048d.tex	3055–3144	ch085age	形成和熟练期的取样、固定探针与选择偏差
+085	chapters/ch_principle_048d.tex	3145–3245	ch085self	历史对自我相关性、责任和慢耦合

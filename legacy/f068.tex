@@ -1,0 +1,113 @@
+% chapters/ch_principle_048f:3787
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small}
+]
+
+\node[anchor=west,font=\bfseries]
+    at (0,6.7)
+    {同一持续主体轨迹上的多尺度评价结构};
+
+% 持续认知与行为轨迹
+
+\draw[purple!75!black,very thick,smooth,
+    samples=180,domain=2.8:12.3]
+    plot (\x,{5.85+.20*sin(170*\x)+.10*sin(360*\x)});
+
+\node[anchor=east,align=right]
+    at (2.55,5.85)
+    {主体认知\\与行为轨迹};
+
+\foreach \x in {3.0,3.5,4.3,5.2,5.7,6.45,
+    7.15,8.1,8.7,9.3,10.1,10.7,11.5,12.1}{
+    \draw[gray!65] (\x,5.55)--(\x,5.25);
+    \fill[gray!65] (\x,5.25) circle (1.5pt);
+}
+
+% 高频尺度
+
+\node[anchor=east,align=right]
+    at (2.55,4.6)
+    {高频评价\\$\tau_1$};
+
+\foreach \i in {0,...,11}{
+    \draw[draw=blue!65!black,
+        fill=blue!9,
+        rounded corners=1pt]
+        ({2.8+\i*.8},4.27)
+        rectangle
+        ({3.52+\i*.8},4.93);
+}
+
+% 中频尺度
+
+\node[anchor=east,align=right]
+    at (2.55,3.45)
+    {中频评价\\$\tau_2$};
+
+\foreach \i in {0,...,3}{
+    \draw[draw=teal!70!black,
+        fill=teal!9,
+        rounded corners=2pt]
+        ({2.8+\i*2.4},3.10)
+        rectangle
+        ({5.1+\i*2.4},3.8);
+
+    \node[teal!70!black]
+        at ({3.95+\i*2.4},3.45)
+        {目标阶段};
+}
+
+% 低频尺度
+
+\node[anchor=east,align=right]
+    at (2.55,2.25)
+    {低频评价\\$\tau_3$};
+
+\foreach \i in {0,1}{
+    \draw[draw=orange!80!black,
+        fill=orange!9,
+        rounded corners=2pt]
+        ({2.8+\i*4.8},1.9)
+        rectangle
+        ({7.48+\i*4.8},2.6);
+
+    \node[orange!80!black]
+        at ({5.14+\i*4.8},2.25)
+        {经验内化与适应增长};
+}
+
+% 生命周期尺度
+
+\node[anchor=east,align=right]
+    at (2.55,1.0)
+    {生命周期评价\\$\tau_4$};
+
+\draw[draw=purple!70!black,
+    fill=purple!8,
+    rounded corners=3pt]
+    (2.8,.65) rectangle (12.28,1.35);
+
+\node[purple!70!black]
+    at (7.54,1.0)
+    {身份连续性、长期目标与资源适应性};
+
+% 时间轴
+
+\draw[->,thick]
+    (2.8,0)--(12.6,0)
+    node[right] {$t$};
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{持续主体运行轨迹的多时间尺度评价。
+不同尺度对应不同功能评价，而不要求在每个评价窗口边界重新启动认知计算。
+图中的规则嵌套仅用于说明尺度关系；
+真实任务窗口可以重叠、滑动并具有不规则边界。}
+\label{fig:fwlt-multiscale-task-evaluation}
+\end{figure}

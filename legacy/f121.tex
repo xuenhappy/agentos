@@ -1,0 +1,20 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](h)at(0,2.2){工作区 $h$};\node[eo](e)at(5.5,2.2){历史 $E$};\node[ew](t)at(11,2.2){结构 $\Theta$};
+\draw[->](h)to[bend left=23]node[above]{事件绑定}(e);
+\draw[->](e)to[bend left=23]node[below]{召回}(h);
+\draw[->](e)to[bend left=23]node[above]{巩固}(t);
+\draw[->](t)to[bend left=23]node[below]{重解释}(e);
+\draw[->](t.south)--++(0,-1.1)-|node[pos=.25,below]{生成与技能调用}(h.south);
+\node[eo](s)at(5.5,5){信用、调度与验证};\node[ew](w)at(5.5,-.8){现实结果与评价};
+\draw[->,dashed](s.west)-|(h.north);
+\draw[->,dashed](s.south)--(e.north);
+\draw[->,dashed](s.east)-|(t.north);
+\draw[->](h.west)--++(-.6,0)|-(w.west);\draw[->](w.east)--(12.67,-.8)--(12.67,5.95)-|(s.north);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{同一纠正可同时改变当前解释、证据组织与候选结构。各相持续多久以及获准写入哪一相，分别由当前作用和证据条件决定。}
+\label{fig:ucsl-memory}
+\end{figure}

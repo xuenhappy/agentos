@@ -1,0 +1,15 @@
+064	chapters/ch_principle_039.tex	1–11	ch064limit,ch064dispatch	调度问题的提出与目标
+064	chapters/ch_principle_039.tex	12–73	ch064limit	活动关系额外代价、六类资源与三种失调
+064	chapters/ch_principle_039.tex	74–164	ch064process,ch064bands	进程标识与混合资源分配、存在激活及调度时标
+064	chapters/ch_principle_039.tex	165–274	ch064operators	观察、调制、整理与派发分离，规划遇异常的检查点峰值
+064	chapters/ch_principle_039.tex	275–393	ch064value	滚动目标、优先评分、硬约束、抗饥饿与信息收益
+064	chapters/ch_principle_039.tex	394–455	ch064goals,ch064events	目标层级、共享地图、预算限制与抢占条件
+064	chapters/ch_principle_039.tex	456–562	ch064admit	关系协同、注意分配、准入退出迟滞与跨尺度提升
+064	chapters/ch_principle_039.tex	563–652	ch064recall	有效性、渐进召回、情景和结构的写入时机
+064	chapters/ch_principle_039.tex	653–757	ch064external	异步等待、三时刻、工具价值与外部委派
+064	chapters/ch_principle_039.tex	758–874	ch064events	八类事件、阈值、去抖、临界区与检查点恢复
+064	chapters/ch_principle_039.tex	875–969	ch064bands	短窗背包、快慢频带、残差统计与下行约束
+064	chapters/ch_principle_039.tex	970–1068	ch064failure	饥饿上界、颠簸成本、等待图、语义优先级反转与稳定指标
+064	chapters/ch_principle_039.tex	1069–1155	ch064adapt	固定拓扑、受保护参数、调度习惯与验证回退
+064	chapters/ch_principle_039.tex	1156–1220	ch064now	当前认知的选择与现实复核
+064	chapters/ch_principle_039.tex	1221–1307	ch064dispatch	调度最小状态、七类动作、事件循环与复杂度

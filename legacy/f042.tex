@@ -1,0 +1,16 @@
+% chapters/ch_principle_030c:195
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\foreach \x/\s in {0/$h$ 即时判断,5/$E$ 经历留存,10/$\Theta$ 生成规律}\node[ew,minimum width=25mm](a\x)at(\x,0){\s};
+\draw[->](a0.north east)to[bend left=24]node[above]{编码}(a5.north west);
+\draw[->](a5.south west)to[bend left=24]node[below]{召回}(a0.south east);
+\draw[->](a5.north east)to[bend left=24]node[above]{提炼}(a10.north west);
+\draw[->](a10.south west)to[bend left=24]node[below]{校正索引}(a5.south east);
+\draw[->](a10.north)--++(0,1.3)-|node[above,pos=.23]{预测与约束}(a0.north);
+\node[eo,minimum width=121mm](z) at(5,-2){$\Psi$ 约束选择方向，SPC、TCE、CCM 协作，Boundary 与 Offloading 管理 $M_e$};
+\foreach \x in {0,5,10}\draw[->,dashed](a\x|-z.north)--(a\x.south);
+\end{tikzpicture}
+\caption{随时钟变化的三条选择路径。结构变化可以改变检索顺序和新预测，事件原始证据仍按其版本独立保存。}
+\label{fig:tri-memory-cycle}
+\end{figure}

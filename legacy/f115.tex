@@ -1,0 +1,21 @@
+% chapters/ch_principle_048g:13638
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew,minimum width=68mm](s)at(0,0){现实输入、行为结果与环境变化};
+\node[ew,minimum width=53mm](h)at(0,-1.5){工作 $h$，活动与近期状态};
+\node[ew,minimum width=53mm](e)at(0,-3.34){情景 $E$，经历身份与时间关系};
+\node[ew,minimum width=53mm](t)at(0,-5.18){广义结构 $\overline\Theta$，规律与技能};
+\node[eo,minimum width=53mm](v)at(0,-6.72){公共内核 $\vartheta$ 与代际继承};
+\draw[->](s)--(h);
+\foreach \a/\b/\q/\r in {h/e/沉淀与绑定/召回与补全,e/t/抽象与固化/解释与条件化}{
+\draw[->]([xshift=-16mm]\a.south)--node[left]{\q}([xshift=-16mm]\b.north);
+\draw[->]([xshift=16mm]\b.north)--node[right]{\r}([xshift=16mm]\a.south);}
+\draw[->](v)--(t);
+\draw[->,cyanink](t.east)--(4.48,-5.18)--node[right,align=left]{约束\\预测\\调用}(4.48,-1.5)--(h.east);
+\draw[->,dashed,warmgold](h.west)--(-4.48,-1.5)--node[left,align=right]{重大事件\\受控学习}(-4.48,-5.18)--(t.west);
+\end{tikzpicture}
+\caption{工作与历史之间有沉淀和召回，历史与生成结构之间有固化和解释。重大新证据可以走受治理的快速通道，旧规律也能直接影响下一拍。}
+\label{fig:tvhs-bidirectional-memory-spectrum}
+
+\end{figure}

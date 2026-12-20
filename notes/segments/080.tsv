@@ -1,0 +1,9 @@
+080	chapters/ch_principle_048g.tex	1–180	ch080road,ch080probe	配送机器人和日志撤回试验、生成机制变化与归因
+080	chapters/ch_principle_048g.tex	181–357	ch080two	公共参数与个体私有结构的功能耦合，重绘 f093
+080	chapters/ch_principle_048g.tex	358–457	ch080gen	公共训练的代际来源与个体内化尺度之别
+080	chapters/ch_principle_048g.tex	458–628	ch080rank,ch080tiny,ch080limit	LoRA 矩阵组织、参数开销、前后向算例与六维比较
+080	chapters/ch_principle_048g.tex	629–824	ch080limit	广义狭义三相、来源与实现三轴，重绘 f094
+080	chapters/ch_principle_048g.tex	825–934	ch080object	功能单元三元总体、八字段与逻辑身份
+080	chapters/ch_principle_048g.tex	935–1063	ch080geo	局部、关系、绑定以及神经、知识、程序、约束功能
+080	chapters/ch_principle_048g.tex	1064–1151	ch080cond	五种生成作用及显式条件和隐式塑造
+080	chapters/ch_principle_048g.tex	1152–1401	ch080fwlt,ch080budget,ch080upgrade,ch080probe	连续与离散 FWLT、三种资源约束、交叉干预，重绘 f095

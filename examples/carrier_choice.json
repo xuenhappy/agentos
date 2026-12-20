@@ -1,0 +1,142 @@
+{
+  "base": [
+    {
+      "n": 1,
+      "costs": {
+        "online": 58,
+        "body": 218
+      },
+      "rejected": {
+        "global": [
+          "latest"
+        ],
+        "map": [
+          "latest"
+        ],
+        "archive": [
+          "permission",
+          "quality",
+          "error",
+          "fresh"
+        ]
+      },
+      "winner": "online"
+    },
+    {
+      "n": 5,
+      "costs": {
+        "online": 290,
+        "body": 290
+      },
+      "rejected": {
+        "global": [
+          "latest"
+        ],
+        "map": [
+          "latest"
+        ],
+        "archive": [
+          "permission",
+          "quality",
+          "error",
+          "fresh"
+        ]
+      },
+      "winner": "online"
+    },
+    {
+      "n": 6,
+      "costs": {
+        "online": 348,
+        "body": 308
+      },
+      "rejected": {
+        "global": [
+          "latest"
+        ],
+        "map": [
+          "latest"
+        ],
+        "archive": [
+          "permission",
+          "quality",
+          "error",
+          "fresh"
+        ]
+      },
+      "winner": "body"
+    },
+    {
+      "n": 10,
+      "costs": {
+        "online": 580,
+        "body": 380
+      },
+      "rejected": {
+        "global": [
+          "latest"
+        ],
+        "map": [
+          "latest"
+        ],
+        "archive": [
+          "permission",
+          "quality",
+          "error",
+          "fresh"
+        ]
+      },
+      "winner": "body"
+    }
+  ],
+  "short": {
+    "n": 1,
+    "costs": {
+      "body": 218
+    },
+    "rejected": {
+      "global": [
+        "latest"
+      ],
+      "online": [
+        "latest"
+      ],
+      "map": [
+        "latest"
+      ],
+      "archive": [
+        "permission",
+        "quality",
+        "error",
+        "fresh"
+      ]
+    },
+    "winner": "body"
+  },
+  "missed": {
+    "n": 6,
+    "costs": {},
+    "rejected": {
+      "global": [
+        "latest"
+      ],
+      "online": [
+        "latest"
+      ],
+      "body": [
+        "latest"
+      ],
+      "map": [
+        "latest"
+      ],
+      "archive": [
+        "permission",
+        "latest",
+        "quality",
+        "error",
+        "fresh"
+      ]
+    },
+    "winner": null
+  }
+}

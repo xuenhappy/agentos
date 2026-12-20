@@ -1,0 +1,19 @@
+% chapters/ch_principle_030c:97
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=.86cm,y=3.65cm]
+\draw[->](0,0)--(12.2,0)node[right]{年龄};
+\draw[->](0,0)--(0,1.14)node[above]{$A$};
+\foreach \y in {.25,.5,.75,1}{\draw[gray!40,dotted](0,\y)--(11,\y);\node[left]at(0,\y){$\y$};}
+\foreach \x in {2,4,6,8,10}\node[below] at(\x,0){\x};
+\draw[very thick,cyanink]plot[domain=0:11,samples=80](\x,{.125+.875*exp(-.11*\x)});
+\draw[very thick,warmgold]plot[domain=0:11,samples=80](\x,{.025+.975*exp(-.37*\x)});
+\draw[thick,dashed]plot[domain=0:11,samples=80](\x,{.0075+.9925*exp(-.85*\x)});
+\node[cyanink,right] at(5.5,.76){关键经历，缓慢下降};
+\node[warmgold,right] at(7.35,.245){常规经历};
+\draw[->,legacybridge](3.55,.40)--(2.32,.16);
+\node[right] at(3.52,.435){较少维护};
+\end{tikzpicture}
+\caption{三种人为给定的维护方案。横坐标用相对时间，远期趋近的水平由强化与衰减率共同决定。}
+\label{fig:episode-temporal-decay}
+\end{figure}

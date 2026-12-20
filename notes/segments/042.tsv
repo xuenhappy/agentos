@@ -1,0 +1,13 @@
+042	chapters/ch_principle_030b.tex	1–9	ch042report	三种迟延、持续调度问题
+042	chapters/ch_principle_030b.tex	10–28	ch042object,ch042bound	活跃结构、连续时间、三维上界
+042	chapters/ch_principle_030b.tex	29–40	ch042object	接纳函数、文件切块与边界索引
+042	chapters/ch_principle_030b.tex	41–55	ch042bind	加权关系、冲突、三路与跨表示
+042	chapters/ch_principle_030b.tex	56–60	ch042rates,ch042bound	资源和带宽证据
+042	chapters/ch_principle_030b.tex	61–84	ch042rates,ch042bound,ch042cache	带权成绩、上确界、储备与持续吞吐
+042	chapters/ch_principle_030b.tex	85–108	ch042cache	物理吞吐、峰值与跨期处理
+042	chapters/ch_principle_030b.tex	109–129	ch042queue	流体队列、反射、积压和利用率
+042	chapters/ch_principle_030b.tex	130–156	ch042surface	多约束联合域与具体可行切片
+042	chapters/ch_principle_030b.tex	157–170	ch042gain	三相复用、恢复整合及知识增益
+042	chapters/ch_principle_030b.tex	171–182	ch042control	多频同步预算
+042	chapters/ch_principle_030b.tex	183–222	ch042pick,ch042control	联合调度、AgentOS控制链与整数子问题
+042	chapters/ch_principle_030b.tex	223–230	ch042audit	校验实验、理论边界与长期能力

@@ -1,0 +1,14 @@
+102	chapters/ch_design_051.tex	1–122	ch102subject	主体状态空间、工作记忆投影、七号关节与跨时目标
+102	chapters/ch_design_051.tex	123–233	ch102body	七类局部状态、数字物理实例、偏序、局部控制
+102	chapters/ch_design_051.tex	234–296	ch102capacity	工作记忆容量不等式、关节数值、压缩反例
+102	chapters/ch_design_051.tex	297–359	ch102truth	实测与预测、文件删除与窗口点击、持续维护和准入
+102	chapters/ch_design_051.tex	360–472	ch102intent	目标意图、放杯、五毫秒与自由度、长期一致性
+102	chapters/ch_design_051.tex	473–593	ch102local	嵌套约束优化、三类取物和技能沉降
+102	chapters/ch_design_051.tex	594–633	ch102local	局部残差五因素、例外权限及升级
+102	chapters/ch_design_051.tex	634–718	ch102horizon	递水双预测、包络、风险与误差带
+102	chapters/ch_design_051.tex	719–757	ch102residual	跨级分歧、预测误差分解与慢变量修订
+102	chapters/ch_design_051.tex	758–793	ch102deadline,ch102separation	传播计算协调延迟、必要期限、快慢分离稳定条件
+102	chapters/ch_design_051.tex	794–854	ch102separation	有界误差证明、聚合、邻近尺度与混合系统
+102	chapters/ch_design_051.tex	855–961	ch102indep	架构独立与经验塑造、接近目标、HAL类比
+102	chapters/ch_design_051.tex	962–1090	ch102cut	联合动力学、接口、四项原则、原内核机身图重绘
+102	chapters/ch_design_051.tex	1091–1159	ch102cut	多尺度承载、断线与到期脚本、状态归属验收

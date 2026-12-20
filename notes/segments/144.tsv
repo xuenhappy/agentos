@@ -1,0 +1,12 @@
+144	chapters/ch_roadmap_080b.tex	719–783	ch144signal,ch144gate	稳态转换、步长、身份对齐和事件边界
+144	chapters/ch_roadmap_080b.tex	784–836	ch144gate,ch144state	应力弛豫、迟滞状态机、迟到更正和复杂度
+144	chapters/ch_roadmap_080b.tex	837–899	ch144write	入选六项、概率门槛与维护成本
+144	chapters/ch_roadmap_080b.tex	900–945	ch144global	压缩状态、熵与后续自我控制
+144	chapters/ch_roadmap_080b.tex	946–1001	ch144population	强度衰减、召回支持、事件去重与回收
+144	chapters/ch_roadmap_080b.tex	1002–1073	ch144rank	五因子匹配、对数评分与动态权重
+144	chapters/ch_roadmap_080b.tex	1074–1137	ch144inject	重建、掩码与有界增量而非覆盖
+144	chapters/ch_roadmap_080b.tex	1138–1197	ch144support,ch144levels	结构证据、反例及慢参数五部分
+144	chapters/ch_roadmap_080b.tex	1198–1247	ch144levels	索引、原型、局部和广域巩固
+144	chapters/ch_roadmap_080b.tex	1248–1283	ch144interpret	原始证据与新解释独立版本
+144	chapters/ch_roadmap_080b.tex	1284–1316	ch144future	状态演化函数和新旧门槛对照
+144	chapters/ch_roadmap_080b.tex	1317–1360	ch144guard	快写三重条件、身份纠错与六向转换

@@ -1,0 +1,49 @@
+{
+  "min_peak": 6,
+  "schedule": [
+    {
+      "step": "site",
+      "live": 0,
+      "peak": 3
+    },
+    {
+      "step": "path",
+      "live": 2,
+      "peak": 6
+    },
+    {
+      "step": "heat",
+      "live": 2,
+      "peak": 3
+    },
+    {
+      "step": "thermal",
+      "live": 3,
+      "peak": 5
+    },
+    {
+      "step": "power",
+      "live": 3,
+      "peak": 5
+    },
+    {
+      "step": "battery",
+      "live": 5,
+      "peak": 6
+    },
+    {
+      "step": "final",
+      "live": 2,
+      "peak": 4
+    }
+  ],
+  "invalidate": [
+    "heat",
+    "thermal",
+    "final"
+  ],
+  "late_receipt": "stale",
+  "ready_after_change": [
+    "heat"
+  ]
+}

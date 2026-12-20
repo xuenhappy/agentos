@@ -1,0 +1,12 @@
+113	chapters/ch_design_060.tex	1–43	ch113global	双时域、语义未来、三次压缩与一分钟委托
+113	chapters/ch_design_060.tex	44–79	ch113distribution	条件分布、阈值集、三相记忆与连续变量
+113	chapters/ch_design_060.tex	80–191	ch113local,ch113alignment	局部动力、控制优化、四类诊断、坐标及时钟配准
+113	chapters/ch_design_060.tex	192–270	ch113envelope,ch113reference	七类未来约束的公开表达、341毫秒、浏览器登录及安全域交集
+113	chapters/ch_design_060.tex	271–353	ch113reference	参考多模式、频率、偏离与晚到窗口
+113	chapters/ch_design_060.tex	354–429	ch113constraints	七类约束、硬软、层级、有限惩罚反例、FCS与身份
+113	chapters/ch_design_060.tex	430–507	ch113margin	多维余量、半径证明、五百克与网页重排
+113	chapters/ch_design_060.tex	508–589	ch113ctrl	控制置信、估计分母、控制幅度、三级迟滞
+113	chapters/ch_design_060.tex	590–682	ch113prediction	预测置信、校准、不同窗口和控制权限
+113	chapters/ch_design_060.tex	683–723	ch113residual	五种上报残差、剩余路程下界与不可达证明
+113	chapters/ch_design_060.tex	724–773	ch113escalate	函数与三层升级、残差进入工作记忆
+113	chapters/ch_design_060.tex	774–860	ch113escalate	回忆与新包络、快慢耦合、现实核验与自治

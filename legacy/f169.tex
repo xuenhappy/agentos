@@ -1,0 +1,19 @@
+% chapters/ch_design_071b:721
+\begin{figure}[!htbp]\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small,x=10cm,y=.14cm,>=Latex]
+\draw[->,gray] (0,0)--(1.08,0) node[right,font=\scriptsize]{$p$};
+\draw[->,gray] (0,-21)--(0,13) node[above,font=\scriptsize]{$\Delta E$ (J)};
+\foreach \x/\l in {.25/25,.5/50,.75/75,1/100}{\draw[gray] (\x,0)--(\x,-.8) node[below,font=\scriptsize,fill=white,inner sep=1pt]{\l\%};}
+\foreach \y in {-18,-9,9}{\draw[gray!35] (0,\y)--(1,\y);\node[left,font=\scriptsize] at (0,\y){\y};}
+\draw[thick,cyanink] (0,-18)--(1,9.6);
+\draw[dashed,warmgold] (.65217,-20)--(.65217,0);
+\fill[warmgold] (.65217,0) circle[radius=2pt];
+\node[left,font=\scriptsize,warmgold] at (.65217,-13) {约 65.2\%};
+\fill[cyanink] (.8,4.08) circle[radius=2pt];
+\node[above left,font=\scriptsize] at (.8,4.08) {覆盖八成节约 4.08 J};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{覆盖率与净节约的假设性示例，零交点为能量收支平衡条件。}
+\label{fig:gcu-tri-energy}
+\end{figure}

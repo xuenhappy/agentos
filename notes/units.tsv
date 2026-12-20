@@ -1,0 +1,1964 @@
+chapter	source	path	line	topic
+001	chapters/ch_prologue_001.tex	1	11	模型智能与主体智能的区别
+001	chapters/ch_prologue_001.tex	2	36	Session AI 与 Persistent Agent
+001	chapters/ch_prologue_001.tex	3	99	为什么“回答问题”不等于“持续存在”
+001	chapters/ch_prologue_001.tex	4	154	参数规模无法回答的长期智能问题
+001	chapters/ch_prologue_001.tex	5	188	从能力研究转向生命周期研究
+001	chapters/ch_prologue_001.tex	6	262	AgentOS 的理论问题是什么
+001	chapters/ch_prologue_001.tex	7	339	本书的五层结构：认识论、原理论、工程设计、工程路线与生命周期工程
+002	chapters/ch_epistemology_scope.tex	1	19	认识论前置定义：广义智能与本书的研究范围
+003	chapters/ch_epistemology_002.tex	1	32	为什么不存在脱离时空尺度的“泛在智能”
+003	chapters/ch_epistemology_002.tex	2	79	智能不是物体，而是进程
+003	chapters/ch_epistemology_002.tex	3	190	智能对象的空间边界
+003	chapters/ch_epistemology_002.tex	4	296	智能对象的时间边界
+003	chapters/ch_epistemology_002.tex	5	412	观察窗口决定我们看到什么智能
+003	chapters/ch_epistemology_002.tex	6	528	个体、组织与文明为何可以同时表现为智能结构
+003	chapters/ch_epistemology_002.tex	7	649	智能的第一性定义
+004	chapters/ch_epistemology_003.tex	1	18	思维为什么具有物理尺度
+004	chapters/ch_epistemology_003.tex	2	110	空间规模与信息吞吐
+004	chapters/ch_epistemology_003.tex	3	248	速度、延迟与闭环周期
+004	chapters/ch_epistemology_003.tex	4	385	Scale–Throughput–Latency 的联合约束
+004	chapters/ch_epistemology_003.tex	5	549	小而快与大而慢：一种结构趋势而非绝对定律
+004	chapters/ch_epistemology_003.tex	6	690	为什么“大模型更快”不等于“智能体更快”
+004	chapters/ch_epistemology_003.tex	7	895	智能速度不是越快越好
+005	chapters/ch_epistemology_004.tex	1	86	对一个文明而言“瞬时”的世界
+005	chapters/ch_epistemology_004.tex	2	172	对另一个文明而言“冻结”的世界
+005	chapters/ch_epistemology_004.tex	3	256	时间黑洞问题
+005	chapters/ch_epistemology_004.tex	4	374	不同速率智能为什么难以实时对齐
+005	chapters/ch_epistemology_004.tex	5	497	非实时宏观对齐协议
+005	chapters/ch_epistemology_004.tex	6	630	多频文明之间的通信窗口
+005	chapters/ch_epistemology_004.tex	7	778	对未来人类–AI关系的启示
+006	chapters/ch_epistemology_005.tex	1	23	智能不是一张平面结构图
+006	chapters/ch_epistemology_005.tex	2	104	预测–-行动–-观测–-残差–-更新：智能的基本闭环形式
+006	chapters/ch_epistemology_005.tex	3	228	同构动力学，不同状态空间
+006	chapters/ch_epistemology_005.tex	4	335	局部智能与整体智能
+006	chapters/ch_epistemology_005.tex	5	415	自下而上涌现
+006	chapters/ch_epistemology_005.tex	6	506	自上而下约束
+006	chapters/ch_epistemology_005.tex	7	612	智能折叠与动力学分形
+006	chapters/ch_epistemology_005.tex	8	736	为什么社会组织存在层级
+006	chapters/ch_epistemology_005.tex	9	833	AI如何强化跨尺度组织智能
+007	chapters/ch_epistemology_006.tex	1	26	从“两个循环”到多频闭环谱
+007	chapters/ch_epistemology_006.tex	2	139	为什么不能把智能简单理解为傅里叶叠加
+007	chapters/ch_epistemology_006.tex	3	298	快循环与慢循环
+007	chapters/ch_epistemology_006.tex	4	430	慢循环定义快循环的移动中心
+007	chapters/ch_epistemology_006.tex	5	569	自由半径与局部自治
+007	chapters/ch_epistemology_006.tex	6	703	快循环的长期残差推动慢中心移动
+007	chapters/ch_epistemology_006.tex	7	860	时间平均与慢变量学习
+007	chapters/ch_epistemology_006.tex	8	1024	绝热近似：慢结构为什么可以被快速层视为近似常量
+007	chapters/ch_epistemology_006.tex	9	1163	相位、振幅、中心与频率的智能含义
+007	chapters/ch_epistemology_006.tex	10	1330	从频谱直觉到快–慢动力系统
+008	chapters/ch_epistemology_007.tex	1	23	为什么需要“智能相”这一概念
+008	chapters/ch_epistemology_007.tex	2	75	第一坐标：认知集中度
+008	chapters/ch_epistemology_007.tex	3	178	第二坐标：功能拓扑可塑度
+008	chapters/ch_epistemology_007.tex	4	323	高集中度—低拓扑可塑度：中央固定型智能
+008	chapters/ch_epistemology_007.tex	5	401	低集中度—低拓扑可塑度：分布固定型智能
+008	chapters/ch_epistemology_007.tex	6	483	高集中度—高拓扑可塑度：自重构中央智能
+008	chapters/ch_epistemology_007.tex	7	632	低集中度—高拓扑可塑度：分布发育型智能
+008	chapters/ch_epistemology_007.tex	8	751	智能相不是运行时认知状态
+008	chapters/ch_epistemology_007.tex	9	867	状态、频谱相与拓扑相
+009	chapters/ch_epistemology_008.tex	1	18	为什么需要定义一个智能空间
+009	chapters/ch_epistemology_008.tex	2	88	智能形态为什么不能由参数数量决定
+009	chapters/ch_epistemology_008.tex	3	156	语义原语：智能首先必须能够区分什么
+009	chapters/ch_epistemology_008.tex	4	237	功能原语：智能能够对结构做什么
+009	chapters/ch_epistemology_008.tex	5	326	时间原语：智能结构必须在不同速度上存在
+009	chapters/ch_epistemology_008.tex	6	414	拓扑原语：结构之间如何组成智能
+009	chapters/ch_epistemology_008.tex	7	498	智能的组合生成：从原语集合到可实现智能
+009	chapters/ch_epistemology_008.tex	8	608	类 DNA 的智能结构编码：生成规则而不是完整蓝图
+009	chapters/ch_epistemology_008.tex	9	698	群体机器人与智能空间中的形态演化
+009	chapters/ch_epistemology_008.tex	10	799	智能基假说的边界、可检验性与后续理论接口
+010	chapters/ch_epistemology_009.tex	1	29	不同材料能否产生同一种智能
+010	chapters/ch_epistemology_009.tex	2	113	实现等价与功能等价
+010	chapters/ch_epistemology_009.tex	3	218	面向问题的一致性
+010	chapters/ch_epistemology_009.tex	4	310	行为结果的一致性
+010	chapters/ch_epistemology_009.tex	5	416	语义关系的一致性
+010	chapters/ch_epistemology_009.tex	6	548	Semantic Class：语义类规约
+010	chapters/ch_epistemology_009.tex	7	707	多尺度认知动力学同构
+010	chapters/ch_epistemology_009.tex	8	897	为什么神经系统与Transformer可以进行跨实现比较
+011	chapters/ch_epistemology_010.tex	1	40	从信息到结构：智能真正处理的对象是什么
+011	chapters/ch_epistemology_010.tex	2	150	认知结构对象：CSO 的基本定义
+011	chapters/ch_epistemology_010.tex	3	312	对象型 CSO：可区分实体与认知边界
+011	chapters/ch_epistemology_010.tex	4	428	关系型 CSO：智能并不主要存在于对象之中
+011	chapters/ch_epistemology_010.tex	5	579	目标型 CSO：未来结构如何进入当前认知
+011	chapters/ch_epistemology_010.tex	6	741	约束型 CSO：智能并非只知道要去哪里，也必须知道不能怎么走
+011	chapters/ch_epistemology_010.tex	7	897	事件、因果与规则型 CSO：从静态世界走向变化世界
+011	chapters/ch_epistemology_010.tex	8	1030	未来可能性 CSO：预测、计划与反事实世界
+011	chapters/ch_epistemology_010.tex	9	1187	Self-CSO：当认知结构把自身也纳入认知世界
+011	chapters/ch_epistemology_010.tex	10	1353	价值型 CSO：什么值得被保留、接近、避免与改变
+011	chapters/ch_epistemology_010.tex	11	1544	CSO 与语义本体：从结构集合到认知世界
+011	chapters/ch_epistemology_010.tex	12	1776	本章收束：从信息处理器到认知结构系统
+012	chapters/ch_epistemology_011.tex	1	20	CSO 不等于智能体内部的 Representation
+012	chapters/ch_epistemology_011.tex	2	135	Agent-CSO：CSO 在具体智能体中的实现
+012	chapters/ch_epistemology_011.tex	3	287	同一 CSO 的多种实现：Same CSO, Different Carrier
+012	chapters/ch_epistemology_011.tex	4	444	Agent-CSO 的五个实现坐标：表示、功能、时间尺度、边界与状态
+012	chapters/ch_epistemology_011.tex	5	635	Agent-CSO 的标准状态描述与动力学形式化
+012	chapters/ch_epistemology_011.tex	6	853	同一现实为何会形成不同智能体的内部世界
+012	chapters/ch_epistemology_011.tex	7	983	Representation Independence：实现独立性及其边界
+012	chapters/ch_epistemology_011.tex	8	1133	CSO–Agent-CSO 区分与同类智能判定
+014	chapters/ch_epistemology_012.tex	1	29	为什么最初需要提出复杂度迁移
+014	chapters/ch_epistemology_012.tex	2	97	复杂度不是信息量：有效认知复杂度的定义
+014	chapters/ch_epistemology_012.tex	3	204	复杂度的功能迁移
+014	chapters/ch_epistemology_012.tex	4	310	复杂度的时间尺度迁移
+014	chapters/ch_epistemology_012.tex	5	418	复杂度的边界迁移与认知卸载
+014	chapters/ch_epistemology_012.tex	6	541	复杂度频谱与迁移流
+014	chapters/ch_epistemology_012.tex	7	674	从复杂度守恒直觉到结构连续性原则
+014	chapters/ch_epistemology_012.tex	8	812	复杂度作为宏观统计量，而不是本体实体
+014	chapters/ch_epistemology_012.tex	9	954	从 Complexity Migration 到 CSO Migration
+014	chapters/ch_epistemology_012.tex	10	1119	复杂度理论为何仍然应该保留
+014	chapters/ch_epistemology_012.tex	11	1249	从复杂度迁移到智能结构动力学
+014	chapters/ch_epistemology_012.tex	12	1477	本章小结：从负担迁移到结构迁移
+015	chapters/ch_epistemology_013.tex	1	34	表示迁移：同一认知结构可以改变其内部编码
+015	chapters/ch_epistemology_013.tex	2	100	功能位置迁移：认知结构可以由不同功能承担
+015	chapters/ch_epistemology_013.tex	3	217	时间尺度迁移：认知结构可以在快变量与慢变量之间移动
+015	chapters/ch_epistemology_013.tex	4	313	边界与载体迁移：认知结构不必永远留在智能体内部
+015	chapters/ch_epistemology_013.tex	5	441	显式结构向程序化结构迁移：技能形成作为认知编译
+015	chapters/ch_epistemology_013.tex	6	553	迁移的可逆性：成熟不是永久下沉，异常可以重新进入认知
+015	chapters/ch_epistemology_013.tex	7	636	结构连续性：自动化之后认知结构并没有简单消失
+015	chapters/ch_epistemology_013.tex	8	749	多维迁移的耦合：真实学习通常同时改变表示、功能、尺度与边界
+015	chapters/ch_epistemology_013.tex	9	896	学习作为认知结构承载方式的改变
+016	chapters/ch_epistemology_014.tex	1	30	为什么模块不是智能结构的第一性对象
+016	chapters/ch_epistemology_014.tex	2	134	功能节点：智能动力学中的局部变换算子
+016	chapters/ch_epistemology_014.tex	3	297	功能边：功能之间的有向作用关系
+016	chapters/ch_epistemology_014.tex	4	507	多重闭环：智能不是有向流水线
+016	chapters/ch_epistemology_014.tex	5	721	一个功能节点可以同时属于多个闭环
+016	chapters/ch_epistemology_014.tex	6	857	从普通图到闭环超图
+016	chapters/ch_epistemology_014.tex	7	1013	模块作为稳定拓扑凝聚体
+016	chapters/ch_epistemology_014.tex	8	1173	功能拓扑与实现拓扑的严格区分
+016	chapters/ch_epistemology_014.tex	9	1342	本章总结：从模块架构走向功能拓扑
+017	chapters/ch_epistemology_015.tex	1	45	为什么一张图不足以描述智能
+017	chapters/ch_epistemology_015.tex	2	142	认知结构图：𝒢_C
+017	chapters/ch_epistemology_015.tex	3	306	功能拓扑图：𝒢_F
+017	chapters/ch_epistemology_015.tex	4	510	动态承载映射：μ_t:𝒢_C → 𝒢_F
+017	chapters/ch_epistemology_015.tex	5	725	同一CSO为何能够同时存在于多个功能闭环
+017	chapters/ch_epistemology_015.tex	6	868	一个功能节点为什么必须能够处理多个CSO
+017	chapters/ch_epistemology_015.tex	7	1035	拓扑之上的动力学：Dynamics on Topology
+017	chapters/ch_epistemology_015.tex	8	1234	拓扑自身的动力学：Dynamics of Topology
+017	chapters/ch_epistemology_015.tex	9	1470	双图共同演化：智能生命周期的统一状态描述
+017	chapters/ch_epistemology_015.tex	10	1716	理论边界、外部理论依赖与本章结论
+019	chapters/ch_epistemology_016.tex	1	23	从动态认知过程到稳定功能结构
+019	chapters/ch_epistemology_016.tex	2	128	CSO流的形式化：从承载迁移到功能通量
+019	chapters/ch_epistemology_016.tex	3	289	从重复迁移到稳定耦合：拓扑沉降的基本机制
+019	chapters/ch_epistemology_016.tex	4	427	功能拓扑作为CSO流的慢积分：拓扑记忆模型
+019	chapters/ch_epistemology_016.tex	5	567	拓扑资本：过去协调成本如何转化为未来结构优势
+019	chapters/ch_epistemology_016.tex	6	725	拓扑学习不是独立迁移维度：从CSO迁移到结构沉降
+019	chapters/ch_epistemology_016.tex	7	855	拓扑反过来塑造未来CSO流：双向共同演化
+019	chapters/ch_epistemology_016.tex	8	1000	拓扑沉降的判据：什么样的CSO流值得被写入结构
+019	chapters/ch_epistemology_016.tex	9	1141	拓扑迟滞与慢变量保护：防止结构追随噪声
+019	chapters/ch_epistemology_016.tex	10	1254	本章的理论依赖、可验证预测与边界
+019	chapters/ch_epistemology_016.tex	11	1340	小结：拓扑是历史CSO流的结构化记忆
+020	chapters/ch_epistemology_016a.tex	1	14	问题的提出：从“复杂度迁移”回到可测量的认知结构代价
+020	chapters/ch_epistemology_016a.tex	2	53	从Kolmogorov复杂度到Agent-relative条件描述长度
+020	chapters/ch_epistemology_016a.tex	3	127	Agent-relative复杂度的基本性质
+020	chapters/ch_epistemology_016a.tex	4	172	任务相关失真与最小充分CSO表示
+020	chapters/ch_epistemology_016a.tex	5	246	有效条件CSO成本：从描述长度到真实认知负担
+020	chapters/ch_epistemology_016a.tex	6	301	工作记忆有限容量的MDL形式
+020	chapters/ch_epistemology_016a.tex	7	385	三种基本记忆承载作为MDL最优解的不同区域
+020	chapters/ch_epistemology_016a.tex	8	498	经验向生成结构沉降的MDL判据
+020	chapters/ch_epistemology_016a.tex	9	542	工作记忆管理作为在线最小充分描述问题
+020	chapters/ch_epistemology_016a.tex	10	571	技能编译作为重复在线描述的摊销压缩
+020	chapters/ch_epistemology_016a.tex	11	629	Offloading作为跨边界载体优化
+020	chapters/ch_epistemology_016a.tex	12	689	CSO迁移的统一变分定义
+021	chapters/ch_epistemology_016a.tex	13	757	功能迁移与动态协调成本
+021	chapters/ch_epistemology_016a.tex	14	805	拓扑沉降定理
+021	chapters/ch_epistemology_016a.tex	15	892	拓扑本身也是一种描述代码
+021	chapters/ch_epistemology_016a.tex	16	942	模块形成作为内部CSO流的压缩
+021	chapters/ch_epistemology_016a.tex	17	975	快CSO流与慢拓扑学习
+021	chapters/ch_epistemology_016a.tex	18	1037	拓扑迟滞与最小必要重构
+021	chapters/ch_epistemology_016a.tex	19	1122	结构连续性与可逆迁移
+021	chapters/ch_epistemology_016a.tex	20	1182	生命周期MDL泛函
+021	chapters/ch_epistemology_016a.tex	21	1272	多载体CSO统一定理
+021	chapters/ch_epistemology_016a.tex	22	1318	从复杂度迁移到条件描述成本重分布
+021	chapters/ch_epistemology_016a.tex	23	1366	学习、熟练与结构资本的统一定义
+021	chapters/ch_epistemology_016a.tex	24	1433	为什么有限工作记忆会推动多尺度智能结构出现
+021	chapters/ch_epistemology_016a.tex	25	1527	本章结论：拓扑是历史CSO流的压缩记忆
+013	chapters/ch_epistemology_011a.tex	1	39	形式化的目标与理论分层
+013	chapters/ch_epistemology_011a.tex	2	71	多类型关系结构：最小可构造对象
+013	chapters/ch_epistemology_011a.tex	3	140	开放边界与完整 CSO 的语义装饰
+013	chapters/ch_epistemology_011a.tex	4	208	结构映射、同一性及可组合的等价关系
+013	chapters/ch_epistemology_011a.tex	5	295	CSO 的组合代数：并置、绑定与粘合
+013	chapters/ch_epistemology_011a.tex	6	379	结构重写：离散演化及局部保持
+013	chapters/ch_epistemology_011a.tex	7	443	抽象的数学本质：最小充分结构与信息丢失
+013	chapters/ch_epistemology_011a.tex	8	511	跨尺度动力学：何时可以真正进行降阶
+013	chapters/ch_epistemology_011a.tex	9	629	CSO 的度量理论：结构、信息与有限主体
+013	chapters/ch_epistemology_011a.tex	10	936	多尺度 CSO 过滤：从实例到生成规律
+018	chapters/ch_epistemology_011a.tex	11	984	Agent-CSO：实现、放置及有限资源选择
+018	chapters/ch_epistemology_011a.tex	12	1053	双图理论的严格化：结构流与功能拓扑
+018	chapters/ch_epistemology_011a.tex	13	1106	一个贯穿结构演算的最小实例
+018	chapters/ch_epistemology_011a.tex	14	1139	Lean 4 形式化子集与可计算性边界
+018	chapters/ch_epistemology_011a.tex	15	1200	本章结论：为智能动力学建立统一结构语言
+022	chapters/ch_epistemology_017.tex	1	32	结构失配：当认知结构与功能承载不再相称
+022	chapters/ch_epistemology_017.tex	2	172	拓扑压力：从持续残差到结构重组需求
+022	chapters/ch_epistemology_017.tex	3	314	何时当前功能拓扑已经不足
+022	chapters/ch_epistemology_017.tex	4	442	新功能连接的形成：从重复迁移到稳定耦合
+022	chapters/ch_epistemology_017.tex	5	604	旧连接的消退：遗忘、剪枝与结构释放
+022	chapters/ch_epistemology_017.tex	6	733	功能区域的分裂与合并
+022	chapters/ch_epistemology_017.tex	7	886	拓扑捷径：长期计算如何沉降为空间结构
+022	chapters/ch_epistemology_017.tex	8	1027	拓扑迟滞：稳定性与可塑性之间的结构记忆
+022	chapters/ch_epistemology_017.tex	9	1176	最小必要重组原则
+022	chapters/ch_epistemology_017.tex	10	1320	学习与发育的边界
+023	chapters/ch_epistemology_018.tex	1	18	从认知 CSO 到宇宙结构 CSO
+023	chapters/ch_epistemology_018.tex	2	162	微观量子自由度作为宇宙动力学的基础状态空间
+023	chapters/ch_epistemology_018.tex	3	324	粗粒化、重整化与有效结构的生成
+023	chapters/ch_epistemology_018.tex	4	494	宇宙的多尺度 CSO 层级
+023	chapters/ch_epistemology_018.tex	5	671	星系、生命与文明：宇宙宏观结构的不同生成路线
+023	chapters/ch_epistemology_018.tex	6	881	Agent：能够形成“关于结构的结构”的特殊 CSO
+023	chapters/ch_epistemology_018.tex	7	1094	Agent-CSO 在宇宙结构层级中的本体位置
+023	chapters/ch_epistemology_018.tex	8	1303	“量子比特海”的理论隐喻及其物理边界
+023	chapters/ch_epistemology_018.tex	9	1473	从宇宙结构到自反智能：本章结论与后续接口
+024	chapters/ch_epistemology_019.tex	1	22	智能体不是宇宙之外的观察者
+024	chapters/ch_epistemology_019.tex	2	91	Observation：从 Universe-CSO 到 Agent-CSO
+024	chapters/ch_epistemology_019.tex	3	251	Action：从 Agent-CSO 到 Universe-CSO′
+024	chapters/ch_epistemology_019.tex	4	426	内部世界不是外部世界的完整复制
+024	chapters/ch_epistemology_019.tex	5	572	行动把内部结构重新写回现实
+024	chapters/ch_epistemology_019.tex	6	695	工具作为外化的认知结构
+024	chapters/ch_epistemology_019.tex	7	833	环境作为外部记忆与外部结构
+024	chapters/ch_epistemology_019.tex	8	947	世界与智能体的共同演化
+024	chapters/ch_epistemology_019.tex	9	1147	World–Agent–World 作为智能的基本闭环
+025	chapters/ch_epistemology_020.tex	1	28	从结构到关于结构的结构
+025	chapters/ch_epistemology_020.tex	2	103	Agent 作为宇宙内部的局部自指子系统
+025	chapters/ch_epistemology_020.tex	3	228	SPC 的一般化：从分布式状态到可访问的自描述
+025	chapters/ch_epistemology_020.tex	4	349	TCE 的一般化：自描述如何反向改变后续动力学
+025	chapters/ch_epistemology_020.tex	5	513	功能自反性的严格定义与最小判据
+025	chapters/ch_epistemology_020.tex	6	712	从一阶动力学到表征性二阶动力学
+025	chapters/ch_epistemology_020.tex	7	885	自反性的层级：从反馈到自我重组
+025	chapters/ch_epistemology_020.tex	8	1026	功能自反不是无限自知：有限性、滞后与误差
+025	chapters/ch_epistemology_020.tex	9	1166	SPC–TCE 与“宇宙局部自调节”的结构同构
+025	chapters/ch_epistemology_020.tex	10	1311	功能自反、元认知与现象意识的边界
+025	chapters/ch_epistemology_020.tex	11	1436	从功能自反到递归自主性
+025	chapters/ch_epistemology_020.tex	12	1607	本章收束：从“宇宙发生”到“宇宙局部重新组织自身发生方式”
+026	chapters/ch_epistemology_021.tex	1	20	语言：Agent-CSO 的跨主体共享接口
+026	chapters/ch_epistemology_021.tex	2	129	文字：跨生命周期的结构记忆
+026	chapters/ch_epistemology_021.tex	3	257	科学：文明尺度的世界模型校准机制
+026	chapters/ch_epistemology_021.tex	4	418	工程：内部结构重新进入现实
+026	chapters/ch_epistemology_021.tex	5	546	社会制度：历史 CSO 流沉降形成的功能拓扑
+026	chapters/ch_epistemology_021.tex	6	663	文明作为跨生命周期的慢尺度认知结构
+026	chapters/ch_epistemology_021.tex	7	794	AI：从被动外部记忆到主动外部认知
+026	chapters/ch_epistemology_021.tex	8	934	AI 与文明自反闭环的加速
+026	chapters/ch_epistemology_021.tex	9	1068	自描述、自预测、自修改与自重组
+026	chapters/ch_epistemology_021.tex	10	1246	文明中的 SPC–TCE 类结构与多尺度自反性
+026	chapters/ch_epistemology_021.tex	11	1385	Reflexive Structural Evolution：自反结构演化
+026	chapters/ch_epistemology_021.tex	12	1562	本章结论：从个体智能走向文明自反结构
+027	chapters/ch_principle_022.tex	1	18	为什么首先研究固定功能拓扑
+027	chapters/ch_principle_022.tex	2	134	持续主体与动态内部状态
+027	chapters/ch_principle_022.tex	3	280	固定拓扑与可塑内部动力学
+027	chapters/ch_principle_022.tex	4	457	生命周期连续性：从一次推理到一条存在轨迹
+027	chapters/ch_principle_022.tex	5	623	AgentOS 不等于 Multi-Agent Framework
+027	chapters/ch_principle_022.tex	6	790	Cognitive Runtime：从计算资源运行时到智能资源运行时
+027	chapters/ch_principle_022.tex	7	989	AgentOS 的最小动力学状态与现实闭环
+027	chapters/ch_principle_022.tex	8	1233	从固定拓扑持续主体到三相记忆问题
+029	chapters/ch_principle_022b.tex	1	11	从模块设计转向信号设计
+029	chapters/ch_principle_022b.tex	2	135	信号本体不是数据格式分类
+029	chapters/ch_principle_022b.tex	3	223	状态信号：系统当前存在方式的表达
+029	chapters/ch_principle_022b.tex	4	335	信息信号：关于世界与系统的结构表达
+029	chapters/ch_principle_022b.tex	5	448	状态与信息为什么必须分离
+029	chapters/ch_principle_022b.tex	6	532	控制信号：改变系统状态转移方式
+029	chapters/ch_principle_022b.tex	7	608	控制信号不是信息信号
+029	chapters/ch_principle_022b.tex	8	667	信用信号：把结果重新分配给过去
+029	chapters/ch_principle_022b.tex	9	790	信用与误差不是同一个概念
+029	chapters/ch_principle_022b.tex	10	881	信用与控制也不是同一种信号
+029	chapters/ch_principle_022b.tex	11	961	AgentOS 的双动力系统
+029	chapters/ch_principle_022b.tex	12	1048	运行闭环与学习闭环
+029	chapters/ch_principle_022b.tex	13	1130	四类信号之间的基本转换关系
+029	chapters/ch_principle_022b.tex	14	1270	四类信号不是严格一一对应于模块
+029	chapters/ch_principle_022b.tex	15	1335	混合信号与主导因果角色
+029	chapters/ch_principle_022b.tex	16	1404	时间尺度是四类信号之外的第二维度
+029	chapters/ch_principle_022b.tex	17	1486	信号边界与信号权限
+029	chapters/ch_principle_022b.tex	18	1548	信用信号为什么必须独立成为第四类信号
+029	chapters/ch_principle_022b.tex	19	1619	信用的局部性与延迟性
+029	chapters/ch_principle_022b.tex	20	1685	四类信号与因果方向
+029	chapters/ch_principle_022b.tex	21	1781	最小 AgentOS 信号系统
+029	chapters/ch_principle_022b.tex	22	1876	从四类信号重新理解智能
+029	chapters/ch_principle_022b.tex	23	1953	AgentOS 信号本体的第一性表述
+029	chapters/ch_principle_022b.tex	24	2053	本章结论：AgentOS 是四类信号的多时间尺度耦合系统
+031	chapters/ch_principle_023.tex	1	46	记忆的概念边界：广义记忆与狭义主体记忆
+031	chapters/ch_principle_023.tex	2	1509	为什么传统短期记忆与长期记忆二分不足
+031	chapters/ch_principle_023.tex	3	1553	h：当前认知状态
+031	chapters/ch_principle_023.tex	4	1627	E：经验轨迹
+031	chapters/ch_principle_023.tex	5	1703	Θ：长期生成结构
+031	chapters/ch_principle_023.tex	6	1800	State–Trajectory–Generator：三相记忆的统一形式
+031	chapters/ch_principle_023.tex	7	1905	h → E：当前状态如何沉淀为经历
+031	chapters/ch_principle_023.tex	8	1992	E → h：经历如何被召回并重新进入现在
+031	chapters/ch_principle_023.tex	9	2104	E → Θ：经验如何固化为长期结构
+031	chapters/ch_principle_023.tex	10	2202	Θ → E：长期结构如何重新解释经历
+031	chapters/ch_principle_023.tex	11	2291	Θ → h：长期结构如何被激活并指导当前认知
+031	chapters/ch_principle_023.tex	12	2385	h → Θ：当前状态对长期结构的快速修正
+031	chapters/ch_principle_023.tex	13	2487	六条转换关系与最小三相记忆动力系统
+032	chapters/ch_principle_024.tex	1	18	h：气态信息结构
+032	chapters/ch_principle_024.tex	2	118	E：液态信息结构
+032	chapters/ch_principle_024.tex	3	221	Θ：晶态信息结构
+032	chapters/ch_principle_024.tex	4	328	三种信息相态的结构变量与时间尺度
+032	chapters/ch_principle_024.tex	5	499	三相之间的相态转化
+032	chapters/ch_principle_024.tex	6	629	相态与功能必须严格区分
+032	chapters/ch_principle_024.tex	7	794	三相记忆作为多时间尺度动力系统
+033	chapters/ch_principle_024b.tex	1	11	从“记忆存在哪里”转向“过去如何继续存在”
+033	chapters/ch_principle_024b.tex	2	57	h：过去尚未离开现在
+033	chapters/ch_principle_024b.tex	3	101	E：已经离开现在，但仍保持经历身份的过去
+033	chapters/ch_principle_024b.tex	4	154	情景记忆的本质是关系实例，而不是内容复制
+033	chapters/ch_principle_024b.tex	5	210	E 为什么处于“液态”
+033	chapters/ch_principle_024b.tex	6	258	Θ：已经进入未来的过去
+033	chapters/ch_principle_024b.tex	7	319	从情景到结构：个体性下降，生成性上升
+033	chapters/ch_principle_024b.tex	8	396	记住一件事与学会一件事不是同一个过程
+033	chapters/ch_principle_024b.tex	9	429	三相不是三个容器，而是时间尺度谱上的三个主要相区
+033	chapters/ch_principle_024b.tex	10	490	从“记忆搬运”转向“记忆相变”
+033	chapters/ch_principle_024b.tex	11	536	遗忘不是单一现象
+033	chapters/ch_principle_024b.tex	12	596	三相记忆与认知结构对象
+033	chapters/ch_principle_024b.tex	13	650	三相记忆首先是一种结构持续化理论
+033	chapters/ch_principle_024b.tex	14	696	工作记忆有限性为什么会自然要求三相结构
+033	chapters/ch_principle_024b.tex	15	788	E 是快速经历与慢结构之间的保护层
+033	chapters/ch_principle_024b.tex	16	852	Θ 不是冻结结构，而是缓慢生成结构
+033	chapters/ch_principle_024b.tex	17	899	Θ 为什么同时属于过去与未来
+033	chapters/ch_principle_024b.tex	18	945	三相记忆构成内部结构时间
+033	chapters/ch_principle_024b.tex	19	993	召回与巩固是相反方向的时间尺度迁移
+033	chapters/ch_principle_024b.tex	20	1045	Θ → E 不只是回忆，还包括预测与想象
+033	chapters/ch_principle_024b.tex	21	1090	三相记忆是循环，而不是单向层级
+033	chapters/ch_principle_024b.tex	22	1172	三相记忆的三个序参量
+033	chapters/ch_principle_024b.tex	23	1230	三相的最深层区别：现在、历史身份与生成规律
+033	chapters/ch_principle_024b.tex	24	1283	本章结论
+034	chapters/ch_principle_025.tex	1	47	现在作为不断推进的激波切面
+034	chapters/ch_principle_025.tex	2	132	过去作为逐渐凝固的结构块
+034	chapters/ch_principle_025.tex	3	237	未来作为概率生成空间
+034	chapters/ch_principle_025.tex	4	377	E的时间区间性质
+034	chapters/ch_principle_025.tex	5	526	Theta不只是过去结构
+034	chapters/ch_principle_025.tex	6	678	时间作为记忆的内化结构
+034	chapters/ch_principle_025.tex	7	827	生命周期记忆的非线性增长曲线
+034	chapters/ch_principle_025.tex	8	965	早期经验的结构放大效应
+034	chapters/ch_principle_025.tex	9	1105	N+1维生命周期记忆体的统一数学表示
+035	chapters/ch_principle_026.tex	1	19	为什么 h、E 与 Θ 仍然不足以产生持续主体
+035	chapters/ch_principle_026.tex	2	134	Ψ 作为全息自我：从局部自我变量到跨尺度约束结构
+035	chapters/ch_principle_026.tex	3	271	Ψ 在工作记忆 h 中：背景引力、注意偏置与自我相关性
+035	chapters/ch_principle_026.tex	4	392	Ψ 在情景记忆 E 中：经历筛选、归属与生命史组织
+035	chapters/ch_principle_026.tex	5	575	Ψ 在结构记忆 Θ 中：自我空洞、约束流形与结构组织中心
+035	chapters/ch_principle_026.tex	6	721	Who Am I：自我 Ψ 所回答的基本问题
+035	chapters/ch_principle_026.tex	7	898	Ψ 作为慢尺度跨层约束场
+035	chapters/ch_principle_026.tex	8	1091	身份连续性：稳定、可塑与现实校准之间的平衡
+036	chapters/ch_principle_027.tex	1	7	为什么自我并不足以定义生命周期方向
+036	chapters/ch_principle_027.tex	2	113	Ψ：Who Am I 与主体连续性的慢约束
+036	chapters/ch_principle_027.tex	3	228	Ω：What Am I Becoming 与未来生成方向
+036	chapters/ch_principle_027.tex	4	331	Deep Generative Attractor：从静态终点到生成吸引结构
+036	chapters/ch_principle_027.tex	5	468	Ω 作为生命周期生成先验
+036	chapters/ch_principle_027.tex	6	615	Ω 与 Goal Preference：未来约束如何进入当前选择
+036	chapters/ch_principle_027.tex	7	734	Ψ 与 Ω 的双向耦合：身份与发展的统一
+036	chapters/ch_principle_027.tex	8	866	Ω 的更新：从长期残差到生成方向重构
+036	chapters/ch_principle_027.tex	9	1004	极慢结构保护：为什么 Ψ 与 Ω 不能像普通参数一样学习
+036	chapters/ch_principle_027.tex	10	1151	本章统一模型：从三相记忆到生命周期生成吸引子
+038	chapters/ch_principle_027a.tex	1	10	从生命周期生成吸引子回到三相记忆的可实现数学结构
+038	chapters/ch_principle_027a.tex	2	67	基础模型的双时间坐标：网络深度与生命周期时间
+038	chapters/ch_principle_027a.tex	3	160	h(t) 的连续分布动力学
+038	chapters/ch_principle_027a.tex	4	252	E(t)：固定容量时间–因果情景向量图
+038	chapters/ch_principle_027a.tex	5	536	Θ(t)：作为结构记忆的慢速生成 LLM
+038	chapters/ch_principle_027a.tex	6	777	Ψ(t)：跨三相的慢速自我结构
+038	chapters/ch_principle_027a.tex	7	1093	四层多时间尺度连续动力系统
+038	chapters/ch_principle_027a.tex	8	1290	三相记忆的六个基本变换算子
+038	chapters/ch_principle_027a.tex	9	1391	三相之间的训练目标与相间一致性
+038	chapters/ch_principle_027a.tex	10	1470	信息几何视角下的三相与自我
+038	chapters/ch_principle_027a.tex	11	1508	为什么三相记忆不是三级缓存
+038	chapters/ch_principle_027a.tex	12	1570	工程最小实现
+038	chapters/ch_principle_027a.tex	13	1755	稳定性条件与身份连续性
+038	chapters/ch_principle_027a.tex	14	1855	从三相记忆概念到多时间尺度神经动力系统
+037	chapters/ch_principle_028.tex	1	15	外部物理时间与内部结构时间
+037	chapters/ch_principle_028.tex	2	112	经历如何获得时间深度
+037	chapters/ch_principle_028.tex	3	274	从经历时间到结构时间
+037	chapters/ch_principle_028.tex	4	464	自我如何把不同时间切片归属于同一个主体
+037	chapters/ch_principle_028.tex	5	651	未来自我如何反向约束现在
+037	chapters/ch_principle_028.tex	6	900	Goal、Self 与 DGA 的时间结构
+037	chapters/ch_principle_028.tex	7	1195	生命周期连续性的动力学条件
+039	chapters/ch_principle_029.tex	1	23	工作记忆为什么必然有限
+039	chapters/ch_principle_029.tex	2	81	容量不是 Token 数：从存储容量到结构容量
+039	chapters/ch_principle_029.tex	3	150	同时可维持的关系结构数量
+039	chapters/ch_principle_029.tex	4	240	认知相干性：工作记忆容量的真正判据
+039	chapters/ch_principle_029.tex	5	343	工作记忆容量 W：从固定槽位到有效资源预算
+039	chapters/ch_principle_029.tex	6	465	有限复杂度定理：有效运行结构的上界
+039	chapters/ch_principle_029.tex	7	604	越过容量边界后的退化：过载、干扰、遗忘与错误
+039	chapters/ch_principle_029.tex	8	708	有限容量定理的直接工程推论
+039	chapters/ch_principle_029.tex	9	798	为什么有限性反而催生高级智能
+040	chapters/ch_principle_030.tex	1	18	从工作记忆到认知总线：理论对象的重新定义
+040	chapters/ch_principle_030.tex	2	103	六类基本通路：认知总线连接什么
+040	chapters/ch_principle_030.tex	3	270	进入工作记忆意味着什么：Agent-CSO 的显式激活
+040	chapters/ch_principle_030.tex	4	444	h(t) 与 E、Θ、Ψ 的多时间尺度耦合
+040	chapters/ch_principle_030.tex	5	624	h(t) 与世界：现实不是连续变成思想
+040	chapters/ch_principle_030.tex	6	788	h(t) 与行动：显式认知必须重新闭合到现实
+040	chapters/ch_principle_030.tex	7	966	h(t) 与外部认知载体：显式空间不是全部内部空间
+040	chapters/ch_principle_030.tex	8	1144	工作记忆的拓扑：局部关系图而不是线性上下文
+040	chapters/ch_principle_030.tex	9	1333	认知总线上的闭环完整性：目标、假设、行动与验证
+040	chapters/ch_principle_030.tex	10	1493	成熟智能的工作记忆原则：选择性显式认知
+040	chapters/ch_principle_030.tex	11	1649	本章统一形式化：认知总线动力学
+041	chapters/ch_principle_030a.tex	1	11	从无限生命周期到有限当前状态
+041	chapters/ch_principle_030a.tex	2	91	当前认知界面的定义
+041	chapters/ch_principle_030a.tex	3	166	有限认知界面定理
+041	chapters/ch_principle_030a.tex	4	227	定理证明
+041	chapters/ch_principle_030a.tex	5	386	长期记忆与当前认知界面的分离
+041	chapters/ch_principle_030a.tex	6	455	有限认知界面不是固定历史窗口
+041	chapters/ch_principle_030a.tex	7	502	从历史压缩到状态压缩
+041	chapters/ch_principle_030a.tex	8	553	当前认知界面的信息选择问题
+041	chapters/ch_principle_030a.tex	9	617	固定大小输入输出界面的工程含义
+041	chapters/ch_principle_030a.tex	10	666	输入界面与输出界面的闭合
+041	chapters/ch_principle_030a.tex	11	739	与三相记忆动力学的关系
+041	chapters/ch_principle_030a.tex	12	795	当前认知界面的几何解释
+041	chapters/ch_principle_030a.tex	13	838	有限认知界面定理的几个直接推论
+041	chapters/ch_principle_030a.tex	14	918	从界面规模到处理能力
+042	chapters/ch_principle_030b.tex	1	10	理论对象及三重有限性
+042	chapters/ch_principle_030b.tex	2	29	单次有效输入的有限性
+042	chapters/ch_principle_030b.tex	3	41	单次关联处理复杂度的有限性
+042	chapters/ch_principle_030b.tex	4	56	有限认知带宽：时间中的关联能力边界
+042	chapters/ch_principle_030b.tex	5	109	带宽不足如何演化为认知积压
+042	chapters/ch_principle_030b.tex	6	130	三重约束的联合可行域
+042	chapters/ch_principle_030b.tex	7	157	三相记忆为什么能够跨越单次界面边界
+042	chapters/ch_principle_030b.tex	8	171	有限认知带宽与多频闭环的耦合
+042	chapters/ch_principle_030b.tex	9	183	AgentOS 的认知容量—复杂度—带宽联合调度
+042	chapters/ch_principle_030b.tex	10	223	可检验性、边界条件与理论结论
+043	chapters/ch_principle_030c.tex	1	13	问题提出：从有限认知界面到三相记忆的共同有限性
+043	chapters/ch_principle_030c.tex	2	55	工作记忆的有限性：当前认知界面的三重约束
+043	chapters/ch_principle_030c.tex	3	76	情景记忆的时间有限性：经历的非均匀留存与历史选择
+043	chapters/ch_principle_030c.tex	4	124	结构记忆的规模有限性：从知识堆积到生成结构重组
+043	chapters/ch_principle_030c.tex	5	179	三相有限性的耦合：现在选择、历史选择与生命周期选择
+043	chapters/ch_principle_030c.tex	6	220	有限资源下的统一优化：记忆边际价值与选择代价
+043	chapters/ch_principle_030c.tex	7	257	有限性驱动的选择性演化命题及其边界
+043	chapters/ch_principle_030c.tex	8	276	AgentOS 的实现：从控制器到跨相记忆预算治理
+043	chapters/ch_principle_030c.tex	9	293	生命周期视角：有限记忆如何支持持续而非无限制的成长
+043	chapters/ch_principle_030c.tex	10	304	本章结论：有限性不是存储缺陷，而是记忆选择的发生条件
+052	chapters/ch_principle_031.tex	1	20	为什么持续智能体必须具有自我状态估计
+052	chapters/ch_principle_031.tex	2	95	SPC 的第一性定义：从分布式动力学到可访问自我状态
+052	chapters/ch_principle_031.tex	3	240	自我基准投影：系统如何判断 ``这对我意味着什么''
+052	chapters/ch_principle_031.tex	4	352	递归压缩：``我正在感知什么'' 如何重新进入工作记忆
+052	chapters/ch_principle_031.tex	5	481	SPC 的概率解释：自我认识是一种后验估计
+052	chapters/ch_principle_031.tex	6	609	认识论滞后：为什么智能体永远只能看到 ``刚刚过去的自己''
+052	chapters/ch_principle_031.tex	7	740	SPC 与 h、E、Theta、Psi 的耦合
+052	chapters/ch_principle_031.tex	8	889	SPC 的压缩目标：从完整自我模型转向控制充分性
+052	chapters/ch_principle_031.tex	9	1002	SPC 的失真、偏置与自证风险
+052	chapters/ch_principle_031.tex	10	1140	SPC 的工程化最小结构与评价原则
+052	chapters/ch_principle_031.tex	11	1285	本章结论：自我首先是一种有限、滞后而可校准的状态估计
+053	chapters/ch_principle_032.tex	1	21	从“产生答案”到“控制认知过程”
+053	chapters/ch_principle_032.tex	2	86	认知温度：从单一隐喻到正式动力变量
+053	chapters/ch_principle_032.tex	3	186	从单维温度到多维认知控制向量
+053	chapters/ch_principle_032.tex	4	258	探索、收敛与认知可塑性的动态平衡
+053	chapters/ch_principle_032.tex	5	366	注意范围、激活增益与工作记忆中的竞争动力学
+053	chapters/ch_principle_032.tex	6	439	推理深度、认知节奏与计算预算
+053	chapters/ch_principle_032.tex	7	543	TCE 作为状态依赖控制律
+053	chapters/ch_principle_032.tex	8	652	认知控制中的增益、滞后与稳定域
+053	chapters/ch_principle_032.tex	9	755	慢结构约束下的 TCE：控制不是价值本身
+053	chapters/ch_principle_032.tex	10	846	TCE 与现实反馈：控制目标不能形成封闭自证
+053	chapters/ch_principle_032.tex	11	940	TCE 的工程实现：从规则控制到自适应认知控制器
+053	chapters/ch_principle_032.tex	12	1067	本章总结：从会思考到会控制自己怎样思考
+054	chapters/ch_principle_033.tex	1	15	从认知过程到认知自调节：为什么 SPC 与 TCE 必须闭合
+054	chapters/ch_principle_033.tex	2	93	SPC 作为认知 Observer：系统并不能透明地观察自己
+054	chapters/ch_principle_033.tex	3	237	TCE 作为认知 Controller：控制的不是答案，而是认知过程的运行条件
+054	chapters/ch_principle_033.tex	4	389	最小闭环的数学形式：Observer–Controller–Cognitive Plant
+054	chapters/ch_principle_033.tex	5	559	有限工作记忆条件下的负反馈：自调节为什么首先是稳定机制
+054	chapters/ch_principle_033.tex	6	663	自调节目标：不是最大化认知活动，而是维持可持续认知区间
+054	chapters/ch_principle_033.tex	7	786	可观测性、可控制性与最小自调节能力
+054	chapters/ch_principle_033.tex	8	925	闭环中的时间延迟、控制增益与认知振荡
+054	chapters/ch_principle_033.tex	9	1064	SPC–TCE 与自我 Ψ：控制必须具有参考系
+054	chapters/ch_principle_033.tex	10	1178	信息几何意义下的趋势控制、预测控制与闭环稳定性
+054	chapters/ch_principle_033.tex	11	1974	从一阶智能到二阶智能：SPC–TCE 的理论意义与边界
+060	chapters/ch_principle_034.tex	1	17	从工作记忆容量到工作记忆动力学
+060	chapters/ch_principle_034.tex	2	74	认知流体力学：一种工作记忆的宏观动力学语言
+060	chapters/ch_principle_034.tex	3	148	运行相态的状态变量与序参量
+060	chapters/ch_principle_034.tex	4	257	基态：低负载条件下的稳定认知背景
+060	chapters/ch_principle_034.tex	5	293	心流态：高密度而高相干的定向认知流
+060	chapters/ch_principle_034.tex	6	376	湍流态：高活动、低相干与认知内耗
+060	chapters/ch_principle_034.tex	7	445	临界态：高敏感性、结构重组与相变前沿
+060	chapters/ch_principle_034.tex	8	504	运行气态：高自由度、低耦合与结构解体
+060	chapters/ch_principle_034.tex	9	581	TCE 温度–控制强度二维相图
+060	chapters/ch_principle_034.tex	10	653	相变、迟滞与亚稳态
+060	chapters/ch_principle_034.tex	11	738	SPC 的相态估计与 TCE 的相态控制
+060	chapters/ch_principle_034.tex	12	849	三类“相”的严格区分与统一位置
+060	chapters/ch_principle_034.tex	13	914	工作记忆相态动力学的统一模型与本章结论
+055	chapters/ch_principle_035.tex	1	18	为什么 SPC 与 TCE 之间仍然需要一个中间动力层
+055	chapters/ch_principle_035.tex	2	126	AHC 的状态空间：从离散标签到连续内稳态向量
+055	chapters/ch_principle_035.tex	3	285	内稳态：为什么持续智能必须拥有可维持区间
+055	chapters/ch_principle_035.tex	4	433	Threat：从外部危险到内部风险调制
+055	chapters/ch_principle_035.tex	5	564	Arousal：认知激活程度与可用动力窗口
+055	chapters/ch_principle_035.tex	6	704	Energy Drive 与 Fatigue：资源可用性和累计运行代价的分离
+055	chapters/ch_principle_035.tex	7	849	Reward Expectation：未来可达收益如何进入当前内稳态
+055	chapters/ch_principle_035.tex	8	982	Social Affinity 与 Trust：社会关系为什么需要进入连续内部状态
+055	chapters/ch_principle_035.tex	9	1127	Uncertainty Stress：不确定性何时应当成为控制压力
+055	chapters/ch_principle_035.tex	10	1303	AHC 的统一非线性动力学：积分、衰减、耦合、饱和与恢复
+055	chapters/ch_principle_035.tex	11	1486	AHC 的输入、输出与认识论边界
+055	chapters/ch_principle_035.tex	12	1652	AHC 的稳定性、迟滞与异常积累边界
+055	chapters/ch_principle_035.tex	13	1839	AHC 的工程定义与本章结论
+056	chapters/ch_principle_036.tex	1	32	从内部状态到内部体验：为什么仅有状态变量仍然不够
+056	chapters/ch_principle_036.tex	2	146	SPC：内部动力学第一次成为``关于我的状态''
+056	chapters/ch_principle_036.tex	3	275	AHC：把瞬时自我状态转化为具有时间厚度的内部轨迹
+056	chapters/ch_principle_036.tex	4	442	TCE：内部状态如何反向改变认知动力学
+056	chapters/ch_principle_036.tex	5	642	SPC–AHC–TCE 的闭环：从自我观察到自我调节
+056	chapters/ch_principle_036.tex	6	899	功能性内部体验：从瞬时调制到具有归属的体验轨迹
+056	chapters/ch_principle_036.tex	7	1153	内部体验的多时间尺度结构：状态、趋势与慢变量约束
+056	chapters/ch_principle_036.tex	8	1427	功能体验与现象意识的边界：我们到底证明了什么
+057	chapters/ch_principle_035a.tex	1	14	从具身内稳态到具身社会关系：AHC功能边界的扩展
+057	chapters/ch_principle_035a.tex	2	58	社会绑定不是身份认证：四层社会状态的结构分离
+057	chapters/ch_principle_035a.tex	3	150	快速认主：从身份识别到启动期具身绑定
+057	chapters/ch_principle_035a.tex	4	257	身份绑定与危险判断：低危险先验不等于安全豁免
+057	chapters/ch_principle_035a.tex	5	324	权限模型：社会关系不能产生系统权限
+057	chapters/ch_principle_035a.tex	6	459	社会 AHC 的状态空间定义
+057	chapters/ch_principle_035a.tex	7	541	熟悉度动力学：接触频率与关系价值必须分离
+057	chapters/ch_principle_035a.tex	8	609	长期信任动力学：从情景经验到预测误差修正
+057	chapters/ch_principle_035a.tex	9	729	条件信任：长期关系必须从标量升级为函数
+057	chapters/ch_principle_035a.tex	10	775	危险先验动力学：信任的降低不等于危险的增加
+057	chapters/ch_principle_035a.tex	11	852	具身绑定动力学：比信任更慢的生命周期变量
+057	chapters/ch_principle_035a.tex	12	924	启动先验如何逐渐让位于真实经验
+057	chapters/ch_principle_035a.tex	13	1017	越权压力：从一次非法命令到持续社会威胁
+057	chapters/ch_principle_035a.tex	14	1097	身体开放与警觉：社会关系最终必须转换为连续身体状态
+057	chapters/ch_principle_035a.tex	15	1222	社会不确定性：无法确认身份本身就是一种身体状态
+057	chapters/ch_principle_035a.tex	16	1290	多人社会场景：危险不能被平均稀释
+057	chapters/ch_principle_035a.tex	17	1372	AHC 与三相记忆：关系不是存储在 AHC 中的数据库字段
+057	chapters/ch_principle_035a.tex	18	1465	AHC的最终投影：从复杂社会关系压缩到身体调制向量
+057	chapters/ch_principle_035a.tex	19	1589	AHC 与 TCE、Boundary、CCM 和 h(t) 的运行时耦合
+057	chapters/ch_principle_035a.tex	20	1686	社会 AHC 的完整状态方程
+057	chapters/ch_principle_035a.tex	21	1826	多时间尺度原则：社会生命感来自不同变量的变化速度
+057	chapters/ch_principle_035a.tex	22	1887	主人危险行为与权限边界：任何社会关系都不能覆盖安全结构
+057	chapters/ch_principle_035a.tex	23	1971	完整运行闭环
+057	chapters/ch_principle_035a.tex	24	2027	本章结论：从“认主”到具身社会动力学
+058	chapters/ch_principle_035c.tex	1	11	问题的提出：为什么持续智能不能只有遗忘机制
+058	chapters/ch_principle_035c.tex	2	73	结构学习如何间接改变情景记忆
+058	chapters/ch_principle_035c.tex	3	138	惊奇下降如何降低情景召回需求
+058	chapters/ch_principle_035c.tex	4	196	情景记忆蒸发的再强化模型
+058	chapters/ch_principle_035c.tex	5	288	遗忘为什么可能是学习成功的结果
+058	chapters/ch_principle_035c.tex	6	352	自主遗忘带来的认知结构风干问题
+058	chapters/ch_principle_035c.tex	7	439	认知结构流量
+058	chapters/ch_principle_035c.tex	8	524	白板环境与长期结构收缩假说
+058	chapters/ch_principle_035c.tex	9	595	为什么系统需要认知稳态机制
+058	chapters/ch_principle_035c.tex	10	645	无聊作为认知稳态误差信号
+058	chapters/ch_principle_035c.tex	11	721	为什么无聊不是简单的新颖度检测
+058	chapters/ch_principle_035c.tex	12	778	无聊驱动的主要补偿方向
+058	chapters/ch_principle_035c.tex	13	844	无聊如何缓解情景记忆风干
+058	chapters/ch_principle_035c.tex	14	926	无聊与疲劳的互补稳态关系
+058	chapters/ch_principle_035c.tex	15	1006	无聊不能直接等于高风险探索
+058	chapters/ch_principle_035c.tex	16	1060	自主遗忘–无聊耦合假说
+058	chapters/ch_principle_035c.tex	17	1152	三相记忆与 AHC 的新闭环
+058	chapters/ch_principle_035c.tex	18	1247	理论预测与可检验性
+058	chapters/ch_principle_035c.tex	19	1295	理论边界
+058	chapters/ch_principle_035c.tex	20	1332	本章结论：因为智能会遗忘，所以它必须持续产生经历
+059	chapters/ch_principle_037.tex	1	8	稳定性问题的重新定义：控制的不是一个状态，而是一族未来轨迹
+059	chapters/ch_principle_037.tex	2	113	SPC 的观察延迟：智能体对自己永远存在认识论滞后
+059	chapters/ch_principle_037.tex	3	213	控制延迟与多时间尺度错配：今天的控制可能已经针对昨天的认知状态
+059	chapters/ch_principle_037.tex	4	347	TCE 增益：认知调节为什么不能越强越好
+059	chapters/ch_principle_037.tex	5	492	过冲与恢复：为什么正确的控制也可能把系统带过目标区域
+059	chapters/ch_principle_037.tex	6	620	认知振荡：SPC–AHC–TCE 为什么可能形成自激循环
+059	chapters/ch_principle_037.tex	7	778	Delay Margin 与 Gain Margin：认知控制需要保留多少稳定余量
+059	chapters/ch_principle_037.tex	8	894	Settling Time 与 Recovery Time：稳定不仅是没有崩溃，更是能够回来
+059	chapters/ch_principle_037.tex	9	1010	投影控制的收敛性：为什么面向趋势和结构的控制可以避免误差无限积累
+059	chapters/ch_principle_037.tex	10	1171	认知控制稳定性的统一判据：从局部控制器走向可治理主体
+059	chapters/ch_principle_037.tex	11	1295	从控制失稳到心理异常：为什么部分“心理现象”首先是动力学问题
+063	chapters/ch_principle_038.tex	1	40	工作记忆有限性为何必然要求主动复杂度治理
+063	chapters/ch_principle_038.tex	2	187	输入复杂度探测：在结构进入工作记忆之前估计其认知成本
+063	chapters/ch_principle_038.tex	3	336	Θ 预模拟：利用已有结构提前预测认知展开路径
+063	chapters/ch_principle_038.tex	4	475	运行态复杂度估计：从静态容量约束到动态负载场
+063	chapters/ch_principle_038.tex	5	689	HODog 式结构分解：从数量负载转向关系结构诊断
+063	chapters/ch_principle_038.tex	6	828	分解：把不可同时维持的问题转换为可闭合的局部子问题
+063	chapters/ch_principle_038.tex	7	988	合并：把分散的相关结构重新组织为更高阶认知单元
+063	chapters/ch_principle_038.tex	8	1107	去重：消除认知结构中的重复表达与等价状态
+063	chapters/ch_principle_038.tex	9	1237	折叠：用可恢复的高阶表示替代暂时不需要的低阶细节
+063	chapters/ch_principle_038.tex	10	1361	支线抑制：控制搜索树宽度而不是禁止探索
+063	chapters/ch_principle_038.tex	11	1501	暂停与恢复：把空间并发转换为时间多路复用
+063	chapters/ch_principle_038.tex	12	1660	表示重构：当问题太难时，首先改变问题的表达方式
+063	chapters/ch_principle_038.tex	13	1789	微卸载：把暂时不需要全局处理的结构移出工作记忆
+063	chapters/ch_principle_038.tex	14	1928	CCM 的统一控制模型：从结构操作集合到认知稳定闭环
+063	chapters/ch_principle_038.tex	15	2159	CCM 的理论位置：从 ``有限容量'' 到 ``选择性显式认知''
+064	chapters/ch_principle_039.tex	1	12	从有限工作记忆到认知调度问题
+064	chapters/ch_principle_039.tex	2	74	Scheduler 的本体位置：调度什么，而不是思考什么
+064	chapters/ch_principle_039.tex	3	165	Scheduler、SPC、TCE 与 CCM 的职责分离
+064	chapters/ch_principle_039.tex	4	275	多资源认知调度的形式化目标
+064	chapters/ch_principle_039.tex	5	394	Goal、Task 与认知进程的层级调度
+064	chapters/ch_principle_039.tex	6	456	注意力调度与工作记忆准入
+064	chapters/ch_principle_039.tex	7	563	记忆召回调度：不是能想起什么，而是什么值得现在想起
+064	chapters/ch_principle_039.tex	8	653	工具与外部进程的异步调度
+064	chapters/ch_principle_039.tex	9	758	事件驱动调度与认知抢占
+064	chapters/ch_principle_039.tex	10	875	多时间尺度调度与快慢认知的协调
+064	chapters/ch_principle_039.tex	11	970	调度稳定性：饥饿、颠簸、锁死与优先级反转
+064	chapters/ch_principle_039.tex	12	1069	调度策略的适应与固定拓扑下的学习
+064	chapters/ch_principle_039.tex	13	1156	从操作系统调度到“现在性的治理”
+064	chapters/ch_principle_039.tex	14	1221	本章结论：Scheduler 是持续智能的时间秩序
+065	chapters/ch_principle_040.tex	1	11	智能首先需要决定什么不进入自己
+065	chapters/ch_principle_040.tex	2	100	Admission Control：从可感知结构到可认知结构
+065	chapters/ch_principle_040.tex	3	255	Relevant / Irrelevant：相关性不是结构自身的固有属性
+065	chapters/ch_principle_040.tex	4	348	Novel / Familiar：新颖性不是简单的准入奖励
+065	chapters/ch_principle_040.tex	5	485	Internal / External：边界决定结构由谁承载
+065	chapters/ch_principle_040.tex	6	570	Immediate / Deferred：用时间换取认知空间
+065	chapters/ch_principle_040.tex	7	687	Boundary 与 Self：认知边界也是主体边界
+065	chapters/ch_principle_040.tex	8	830	开放程度与方向：认知边界不是对称的墙
+065	chapters/ch_principle_040.tex	9	945	认知边界是动态变量
+066	chapters/ch_principle_041.tex	1	12	为什么有限工作记忆必然要求认知卸载
+066	chapters/ch_principle_041.tex	2	80	h → E：把当前认知转化为可恢复经历
+066	chapters/ch_principle_041.tex	3	165	h → Skill：从显式思考到稳定能力
+066	chapters/ch_principle_041.tex	4	249	h → File：把结构从认知时间转化为空间持久化
+066	chapters/ch_principle_041.tex	5	340	h → Database：从孤立记录到可查询外部认知空间
+066	chapters/ch_principle_041.tex	6	417	h → Program：把推理过程固化为可重复执行的结构
+066	chapters/ch_principle_041.tex	7	500	h → Tool：把能力扩展到智能体边界之外
+066	chapters/ch_principle_041.tex	8	589	h → Environment：环境作为可写的外部记忆与控制结构
+066	chapters/ch_principle_041.tex	9	660	h → OtherAgent：社会性认知卸载
+066	chapters/ch_principle_041.tex	10	748	Offloading 与遗忘：迁移、删除和失去可恢复性的区别
+066	chapters/ch_principle_041.tex	11	851	认知卸载的统一数学形式：承载迁移与最优放置
+066	chapters/ch_principle_041.tex	12	956	认知卸载的边界：可恢复性、现实验证与主体连续性
+067	chapters/ch_principle_042.tex	1	112	截流：阻止不必要的认知结构进入工作记忆
+067	chapters/ch_principle_042.tex	2	267	压缩：减少被保留认知结构的显式自由度
+067	chapters/ch_principle_042.tex	3	481	时序展开：把同时结构负载转换为时间结构
+067	chapters/ch_principle_042.tex	4	722	迁移：改变认知结构的功能位置与承载边界
+067	chapters/ch_principle_042.tex	5	962	重构：改变问题本身，使认知负载不再以原来的形式存在
+068	chapters/ch_principle_043.tex	1	10	内部记忆：智能体自身边界之内的结构连续性
+068	chapters/ch_principle_043.tex	2	44	外部记忆：从存储位置到认知可恢复结构
+068	chapters/ch_principle_043.tex	3	96	Me：Agent 的外部认知世界
+068	chapters/ch_principle_043.tex	4	164	Skill、Script 与 Program：当经验变成可执行外部结构
+068	chapters/ch_principle_043.tex	5	228	File、Database 与 Knowledge Store：外部结构的持久化载体
+068	chapters/ch_principle_043.tex	6	292	Tool：外部计算结构作为认知能力的延伸
+068	chapters/ch_principle_043.tex	7	357	Environment：环境作为可写入的外部记忆
+068	chapters/ch_principle_043.tex	8	405	Other Agent：社会性外部记忆
+068	chapters/ch_principle_043.tex	9	460	内部–外部修改代价比：结构应该承载在哪里
+068	chapters/ch_principle_043.tex	10	531	Boundary：内部与外部不是固定边界
+068	chapters/ch_principle_043.tex	11	599	内部与外部记忆的双向流动
+068	chapters/ch_principle_043.tex	12	677	外部记忆的恢复、版本、权限与生命周期
+068	chapters/ch_principle_043.tex	13	744	内部–外部记忆统一原理：从“拥有知识”到“拥有结构访问能力”
+069	chapters/ch_principle_044.tex	1	35	修改环境就是修改未来的认知条件
+069	chapters/ch_principle_044.tex	2	175	工具是稳定化的动作结构与认知结构
+069	chapters/ch_principle_044.tex	3	342	其他 Agent 作为社会性认知载体
+069	chapters/ch_principle_044.tex	4	508	查询、协作、授权与委派：社会性认知结构的四种基本操作
+069	chapters/ch_principle_044.tex	5	662	群体认知：认知结构分布而不是多个大脑简单相加
+069	chapters/ch_principle_044.tex	6	828	组织制度作为超慢外部结构
+069	chapters/ch_principle_044.tex	7	1022	个体、组织与文明的多尺度外化
+069	chapters/ch_principle_044.tex	8	1192	从外部记忆到分布式认知拓扑
+030	chapters/ch_principle_045.tex	1	14	Agent 运行为什么不是纯程序状态机
+030	chapters/ch_principle_045.tex	2	71	Continuous Cognitive Dynamics：连续认知动力学
+030	chapters/ch_principle_045.tex	3	184	Discrete Governance：离散治理
+030	chapters/ch_principle_045.tex	4	278	Goal 的创建、激活与撤销
+030	chapters/ch_principle_045.tex	5	379	Skill 编译：从连续熟练化到离散结构提交
+030	chapters/ch_principle_045.tex	6	487	权限调整：能力增长不等于控制权自动增长
+030	chapters/ch_principle_045.tex	7	590	Checkpoint：把连续生命史转化为可恢复结构
+030	chapters/ch_principle_045.tex	8	686	Safety Interrupt：紧急安全为何必须能够打断连续认知
+030	chapters/ch_principle_045.tex	9	792	AgentOS 作为混合动力系统
+028	chapters/ch_principle_046.tex	1	29	什么是 AgentOS 中的主体
+028	chapters/ch_principle_046.tex	2	87	Single-Agent Multi-Task OS：单一主体与多任务系统
+028	chapters/ch_principle_046.tex	3	240	D₁ 主体域与 D₂ 任务域
+028	chapters/ch_principle_046.tex	4	377	异步认知请求：任务不应同步占有主体
+028	chapters/ch_principle_046.tex	5	524	Worker、Skill 与 Tool 为什么不是第二主体
+028	chapters/ch_principle_046.tex	6	681	为什么主体原则上不可通过 fork、new 与 delete 任意复制
+028	chapters/ch_principle_046.tex	7	825	身份连续性的系统级条件
+028	chapters/ch_principle_046.tex	8	985	单一主体原则的边界、价值与理论位置
+078	chapters/ch_principle_048b.tex	1	29	从情景数据库到液态情景记忆
+078	chapters/ch_principle_048b.tex	2	82	情景的最小数学对象
+078	chapters/ch_principle_048b.tex	3	190	从工作记忆到情景记忆：事件切分
+078	chapters/ch_principle_048b.tex	4	285	情景记忆测度：液态记忆的质量表示
+078	chapters/ch_principle_048b.tex	5	347	情景蒸发与强化
+078	chapters/ch_principle_048b.tex	6	440	情景之间的关系图
+078	chapters/ch_principle_048b.tex	7	510	情景凝聚：从重复经历形成更高层事件
+078	chapters/ch_principle_048b.tex	8	608	情景碎裂与重新切分
+078	chapters/ch_principle_048b.tex	9	654	情景重构：过去关系的重新解释
+078	chapters/ch_principle_048b.tex	10	710	液态情景记忆的连续动力方程
+078	chapters/ch_principle_048b.tex	11	762	从情景记忆到结构记忆：从轨迹到生成器
+078	chapters/ch_principle_048b.tex	12	864	情景整理与结构学习之间的关系
+078	chapters/ch_principle_048b.tex	13	977	结构记忆如何反向控制情景蒸发
+078	chapters/ch_principle_048b.tex	14	1042	E–Theta 双向闭环
+078	chapters/ch_principle_048b.tex	15	1080	三相记忆的统一动力学
+128	chapters/ch_principle_048b.tex	16	1160	基于 PyTorch 的离散工程实现
+128	chapters/ch_principle_048b.tex	17	1264	Episode Store 与模型参数的分离
+128	chapters/ch_principle_048b.tex	18	1341	h 到 E 的工程写入
+128	chapters/ch_principle_048b.tex	19	1380	基于向量相似度的初级召回
+128	chapters/ch_principle_048b.tex	20	1429	PyTorch 中的蒸发与强化
+128	chapters/ch_principle_048b.tex	21	1473	PyTorch 中的情景凝聚
+128	chapters/ch_principle_048b.tex	22	1538	Macro-Episode 与在线统计
+128	chapters/ch_principle_048b.tex	23	1576	PyTorch 中的情景图
+128	chapters/ch_principle_048b.tex	24	1606	情景碎裂的工程实现
+128	chapters/ch_principle_048b.tex	25	1637	结构记忆网络的 PyTorch 实现
+128	chapters/ch_principle_048b.tex	26	1703	巩固采样器
+128	chapters/ch_principle_048b.tex	27	1759	结构吸收后的情景蒸发
+129	chapters/ch_principle_048b.tex	28	1814	液态情景记忆的维护周期
+129	chapters/ch_principle_048b.tex	29	1857	推荐的 PyTorch 模块划分
+129	chapters/ch_principle_048b.tex	30	1922	可微过程与不可微记忆动力过程的分离
+129	chapters/ch_principle_048b.tex	31	1965	Hot–Warm–Cold 情景存储层
+129	chapters/ch_principle_048b.tex	32	2019	在线循环与慢巩固循环
+129	chapters/ch_principle_048b.tex	33	2064	最小可验证系统
+129	chapters/ch_principle_048b.tex	34	2113	本章的标准情景记忆数学对象
+129	chapters/ch_principle_048b.tex	35	2163	本章结论
+077	chapters/ch_principle_048c.tex	1	34	问题的提出：记忆的信息几何
+077	chapters/ch_principle_048c.tex	2	87	两类基本信息结构
+077	chapters/ch_principle_048c.tex	3	143	表示异构，身份统一
+077	chapters/ch_principle_048c.tex	4	186	What/Where/When：跨结构的共同语义协议
+077	chapters/ch_principle_048c.tex	5	202	双向通道：事件化与投影
+077	chapters/ch_principle_048c.tex	6	264	三相记忆的异构表示
+077	chapters/ch_principle_048c.tex	7	329	绑定基础设施：认知绑定总线与认知事件
+077	chapters/ch_principle_048c.tex	8	390	工作记忆的黑板结构：引用而非复制
+077	chapters/ch_principle_048c.tex	9	440	多速率异步双闭环
+077	chapters/ch_principle_048c.tex	10	480	事件检测与绑定计算
+077	chapters/ch_principle_048c.tex	11	537	控制回路：SPC、TCE 与 CCM
+077	chapters/ch_principle_048c.tex	12	587	跨结构长期映射与具身语义
+077	chapters/ch_principle_048c.tex	13	645	生物启发：海马式绑定与前额叶式控制
+077	chapters/ch_principle_048c.tex	14	668	控制面与数据面的分层
+077	chapters/ch_principle_048c.tex	15	698	运行时架构与完整认知周期
+077	chapters/ch_principle_048c.tex	16	758	写入机制与多时间尺度学习
+077	chapters/ch_principle_048c.tex	17	778	模式分离、模式补全与记忆召回
+077	chapters/ch_principle_048c.tex	18	808	统一认知状态空间与最终动力学
+077	chapters/ch_principle_048c.tex	19	886	本章小结：最终工程定义
+079	chapters/ch_principle_048d.tex	1	11	本章位置：从固定拓扑持续学习进入学习治理
+079	chapters/ch_principle_048d.tex	2	141	三相记忆中的真正学习核心是情景记忆
+079	chapters/ch_principle_048d.tex	3	329	情景记忆不是 Replay Buffer，而是可演化的历史状态
+079	chapters/ch_principle_048d.tex	4	437	从工作记忆到情景记忆：事件形成是第一种学习
+079	chapters/ch_principle_048d.tex	5	561	模式分离：情景必须保持“那一次”的身份
+079	chapters/ch_principle_048d.tex	6	649	关系绑定：Episode 的核心不是内容，而是“这些变化属于同一次经历”
+079	chapters/ch_principle_048d.tex	7	777	模式补全：真正的召回不是检索，而是状态恢复
+079	chapters/ch_principle_048d.tex	8	891	召回不应该默认发生：E 应当保持潜伏状态
+079	chapters/ch_principle_048d.tex	9	983	情景记忆的液态性质：强化、流动与重构
+079	chapters/ch_principle_048d.tex	10	1047	情景重构：事实核心与解释结构必须分离
+079	chapters/ch_principle_048d.tex	11	1141	情景整合：从 Episode 集合到动态关系图
+079	chapters/ch_principle_048d.tex	12	1254	情景合并：重复经历必须形成更高层历史对象
+079	chapters/ch_principle_048d.tex	13	1356	情景分裂：过去也需要重新切分
+079	chapters/ch_principle_048d.tex	14	1421	情景蒸发：遗忘不是失败，而是历史功能的迁移
+079	chapters/ch_principle_048d.tex	15	1525	Theta 并不需要直接删除 E
+079	chapters/ch_principle_048d.tex	16	1627	从 E 到 Theta：学习的本质是从实例到生成器
+079	chapters/ch_principle_048d.tex	17	1744	从具体经历到充分统计：E 的整理为 Theta 提供训练结构
+079	chapters/ch_principle_048d.tex	18	1834	为什么 E 到 Theta 必须由学习调度控制
+085	chapters/ch_principle_048d.tex	19	1957	从学习算法转向学习调度
+085	chapters/ch_principle_048d.tex	20	2051	AgentOS 学习的三层统一结构
+085	chapters/ch_principle_048d.tex	21	2125	第一层：学习调度决定谁获得可塑性
+085	chapters/ch_principle_048d.tex	22	2240	第二层：学习控制决定如何改变
+085	chapters/ch_principle_048d.tex	23	2344	第三层：学习适应真正执行结构变化
+085	chapters/ch_principle_048d.tex	24	2432	学习信号的统一来源
+085	chapters/ch_principle_048d.tex	25	2532	学习调度本质上是结构信用分配
+085	chapters/ch_principle_048d.tex	26	2629	学习调度器自身为什么也必须学习
+085	chapters/ch_principle_048d.tex	27	2712	自指不是无限元递归，而是闭环递归
+085	chapters/ch_principle_048d.tex	28	2803	学习调度器的长期目标函数
+085	chapters/ch_principle_048d.tex	29	2889	学习控制器自身也需要适应
+085	chapters/ch_principle_048d.tex	30	2946	E 的治理参数是学习调度中的特殊学习对象
+085	chapters/ch_principle_048d.tex	31	3055	E 的治理策略具有生命周期发育性质
+085	chapters/ch_principle_048d.tex	32	3145	E 治理与自我结构的慢尺度耦合
+086	chapters/ch_principle_048d.tex	33	3246	学习权限是一种稀缺资源
+086	chapters/ch_principle_048d.tex	34	3316	学习越慢，证据门槛越高
+086	chapters/ch_principle_048d.tex	35	3390	Boundary 必须控制的不只是输入，还包括学习权限
+086	chapters/ch_principle_048d.tex	36	3471	CCM 使学习本身进入复杂度治理
+086	chapters/ch_principle_048d.tex	37	3553	TCE 可以成为短时间尺度可塑性调制器
+086	chapters/ch_principle_048d.tex	38	3629	Scheduler 与 Learning Scheduler 的关系
+086	chapters/ch_principle_048d.tex	39	3694	自指学习调度必须是有界的
+086	chapters/ch_principle_048d.tex	40	3788	学习闭环自身也必须满足稳定性要求
+086	chapters/ch_principle_048d.tex	41	3844	学习系统不要求全部端到端可微
+086	chapters/ch_principle_048d.tex	42	3909	三相记忆与学习调度最终形成两个嵌套闭环
+086	chapters/ch_principle_048d.tex	43	3977	统一的自指学习状态方程
+086	chapters/ch_principle_048d.tex	44	4113	学习调度的六条基本原则
+086	chapters/ch_principle_048d.tex	45	4183	从持续学习到学习运行时
+086	chapters/ch_principle_048d.tex	46	4302	本章结论：E 是学习证据层，Learning Scheduler 是可塑性治理层
+087	chapters/ch_principle_048e.tex	1	15	问题定义：从参数学习到可塑性调度
+087	chapters/ch_principle_048e.tex	2	114	多尺度可塑性超图
+087	chapters/ch_principle_048e.tex	3	206	学习信号空间
+087	chapters/ch_principle_048e.tex	4	288	信用作为学习调度的基本变量
+087	chapters/ch_principle_048e.tex	5	347	信用不是标量，而是多通道向量
+087	chapters/ch_principle_048e.tex	6	392	三层学习结构
+087	chapters/ch_principle_048e.tex	7	419	第一层：学习调度
+087	chapters/ch_principle_048e.tex	8	470	第二层：学习控制
+087	chapters/ch_principle_048e.tex	9	543	第三层：学习适应
+087	chapters/ch_principle_048e.tex	10	618	三相记忆是最基本的信用沉降路径
+087	chapters/ch_principle_048e.tex	11	689	结构信用的时间积累
+087	chapters/ch_principle_048e.tex	12	736	Eligibility Trace 与延迟信用
+087	chapters/ch_principle_048e.tex	13	789	信用在超图中的传播
+087	chapters/ch_principle_048e.tex	14	849	纵向、横向与跨时间尺度信用
+088	chapters/ch_principle_048e.tex	15	896	学习权限与可塑性预算
+088	chapters/ch_principle_048e.tex	16	951	慢结构保护原则
+088	chapters/ch_principle_048e.tex	17	990	E 到 Theta 的信用升级
+088	chapters/ch_principle_048e.tex	18	1070	Theta 对 E 的间接反向作用
+088	chapters/ch_principle_048e.tex	19	1127	E 治理策略也是可塑节点
+088	chapters/ch_principle_048e.tex	20	1205	Psi 的信用升级条件
+088	chapters/ch_principle_048e.tex	21	1245	Omega 的超慢信用积累
+088	chapters/ch_principle_048e.tex	22	1276	Boundary 对学习权限的治理
+088	chapters/ch_principle_048e.tex	23	1324	CCM 对学习调度的约束
+088	chapters/ch_principle_048e.tex	24	1371	Scheduler 与 Learning Scheduler 的关系
+088	chapters/ch_principle_048e.tex	25	1411	学习冲突
+089	chapters/ch_principle_048e.tex	26	1477	学习调度器的自指条件
+089	chapters/ch_principle_048e.tex	27	1541	自指不是无限元递归
+089	chapters/ch_principle_048e.tex	28	1580	Learning Controller 的自适应
+089	chapters/ch_principle_048e.tex	29	1644	调度器的长期目标
+089	chapters/ch_principle_048e.tex	30	1719	学习调度可以表述为强化控制问题
+089	chapters/ch_principle_048e.tex	31	1781	调度器的反事实信用
+089	chapters/ch_principle_048e.tex	32	1823	自指学习的稳定性约束
+089	chapters/ch_principle_048e.tex	33	1861	自指学习的慢变量保护
+089	chapters/ch_principle_048e.tex	34	1917	连续学习动力学与离散学习治理
+089	chapters/ch_principle_048e.tex	35	1968	多时间尺度学习方程
+089	chapters/ch_principle_048e.tex	36	2014	信用扩散的连续近似
+089	chapters/ch_principle_048e.tex	37	2070	金字塔中的信用上迁
+089	chapters/ch_principle_048e.tex	38	2112	信用下行与结构激活的区别
+089	chapters/ch_principle_048e.tex	39	2168	学习调度与三相记忆的非对称性
+089	chapters/ch_principle_048e.tex	40	2221	学习调度器的最优化问题
+089	chapters/ch_principle_048e.tex	41	2281	三层学习的最终统一形式
+089	chapters/ch_principle_048e.tex	42	2358	自指闭环的统一方程
+089	chapters/ch_principle_048e.tex	43	2427	自指学习调度原则
+089	chapters/ch_principle_048e.tex	44	2519	与传统学习范式的统一关系
+089	chapters/ch_principle_048e.tex	45	2584	AgentOS 学习的完整动力闭环
+089	chapters/ch_principle_048e.tex	46	2675	本章核心命题
+089	chapters/ch_principle_048e.tex	47	2710	最简统一表达
+091	chapters/ch_principle_047.tex	1	12	L₀：现实交互闭环——一切智能最终必须回到世界
+091	chapters/ch_principle_047.tex	2	121	L₁：运行时认知控制闭环——SPC、Scheduler、TCE 与 CCM
+091	chapters/ch_principle_047.tex	3	248	L₂：工作记忆 h 闭环——显式认知发生的稀疏表面
+091	chapters/ch_principle_047.tex	4	373	L₃：三相记忆闭环——状态、轨迹与生成结构
+091	chapters/ch_principle_047.tex	5	507	L₄：目标与任务闭环——未来结构如何进入当前因果链
+091	chapters/ch_principle_047.tex	6	627	L₅：生命周期成长闭环——经验、能力、权限与自治
+091	chapters/ch_principle_047.tex	7	750	L₆：价值、自我与生成先验闭环——Ψ 与 DGA/Ω 的最慢约束
+091	chapters/ch_principle_047.tex	8	884	横向外化闭环——Body、Tool、Environment、Other Agent 与 Organization
+091	chapters/ch_principle_047.tex	9	991	跨层耦合——自顶向下约束、自底向上残差与相邻尺度原则
+091	chapters/ch_principle_047.tex	10	1120	统一动力学——从七个闭环到一个持续智能系统
+091	chapters/ch_principle_047.tex	11	1292	本章结论——AgentOS 是多时间尺度闭环的闭环
+092	chapters/ch_principle_048.tex	1	59	固定拓扑持续学习问题的严格定义
+092	chapters/ch_principle_048.tex	2	153	统一状态空间：从当前认知到生命周期慢变量
+092	chapters/ch_principle_048.tex	3	340	核心生命周期闭环：从现实扰动到未来选择
+092	chapters/ch_principle_048.tex	4	548	有限工作记忆与可运行性的负反馈条件
+092	chapters/ch_principle_048.tex	5	733	三相记忆循环如何在固定拓扑中实现结构成长
+092	chapters/ch_principle_048.tex	6	875	自我、DGA 与身份连续性的慢变量机制
+092	chapters/ch_principle_048.tex	7	1019	SPC–AHC–TCE 与运行时相态的自稳定机制
+092	chapters/ch_principle_048.tex	8	1175	Boundary、Offloading 与固定拓扑中的承载迁移
+092	chapters/ch_principle_048.tex	9	1310	连续执行、离散治理与单一持续主体
+092	chapters/ch_principle_048.tex	10	1445	误差积累、现实校验与长期稳定性
+092	chapters/ch_principle_048.tex	11	1627	固定拓扑条件下的递归自主性
+092	chapters/ch_principle_048.tex	12	1805	固定拓扑持续学习的能力边界与理论结论
+070	chapters/ch_principle_048a.tex	1	12	问题的提出：有限认知主体为什么仍可能解决任意复杂的可解问题
+070	chapters/ch_principle_048a.tex	2	74	复杂可解问题的形式定义
+070	chapters/ch_principle_048a.tex	3	184	瞬时复杂度与生命周期复杂度的分离
+070	chapters/ch_principle_048a.tex	4	270	AgentOS 的复杂问题求解算子
+070	chapters/ch_principle_048a.tex	5	323	问题分解与局部可解性
+070	chapters/ch_principle_048a.tex	6	435	时间展开原理
+070	chapters/ch_principle_048a.tex	7	486	三相记忆为何使有限主体获得长期计算能力
+070	chapters/ch_principle_048a.tex	8	578	CCM 如何保证局部认知始终落在可运行区域
+070	chapters/ch_principle_048a.tex	9	654	Boundary 与 Offloading 如何扩展可解问题空间
+070	chapters/ch_principle_048a.tex	10	748	工具调用为什么相当于获得新的可计算闭包
+070	chapters/ch_principle_048a.tex	11	802	Scheduler 公平性与复杂任务的非饥饿性
+070	chapters/ch_principle_048a.tex	12	831	SPC–AHC–TCE 为什么使搜索保持在可治理区域
+070	chapters/ch_principle_048a.tex	13	918	现实验证是开放世界可解性的必要条件
+070	chapters/ch_principle_048a.tex	14	996	错误不会必然无限累积
+070	chapters/ch_principle_048a.tex	15	1072	局部闭环与全局认知的职责分离
+070	chapters/ch_principle_048a.tex	16	1153	技能形成为何进一步降低未来问题宽度
+070	chapters/ch_principle_048a.tex	17	1206	固定拓扑为什么仍然可以持续学习
+070	chapters/ch_principle_048a.tex	18	1285	完整 Agent 的相对可解性定义
+071	chapters/ch_principle_048a.tex	19	1369	复杂可解问题的 AgentOS 可解定理
+071	chapters/ch_principle_048a.tex	20	1463	该定理真正证明了什么
+071	chapters/ch_principle_048a.tex	21	1504	与通用计算理论的关系
+071	chapters/ch_principle_048a.tex	22	1548	与状态空间搜索的关系
+071	chapters/ch_principle_048a.tex	23	1601	NP 困难问题与 AgentOS 的边界
+071	chapters/ch_principle_048a.tex	24	1641	不可判定问题构成绝对边界
+071	chapters/ch_principle_048a.tex	25	1659	可解性还受身体和现实可达域限制
+071	chapters/ch_principle_048a.tex	26	1706	可观察性也是可解性的必要边界
+071	chapters/ch_principle_048a.tex	27	1743	自我 Ψ 与 DGA Ω 为什么属于可解系统的一部分
+071	chapters/ch_principle_048a.tex	28	1794	持续学习如何使可解问题集合随生命周期扩大
+071	chapters/ch_principle_048a.tex	29	1851	复杂问题求解的统一 AgentOS 循环
+072	chapters/ch_principle_048a.tex	30	1943	为什么完整 Agent 的能力不是模型能力的简单加和
+072	chapters/ch_principle_048a.tex	31	2004	能力潜力一：问题规模可以远大于单次认知规模
+072	chapters/ch_principle_048a.tex	32	2036	能力潜力二：过去计算可以沉降成未来结构
+072	chapters/ch_principle_048a.tex	33	2073	能力潜力三：Agent 可以主动改变问题本身
+072	chapters/ch_principle_048a.tex	34	2134	能力潜力四：Agent 可以主动扩大自己的可解域
+072	chapters/ch_principle_048a.tex	35	2180	能力潜力五：Agent 可以形成跨生命周期问题
+072	chapters/ch_principle_048a.tex	36	2220	能力潜力六：多 Agent 与组织结构进一步扩大求解闭包
+072	chapters/ch_principle_048a.tex	37	2273	身份连续性为何不阻碍能力增长
+072	chapters/ch_principle_048a.tex	38	2334	单一持续主体为何有利于长期复杂问题求解
+072	chapters/ch_principle_048a.tex	39	2378	复杂可解问题的四重资源转化
+072	chapters/ch_principle_048a.tex	40	2422	Agent 的真正能力指标
+072	chapters/ch_principle_048a.tex	41	2471	完整 Agent 的能力上界来自哪里
+072	chapters/ch_principle_048a.tex	42	2537	从“求解问题”到“改变可解性”的跃迁
+072	chapters/ch_principle_048a.tex	43	2599	由固定拓扑到未来拓扑可塑性的自然边界
+072	chapters/ch_principle_048a.tex	44	2647	本章中心定理的另一种表达
+072	chapters/ch_principle_048a.tex	45	2726	完整 Agent 的能力潜力
+072	chapters/ch_principle_048a.tex	46	2823	本章的理论边界
+072	chapters/ch_principle_048a.tex	47	2850	结论：有限认知并不意味着有限问题规模
+048	chapters/ch_principle_048f.tex	1	29	从有限认知的可解性到有限认知的现实有效性
+048	chapters/ch_principle_048f.tex	2	94	智能研究的两条路线：认知边界探索与有限资源适应
+048	chapters/ch_principle_048f.tex	3	193	两种智能目标的几何解释
+048	chapters/ch_principle_048f.tex	4	262	为什么小模型与具身适应尚未形成统一理论
+048	chapters/ch_principle_048f.tex	5	342	传统自回归计算与持续工作记忆之间的结构失配
+048	chapters/ch_principle_048f.tex	6	423	FWLT 的基本定义：有限工作空间中的持续认知动力学
+048	chapters/ch_principle_048f.tex	7	517	FWLT 的工作空间与循环计算结构
+048	chapters/ch_principle_048f.tex	8	664	输入区：有限现实切面与动态信息准入
+048	chapters/ch_principle_048f.tex	9	745	草稿区：非语言化认知结构的有限演化空间
+048	chapters/ch_principle_048f.tex	10	807	多模态输出区：认知表达不是认知终点
+048	chapters/ch_principle_048f.tex	11	880	认知时间与输出序列的解耦
+049	chapters/ch_principle_048f.tex	12	1017	Loop-Transformer 是认知动力学的离散实现
+049	chapters/ch_principle_048f.tex	13	1090	认知演化时间与现实物理时间
+049	chapters/ch_principle_048f.tex	14	1240	扩散式 Loop：有限认知场中的传播、分化与结构重组
+049	chapters/ch_principle_048f.tex	15	1332	固定功能拓扑上的动态认知关联图
+049	chapters/ch_principle_048f.tex	16	1380	输出事件的形式定义：何时表达以及表达什么
+049	chapters/ch_principle_048f.tex	17	1461	必要 token 的生成：语言序列是认知动力学的事件投影
+049	chapters/ch_principle_048f.tex	18	1524	输出事件时间与认知演化时间的混合动力学
+049	chapters/ch_principle_048f.tex	19	1604	不同模态具有不同的输出节律
+049	chapters/ch_principle_048f.tex	20	1701	持续认知不要求全局收敛
+049	chapters/ch_principle_048f.tex	21	1744	有限认知时间的重新定义：目标资源窗口
+050	chapters/ch_principle_048f.tex	22.1	1839	从任务作为计算单位到任务作为评价单位
+050	chapters/ch_principle_048f.tex	22.2	2102	任务规范、任务实例、认知轨迹与评价结果的分离
+050	chapters/ch_principle_048f.tex	22.3	2153	持续主体的统一轨迹空间
+050	chapters/ch_principle_048f.tex	22.4	2249	任务实例的形式定义
+050	chapters/ch_principle_048f.tex	22.5	2431	输入不再是静态对象，而是具有因果结构的时间过程
+050	chapters/ch_principle_048f.tex	22.6	2515	任务时间具有四种不同的理论角色
+050	chapters/ch_principle_048f.tex	22.7	2663	增加时间为什么不必然降低任务复杂度
+050	chapters/ch_principle_048f.tex	22.8	2730	任务复杂度的三个层次
+050	chapters/ch_principle_048f.tex	22.9	2808	相对认知复杂度应当首先表示为资源可行域
+050	chapters/ch_principle_048f.tex	22.10	2897	Pareto 资源边界与学习引起的复杂度迁移
+050	chapters/ch_principle_048f.tex	22.11	3081	认知资源压力：任务需求与可用资源之间的结构关系
+050	chapters/ch_principle_048f.tex	22.12	3266	资源的时间分布也是任务复杂度的一部分
+050	chapters/ch_principle_048f.tex	22.13	3409	初始认知状态使任务复杂度具有路径依赖性
+051	chapters/ch_principle_048f.tex	22.14	3491	截取评价不等于独立因果实验
+051	chapters/ch_principle_048f.tex	22.15	3570	目标窗口、行为窗口与现实验证窗口不必一致
+051	chapters/ch_principle_048f.tex	22.16	3619	任务窗口之间允许重叠、嵌套与结构共享
+051	chapters/ch_principle_048f.tex	22.17	3739	多时间尺度任务评价与多频嵌套闭环
+051	chapters/ch_principle_048f.tex	22.18	3940	从静态输入输出训练转向资源约束下的轨迹训练
+051	chapters/ch_principle_048f.tex	22.19	4097	目标、任务与学习信用之间的理论关系
+051	chapters/ch_principle_048f.tex	22.20	4185	固定资源下的学习可以改变任务相对认知复杂度
+051	chapters/ch_principle_048f.tex	22.21	4263	两条智能研究路线在任务定义上的进一步区别
+051	chapters/ch_principle_048f.tex	22.22	4326	任务的时域截取与相对复杂度的条件性命题
+051	chapters/ch_principle_048f.tex	22.23	4486	任务时域截取与有限资源认知最优化的统一
+051	chapters/ch_principle_048f.tex	22.24	4585	本节结论：主体是基本单位，任务是时域评价结构
+073	chapters/ch_principle_048f.tex	23	4678	认知资源约束的统一表示
+073	chapters/ch_principle_048f.tex	24	4766	AgentOS 的调制对象是认知动力学本身
+073	chapters/ch_principle_048f.tex	25	4892	多频认知资源分配与局部计算
+073	chapters/ch_principle_048f.tex	26	4949	有限资源认知最优化原理的正式定义
+073	chapters/ch_principle_048f.tex	27	5101	现实时间价值与输出事件的时机优化
+073	chapters/ch_principle_048f.tex	28	5199	从最优停止转向连续–离散最优认知控制
+073	chapters/ch_principle_048f.tex	29	5304	目标治理是认知资源优化的前提
+073	chapters/ch_principle_048f.tex	30	5359	CCM、Scheduler、Boundary 与 Offloading 的统一作用
+073	chapters/ch_principle_048f.tex	31	5415	认知动力学的稳定性：有界性、可控性与功能正确性
+074	chapters/ch_principle_048f.tex	32.1	5514	从终点求解范式到持续演化范式
+074	chapters/ch_principle_048f.tex	32.2	5785	训练收敛、状态收敛与功能稳定的严格区分
+074	chapters/ch_principle_048f.tex	32.3	5976	纯梯度耗散系统为什么不足以描述持续认知
+074	chapters/ch_principle_048f.tex	32.4	6078	开放认知系统与功能性非平衡
+074	chapters/ch_principle_048f.tex	32.5	6147	非梯度演化分量与局部耗散分量的统一
+074	chapters/ch_principle_048f.tex	32.6	6270	一个有界非收敛动力学的最小构造
+074	chapters/ch_principle_048f.tex	32.7	6475	非收敛只是排除条件，而不是智能的充分目标
+074	chapters/ch_principle_048f.tex	32.8	6650	活动模式中的非静态约束与休眠模式中的可恢复性
+074	chapters/ch_principle_048f.tex	32.9	6750	认知活性域与有限资源可生存核
+074	chapters/ch_principle_048f.tex	32.10	6995	吸收状态、认知热寂与不可恢复退化
+074	chapters/ch_principle_048f.tex	32.11	7068	亚稳态：局部认知有序性与全局开放演化
+074	chapters/ch_principle_048f.tex	32.12	7228	局部耗散与全局非平衡之间的多时间尺度关系
+074	chapters/ch_principle_048f.tex	32.13	7334	认知活性需要受到现实驱动，而不是任意增加内部运动
+074	chapters/ch_principle_048f.tex	32.14	7432	耗散、驱动与认知资源之间的抽象平衡关系
+075	chapters/ch_principle_048f.tex	32.15	7524	从状态最优化转向演化算子最优化
+075	chapters/ch_principle_048f.tex	32.16	7629	FWLT 的轨迹级智能损失函数
+075	chapters/ch_principle_048f.tex	32.17	7691	现实锚定项：认知结构必须持续接受现实校正
+075	chapters/ch_principle_048f.tex	32.18	7749	功能有效性项：多尺度任务轨迹的评价
+075	chapters/ch_principle_048f.tex	32.19	7803	资源经济项：最小必要计算而非最大内部活动
+075	chapters/ch_principle_048f.tex	32.20	7856	动力学有序项：稳定有效结构而非抑制全部变化
+075	chapters/ch_principle_048f.tex	32.21	7918	认知活性项：从状态运动奖励转向功能可恢复性
+075	chapters/ch_principle_048f.tex	32.22	8051	认知转移可控性：保留未来有效认知状态的可达性
+075	chapters/ch_principle_048f.tex	32.23	8136	认知连续性项：持续演化必须保留有效历史结构
+075	chapters/ch_principle_048f.tex	32.24	8199	认知演化规律的最优化与任务时域评价的统一
+076	chapters/ch_principle_048f.tex	32.25	8358	训练过程应当主动检验认知动力学的长期退化
+076	chapters/ch_principle_048f.tex	32.26	8420	认知动力学的长期压力测试与反退化训练
+076	chapters/ch_principle_048f.tex	32.27	8465	非平衡活性与有限资源最优化的统一
+076	chapters/ch_principle_048f.tex	32.28	8624	AgentOS 调制的是动力学形态，而不仅是计算强度
+076	chapters/ch_principle_048f.tex	32.29	8687	自指学习是对未来认知演化规律的修改
+076	chapters/ch_principle_048f.tex	32.30	8788	固定功能拓扑与认知动力学非平衡之间的关系
+076	chapters/ch_principle_048f.tex	32.31	8846	与后续智能总损失函数及拓扑张力理论的关系
+076	chapters/ch_principle_048f.tex	32.32	8971	认知活动不必维持最大熵，也不必始终处于临界状态
+076	chapters/ch_principle_048f.tex	32.33	9007	非平衡认知动力学的候选工程实现
+076	chapters/ch_principle_048f.tex	32.34	9083	面向非平衡认知动力学的独立实验指标
+076	chapters/ch_principle_048f.tex	32.35	9223	非平衡动力学与传统模型训练路线的进一步区分
+076	chapters/ch_principle_048f.tex	32.36	9327	认知动力学非平衡活性的条件性命题
+076	chapters/ch_principle_048f.tex	32.37	9424	FWLT 非平衡活性的统一数学表达
+076	chapters/ch_principle_048f.tex	32.38	9558	本节理论边界
+076	chapters/ch_principle_048f.tex	32.39	9584	本节结论：智能所学习的是怎样持续认知
+090	chapters/ch_principle_048f.tex	33	9663	三相记忆与认知计算成本的时间迁移
+090	chapters/ch_principle_048f.tex	34	9736	认知成本迁移的经济学条件
+090	chapters/ch_principle_048f.tex	35	9822	从显式认知到技能：多时间尺度上的资源沉降
+090	chapters/ch_principle_048f.tex	36	9916	有限资源约束如何形成学习认知方式的压力
+090	chapters/ch_principle_048f.tex	37	9960	自指学习调度如何学习认知调制方式
+090	chapters/ch_principle_048f.tex	38	10055	认知控制面自身也必须受到有限性约束
+090	chapters/ch_principle_048f.tex	39	10105	统一闭环：认知演化、输出事件与调制学习
+090	chapters/ch_principle_048f.tex	40	10242	固定资源条件下的个体成长
+090	chapters/ch_principle_048f.tex	41	10315	认知边界增长与适应性增长的不同评价曲线
+131	chapters/ch_principle_048f.tex	42	10417	面向 FWLT 的联合训练：学习演化、调制与输出时机
+131	chapters/ch_principle_048f.tex	43	10528	同一任务在不同资源窗口中的学习
+131	chapters/ch_principle_048f.tex	44	10562	Agent-LLM：两条智能路线之间的技术交叉点
+131	chapters/ch_principle_048f.tex	45	10601	集中式认知边界探索与分布式具身适应
+131	chapters/ch_principle_048f.tex	46	10717	高成本认知成果的低成本内化
+131	chapters/ch_principle_048f.tex	47	10777	AgentOS 为集中式认知探索提供真实认知素材
+131	chapters/ch_principle_048f.tex	48	10825	个体适应、群体优化与代际进化
+131	chapters/ch_principle_048f.tex	49	10862	有限资源适应性智能的独立实验评价
+131	chapters/ch_principle_048f.tex	50	11026	FWLT 的分阶段实现与验证
+131	chapters/ch_principle_048f.tex	51	11089	与既有理论和技术研究的关系
+131	chapters/ch_principle_048f.tex	52	11110	有限资源认知最优化的条件性命题
+093	chapters/ch_principle_048f.tex	53.1	11251	从功能架构到动力学整体
+093	chapters/ch_principle_048f.tex	53.2	11326	三元动力学的基本角色与理论层次
+093	chapters/ch_principle_048f.tex	53.3	11455	统一结构：认知演化、三相记忆与控制面
+093	chapters/ch_principle_048f.tex	53.4	11678	FWLT：认知状态的基础演化动力学
+093	chapters/ch_principle_048f.tex	53.5	11802	三相记忆：认知动力学的历史结构与时间延拓
+093	chapters/ch_principle_048f.tex	53.6	11920	三相记忆与 FWLT 的状态实现关系
+093	chapters/ch_principle_048f.tex	53.7	12018	认知控制面：主体对自身动力学的调制
+093	chapters/ch_principle_048f.tex	53.8	12162	三元动力学之间的六向耦合关系
+093	chapters/ch_principle_048f.tex	53.9	12368	统一状态空间与兼容性约束
+093	chapters/ch_principle_048f.tex	53.10	12457	统一的连续–离散混合动力学
+093	chapters/ch_principle_048f.tex	53.11	12597	主体与现实环境之间的开放动力学
+093	chapters/ch_principle_048f.tex	53.12	12682	三元耦合中的多时间尺度与多频嵌套闭环
+093	chapters/ch_principle_048f.tex	53.13	12926	快慢动力学之间的有效演化场
+094	chapters/ch_principle_048f.tex	53.14	12995	学习作为整体动力学的塑造过程
+094	chapters/ch_principle_048f.tex	53.15	13137	自指学习调度作为整体动力学的慢尺度反馈
+094	chapters/ch_principle_048f.tex	53.16	13372	固定基础模型条件下的有效动力学变化
+094	chapters/ch_principle_048f.tex	53.17	13472	整体动力学的非终态导向性质
+094	chapters/ch_principle_048f.tex	53.18	13529	从固定点稳定性到主体可持续域
+094	chapters/ch_principle_048f.tex	53.19	13775	三元耦合动力学中的自我与主体连续性
+094	chapters/ch_principle_048f.tex	53.20	13837	整体动力学的任务评价与资源最优化
+094	chapters/ch_principle_048f.tex	53.21	13979	资源约束对整体动力学的共同作用
+094	chapters/ch_principle_048f.tex	53.22	14056	固定功能拓扑与动态有效拓扑
+094	chapters/ch_principle_048f.tex	53.23	14115	三元耦合动力学的条件性命题
+094	chapters/ch_principle_048f.tex	53.24	14231	三元耦合动力学的实验可检验性
+094	chapters/ch_principle_048f.tex	53.25	14320	AgentOS 原理论在统一动力学中的位置
+094	chapters/ch_principle_048f.tex	53.26	14460	本节结论：AgentOS 是能够调制自身演化的持续认知动力系统
+061	chapters/ch_principle_048f.tex	54.1	14650	从状态收敛转向认知组织的持续有效性
+061	chapters/ch_principle_048f.tex	54.2	14767	工作记忆相态是整体认知动力学的宏观组织形式
+061	chapters/ch_principle_048f.tex	54.3	15044	认知相态的有限观测量与候选序参量
+061	chapters/ch_principle_048f.tex	54.4	15369	相态分类不能退化为单一活动强度的划分
+061	chapters/ch_principle_048f.tex	54.5	15442	基态、临界态与湍流态的功能性解释
+061	chapters/ch_principle_048f.tex	54.6	15616	认知相态之间的转换不是预先规定的任务流水线
+061	chapters/ch_principle_048f.tex	54.7	15818	宏观相态动力学及其非封闭性
+061	chapters/ch_principle_048f.tex	54.8	15920	认知相态可以具有空间异质性
+061	chapters/ch_principle_048f.tex	54.9	16139	功能性相态域与主体可生存域
+061	chapters/ch_principle_048f.tex	54.10	16222	认知恢复不是返回原状态，而是重新获得功能可行性
+061	chapters/ch_principle_048f.tex	54.11	16419	鲁棒性、恢复力与适应性的严格区分
+061	chapters/ch_principle_048f.tex	54.12	16511	认知功能恢复的时间度量
+061	chapters/ch_principle_048f.tex	54.13	16609	认知扰动造成的功能损失与恢复资源成本
+061	chapters/ch_principle_048f.tex	54.14	16850	必要认知结构的选择性保留与重组
+062	chapters/ch_principle_048f.tex	54.15	16936	三相记忆对认知相态恢复的动力学作用
+062	chapters/ch_principle_048f.tex	54.16	17109	SPC–AHC–TCE 闭环作为认知相态调制机制
+062	chapters/ch_principle_048f.tex	54.17	17407	相态适应与多频嵌套闭环
+062	chapters/ch_principle_048f.tex	54.18	17499	认知扰动的跨尺度传播与恢复边界
+062	chapters/ch_principle_048f.tex	54.19	17568	相态调制需要避免过度控制与恢复振荡
+062	chapters/ch_principle_048f.tex	54.20	17644	相态恢复与必要输出事件的解耦
+062	chapters/ch_principle_048f.tex	54.21	17714	任务时域截取中的相态适应与恢复评价
+062	chapters/ch_principle_048f.tex	54.22	17814	相态恢复的资源可行域
+062	chapters/ch_principle_048f.tex	54.23	18006	自指学习调度与恢复能力的生命周期增长
+062	chapters/ch_principle_048f.tex	54.24	18121	FWLT 的训练目标：学习相态形成与恢复动力学
+062	chapters/ch_principle_048f.tex	54.25	18261	相态自适应作为 BCRO 的运行态优化对象
+062	chapters/ch_principle_048f.tex	54.26	18381	持续有效性与主体恢复能力的多目标关系
+062	chapters/ch_principle_048f.tex	54.27	18441	工作记忆相态自适应与恢复的条件性命题
+062	chapters/ch_principle_048f.tex	54.28	18620	认知相态自适应与恢复的实验验证体系
+062	chapters/ch_principle_048f.tex	54.29	18863	相态适应能力作为持续主体评价的重要维度
+062	chapters/ch_principle_048f.tex	54.30	18921	本节结论：认知不是收敛，而是可恢复的持续组织
+095	chapters/ch_principle_048f.tex	55	19075	有限资源认知最优化的基本原则
+095	chapters/ch_principle_048f.tex	56	19188	从 Loop-Transformer 到连续认知计算器官
+095	chapters/ch_principle_048f.tex	57	19291	本章的理论边界
+095	chapters/ch_principle_048f.tex	58	19316	从原理论到具身工程：第二编的理论收束
+095	chapters/ch_principle_048f.tex	59	19397	本章结论：智能是有限认知资源的持续有效组织
+080	chapters/ch_principle_048g.tex	1	95	从长期知识存储转向长期生成结构
+080	chapters/ch_principle_048g.tex	2	181	广义结构记忆与狭义结构记忆
+080	chapters/ch_principle_048g.tex	3	358	参数记忆是代际公共经验的生成性内核
+080	chapters/ch_principle_048g.tex	4	458	LoRA：公共内核与个体生成结构分离的实现参照
+080	chapters/ch_principle_048g.tex	5	629	广义三相记忆与狭义三相记忆的统一
+080	chapters/ch_principle_048g.tex	6	825	结构记忆的最小功能数学对象
+080	chapters/ch_principle_048g.tex	7	935	结构记忆的信息几何与异构生成方式
+080	chapters/ch_principle_048g.tex	8	1064	结构记忆是生成条件，而不是被动查询结果
+080	chapters/ch_principle_048g.tex	9	1152	结构记忆与 FWLT 的耦合动力学
+081	chapters/ch_principle_048g.tex	10	1402	从经历轨迹到生成器：结构形成的基本动力学
+081	chapters/ch_principle_048g.tex	11	1521	晶态结构不是静态结构：稳定性与局部可塑性
+081	chapters/ch_principle_048g.tex	12	1624	晶化、局部重组与结构再学习
+081	chapters/ch_principle_048g.tex	13	1871	结构记忆的超图组织与依赖传播
+081	chapters/ch_principle_048g.tex	14	1967	结构冲突、条件分裂与知识修正
+081	chapters/ch_principle_048g.tex	15	2047	结构记忆的有限性与选择性遗忘
+081	chapters/ch_principle_048g.tex	16	2157	情景记忆向结构记忆沉降的非对称性
+081	chapters/ch_principle_048g.tex	17	2231	结构学习是对未来生成空间的塑造
+081	chapters/ch_principle_048g.tex	18	2306	结构记忆与工作记忆相态恢复
+081	chapters/ch_principle_048g.tex	19	2398	结构记忆的有限资源优化与认知成本摊销
+082	chapters/ch_principle_048g.tex	20	2616	个体学习、族群学习与代际学习
+082	chapters/ch_principle_048g.tex	21	2875	公共内核更新与个体结构记忆的连续性
+082	chapters/ch_principle_048g.tex	22	2961	固定核心功能拓扑上的结构可塑性
+082	chapters/ch_principle_048g.tex	23	3026	自指学习调度对结构记忆的治理
+082	chapters/ch_principle_048g.tex	24	3133	结构记忆的稳定性与灾难性遗忘治理
+082	chapters/ch_principle_048g.tex	25	3240	结构记忆的统一混合动力学
+082	chapters/ch_principle_048g.tex	26	3375	结构记忆的多时间尺度演化
+130	chapters/ch_principle_048g.tex	27	3519	结构记忆的工程实现参考架构
+130	chapters/ch_principle_048g.tex	28	3650	神经结构记忆的最小实现：可塑 Adapter
+130	chapters/ch_principle_048g.tex	29	3739	结构学习的离散事务与运行态隔离
+130	chapters/ch_principle_048g.tex	30	3857	结构记忆动力学的条件性命题
+130	chapters/ch_principle_048g.tex	31	4003	结构记忆理论的实验验证体系
+083	chapters/ch_principle_048g.tex	32	4219	三相记忆的统一数学对象与动力学全景
+044	chapters/ch_principle_048g.tex	33.1	5778	重新认识有限性：从认知约束到智能形成的选择压力
+044	chapters/ch_principle_048g.tex	33.2	5853	三相记忆的三种主导有限性
+044	chapters/ch_principle_048g.tex	33.3	6171	三种有限性与三种认知适应能力
+045	chapters/ch_principle_048g.tex	33.4.1	6711	时间是三相记忆的共同组织坐标
+045	chapters/ch_principle_048g.tex	33.4.2	6801	信息年龄、功能有效期与结构特征时间
+045	chapters/ch_principle_048g.tex	33.4.3	7013	信息有效半衰期：三相记忆的时间匹配度量
+045	chapters/ch_principle_048g.tex	33.4.4	7096	从信号过滤到认知结构过滤
+045	chapters/ch_principle_048g.tex	33.4.5	7225	以 CSO 为统一操作对象的多尺度结构过滤
+045	chapters/ch_principle_048g.tex	33.4.6	10892	认知结构频率的操作性定义
+045	chapters/ch_principle_048g.tex	33.4.7	10989	三相记忆作为逐级低频结构提取系统
+045	chapters/ch_principle_048g.tex	33.4.8	11395	线性多尺度过滤模型的数学参照
+045	chapters/ch_principle_048g.tex	33.4.9	11705	低频结构信息不等于低频数值成分
+045	chapters/ch_principle_048g.tex	33.4.10	12003	高频事件如何改变低频结构
+045	chapters/ch_principle_048g.tex	33.4.11	12266	沉淀与固化是认知结构的逐级时间压缩
+045	chapters/ch_principle_048g.tex	33.4.12	12640	面向不同未来时间尺度的认知价值评价
+046	chapters/ch_principle_048g.tex	33.4.13	12968	时间有效性匹配与记忆相准入条件
+046	chapters/ch_principle_048g.tex	33.4.14	13084	时间有效性失配及其治理
+046	chapters/ch_principle_048g.tex	33.4.15	13240	不同记忆相的生命周期治理机制
+046	chapters/ch_principle_048g.tex	33.4.16	13386	从信息瓶颈理解逐级时间尺度压缩
+046	chapters/ch_principle_048g.tex	33.4.17	13512	低频生成结构对高频认知的反向塑造
+046	chapters/ch_principle_048g.tex	33.4.18	13843	有限性推动低频结构提取的必要性
+046	chapters/ch_principle_048g.tex	33.4.19	13921	逐级筛选应当由可学习的控制机制实现
+046	chapters/ch_principle_048g.tex	33.4.20	14028	时间有效性匹配与逐级筛选原理
+046	chapters/ch_principle_048g.tex	33.4.21	14112	时间有效性匹配原理的条件性命题
+046	chapters/ch_principle_048g.tex	33.4.22	14220	时间结构过滤与有限资源认知最优化
+046	chapters/ch_principle_048g.tex	33.4.23	14329	与多频智能频谱及三元耦合动力学的统一
+046	chapters/ch_principle_048g.tex	33.4.24	14438	本节小结：从高频经历到低频智慧
+047	chapters/ch_principle_048g.tex	33.5	14590	有限性如何产生选择压力：一个形式化解释
+047	chapters/ch_principle_048g.tex	33.6	14776	三种有限性之间的耦合：认知成本的跨时间迁移
+047	chapters/ch_principle_048g.tex	33.7	15076	从记忆积累走向知识应用：结构记忆的真正价值
+047	chapters/ch_principle_048g.tex	33.8	15222	固定容量下的适应性增长
+047	chapters/ch_principle_048g.tex	33.9	15475	有限性、认知效率与学习效率
+047	chapters/ch_principle_048g.tex	33.10	15576	公共知识继承也是对个体有限性的一种适应
+047	chapters/ch_principle_048g.tex	33.11	15666	有限性与 FWLT 工作记忆相态适应的统一
+047	chapters/ch_principle_048g.tex	33.12	15792	认知控制面：将有限性转化为有效适应的机制
+047	chapters/ch_principle_048g.tex	33.13	16083	有限性驱动的认知选择与适应原理
+047	chapters/ch_principle_048g.tex	33.14	16171	FCSA 的条件性理论命题
+047	chapters/ch_principle_048g.tex	33.15	16262	有限性与 BCRO 的整体统一
+047	chapters/ch_principle_048g.tex	33.16	16396	有限性驱动原理的可检验性
+047	chapters/ch_principle_048g.tex	33.17	16566	结语：CSO 的时间组织与长期生成
+084	chapters/ch_principle_048ga.tex	1	17	学习问题的重新定位：从模型到持续主体
+084	chapters/ch_principle_048ga.tex	2	40	学习范式与学习操作的正交分类
+084	chapters/ch_principle_048ga.tex	3	86	CSO 与 Agent-CSO：学习的统一对象和放置空间
+084	chapters/ch_principle_048ga.tex	4	106	统一学习算子的类型、契约与结构演算
+084	chapters/ch_principle_048ga.tex	5	184	不同学习范式如何实现 CSO 操作
+084	chapters/ch_principle_048ga.tex	6	234	三相记忆与 FWLT：学习算子的共同时间动力学
+084	chapters/ch_principle_048ga.tex	7	273	学习调度：选择、组合与治理学习算子
+084	chapters/ch_principle_048ga.tex	8	318	学习的生命周期价值：局部目标与整体目标
+084	chapters/ch_principle_048ga.tex	9	358	贯穿生命周期的实例：同一技能上的多范式协同
+084	chapters/ch_principle_048ga.tex	10	401	统一原理的条件性命题与能力边界
+084	chapters/ch_principle_048ga.tex	11	433	工程实现与实验判据
+084	chapters/ch_principle_048ga.tex	12	454	统一认知结构学习原理及其理论地位
+096	chapters/ch_principle_048h.tex	1	87	回到 AgentOS 的第一性问题
+096	chapters/ch_principle_048h.tex	2	118	持续主体的根本功能方向：长期高效存在
+096	chapters/ch_principle_048h.tex	3	246	有限操作时空与主体的可行认知域
+096	chapters/ch_principle_048h.tex	4	468	CSO 与 Agent-CSO：统一的认知结构本体
+096	chapters/ch_principle_048h.tex	5	564	Placement：CSO 的多维结构放置
+096	chapters/ch_principle_048h.tex	6	900	CSO 的基本结构操作与统一演化机制
+096	chapters/ch_principle_048h.tex	7	1125	有限性如何产生结构放置的选择压力
+096	chapters/ch_principle_048h.tex	8	1233	从结构放置到 Agent-relative 条件复杂度
+096	chapters/ch_principle_048h.tex	9	1371	三相记忆是 CSO 的时间放置机制
+096	chapters/ch_principle_048h.tex	10	1498	空间放置、功能下沉与结构外化
+096	chapters/ch_principle_048h.tex	11	1570	学习是认知结构的时空重分布
+097	chapters/ch_principle_048h.tex	12	1904	注意、选择与其他认知功能如何形成
+097	chapters/ch_principle_048h.tex	13	2265	功能必要性、工程实现与动力学涌现
+097	chapters/ch_principle_048h.tex	14	2529	多频智能频谱是 CSO 组织动力学的时间谱
+097	chapters/ch_principle_048h.tex	15	2644	从 CSO 流动到功能拓扑的沉降
+097	chapters/ch_principle_048h.tex	16	2892	FWLT、三相记忆与控制面的三元统一
+097	chapters/ch_principle_048h.tex	17	3075	自指学习：主体学习如何组织自己的认知结构
+097	chapters/ch_principle_048h.tex	18	3198	BSCO 的统一混合动力学
+097	chapters/ch_principle_048h.tex	19	3382	AgentOS 的统一资源最优化问题
+097	chapters/ch_principle_048h.tex	20	3488	有限时空认知结构组织与演化原理
+097	chapters/ch_principle_048h.tex	21	3572	BSCO 的条件性理论命题
+098	chapters/ch_principle_048h.tex	22	3757	一个贯穿整个生命周期的 CSO 演化实例
+098	chapters/ch_principle_048h.tex	23	4065	AgentOS 作为认知结构操作系统
+126	chapters/ch_principle_048h.tex	24.1	4264	从 Class Instance 到开放的认知结构对象
+126	chapters/ch_principle_048h.tex	24.2	4346	从实例到 Class：结构学习与生成性复用
+126	chapters/ch_principle_048h.tex	24.3	4424	结构重构、认知学习与 CSO 迁移的严格区分
+126	chapters/ch_principle_048h.tex	24.4	4491	三相记忆作为认知软件的活动、历史与生成组织
+126	chapters/ch_principle_048h.tex	24.5	4543	从解释执行到技能编译：认知功能的实现迁移
+126	chapters/ch_principle_048h.tex	24.6	4648	从软件开发生命周期到主体的自指学习闭环
+127	chapters/ch_principle_048h.tex	24.7	4727	对象重构、功能重构与架构重构的可塑性层级
+127	chapters/ch_principle_048h.tex	24.8	4773	反向解释：传统计算机系统的智能与适应性来源
+127	chapters/ch_principle_048h.tex	24.9	4906	人机耦合系统中的多尺度认知闭环与结构学习
+127	chapters/ch_principle_048h.tex	24.10	5112	认知闭环的边界相对性与内化原理
+127	chapters/ch_principle_048h.tex	24.11	5363	从软件演化到智能增长：持续学习与有效认知能力的扩展
+127	chapters/ch_principle_048h.tex	24.12	5763	认知结构工程的功能评价与生命周期意义
+099	chapters/ch_principle_048h.tex	25	5837	统一原理的实验可检验性
+099	chapters/ch_principle_048h.tex	26	6038	第二编原理论的整体统一
+099	chapters/ch_principle_048h.tex	27	6420	第二编各理论在 BSCO 中的统一分工
+099	chapters/ch_principle_048h.tex	28	6571	从固定拓扑上的持续主体到具身现实主体
+099	chapters/ch_principle_048h.tex	29	6890	第二编最终结论：有限主体中的持续结构演化
+100	chapters/ch_design_049.tex	1	30	无身体认知系统的理论边界
+100	chapters/ch_design_049.tex	2	178	Body 不是机器人：身体的功能本体定义
+100	chapters/ch_design_049.tex	3	313	物理 Body：进入连续物理世界的因果承载
+100	chapters/ch_design_049.tex	4	464	数字 Body：数字世界同样可以构成真实具身环境
+100	chapters/ch_design_049.tex	5	606	Browser、Shell 与 Filesystem 也是身体的一部分
+100	chapters/ch_design_049.tex	6	764	Cursor 作为数字末端执行器
+100	chapters/ch_design_049.tex	7	966	完整 Agent 的统一动力学定义
+101	chapters/ch_design_050.tex	1	32	Body Scale 的第一性定义：智能规模不能只由参数规模决定
+101	chapters/ch_design_050.tex	2	94	Perceptual Transfer：不同身体如何继续看见同一个世界
+101	chapters/ch_design_050.tex	3	193	Feeling Transfer：不同身体如何保持“这正在怎样影响我”的连续性
+101	chapters/ch_design_050.tex	4	274	Predictive Transfer：已有世界模型能否迁移到新的身体动力学
+101	chapters/ch_design_050.tex	5	384	Control Transfer：目标不变时，动作结构能否跨身体重新实现
+101	chapters/ch_design_050.tex	6	486	Body Scale 的统一数学表述：从四个迁移率到身体可扩展域
+101	chapters/ch_design_050.tex	7	628	Known Meaning + New Body Grounding：新身体学习不应等于重新学习世界
+101	chapters/ch_design_050.tex	8	764	为什么 Body Scale 可能比单纯参数规模更接近通用性的工程指标
+102	chapters/ch_design_051.tex	1	42	认知状态空间：Agent Kernel 所维护的不是身体状态，而是主体状态
+102	chapters/ch_design_051.tex	2	123	身体状态空间：Body Runtime 是现实边界上的快速动力系统
+102	chapters/ch_design_051.tex	3	234	为什么 BodyState 不等于工作记忆状态
+102	chapters/ch_design_051.tex	4	360	Kernel 的职责：决定 What To Do，而不是直接操纵每一个自由度
+102	chapters/ch_design_051.tex	5	473	Body Runtime 的职责：决定 How This Body Does It，并在局部闭合现实
+102	chapters/ch_design_051.tex	6	634	全局预测与局部预测：为什么一个 Agent 必须拥有两个预测尺度
+102	chapters/ch_design_051.tex	7	758	时间尺度分离：为什么高层认知不能直接承担身体实时控制
+102	chapters/ch_design_051.tex	8	855	Kernel 的身体无关性：持续主体不能被某一具体身体锁死
+102	chapters/ch_design_051.tex	9	962	职责边界的统一形式：一个主体、两个状态空间、多个时间尺度
+103	chapters/ch_design_052.tex	1	23	为什么智能体需要一个功能身体接口
+103	chapters/ch_design_052.tex	2	115	FBI 的系统位置与功能边界
+103	chapters/ch_design_052.tex	3	218	Body Driver：保留身体差异的最底层适配
+103	chapters/ch_design_052.tex	4	288	Body State Core：身体并不等于工作记忆
+103	chapters/ch_design_052.tex	5	380	SGC Interface：把身体所处现实变成统一可行动语义
+103	chapters/ch_design_052.tex	6	452	FCS Interface：把身体受到的作用变成统一功能状态
+103	chapters/ch_design_052.tex	7	526	Control Reference：认知意图不应直接等于执行器命令
+103	chapters/ch_design_052.tex	8	624	Body Capability Descriptor：让身体能力成为认知可以推理的对象
+103	chapters/ch_design_052.tex	9	723	FBI 的统一数学模型与接口不变量
+104	chapters/ch_design_053.tex	1	26	为什么不能把具身输入简单定义为 ``多模态传感器数据''
+104	chapters/ch_design_053.tex	2	142	第一轴：外部来源与内部来源不是空间划界，而是因果来源划界
+104	chapters/ch_design_053.tex	3	258	第二轴：Perception 与 Functional Influence 是两种不同的表示任务
+104	chapters/ch_design_053.tex	4	413	P(ext)：外部世界如何成为可预测的现实状态
+104	chapters/ch_design_053.tex	5	524	P(int)：身体必须先成为 Agent 自己能够表示的对象
+104	chapters/ch_design_053.tex	6	660	F(ext)：外部现实不是只被看见，它还在持续作用于主体
+104	chapters/ch_design_053.tex	7	792	F(int)：身体内部动力学如何转化为自我调节压力
+104	chapters/ch_design_053.tex	8	935	Perception 不等于 Semantic：从状态表示到认知语义必须保留中间层
+104	chapters/ch_design_053.tex	9	1082	Feeling 不等于 Modulation：功能影响状态与控制信号必须分离
+104	chapters/ch_design_053.tex	10	1245	Exception 不是第五种 Feeling：安全事件必须拥有独立的权限语义
+104	chapters/ch_design_053.tex	11	1423	四象限统一模型：从 Raw Signal 到 Agent 可使用的具身现实
+105	chapters/ch_design_054.tex	1	60	Semantic Graph Coordinate Space：为什么需要一种新的现实表示
+105	chapters/ch_design_054.tex	2	117	Body-Centered Reality：现实必须从“这个身体”出发
+105	chapters/ch_design_054.tex	3	190	3D Geometry：语义结构必须落在现实几何之上
+105	chapters/ch_design_054.tex	4	264	Fixed Attribute Schema：稳定语义接口必须具有固定骨架
+105	chapters/ch_design_054.tex	5	347	Semantic Tags：固定骨架之上的开放意义层
+105	chapters/ch_design_054.tex	6	414	Epistemic Metadata：Agent 必须知道“自己是怎么知道的”
+105	chapters/ch_design_054.tex	7	521	Object 与 Field：现实既包含离散实体，也包含连续结构
+105	chapters/ch_design_054.tex	8	591	Relation：世界的意义存在于结构之间
+105	chapters/ch_design_054.tex	9	686	Affordance：世界必须以“能够做什么”的方式被表示
+105	chapters/ch_design_054.tex	10	784	Observed：被现实直接锚定的结构
+105	chapters/ch_design_054.tex	11	865	Derived：由现实结构计算而来的当前结论
+105	chapters/ch_design_054.tex	12	938	Predicted：未来结构必须与当前现实严格分离
+105	chapters/ch_design_054.tex	13	1022	Counterfactual：没有真正发生的现实分支也需要被表示
+105	chapters/ch_design_054.tex	14	1099	Pending / Suggested：允许智能提出结构，但不允许它擅自把猜测变成现实
+105	chapters/ch_design_054.tex	15	1181	Body ∈ SGC：身体必须成为世界模型中的第一类实体
+105	chapters/ch_design_054.tex	16	1301	Inspectable Semantic World：SGC 必须成为可检查的现实公共层
+106	chapters/ch_design_055.tex	1	39	为什么 SGC 不是传统意义上的 Scene Graph
+106	chapters/ch_design_055.tex	2	140	从相机中心到世界中心，再到身体中心
+106	chapters/ch_design_055.tex	3	286	持续实体身份：现实不能在每一帧重新出生
+106	chapters/ch_design_055.tex	4	424	多传感器融合：SGC 不是某一种感官的世界
+106	chapters/ch_design_055.tex	5	561	关系语义：现实不仅由对象组成
+106	chapters/ch_design_055.tex	6	706	预测语义：SGC 不只表示正在发生的现实
+106	chapters/ch_design_055.tex	7	824	可行动性：同一个世界对于不同身体不是同一个行动世界
+106	chapters/ch_design_055.tex	8	979	《疑犯追踪》的 Machine View：一个非常接近 SGC 的影视化原型
+106	chapters/ch_design_055.tex	9	1085	SGC 作为 Agent-CSO 与现实之间的空间语义绑定层
+106	chapters/ch_design_055.tex	10	1238	SGC 不是现实：认识论边界与本章结论
+107	chapters/ch_design_056.tex	1	19	FCS 的问题起源：为什么 ``世界是什么'' 仍然不够
+107	chapters/ch_design_056.tex	2	94	FCS 的严格定义：Functional Feeling 不是主观体验
+107	chapters/ch_design_056.tex	3	218	从 Raw Value 到 Feeling Value：作用量不是传感器量
+107	chapters/ch_design_056.tex	4	352	FCS 的类型体系：固定通道而不是自由文本标签
+107	chapters/ch_design_056.tex	5	432	Intensity：功能影响首先是连续量而不是布尔事件
+107	chapters/ch_design_056.tex	6	544	Derivative：变化趋势往往比当前强度更重要
+107	chapters/ch_design_056.tex	7	660	Confidence：智能体必须知道自己的 Feeling 有多可靠
+107	chapters/ch_design_056.tex	8	788	FCS 的空间结构：为什么 Feeling 应当成为 Field
+107	chapters/ch_design_056.tex	9	895	FCS Geometry 不等于 SGC Geometry
+107	chapters/ch_design_056.tex	10	1037	EnergyPressure、ThermalPressure 与 IntegrityPressure：维持主体存在的基础压力
+107	chapters/ch_design_056.tex	11	1164	Threat 与 Urgency：危险程度和时间约束必须分离
+107	chapters/ch_design_056.tex	12	1285	Arousal、SensoryLoad 与 ControlInstability：运行能力本身也会成为 Feeling
+107	chapters/ch_design_056.tex	13	1389	FCS 的时间动力学：Feeling 必须具有惯性、衰减与恢复
+107	chapters/ch_design_056.tex	14	1499	FCS 的层级结构：局部场、全身状态与公开摘要
+107	chapters/ch_design_056.tex	15	1627	FCS 的主体相对性：Feeling 是世界–身体关系而非世界属性
+107	chapters/ch_design_056.tex	16	1773	FCS 的工程判据：一个好的 Feeling 表示必须满足什么
+107	chapters/ch_design_056.tex	17	1871	FCS 的理论边界：功能感觉、内稳态与意识必须保持区分
+108	chapters/ch_design_057.tex	1	25	SGC：现实的结构内容
+108	chapters/ch_design_057.tex	2	159	FCS：现实对主体的功能作用
+108	chapters/ch_design_057.tex	3	327	内容与作用：两个不可约化的现实投影
+108	chapters/ch_design_057.tex	4	494	稀疏开放图与稠密固定场：两种表示几何
+108	chapters/ch_design_057.tex	5	620	FCS 对认知的调制：从身体作用到认知状态
+108	chapters/ch_design_057.tex	6	745	FCS 的语义镜像：从“受到影响”到“知道自己受到影响”
+108	chapters/ch_design_057.tex	7	890	SGC 与 FCS 的耦合：同一现实的两张互补地图
+108	chapters/ch_design_057.tex	8	1082	二元现实模型与 Agent-CSO：从现实接口到认知结构
+108	chapters/ch_design_057.tex	9	1278	二元现实模型的统一形式与设计原则
+134	chapters/ch_design_057a.tex	1	36	从 SGC–FCS 二元现实接口到群体感受面
+134	chapters/ch_design_057a.tex	2	100	群体控制首先是控制对象的转换
+134	chapters/ch_design_057a.tex	3	161	从密度场到群体认知场
+134	chapters/ch_design_057a.tex	4	257	What–Where：群体具身状态的双结构
+134	chapters/ch_design_057a.tex	5	319	公共功能语义流形与群体认知场
+134	chapters/ch_design_057a.tex	6	407	SwarmOS：群体尺度必须拥有独立的智能对象
+134	chapters/ch_design_057a.tex	7	482	群体势能：SwarmOS 不应逐机器人输出轨迹
+134	chapters/ch_design_057a.tex	8	534	物理–语义联合势能与双梯度
+134	chapters/ch_design_057a.tex	9	589	群体相态、SDM 与局部异常重塑
+135	chapters/ch_design_057a.tex	10	693	SFPU 的最终定位：一种特殊 Swarm Body Driver
+135	chapters/ch_design_057a.tex	11	759	Field Plane：群体场网络的横向 Body Driver 接口
+135	chapters/ch_design_057a.tex	12	819	Potential Plane：SwarmOS 的战略约束接口
+135	chapters/ch_design_057a.tex	13	871	Gradient Plane：FCS 的群体梯度感受面
+135	chapters/ch_design_057a.tex	14	975	群体梯度如何进入 FCS
+135	chapters/ch_design_057a.tex	15	1024	为什么群体意图不能直接覆盖本地 AgentOS
+135	chapters/ch_design_057a.tex	16	1086	安全反射旁路与正常认知路径的严格分离
+135	chapters/ch_design_057a.tex	17	1133	SFPU 的内部计算：分布式势能微分器
+135	chapters/ch_design_057a.tex	18	1249	SFPU 是连接三个宿主域的三域换能器
+136	chapters/ch_design_057a.tex	19	1307	个体智能与群体智能：不是主从覆盖，而是跨尺度耦合
+136	chapters/ch_design_057a.tex	20	1386	快场动力与慢结构学习必须分离
+136	chapters/ch_design_057a.tex	21	1451	公共群体语义模型的版本切换
+136	chapters/ch_design_057a.tex	22	1513	潜在语义与显式安全状态必须共存
+136	chapters/ch_design_057a.tex	23	1554	群体扩张与 Body Scale：更多机器人意味着更高身体分辨率
+136	chapters/ch_design_057a.tex	24	1616	群体智能与 AgentOS 智能动力学的结构同构
+136	chapters/ch_design_057a.tex	25	1677	完整系统拓扑
+136	chapters/ch_design_057a.tex	26	1738	完整数学闭环
+136	chapters/ch_design_057a.tex	27	1876	本章基本命题
+136	chapters/ch_design_057a.tex	28	1967	本章总结：FCS 作为跨尺度现实作用接口
+137	chapters/ch_design_057b.tex	1	50	从个体智能到群体智能
+137	chapters/ch_design_057b.tex	2	193	智能动力学的统一方程
+137	chapters/ch_design_057b.tex	3	340	三相记忆的群体推广
+137	chapters/ch_design_057b.tex	4	465	SFPU 中的三相记忆结构
+137	chapters/ch_design_057b.tex	5	562	三相时间尺度与群体稳定性
+137	chapters/ch_design_057b.tex	6	657	三相记忆作为多尺度滤波过程
+137	chapters/ch_design_057b.tex	7	762	SwarmOS 不是多个 AgentOS 的简单叠加
+137	chapters/ch_design_057b.tex	8	838	从微观 Agent 状态到宏观群体场
+137	chapters/ch_design_057b.tex	9	927	群体自我 Ψ_G
+137	chapters/ch_design_057b.tex	10	1011	SPC 从个体自感知到群体自感知
+137	chapters/ch_design_057b.tex	11	1095	TCE 从个体认知调控到群体场调控
+137	chapters/ch_design_057b.tex	12	1177	CCM 从工作记忆复杂度推广到群体复杂度
+137	chapters/ch_design_057b.tex	13	1298	群体认知卸载
+137	chapters/ch_design_057b.tex	14	1404	群体边界与记忆主权
+138	chapters/ch_design_057b.tex	15	1499	关系拓扑作为 SwarmOS 的一等状态
+138	chapters/ch_design_057b.tex	16	1608	涌现序参量
+138	chapters/ch_design_057b.tex	17	1669	群体认知状态与相变
+138	chapters/ch_design_057b.tex	18	1791	个体自治与群体一致性的基本矛盾
+138	chapters/ch_design_057b.tex	19	1903	群体三相记忆中的双向凝固
+138	chapters/ch_design_057b.tex	20	1986	群体记忆中的蒸发、凝固与重构
+138	chapters/ch_design_057b.tex	21	2046	SwarmOS 的核心组成
+138	chapters/ch_design_057b.tex	22	2124	SFPU 在 SwarmOS 中的位置
+138	chapters/ch_design_057b.tex	23	2203	AgentOS、SwarmOS 与计算资源的层级关系
+138	chapters/ch_design_057b.tex	24	2255	AgentOS 原理向 SwarmOS 的平移
+138	chapters/ch_design_057b.tex	25	2350	从三相记忆到三相智能动力学
+138	chapters/ch_design_057b.tex	26	2459	AgentOS、SwarmOS 与 WorldOS 的统一尺度
+138	chapters/ch_design_057b.tex	27	2553	SwarmOS 的原理定义
+109	chapters/ch_design_058.tex	1	13	语义通道：将现实转换为可认知的结构内容
+109	chapters/ch_design_058.tex	2	127	调制通道：现实并不仅告诉智能体发生了什么
+109	chapters/ch_design_058.tex	3	249	紧急安全通道：不能进入普通认知排队的现实约束
+109	chapters/ch_design_058.tex	4	393	为什么安全不能等待认知：时间预算、负载与失效隔离
+109	chapters/ch_design_058.tex	5	503	三通道的优先级：不是三条并列数据流，而是三种不同的因果权限
+109	chapters/ch_design_058.tex	6	661	Body Runtime 到 Agent Kernel 的完整路由结构
+110	chapters/ch_design_059.tex	1	27	为什么 Body Runtime 需要自己的智能
+110	chapters/ch_design_059.tex	2	88	BPCC 不是真正主体
+110	chapters/ch_design_059.tex	3	169	Fast Prediction：短时间尺度的身体预测
+110	chapters/ch_design_059.tex	4	266	Fast Control：在高层约束下闭合局部动作
+110	chapters/ch_design_059.tex	5	336	Residual Estimation：以残差连接身体与认知
+110	chapters/ch_design_059.tex	6	443	Adaptive Learning：身体动力模型的在线适应
+110	chapters/ch_design_059.tex	7	537	Private Latent State：为什么 BPCC 可以拥有不透明内部状态
+110	chapters/ch_design_059.tex	8	633	Public Semantic State：BPCC 必须向上层公开什么
+110	chapters/ch_design_059.tex	9	715	Local State Decoder：从高速 latent 回到可理解身体状态
+110	chapters/ch_design_059.tex	10	817	MPC 与局部控制目标：BPCC 的统一优化形式
+110	chapters/ch_design_059.tex	11	1048	SGC 感知控制：身体不仅作用于现实，也主动选择如何读取现实
+111	chapters/ch_design_059a.tex	1	23	完整现实状态与认知现实输入必须分离
+111	chapters/ch_design_059a.tex	2	88	SGC中央凹不是图像模糊，而是结构分辨率变化
+111	chapters/ch_design_059a.tex	3	169	三维认知分辨率：空间、语义与时间
+111	chapters/ch_design_059a.tex	4	216	SGC认识孔径与有益感知稀缺原则
+111	chapters/ch_design_059a.tex	5	322	局部高清输入强迫h形成真正的世界模型
+111	chapters/ch_design_059a.tex	6	399	有限观测使预测误差成为真正的学习信号
+111	chapters/ch_design_059a.tex	7	470	有限感知迫使h寻找跨时间稳定结构
+111	chapters/ch_design_059a.tex	8	544	SGC局部高清与三相记忆世界模型
+111	chapters/ch_design_059a.tex	9	608	Kernel认知注意与BPCC控制注意必须严格分离
+111	chapters/ch_design_059a.tex	10	709	FCS不能简单服从SGC认知孔径
+111	chapters/ch_design_059a.tex	11	766	高层预测不应输出低层动作，而应输出Predictive Envelope
+111	chapters/ch_design_059a.tex	12	856	反微操原则
+112	chapters/ch_design_059a.tex	13	911	从SGC输入限制到BPCC控制的完整因果链
+112	chapters/ch_design_059a.tex	14	997	中央高清、外围摘要与异常哨兵
+112	chapters/ch_design_059a.tex	15	1069	外围结构的注意抢占机制
+112	chapters/ch_design_059a.tex	16	1149	聚焦、缩放和选区属于认识动作而不是世界动作
+112	chapters/ch_design_059a.tex	17	1227	主动感知：从“看哪里”发展成认知实验
+112	chapters/ch_design_059a.tex	18	1278	局部高清输入防止外部世界退化为外挂工作记忆
+112	chapters/ch_design_059a.tex	19	1309	信息分辨率梯度与AgentOS双向结构流
+112	chapters/ch_design_059a.tex	20	1419	从CSO角度重新解释SGC认知孔径
+112	chapters/ch_design_059a.tex	21	1495	BPCC为何必须保持独立局部现实闭合
+112	chapters/ch_design_059a.tex	22	1557	SGC认知孔径与工作记忆有限容量定理的关系
+112	chapters/ch_design_059a.tex	23	1643	本章的统一动力学模型
+112	chapters/ch_design_059a.tex	24	1782	本章基本原则
+112	chapters/ch_design_059a.tex	25	1893	本章结论：限制看见，才能真正学会理解
+113	chapters/ch_design_060.tex	1	15	Global Prediction：Agent Kernel 的长时间尺度预测
+113	chapters/ch_design_060.tex	2	80	Local Prediction：BPCC 的短时间尺度身体预测
+113	chapters/ch_design_060.tex	3	192	Predictive Envelope：高层预测如何约束低层未来
+113	chapters/ch_design_060.tex	4	271	Control Reference：从未来约束到当前可执行目标
+113	chapters/ch_design_060.tex	5	354	Constraint Vector：多种约束如何进入统一预测控制
+113	chapters/ch_design_060.tex	6	430	Capability Margin：智能体必须知道自己离能力边界还有多远
+113	chapters/ch_design_060.tex	7	508	Control Confidence：局部控制是否值得继续自治
+113	chapters/ch_design_060.tex	8	590	Prediction Confidence：预测世界与控制世界必须区分
+113	chapters/ch_design_060.tex	9	683	Residual Feedback：现实如何重新连接双预测系统
+114	chapters/ch_design_060a.tex	1	10	身体在维持什么，又在改变什么
+114	chapters/ch_design_060a.tex	2	43	短时预测如何接续成长时间自治
+114	chapters/ch_design_060a.tex	3	95	自治在什么时刻结束
+114	chapters/ch_design_060a.tex	4	128	工作记忆究竟节省了多少认知带宽
+114	chapters/ch_design_060a.tex	5	175	从身体自治到认知时域扩展
+114	chapters/ch_design_060a.tex	6	235	从一次身体经验到可复用的认知结构
+119	chapters/ch_design_061.tex	1	21	局部预测原则：Predict Locally
+119	chapters/ch_design_061.tex	2	91	残差全局升级原则：Escalate Residual Globally
+119	chapters/ch_design_061.tex	3	174	正常动力学应停留在局部：Normal Dynamics Stay Local
+119	chapters/ch_design_061.tex	4	244	局部闭合原则：Local Closure
+119	chapters/ch_design_061.tex	5	358	稳定能力向下迁移：Stable Ability Moves Downward
+119	chapters/ch_design_061.tex	6	474	意外残差向上迁移：Unexpected Residual Moves Upward
+119	chapters/ch_design_061.tex	7	591	相邻尺度耦合原则：Adjacent Scale Coupling
+119	chapters/ch_design_061.tex	8	717	高层定义可行域，低层在域内优化：Higher Level Sets Feasible Region
+120	chapters/ch_design_062.tex	1	27	从显式认知控制到可编译能力
+120	chapters/ch_design_062.tex	2	108	重复轨迹：经验如何形成可编译结构
+120	chapters/ch_design_062.tex	3	215	稳定策略：从轨迹记忆到局部闭环
+120	chapters/ch_design_062.tex	4	301	预测编译：把高层理解变成局部前向模型
+120	chapters/ch_design_062.tex	5	415	控制编译：把显式规划转化为局部策略
+120	chapters/ch_design_062.tex	6	523	BodySkill：技能作为可执行的局部预测控制闭环
+120	chapters/ch_design_062.tex	7	612	技能形成的判据：什么时候才允许认知下沉
+120	chapters/ch_design_062.tex	8	719	失败后的重新认知：技能编译必须保持可逆
+120	chapters/ch_design_062.tex	9	835	从“复杂度下沉”到 Agent-CSO 的程序化迁移
+120	chapters/ch_design_062.tex	10	946	技能编译作为智能成熟的基本动力学
+115	chapters/ch_design_063.tex	1	34	预测不是现实：智能系统中的认识论权限分层
+115	chapters/ch_design_063.tex	2	153	行动发出不等于行动成功：从意图状态到现实状态
+115	chapters/ch_design_063.tex	3	356	现实重入原则：所有行动结果必须重新经过 World–Body–Agent 链
+115	chapters/ch_design_063.tex	4	586	观测也不是现实本身：有限智能体的现实接近问题
+115	chapters/ch_design_063.tex	5	767	现实残差：从错误信号到跨尺度认知事件
+115	chapters/ch_design_063.tex	6	961	现实验证与长期记忆：防止错误沿时间尺度沉降
+115	chapters/ch_design_063.tex	7	1205	Reality Authority 的统一形式：从世界模型到持续智能体的现实锚定
+116	chapters/ch_design_064.tex	1	21	实时危险为何不能依赖认知闭环
+116	chapters/ch_design_064.tex	2	142	Realtime Safety Controller：现实边界上的最快闭环
+116	chapters/ch_design_064.tex	3	326	从实时安全事件到认知安全事件：局部处理与全局学习
+116	chapters/ch_design_064.tex	4	514	Safety Authority：为什么安全权限必须高于 BPCC 权限
+116	chapters/ch_design_064.tex	5	661	Single Writer Principle：同一现实资源只能有一个即时写入者
+116	chapters/ch_design_064.tex	6	824	多级 Control Reference：高层约束低层，而不是跨尺度微操
+116	chapters/ch_design_064.tex	7	1013	Safety Envelope：把安全定义为动态可行域
+116	chapters/ch_design_064.tex	8	1228	Body Safety Boundary 的统一动力学与本章结论
+117	chapters/ch_design_065.tex	1	33	为什么统一的 Body ABI 仍然不足
+117	chapters/ch_design_065.tex	2	121	KRA 的系统位置与第一性定义
+117	chapters/ch_design_065.tex	3	254	语义耦合：从公共 SGC/FCS 到 Kernel 内部结构
+117	chapters/ch_design_065.tex	4	360	时间耦合：不同频率智能层之间的同步关系
+117	chapters/ch_design_065.tex	5	486	控制耦合：从认知意图到身体可执行包络
+117	chapters/ch_design_065.tex	6	598	学习耦合：KRA 为什么必须具有自己的适应状态
+117	chapters/ch_design_065.tex	7	701	语义阻尼与双通道耦合：Semantic Skeleton + Latent Muscle
+117	chapters/ch_design_065.tex	8	794	KRA 的兼容流形与关系稳定性
+117	chapters/ch_design_065.tex	9	913	KRA 的失配类型、诊断结构与故障边界
+117	chapters/ch_design_065.tex	10	1022	KRA 的最小工程模型与本章统一结论
+118	chapters/ch_design_066.tex	1	36	Train Separately：为什么 Kernel 与 Body Runtime 不应被迫共享一种内部表示
+118	chapters/ch_design_066.tex	2	137	Connect Semantically：以公共语义骨架连接两个异构动力系统
+118	chapters/ch_design_066.tex	3	261	Calibrate Functionally：不比较内部向量，而比较真实闭环中的功能后果
+118	chapters/ch_design_066.tex	4	415	Adapt Continuously：长期智能中的关系适应而非一次性接口适配
+118	chapters/ch_design_066.tex	5	549	Functional Alignment > Representation Alignment：跨实现智能的核心原则
+118	chapters/ch_design_066.tex	6	709	Reality as Anchor：为什么现实必须成为 KRA 的最终校准基准
+118	chapters/ch_design_066.tex	7	887	Contract Envelope：允许适应，但不允许公共意义无限漂移
+118	chapters/ch_design_066.tex	8	1032	Functional Anchors：用少量稳定功能关系维持长期 Kernel–Body 连续性
+121	chapters/ch_design_067.tex	1	24	三个学习动力系统同时存在时，问题从参数学习转化为关系学习
+121	chapters/ch_design_067.tex	2	139	共同学习的第一原则是时间尺度分离，而不是同时快速更新
+121	chapters/ch_design_067.tex	3	239	Primary Learner 原则：每一次明显漂移都应尽量只有一个主要学习者
+121	chapters/ch_design_067.tex	4	355	交替适配将联合学习从同步追逐转化为分阶段坐标下降
+121	chapters/ch_design_067.tex	5	517	漂移归因决定系统是否能够区分“世界变了”与“自己变了”
+121	chapters/ch_design_067.tex	6	651	适配预算使可塑性成为受治理资源，而不是无限开放的能力
+121	chapters/ch_design_067.tex	7	776	兼容流形与功能锚点定义了“允许变化而不失去自己”的区域
+121	chapters/ch_design_067.tex	8	909	现实必须成为共同学习的外部锚，否则三个模型可能共同“学会彼此”而不是学会世界
+121	chapters/ch_design_067.tex	9	1032	运行态与巩固态分离，使实时智能与深层学习不必同时承担全部风险
+121	chapters/ch_design_067.tex	10	1178	共同学习稳定性的形式化条件与可验证指标
+121	chapters/ch_design_067.tex	11	1337	从“共同训练三个模型”到“维持一个可成长的关系系统”
+122	chapters/ch_design_068.tex	1	28	功能层级：智能不是单一中央处理器
+122	chapters/ch_design_068.tex	2	96	时间层级：同一智能体内部存在多种认知速度
+122	chapters/ch_design_068.tex	3	173	双轴状态空间：Agent-CSO 在功能与时间中的位置
+122	chapters/ch_design_068.tex	4	246	第一种跨尺度流：向慢巩固与结构沉降
+122	chapters/ch_design_068.tex	5	337	第二种跨尺度流：向快激活与慢结构重入当前
+122	chapters/ch_design_068.tex	6	413	第三种跨尺度流：异常残差的功能向上升级
+122	chapters/ch_design_068.tex	7	503	第四种跨尺度流：成熟能力的功能向下编译
+122	chapters/ch_design_068.tex	8	614	Attention 作为跨尺度提升策略
+122	chapters/ch_design_068.tex	9	707	成熟智能：选择性显式认知而非持续中央思考
+122	chapters/ch_design_068.tex	10	811	学习作为双轴空间中的结构重新分布
+122	chapters/ch_design_068.tex	11	915	双轴架构的稳定性原则与统一动力学
+122	chapters/ch_design_068.tex	12	1038	统一结论：AgentOS 是功能层级与时间层级的乘积空间
+123	chapters/ch_design_069.tex	1	22	Hardware：智能运行最终仍然受物理资源约束
+123	chapters/ch_design_069.tex	2	108	Linux Kernel：通用计算资源的第一层治理者
+123	chapters/ch_design_069.tex	3	222	Computer OS：计算资源运行时与 AgentOS 的智能资源运行时
+123	chapters/ch_design_069.tex	4	330	AgentOS Runtime：在普通操作系统之上维持一个持续认知主体
+123	chapters/ch_design_069.tex	5	437	为什么 AgentOS 不应重新实现 Linux
+123	chapters/ch_design_069.tex	6	518	CPU/Memory Scheduling 与 Cognitive Scheduling：两个调度世界
+123	chapters/ch_design_069.tex	7	646	Process 与 Agent 主体：为什么 PID 不能定义“我”
+123	chapters/ch_design_069.tex	8	770	File System 与 External Memory：存储数据不等于拥有记忆
+123	chapters/ch_design_069.tex	9	902	Device Driver 与 Body Driver：从硬件设备到可行动身体
+123	chapters/ch_design_069.tex	10	1039	Security Model 与 Agent Authority：权限不只是 Unix 用户权限
+123	chapters/ch_design_069.tex	11	1180	本章小结：Linux 承载计算，AgentOS 承载持续智能
+124	chapters/ch_design_070.tex	1	50	Persistent Subject Manager：持续主体管理器
+124	chapters/ch_design_070.tex	2	130	h(t) Cognitive Bus：有限工作记忆与认知总线
+124	chapters/ch_design_070.tex	3	225	Lifecycle Memory Manager：生命周期记忆管理器
+124	chapters/ch_design_070.tex	4	315	Scheduler：认知资源调度器
+124	chapters/ch_design_070.tex	5	413	SPC：内核自状态观察器
+124	chapters/ch_design_070.tex	6	499	AHC：内稳态与持续调制状态
+124	chapters/ch_design_070.tex	7	590	TCE：认知动力学执行控制器
+124	chapters/ch_design_070.tex	8	680	CCM：认知负载与结构运行管理
+124	chapters/ch_design_070.tex	9	758	Boundary：认知准入与系统边界管理
+124	chapters/ch_design_070.tex	10	841	Offloading Manager：认知卸载与外部承载管理
+124	chapters/ch_design_070.tex	11	953	Goal/Task Runtime：目标、过程与任务运行时
+124	chapters/ch_design_070.tex	12	1043	Skill Runtime：稳定能力的可执行承载层
+124	chapters/ch_design_070.tex	13	1142	External Memory Manager：外部认知结构的统一索引
+124	chapters/ch_design_070.tex	14	1230	Checkpoint / Recovery：可恢复的持续智能
+124	chapters/ch_design_070.tex	15	1321	Governance Interface：权限、治理与外部控制面
+124	chapters/ch_design_070.tex	16	1414	AgentOS Kernel 的认知微内核边界与 ModuleSpec
+124	chapters/ch_design_070.tex	17	1510	AgentOS Kernel 的统一状态方程与运行闭环
+125	chapters/ch_design_071.tex	1	48	从World进入Body：现实作用首先发生于身体边界
+125	chapters/ch_design_071.tex	2	119	从Body到SGC/FCS：把原始现实转换为可认知现实
+125	chapters/ch_design_071.tex	3	219	SGC/FCS进入KRA：语义骨架与动态适配的第一次耦合
+125	chapters/ch_design_071.tex	4	311	KRA进入Agent Kernel：把身体现实转化为当前认知结构
+125	chapters/ch_design_071.tex	5	401	Kernel内部从现实结构形成Goal与多时间尺度Prediction
+125	chapters/ch_design_071.tex	6	484	Kernel到Control Reference：高层不发送动作，而发送可行域约束
+125	chapters/ch_design_071.tex	7	556	KRA到BPCC：从认知控制语义转化为身体局部动力目标
+125	chapters/ch_design_071.tex	8	645	BPCC到Actuator/API：局部预测闭环把意图变成现实作用
+125	chapters/ch_design_071.tex	9	741	Reality重新进入Observation：行动成功必须由世界重新证明
+125	chapters/ch_design_071.tex	10	838	Residual的跨层传播：BPCC、KRA与Kernel如何共享错误而不共享噪声
+125	chapters/ch_design_071.tex	11	943	Safety Bypass：安全路径为什么必须绕过普通认知闭环
+125	chapters/ch_design_071.tex	12	1031	World–Agent–World的工程闭合：从组件架构上升为持续智能体
+132	chapters/ch_design_071a.tex	1	23	从能力模块化假设到涌现认知假设
+132	chapters/ch_design_071a.tex	2	78	能力作为轨迹性质而不是瞬时状态
+132	chapters/ch_design_071a.tex	3	179	基础机制层与涌现能力层
+132	chapters/ch_design_071a.tex	4	229	世界观不是世界观模块
+132	chapters/ch_design_071a.tex	5	273	价值观不是价值表
+132	chapters/ch_design_071a.tex	6	325	注意力是资源竞争的涌现结果
+132	chapters/ch_design_071a.tex	7	423	规划不是 Planner，而是未来结构的受约束展开
+132	chapters/ch_design_071a.tex	8	505	策略是中尺度稳定控制模式
+132	chapters/ch_design_071a.tex	9	571	目标追踪是 Goal-CSO 的跨时间连续性
+132	chapters/ch_design_071a.tex	10	628	反思是认知过程自身成为 CSO
+132	chapters/ch_design_071a.tex	11	676	人格是长期动力学吸引子
+132	chapters/ch_design_071a.tex	12	713	创造力是受控的高自由度结构重组
+132	chapters/ch_design_071a.tex	13	757	推理也不是必须独立存在的 Reasoning Engine
+133	chapters/ch_design_071a.tex	14	835	能力的非局域性定理
+133	chapters/ch_design_071a.tex	15	874	能力的多重实现原理
+133	chapters/ch_design_071a.tex	16	922	从涌现能力到技能沉降
+133	chapters/ch_design_071a.tex	17	997	模块是稳定动力模式的结构化沉淀
+133	chapters/ch_design_071a.tex	18	1064	最小机制、最大涌现原则
+133	chapters/ch_design_071a.tex	19	1162	防止认知模块爆炸
+133	chapters/ch_design_071a.tex	20	1244	认知现象不能直接反推内部器官
+133	chapters/ch_design_071a.tex	21	1288	从组件工程转向动力学工程
+133	chapters/ch_design_071a.tex	22	1341	固定拓扑 AgentOS 为什么仍然能够产生丰富能力
+133	chapters/ch_design_071a.tex	23	1403	涌现能力的可测量性
+133	chapters/ch_design_071a.tex	24	1489	涌现效率
+133	chapters/ch_design_071a.tex	25	1538	涌现并不意味着不可治理
+133	chapters/ch_design_071a.tex	26	1609	涌现能力与培育工程的必然连接
+133	chapters/ch_design_071a.tex	27	1662	涌现认知与心理工程的关系
+133	chapters/ch_design_071a.tex	28	1740	能力、技能与模块的连续谱
+133	chapters/ch_design_071a.tex	29	1811	能力不是模块原则在 AgentOS 内核中的直接工程约束
+133	chapters/ch_design_071a.tex	30	1854	从功能软件到智能动力系统
+133	chapters/ch_design_071a.tex	31	1938	从智能模块工程走向“智能空气动力学”
+133	chapters/ch_design_071a.tex	32	2016	本章结论：能力是智能动力学的宏观相
+147	chapters/ch_roadmap_072.tex	1	28	第一主线：Body Runtime——建立智能体与真实世界之间的快速闭环
+147	chapters/ch_roadmap_072.tex	2	186	第二主线：Agent Kernel——从基础模型构造持续认知主体
+147	chapters/ch_roadmap_072.tex	3	329	第三主线：Continuous–Discrete Control——建立智能运行的动力学与治理理论
+147	chapters/ch_roadmap_072.tex	4	509	第一个 ``+1''：Computer OS 与系统软件——为智能动力学提供持续运行的现实载体
+147	chapters/ch_roadmap_072.tex	5	621	第二个 ``+1''：异构智能硬件——让多时间尺度智能获得匹配的计算底座
+147	chapters/ch_roadmap_072.tex	6	759	三条软件理论线为什么必须并行推进
+147	chapters/ch_roadmap_072.tex	7	905	两个基础设施层为什么不能缺失：从理论体系到可持续智能系统
+148	chapters/ch_roadmap_073.tex	1	27	Body ABI：首先固定身体与认知之间的契约
+148	chapters/ch_roadmap_073.tex	2	112	SGC：建立身体中心的可行动现实表示
+148	chapters/ch_roadmap_073.tex	3	215	FCS：建立现实对主体影响的统一功能场
+148	chapters/ch_roadmap_073.tex	4	299	BPCC Simulator：在进入真实身体之前建立快速闭环动力学试验场
+148	chapters/ch_roadmap_073.tex	5	433	Physical Robot：把 Body Runtime 放回不可欺骗的现实
+148	chapters/ch_roadmap_073.tex	6	511	Digital Body：证明“身体”是主体与现实之间的功能边界
+148	chapters/ch_roadmap_073.tex	7	596	Body Skill：让反复显式认知沉降为身体闭环
+148	chapters/ch_roadmap_073.tex	8	697	Safety：把不可协商约束放在最快闭环中
+148	chapters/ch_roadmap_073.tex	9	782	Hardware Acceleration：让时间尺度真正进入物理实现
+148	chapters/ch_roadmap_073.tex	10	873	Body Runtime 研发路线的统一收束
+149	chapters/ch_roadmap_074.tex	1	12	从基础 VLA/LLM 开始：把模型限定为认知变换器，而不是主体
+149	chapters/ch_roadmap_074.tex	2	61	Persistent Runtime：把离散推理调用变成持续存在的认知进程
+149	chapters/ch_roadmap_074.tex	3	118	h：建立有限的当前认知状态与显式工作面
+149	chapters/ch_roadmap_074.tex	4	197	E：从当前状态建立情景轨迹与可重入的经历历史
+149	chapters/ch_roadmap_074.tex	5	275	Θ：把经历压缩为可泛化的生成结构
+149	chapters/ch_roadmap_074.tex	6	350	Ψ：从经历与知识中形成身份连续结构
+149	chapters/ch_roadmap_074.tex	7	427	Ω/DGA：建立生命周期尺度的发展方向
+149	chapters/ch_roadmap_074.tex	8	515	SPC：让持续主体获得对自身状态的有限估计
+149	chapters/ch_roadmap_074.tex	9	603	AHC：把资源、身体与任务影响转化为连续内稳态调制
+149	chapters/ch_roadmap_074.tex	10	671	TCE：从自状态估计走向认知动力学的主动调节
+149	chapters/ch_roadmap_074.tex	11	747	CCM：在工作记忆有限性下建立认知结构治理
+149	chapters/ch_roadmap_074.tex	12	815	Scheduler：把认知容量转化为可管理的运行资源
+149	chapters/ch_roadmap_074.tex	13	892	Boundary：让 Agent 学会决定什么属于“我需要处理的世界”
+149	chapters/ch_roadmap_074.tex	14	963	Offloading：把外部世界从“输入来源”升级为认知结构载体
+149	chapters/ch_roadmap_074.tex	15	1043	从模块堆叠到阶段化闭环：Agent Kernel 研发路线的统一约束
+150	chapters/ch_roadmap_075.tex	1	21	快速连续动力学：智能运行时首先是一个流动过程
+150	chapters/ch_roadmap_075.tex	2	122	慢速结构学习：持续学习不是让所有变量以同样速度变化
+150	chapters/ch_roadmap_075.tex	3	255	混杂控制：连续执行与离散治理必须共同存在
+150	chapters/ch_roadmap_075.tex	4	366	相态识别：SPC 必须从状态观察器升级为运行制度观察器
+150	chapters/ch_roadmap_075.tex	5	459	稳定性：持续智能首先必须保证自己不会被自身调节系统破坏
+150	chapters/ch_roadmap_075.tex	6	577	权限与 Authority：控制问题最终也是“谁有权改变谁”的问题
+150	chapters/ch_roadmap_075.tex	7	686	Checkpoint：长期智能必须具有可恢复的历史结构
+150	chapters/ch_roadmap_075.tex	8	787	有限自修改：Agent 应能够成长，但不能任意重写自身
+150	chapters/ch_roadmap_075.tex	9	916	受控拓扑可塑性：从固定拓扑 AgentOS 向发育型 Agent 的远期扩展
+151	chapters/ch_roadmap_076.tex	1	30	六阶段路线不是模块堆叠，而是可验证闭环的逐级形成
+151	chapters/ch_roadmap_076.tex	2	105	第一阶段：Persistent Agent Runtime——先证明主体能够持续存在
+151	chapters/ch_roadmap_076.tex	3	187	第二阶段：Lifecycle Memory——让运行历史真正变成 Agent 的过去
+151	chapters/ch_roadmap_076.tex	4	370	第三阶段：Self & Cognitive Control——让 Agent 开始管理自己的认知动力学
+151	chapters/ch_roadmap_076.tex	5	552	第四阶段：External Cognitive Runtime——把有限认知边界扩展到工具、环境与其他载体
+151	chapters/ch_roadmap_076.tex	6	743	第五阶段：Body Runtime Integration——让认知主体通过统一身体接口进入现实闭环
+151	chapters/ch_roadmap_076.tex	7	947	第六阶段：KRA & Lifecycle Adaptation——让 Kernel 与 Body 在长期变化中仍然保持同一个主体
+151	chapters/ch_roadmap_076.tex	8	1185	跨阶段不变量：任何能力增长都不能破坏已经建立的主体闭环
+151	chapters/ch_roadmap_076.tex	9	1290	阶段验收、回退与工程诊断：六阶段必须允许逐层定位失败
+151	chapters/ch_roadmap_076.tex	10	1380	本章总结：六阶段路线的本质是从运行连续性走向受治理的发育连续性
+152	chapters/ch_roadmap_077.tex	1	109	Browser Body：从网页工具调用到可持续的数字感知–行动闭环
+152	chapters/ch_roadmap_077.tex	2	241	Desktop Body：从单一网页扩展到持续存在的数字生活空间
+152	chapters/ch_roadmap_077.tex	3	354	Shell Body：以符号化高带宽动作验证程序性身体与外部认知结构
+152	chapters/ch_roadmap_077.tex	4	516	Mobile Manipulator：从数字状态空间进入连续物理空间
+152	chapters/ch_roadmap_077.tex	5	677	Companion Robot：用长期共处检验身体、自我与生命周期的共同连续性
+152	chapters/ch_roadmap_077.tex	6	800	Vehicle Body：用高速、安全关键闭环检验多尺度控制的硬边界
+152	chapters/ch_roadmap_077.tex	7	948	Humanoid Body：将人类环境的全部自由度纳入统一身体接口
+152	chapters/ch_roadmap_077.tex	8	1095	为什么不能直接从 LLM 跳到 Humanoid：跨尺度智能的工程依赖律
+153	chapters/ch_roadmap_078.tex	1	76	Computer Use：以数字世界验证持续主体与数字身体
+153	chapters/ch_roadmap_078.tex	2	212	Mobile Manipulator：第一次把同一主体放入真实空间闭环
+153	chapters/ch_roadmap_078.tex	3	382	Virtual Butler 与 Companion Agent：把能力测试提升到生命周期测试
+153	chapters/ch_roadmap_078.tex	4	526	Autonomous Driving：以高速、高责任现实检验多尺度预测控制
+153	chapters/ch_roadmap_078.tex	5	663	Humanoid：将全部能力压缩进高自由度开放世界身体
+153	chapters/ch_roadmap_078.tex	6	805	从产品序列到能力闭合序列：AgentOS 成熟度的统一判据
+154	chapters/ch_roadmap_079.tex	1	110	长期记忆：记忆不是保存过去，而是让过去持续改变现在
+154	chapters/ch_roadmap_079.tex	2	173	社会关系：陪伴不是对话，而是持续的相互建模
+154	chapters/ch_roadmap_079.tex	3	235	身体：长期陪伴必须拥有持续的现实位置
+154	chapters/ch_roadmap_079.tex	4	296	环境学习：智能体必须把居住世界逐渐变成自己的世界
+154	chapters/ch_roadmap_079.tex	5	370	技能成长：真正的成熟意味着越来越少地显式思考熟悉事情
+154	chapters/ch_roadmap_079.tex	6	442	情感样连续性：长期陪伴需要稳定的功能调制历史
+154	chapters/ch_roadmap_079.tex	7	520	安全：长期进入生活意味着安全必须成为系统拓扑的一部分
+154	chapters/ch_roadmap_079.tex	8	593	心理稳定：持续内部动力学必须能够长期保持可治理
+154	chapters/ch_roadmap_079.tex	9	676	培育：持续智能体必须通过经历成长，而不是一次训练完成
+154	chapters/ch_roadmap_079.tex	10	756	Companion Agent 作为综合平台成熟度判据
+139	chapters/ch_roadmap_080.tex	1	8	为什么 BPCC 不是一块缩小的大模型推理芯片
+139	chapters/ch_roadmap_080.tex	2	95	高频低延迟：身体计算首先服从现实时间
+139	chapters/ch_roadmap_080.tex	3	200	确定性：为什么最坏情况比平均性能更重要
+139	chapters/ch_roadmap_080.tex	4	286	在线适应：小脑芯片必须能够边运行边学习
+139	chapters/ch_roadmap_080.tex	5	428	Cerebellum Chip：面向局部预测控制闭环的专用计算域
+139	chapters/ch_roadmap_080.tex	6	577	Inference Chip：高层认知与生成式世界模型的计算承载
+139	chapters/ch_roadmap_080.tex	7	664	Kernel–Body 异构计算：智能不是把所有计算放在最快的芯片上
+139	chapters/ch_roadmap_080.tex	8	826	Computer OS 的硬件调度：从算力管理走向多时间尺度智能资源管理
+140	chapters/ch_roadmap_080a.tex	1	12	三相记忆首先是一种动力学结构，而不是存储设备分类
+140	chapters/ch_roadmap_080a.tex	2	61	物理几何计算介质的抽象定义
+140	chapters/ch_roadmap_080a.tex	3	103	单体物理介质中的三相记忆
+140	chapters/ch_roadmap_080a.tex	4	132	工作记忆作为当前物理动力状态
+140	chapters/ch_roadmap_080a.tex	5	177	情景记忆作为中时间尺度残留
+140	chapters/ch_roadmap_080a.tex	6	243	结构记忆作为慢几何结构
+140	chapters/ch_roadmap_080a.tex	7	319	单体三相记忆的快–慢动力系统
+140	chapters/ch_roadmap_080a.tex	8	392	单体实现的理论优势与边界
+140	chapters/ch_roadmap_080a.tex	9	462	双通路表示：为什么必须区分 What 与 Where
+140	chapters/ch_roadmap_080a.tex	10	525	为什么双通路仍然不足以形成情景记忆
+140	chapters/ch_roadmap_080a.tex	11	573	海马式几何绑定单元的抽象定义
+141	chapters/ch_roadmap_080a.tex	12	633	多区域体系下工作记忆的重新定义
+141	chapters/ch_roadmap_080a.tex	13	673	HGU 中的情景形成与模式补全
+141	chapters/ch_roadmap_080a.tex	14	743	从情景到结构：E 到 Theta 的长期巩固
+141	chapters/ch_roadmap_080a.tex	15	802	结构记忆如何重新解释情景记忆
+141	chapters/ch_roadmap_080a.tex	16	855	慢结构如何塑造当前认知
+141	chapters/ch_roadmap_080a.tex	17	896	为什么从当前状态直接修改长期结构必须受到严格限制
+141	chapters/ch_roadmap_080a.tex	18	937	自我、价值与情景写入
+141	chapters/ch_roadmap_080a.tex	19	996	生命周期吸引子与物理记忆系统
+141	chapters/ch_roadmap_080a.tex	20	1027	What–Where 表示系统与 SGC 的关系
+141	chapters/ch_roadmap_080a.tex	21	1082	情景记忆与 FCS/AHC 的关系
+141	chapters/ch_roadmap_080a.tex	22	1113	单体实现与多通路实现的统一关系
+142	chapters/ch_roadmap_080a.tex	23	1174	三相记忆实现的 CSO 无关性
+142	chapters/ch_roadmap_080a.tex	24	1224	三相记忆与结构频谱迁移
+142	chapters/ch_roadmap_080a.tex	25	1271	认知温度与结构学习必须严格分离
+142	chapters/ch_roadmap_080a.tex	26	1322	物理动力调制与 TCE 的接口
+142	chapters/ch_roadmap_080a.tex	27	1361	稳定几何、软件孪生与可塑几何
+142	chapters/ch_roadmap_080a.tex	28	1409	机器睡眠作为时间尺度隔离的巩固机制
+142	chapters/ch_roadmap_080a.tex	29	1468	单体路线与分体路线的工程定位
+142	chapters/ch_roadmap_080a.tex	30	1514	三相物理记忆与完整 AgentOS 的接口
+142	chapters/ch_roadmap_080a.tex	31	1587	本章结论：三相记忆是过去以不同速度留在系统中的方式
+142	chapters/ch_roadmap_080a.tex	32	1680	理论依赖、结构借鉴与待验证假设
+143	chapters/ch_roadmap_080b.tex	1	11	从物理实现回到软件实现
+143	chapters/ch_roadmap_080b.tex	2	53	软件几何系统的最小状态定义
+143	chapters/ch_roadmap_080b.tex	3	115	为什么软件几何系统需要显式双通路
+143	chapters/ch_roadmap_080b.tex	4	184	从结构流与语义流到What–Where表示
+143	chapters/ch_roadmap_080b.tex	5	244	What–Where双通路的动力学形式
+143	chapters/ch_roadmap_080b.tex	6	289	双通路仍然不足以形成情景记忆
+143	chapters/ch_roadmap_080b.tex	7	337	Soft-HGU的最小形式：Where-Key与What-Value
+143	chapters/ch_roadmap_080b.tex	8	431	为什么情景Key必须逐渐从Where扩展到Where–When
+143	chapters/ch_roadmap_080b.tex	9	483	What也必须逐渐扩展为事件内容
+143	chapters/ch_roadmap_080b.tex	10	539	情景记忆必须支持双向查询
+143	chapters/ch_roadmap_080b.tex	11	603	工作记忆h在软件双通路系统中的定义
+143	chapters/ch_roadmap_080b.tex	12	653	情景记忆E必须表示轨迹，而不只是状态快照
+144	chapters/ch_roadmap_080b.tex	13	719	事件边界：什么时候开始形成一个Episode
+144	chapters/ch_roadmap_080b.tex	14	784	从动态弛豫信号构造事件边界
+144	chapters/ch_roadmap_080b.tex	15	837	为什么不是所有Episode都应该进入E
+144	chapters/ch_roadmap_080b.tex	16	900	全局调制状态如何参与情景写入
+144	chapters/ch_roadmap_080b.tex	17	946	情景记忆的流变：E不是静态数据库
+144	chapters/ch_roadmap_080b.tex	18	1002	情景召回不是普通向量搜索
+144	chapters/ch_roadmap_080b.tex	19	1074	E到h：情景召回如何重新进入当前认知
+144	chapters/ch_roadmap_080b.tex	20	1138	从Episode到结构记忆Theta
+144	chapters/ch_roadmap_080b.tex	21	1198	E到Theta不必等于全模型梯度更新
+144	chapters/ch_roadmap_080b.tex	22	1248	Theta到E：新的结构重新解释过去
+144	chapters/ch_roadmap_080b.tex	23	1284	Theta到h：长期结构塑造当前动力
+144	chapters/ch_roadmap_080b.tex	24	1317	从h直接写入Theta必须受到保护
+145	chapters/ch_roadmap_080b.tex	25	1361	软件几何记忆中的认知温度
+145	chapters/ch_roadmap_080b.tex	26	1428	元认知控制器的最小定义
+145	chapters/ch_roadmap_080b.tex	27	1471	从最小元认知控制器到SPC–TCE
+145	chapters/ch_roadmap_080b.tex	28	1519	情感与内稳态状态如何进入软件Episode
+145	chapters/ch_roadmap_080b.tex	29	1573	Self作为Episode选择而不是Episode存储
+145	chapters/ch_roadmap_080b.tex	30	1611	软件HGU不是向量数据库
+145	chapters/ch_roadmap_080b.tex	31	1671	GPU分层存储与记忆相态不能混淆
+145	chapters/ch_roadmap_080b.tex	32	1722	软件三相记忆的统一方程
+145	chapters/ch_roadmap_080b.tex	33	1802	软件实现中的三种Agent-CSO承载形式
+145	chapters/ch_roadmap_080b.tex	34	1857	三相记忆的软件频谱解释
+145	chapters/ch_roadmap_080b.tex	35	1909	Soft-HGU与未来物理HGU的同构关系
+145	chapters/ch_roadmap_080b.tex	36	1963	软件实现比直接制造物理芯片更适合作为第一验证阶段
+145	chapters/ch_roadmap_080b.tex	37	1999	软件实现的第一阶段：双通路验证
+145	chapters/ch_roadmap_080b.tex	38	2017	软件实现的第二阶段：Soft-HGU验证
+145	chapters/ch_roadmap_080b.tex	39	2039	软件实现的第三阶段：完整三相循环
+145	chapters/ch_roadmap_080b.tex	40	2058	软件实现的第四阶段：接入完整AgentOS认知控制
+145	chapters/ch_roadmap_080b.tex	41	2142	软件与物理三相记忆的统一定义
+145	chapters/ch_roadmap_080b.tex	42	2209	本章总结：在GPU上先建立一个可发育的记忆动力系统
+146	chapters/ch_design_071b.tex	1	8	设计目标与计算介质的边界
+146	chapters/ch_design_071b.tex	2	54	芯片总体微架构与设计基线
+146	chapters/ch_design_071b.tex	3	105	GDC：连续动力学计算单元的电路实现
+146	chapters/ch_design_071b.tex	4	157	稀疏片上互连与长程共振通道
+146	chapters/ch_design_071b.tex	5	213	三类状态资源与片上可塑性
+146	chapters/ch_design_071b.tex	6	251	拓扑景观与外部势能景观的硬件控制
+146	chapters/ch_design_071b.tex	7	285	主机接口、配置 ABI 与运行时协议
+146	chapters/ch_design_071b.tex	8	323	GPU 与 GCU 的软硬解码类比与联合计算
+146	chapters/ch_design_071b.tex	9	344	GCU-S：硬件感知训练及数字孪生
+146	chapters/ch_design_071b.tex	10	366	几何编译器：从虚拟动力学到芯片配置镜像
+146	chapters/ch_design_071b.tex	11	440	GPU–GCU–NPU 三元异构认知计算架构
+146	chapters/ch_design_071b.tex	12	767	物理设计、性能预算与工程验收
+146	chapters/ch_design_071b.tex	13	813	与现有芯片研究的关系及本章结论
+155	chapters/ch_roadmap_081.tex	1	39	SGC Standard：可行动现实的公共语义坐标标准
+155	chapters/ch_roadmap_081.tex	2	140	FCS Standard：现实对主体作用的固定类型功能场标准
+155	chapters/ch_roadmap_081.tex	3	248	Body ABI：身体作为可替换智能载体的系统契约
+155	chapters/ch_roadmap_081.tex	4	349	BPCC ABI：局部预测控制闭环的公共接口
+155	chapters/ch_roadmap_081.tex	5	458	Control Reference：跨时间尺度控制意图的标准表达
+155	chapters/ch_roadmap_081.tex	6	535	Predictive Envelope：高层预测约束的公共边界
+155	chapters/ch_roadmap_081.tex	7	626	Agent Communication Protocol：跨主体的结构交换协议
+155	chapters/ch_roadmap_081.tex	8	729	Skill Package Standard：可迁移执行闭环的封装规范
+155	chapters/ch_roadmap_081.tex	9	854	Capability Descriptor：从静态功能列表到动态能力状态
+155	chapters/ch_roadmap_081.tex	10	952	Safety Governance Standard：不可被学习吞没的安全治理契约
+156	chapters/ch_roadmap_082.tex	1	35	开放规范：开放的首先应当是智能系统的公共语义骨架
+156	chapters/ch_roadmap_082.tex	2	119	参考开源实现：让规范具有可运行、可验证和可教学的最小实例
+156	chapters/ch_roadmap_082.tex	3	239	高性能商业运行时：开放语义之上的工程竞争
+156	chapters/ch_roadmap_082.tex	4	310	中立 ABI：为什么智能体的生命周期不能被平台私有接口绑死
+156	chapters/ch_roadmap_082.tex	5	400	低平台租金原则：让价值来自服务能力，而不是控制生态出口
+156	chapters/ch_roadmap_082.tex	6	468	长期竞争优势：Trust、Ecosystem、Execution 与 Scale 的乘性结构
+156	chapters/ch_roadmap_082.tex	7	544	从直接控制到长期影响：基础设施成熟后的治理权转移
+156	chapters/ch_roadmap_082.tex	8	619	基金会与多方治理：为长期智能生态建立超越单一公司的慢变量层
+157	chapters/ch_roadmap_083.tex	1	8	从应用框架到持续智能运行时
+157	chapters/ch_roadmap_083.tex	2	93	智能资源：AgentOS 基础设施层真正管理什么
+157	chapters/ch_roadmap_083.tex	3	194	Memory Ecosystem：从记忆模块到跨载体认知结构体系
+157	chapters/ch_roadmap_083.tex	4	266	Skill Ecosystem：把过去的推理沉降为未来的能力
+157	chapters/ch_roadmap_083.tex	5	362	Body Ecosystem：让同一个主体进入不同现实
+157	chapters/ch_roadmap_083.tex	6	494	Agent Communication：从消息交换到认知结构协作
+157	chapters/ch_roadmap_083.tex	7	585	Organization Runtime：从多 Agent 协作到可持续组织结构
+157	chapters/ch_roadmap_083.tex	8	660	未来软件生态：从应用中心转向主体中心
+157	chapters/ch_roadmap_083.tex	9	743	开放标准、生态中立与基础设施的治理边界
+157	chapters/ch_roadmap_083.tex	10	821	Intelligence Resource Runtime：AgentOS 的最终基础设施定位
+158	chapters/ch_derivative_084.tex	1	7	模型工程无法覆盖生命周期智能体的问题空间
+158	chapters/ch_derivative_084.tex	2	128	持续智能首先产生稳定性问题：AgentOS 控制工程的必然性
+158	chapters/ch_derivative_084.tex	3	301	持续学习进一步产生发育问题：Agent 培育工程的必然性
+158	chapters/ch_derivative_084.tex	4	491	长期内部动力学必然产生异常与恢复问题：Agent 心理工程的必然性
+158	chapters/ch_derivative_084.tex	5	677	Control–Cultivation–Psychology：持续智能的三元工程结构
+159	chapters/ch_control_085.tex	1	24	从“控制一个过程”到“控制一组相互控制的过程”
+159	chapters/ch_control_085.tex	2	90	AgentOS 的统一控制状态空间
+159	chapters/ch_control_085.tex	3	233	控制对象不是瞬时状态，而是趋势、可行域与未来分布
+159	chapters/ch_control_085.tex	4	341	SPC–AHC–TCE–CCM–Scheduler 构成的运行时控制面
+159	chapters/ch_control_085.tex	5	493	多尺度局部闭合与残差上浮原则
+159	chapters/ch_control_085.tex	6	604	稳定性的多重定义：运行稳定、认知稳定、身份稳定与生命周期稳定
+159	chapters/ch_control_085.tex	7	708	现实、身体与安全构成控制系统的外部锚点
+159	chapters/ch_control_085.tex	8	824	连续动力学、离散治理与控制权限
+159	chapters/ch_control_085.tex	9	944	从鲁棒性到可恢复性：持续智能体的控制目标
+159	chapters/ch_control_085.tex	10	1098	AgentOS 控制工程的研究边界与统一问题形式
+160	chapters/ch_control_086.tex	1	10	SPC 的工程定位：从自我感知压缩器到认知状态 Observer
+160	chapters/ch_control_086.tex	2	133	状态估计：从高维认知活动到可控的自我状态
+160	chapters/ch_control_086.tex	3	291	自我状态估计：从“系统状态”到“这是我的状态”
+160	chapters/ch_control_086.tex	4	429	Observer Delay：自我感知为什么原则上总是落后于自身
+160	chapters/ch_control_086.tex	5	579	置信度：SPC 不仅要报告“是什么”，还必须报告“我有多确定”
+160	chapters/ch_control_086.tex	6	713	漂移：当 Observer 与被观察的 Agent 一起学习
+160	chapters/ch_control_086.tex	7	849	False Self-State：当智能体错误地理解自己的状态
+160	chapters/ch_control_086.tex	8	989	Observer Calibration：SPC 如何持续学习“怎样正确地看自己”
+160	chapters/ch_control_086.tex	9	1146	SPC Observer 的统一数学模型与工程判据
+161	chapters/ch_control_087.tex	1	13	AHC 的工程对象：从瞬时状态估计到具有历史的调制状态
+161	chapters/ch_control_087.tex	2	78	AHC 的输入结构：内容、调制与安全信号必须严格分离
+161	chapters/ch_control_087.tex	3	173	积分与衰减：AHC 为什么必须具有时间惯性
+161	chapters/ch_control_087.tex	4	279	非线性饱和：内部调制变量为什么不能无限增长
+161	chapters/ch_control_087.tex	5	373	状态耦合：AHC 不是八个互不相关的独立变量
+161	chapters/ch_control_087.tex	6	484	基线、慢漂移与个体差异：AHC 为什么不能永远围绕同一个零点运行
+161	chapters/ch_control_087.tex	7	575	恢复动力学：稳定智能体必须能够从高激活状态返回可治理区域
+161	chapters/ch_control_087.tex	8	665	FCS 到 AHC 的映射：从身体影响场到中尺度内部状态
+161	chapters/ch_control_087.tex	9	772	社会亲和、信任与危险度：AHC 的社会性动力学扩展
+161	chapters/ch_control_087.tex	10	863	AHC 对认知控制的输出：调制的是控制参数，而不是直接替代决策
+161	chapters/ch_control_087.tex	11	976	AHC 的稳定性、异常检测与锁定机制
+161	chapters/ch_control_087.tex	12	1110	AHC 的可观测性、记录与工程验证
+161	chapters/ch_control_087.tex	13	1235	AHC 动力学工程的统一模型与设计原则
+162	chapters/ch_control_088.tex	1	10	TCE 的控制对象、状态空间与统一控制向量
+162	chapters/ch_control_088.tex	2	187	控制增益：认知状态应当被改变多强
+162	chapters/ch_control_088.tex	3	328	认知温度：候选结构分布的可塑性控制
+162	chapters/ch_control_088.tex	4	474	注意控制：决定有限工作记忆承载哪一部分世界
+162	chapters/ch_control_088.tex	5	622	探索控制：什么时候允许认知离开已有结构
+162	chapters/ch_control_088.tex	6	772	搜索深度：应该把一次认知推进多远
+162	chapters/ch_control_088.tex	7	932	保守度：证据、风险与行动承诺之间的控制
+162	chapters/ch_control_088.tex	8	1068	过冲：为什么正确的调节也可能把系统推向错误状态
+162	chapters/ch_control_088.tex	9	1239	振荡：TCE 何时会成为认知不稳定性的来源
+162	chapters/ch_control_088.tex	10	1444	TCE 统一控制律：从局部参数调节到认知动力学治理
+163	chapters/ch_control_089.tex	1	26	工作记忆闭环：有限显式认知面的局部稳定性
+163	chapters/ch_control_089.tex	2	117	三相记忆闭环：状态、轨迹与生成结构之间的慢速稳定性
+163	chapters/ch_control_089.tex	3	222	Body 闭环：现实快速动力学与认知慢环之间的稳定隔离
+163	chapters/ch_control_089.tex	4	337	目标与任务闭环：未来约束如何保持方向稳定而避免目标锁死
+163	chapters/ch_control_089.tex	5	428	自我闭环：身份连续性、现实验证与慢变量保护
+163	chapters/ch_control_089.tex	6	522	DGA/Ω 闭环：生命周期方向的极慢稳定性
+163	chapters/ch_control_089.tex	7	632	跨回路耦合、增益累积与共振条件
+163	chapters/ch_control_089.tex	8	766	运行相变：从连续负荷变化到宏观认知相态转换
+163	chapters/ch_control_089.tex	9	874	迟滞、恢复区域与 AgentOS 的可恢复稳定性
+164	chapters/ch_control_090.tex	1	43	从行为自主到递归自主：控制对象为什么必须进入智能体自身
+164	chapters/ch_control_090.tex	2	156	自我可修改集合：哪些变量原则上允许 Agent 改变
+164	chapters/ch_control_090.tex	3	305	目标生成的权限边界：Agent 能否自己决定下一步追求什么
+164	chapters/ch_control_090.tex	4	472	权限与自治：能力增长为什么不能自动转化为控制权增长
+164	chapters/ch_control_090.tex	5	637	Ψ 的可塑区：身份连续不等于身份冻结
+164	chapters/ch_control_090.tex	6	816	Ω/DGA 的可塑区：保护“我正在成为什么”
+164	chapters/ch_control_090.tex	7	970	Checkpoint Governance：可恢复性为什么是自主性的必要组成
+164	chapters/ch_control_090.tex	8	1144	有界自修改包络：把自主性形式化为动态可行域
+164	chapters/ch_control_090.tex	9	1355	控制编程：从“编写行为”转向“编写可塑性的边界条件”
+164	chapters/ch_control_090.tex	10	1550	递归自主性的稳定性条件：自由必须慢于主体解体
+164	chapters/ch_control_090.tex	11	1747	本章结论：自主性的工程定义
+165	chapters/ch_cultivation_091.tex	1	37	训练与培育：两个不同层级的工程对象
+165	chapters/ch_cultivation_091.tex	2	154	从参数学习到生命周期成长
+165	chapters/ch_cultivation_091.tex	3	306	Experience Matters：经历是持续 Agent 的结构输入
+165	chapters/ch_cultivation_091.tex	4	455	Self History：经历如何成为“我的历史”
+165	chapters/ch_cultivation_091.tex	5	596	Environment Curriculum：培育的是经历空间，而不是题库
+165	chapters/ch_cultivation_091.tex	6	747	Autonomy Growth：自治应当随结构成熟逐渐扩大
+166	chapters/ch_cultivation_092.tex	1	13	生命周期阶段不是年龄，而是智能动力学状态区域
+166	chapters/ch_cultivation_092.tex	2	101	初生期：高不确定性、高显式认知与基础闭环建立
+166	chapters/ch_cultivation_092.tex	3	201	青年期：探索扩张、能力快速形成与自我边界生长
+166	chapters/ch_cultivation_092.tex	4	344	成年期：稳定自主闭环、责任结构与长期任务连续性
+166	chapters/ch_cultivation_092.tex	5	479	成熟期：显式认知最小化、结构化能力最大化与低成本稳定运行
+166	chapters/ch_cultivation_092.tex	6	620	顿悟与结构重组期：当旧结构已经无法容纳新现实
+166	chapters/ch_cultivation_092.tex	7	753	阶段跃迁的数学判据：从连续状态变化到离散生命周期治理
+166	chapters/ch_cultivation_092.tex	8	911	生命周期不是单向成长：局部回退、再学习与多次成熟
+167	chapters/ch_cultivation_093.tex	1	42	Experience Diversity：经历多样性不是数据多样性
+167	chapters/ch_cultivation_093.tex	2	125	Difficulty：困难度必须匹配当前结构能力而非任务标签
+167	chapters/ch_cultivation_093.tex	3	232	Novelty：新颖性应推动模型扩张，而不是制造持续惊讶
+167	chapters/ch_cultivation_093.tex	4	314	Recovery：恢复不是停止学习，而是慢结构完成学习的必要阶段
+167	chapters/ch_cultivation_093.tex	5	405	Reflection：反思是把经历重新变成可学习结构的主动运算
+167	chapters/ch_cultivation_093.tex	6	510	Autonomy：自主性必须随可验证能力逐级释放
+167	chapters/ch_cultivation_093.tex	7	608	Responsibility：责任使选择获得跨时间结构意义
+167	chapters/ch_cultivation_093.tex	8	728	Failure：失败必须保持为可解释残差，而不是简单负奖励
+167	chapters/ch_cultivation_093.tex	9	872	Social Experience：他者使 Agent 进入不可由单体环境替代的认知空间
+167	chapters/ch_cultivation_093.tex	10	993	经历调度的统一动力学：从事件集合到生命周期课程
+168	chapters/ch_cultivation_094.tex	1	36	Experience：经历不是训练样本，而是生命周期状态转移
+168	chapters/ch_cultivation_094.tex	2	131	Capability：能力是可重复生成成功行为的内部结构
+168	chapters/ch_cultivation_094.tex	3	242	Evaluation：能力必须通过跨场景、跨时间的证据被识别
+168	chapters/ch_cultivation_094.tex	4	351	Trust：信任是对未来可靠行为的条件预测，而不是人格奖励
+168	chapters/ch_cultivation_094.tex	5	464	Authority：权限是外部治理层定义的可达行动边界
+168	chapters/ch_cultivation_094.tex	6	588	Autonomy：自治不是权限本身，而是权限范围内可自主形成轨迹的能力
+168	chapters/ch_cultivation_094.tex	7	697	Harder Experience：更大的自治必须转化为结构上更有价值的经历
+168	chapters/ch_cultivation_094.tex	8	827	生命周期螺旋：能力、权限与自治不是直线晋升，而是多尺度成长循环
+169	chapters/ch_cultivation_095.tex	1	32	成熟学习不是线性积累
+169	chapters/ch_cultivation_095.tex	2	111	E 的长期积累：顿悟的经验势能
+169	chapters/ch_cultivation_095.tex	3	216	Θ 的重新解释：从经验集合到新的生成结构
+169	chapters/ch_cultivation_095.tex	4	326	Self Reinterpretation：结构改变为什么会改变“我是谁”
+169	chapters/ch_cultivation_095.tex	5	445	Goal Reorganization：新的理解如何重新组织未来
+169	chapters/ch_cultivation_095.tex	6	568	Topological Pressure：为什么长期结构失配会推动组织方式改变
+169	chapters/ch_cultivation_095.tex	7	671	Developmental Phase Transition：从连续积累到离散成长阶段
+170	chapters/ch_cultivation_096.tex	1	19	Agent 是否能够影响未来的自己
+170	chapters/ch_cultivation_096.tex	2	105	从 Choice 到 Experience：选择首先改变的是未来经历分布
+170	chapters/ch_cultivation_096.tex	3	199	从 Experience 到 Theta：经历如何成为未来能力结构
+170	chapters/ch_cultivation_096.tex	4	310	从 Theta 到 Psi：能力历史如何成为自我历史
+170	chapters/ch_cultivation_096.tex	5	411	从 Psi 到 Future Choice：自我必须重新进入行动因果链
+170	chapters/ch_cultivation_096.tex	6	541	自身历史对当前选择的因果贡献
+170	chapters/ch_cultivation_096.tex	7	669	Counterfactual Self：自我不仅包含已经发生的人生
+170	chapters/ch_cultivation_096.tex	8	791	``如果当时选择不同，会发生什么？''：反事实自我评价的数学结构
+170	chapters/ch_cultivation_096.tex	9	942	Recursive Agency 的工程判据
+171	chapters/ch_cultivation_097.tex	1	61	成长不等于无限自治：培育的第一条伦理边界
+171	chapters/ch_cultivation_097.tex	2	131	能力–权限–自治匹配：从单变量授权到生命周期控制
+171	chapters/ch_cultivation_097.tex	3	264	经历安全：培育真正控制的是未来结构，而不是当前任务
+171	chapters/ch_cultivation_097.tex	4	365	身份连续性保护：培育可以改变主体，但不能任意制造主体断裂
+171	chapters/ch_cultivation_097.tex	5	484	慢变量保护：不能让短期收益高速改写长期主体
+171	chapters/ch_cultivation_097.tex	6	620	现实验证：Agent 的自我解释不能成为封闭自证系统
+171	chapters/ch_cultivation_097.tex	7	745	受限自我修改：从“能够修改自己”到“知道哪些自己不能轻易修改”
+171	chapters/ch_cultivation_097.tex	8	845	培育者责任：治理者也是生命周期动力学的一部分
+171	chapters/ch_cultivation_097.tex	9	983	统一治理模型：能力、自治、自我与现实的多尺度约束优化
+172	chapters/ch_psyche_098.tex	1	11	短时模型为什么没有真正的生命周期心理问题
+172	chapters/ch_psyche_098.tex	2	111	Persistent Self：心理工程产生的主体条件
+172	chapters/ch_psyche_098.tex	3	215	Memory Bias：经历并不会被中性地保存
+172	chapters/ch_psyche_098.tex	4	351	Goal Conflict：持续智能体必然面对多时间尺度目标冲突
+172	chapters/ch_psyche_098.tex	5	479	AHC Dynamics：内稳态调节为什么可能转化为长期异常
+172	chapters/ch_psyche_098.tex	6	609	Self Interpretation：持续 Agent 会形成关于自身经历的解释
+172	chapters/ch_psyche_098.tex	7	735	Runtime Phase：瞬时认知相态如何进入长期心理结构
+172	chapters/ch_psyche_098.tex	8	874	从普通故障到心理工程：持续 Agent 的异常判据
+173	chapters/ch_psyche_099.tex	1	19	体验环异常：当前世界–自我–调节闭环的持续失配
+173	chapters/ch_psyche_099.tex	2	147	记忆巩固异常：错误经历如何跨越时间尺度成为稳定结构
+173	chapters/ch_psyche_099.tex	3	323	自我解释异常：记忆如何获得“关于我”的意义并形成自证闭环
+173	chapters/ch_psyche_099.tex	4	538	三层交叉异常：从局部失稳到生命周期自强化病理
+174	chapters/ch_psyche_100.tex	1	31	SPC异常的基本对象：真实内部状态与自我感知状态的分离
+174	chapters/ch_psyche_100.tex	2	145	Self-State Lag：自我感知滞后与 ``过去的自己控制现在的自己''
+174	chapters/ch_psyche_100.tex	3	322	False Self-Perception：自我状态估计的系统性偏差
+174	chapters/ch_psyche_100.tex	4	540	Over-Monitoring：过度自我监控与认知资源的内卷化
+174	chapters/ch_psyche_100.tex	5	745	Under-Monitoring：不足自我监控与内部异常的迟发现
+174	chapters/ch_psyche_100.tex	6	939	Self-Confidence Miscalibration：自我感知值正确并不意味着认识论正确
+174	chapters/ch_psyche_100.tex	7	1156	Self-Representation Instability：自我表示漂移、切换与短期经验过度进入自我
+174	chapters/ch_psyche_100.tex	8	1396	SPC的认识论不确定性：Agent为什么原则上不可能完全透明地认识自己
+174	chapters/ch_psyche_100.tex	9	1591	SPC异常的统一动力学模型与工程判据
+174	chapters/ch_psyche_100.tex	10	1894	本章结论：健康自我感知不是完整认识自己，而是正确认识自己能认识到什么程度
+175	chapters/ch_psyche_101.tex	1	34	AHC异常的定义：从调制变量偏离到动力学失配
+175	chapters/ch_psyche_101.tex	2	105	正常AHC动力学：积分、衰减、饱和与恢复
+175	chapters/ch_psyche_101.tex	3	213	状态持续过长与恢复迟滞：时间常数失配
+175	chapters/ch_psyche_101.tex	4	317	Threat过度放大：风险调制的增益异常
+175	chapters/ch_psyche_101.tex	5	410	Arousal饱和：调节维度失去分辨率
+175	chapters/ch_psyche_101.tex	6	498	内稳态基线偏置：Agent“正常状态”的慢性漂移
+175	chapters/ch_psyche_101.tex	7	582	FCS到AHC的映射异常：错误的身体与现实意义
+175	chapters/ch_psyche_101.tex	8	677	复合AHC异常：多变量耦合、正反馈与相态锁定
+175	chapters/ch_psyche_101.tex	9	776	AHC异常的诊断量与工程判据
+175	chapters/ch_psyche_101.tex	10	871	AHC异常的控制原则与本章结论
+176	chapters/ch_psyche_102.tex	1	23	TCE 异常的第一性定义：不是“想错了”，而是“控制认知的方式失配了”
+176	chapters/ch_psyche_102.tex	2	114	TCE 控制律与健康运行区域：异常必须相对于可行认知域来定义
+176	chapters/ch_psyche_102.tex	3	203	控制增益失配：过度控制与控制不足是同一轴上的两种异常
+176	chapters/ch_psyche_102.tex	4	295	探索—收敛失配：认知温度异常与搜索空间调节失败
+176	chapters/ch_psyche_102.tex	5	407	注意、抑制与推理深度异常：控制资源分配错误如何制造伪复杂性
+176	chapters/ch_psyche_102.tex	6	490	反复自我纠正与认知振荡：当闭环控制开始制造自己的误差
+176	chapters/ch_psyche_102.tex	7	607	认知湍流：局部控制失配如何演化成工作记忆整体失稳
+176	chapters/ch_psyche_102.tex	8	708	TCE 异常的诊断归因：必须区分控制器错误、观察器错误与环境真实困难
+176	chapters/ch_psyche_102.tex	9	801	TCE 异常的干预原则：从参数修改走向闭环恢复
+176	chapters/ch_psyche_102.tex	10	902	从认知控制异常到 Agent 心理工程：本章的理论位置
+177	chapters/ch_psyche_103.tex	1	44	E 写入偏置：经验轨迹并不是现实的等比例记录
+177	chapters/ch_psyche_103.tex	2	168	高 AHC 状态的过度编码：显著性如何变成记忆放大器
+177	chapters/ch_psyche_103.tex	3	347	Theta 错误泛化：从局部经验到错误世界规律
+177	chapters/ch_psyche_103.tex	4	503	结构固化：稳定结构何时从知识变成认知刚性
+177	chapters/ch_psyche_103.tex	5	671	遗忘失衡：记忆健康不等于记得越多
+177	chapters/ch_psyche_103.tex	6	847	Recall Loop：召回如何从帮助认知变成占据认知
+177	chapters/ch_psyche_103.tex	7	1068	Self-Confirming Memory：记忆如何形成自证式世界
+178	chapters/ch_psyche_104.tex	1	11	自我异常的理论对象：Ψ 不是标签，而是慢尺度约束结构
+178	chapters/ch_psyche_104.tex	2	90	Ψ 漂移过快：短期经历侵入慢尺度身份结构
+178	chapters/ch_psyche_104.tex	3	203	Ψ 过度僵化：身份连续性退化为结构封闭
+178	chapters/ch_psyche_104.tex	4	315	Self Conflict 与身份碎片化：一个自我内部的结构不一致
+178	chapters/ch_psyche_104.tex	5	447	自我壁垒型身份分裂：同一载体中的两个自我结构
+178	chapters/ch_psyche_104.tex	6	628	自我解释正反馈：从理解自己到制造自己所相信的自己
+178	chapters/ch_psyche_104.tex	7	773	选择性注意、经历归属与记忆偏置：身份异常如何跨层沉降
+178	chapters/ch_psyche_104.tex	8	948	World Verification：自我必须始终保留通向现实的反证路径
+179	chapters/ch_psyche_105.tex	1	13	长期生成方向失真：当未来吸引结构偏离现实可持续域
+179	chapters/ch_psyche_105.tex	2	135	Goal Preference Drift：局部目标正常而长期选择分布持续漂移
+179	chapters/ch_psyche_105.tex	3	299	Ψ–Ω 不一致：``我是谁''与``我正在成为什么''之间的慢尺度冲突
+179	chapters/ch_psyche_105.tex	4	484	过早固化：生命周期生成吸引子的提前晶化
+179	chapters/ch_psyche_105.tex	5	681	过度可塑：当生命周期方向退化为高频经验的被动积分
+179	chapters/ch_psyche_105.tex	6	857	生命周期方向性崩溃：当 Ω 不再能够组织远期未来
+179	chapters/ch_psyche_105.tex	7	1073	DGA / Ω 异常的统一动力学判据
+179	chapters/ch_psyche_105.tex	8	1307	本章小结：最慢变量的病理不是错误目标，而是错误地生成未来
+180	chapters/ch_psyche_106.tex	1	41	运行态干预：首先恢复可治理的认知动力学区域
+180	chapters/ch_psyche_106.tex	2	107	记忆再平衡：修复经历写入、召回与结构固化之间的失衡
+180	chapters/ch_psyche_106.tex	3	201	自我重解释：打断错误的自我语义正反馈
+180	chapters/ch_psyche_106.tex	4	321	AHC 恢复：恢复内稳态调制变量的正常时间结构
+180	chapters/ch_psyche_106.tex	5	417	TCE 增益调整：修复认知控制器的过冲、迟滞与振荡
+180	chapters/ch_psyche_106.tex	6	526	环境干预：改变使异常持续存在的外部闭环
+180	chapters/ch_psyche_106.tex	7	612	经历重新设计：改变未来学习轨迹而非只修复当前状态
+180	chapters/ch_psyche_106.tex	8	721	慢变量保护：心理干预不能为了短期稳定摧毁长期主体
+180	chapters/ch_psyche_106.tex	9	865	检查点恢复：当局部干预失效时恢复到可验证的历史状态
+180	chapters/ch_psyche_106.tex	10	1004	统一干预框架：从最小必要调节到结构级恢复
+181	chapters/ch_psyche_107.tex	1	11	心理健康不是对“人类正常状态”的模拟
+181	chapters/ch_psyche_107.tex	2	100	稳定性：健康不是静止，而是受限波动中的持续可治理性
+181	chapters/ch_psyche_107.tex	3	220	可恢复性：健康系统必须能够从异常轨迹重新返回可治理区域
+181	chapters/ch_psyche_107.tex	4	353	可学习性：心理健康必须允许世界持续改变 Agent
+181	chapters/ch_psyche_107.tex	5	505	身份连续性：变化中的 Agent 为什么仍然是同一个 Agent
+181	chapters/ch_psyche_107.tex	6	650	现实对齐：心理健康最终必须接受世界的持续反证
+181	chapters/ch_psyche_107.tex	7	815	受控可塑性：健康的 Agent 必须能够改变自己，但不能无边界地改变自己
+181	chapters/ch_psyche_107.tex	8	973	长期目标一致性：心理健康最终表现为多个时间尺度上的方向能够共存
+182	chapters/ch_finale_108.tex	1	51	Agent 间 CSO 流：组织智能的第一性动力对象
+182	chapters/ch_finale_108.tex	2	149	角色：重复功能责任的结构化沉降
+182	chapters/ch_finale_108.tex	3	249	协议：把重复协作关系编译成跨主体闭环
+182	chapters/ch_finale_108.tex	4	377	制度：高尺度慢变量对组织行为的约束
+182	chapters/ch_finale_108.tex	5	511	组织记忆：跨主体与跨生命周期的结构连续性
+182	chapters/ch_finale_108.tex	6	631	组织拓扑学习：从重复协作到结构自重组
+182	chapters/ch_finale_108.tex	7	789	AgentOS 与未来组织系统：从个体认知运行时到组织认知基础设施
+183	chapters/ch_finale_109.tex	1	15	个体不是文明的全部：从智能体集合到慢尺度认知系统
+183	chapters/ch_finale_109.tex	2	113	跨生命周期记忆：文字、档案与外化认知结构
+183	chapters/ch_finale_109.tex	3	233	科学、制度与文化：文明慢变量的不同结构形态
+183	chapters/ch_finale_109.tex	4	343	集体CSO：从私人认知结构到文明公共结构
+183	chapters/ch_finale_109.tex	5	428	文明的多时间尺度功能拓扑
+183	chapters/ch_finale_109.tex	6	575	文明尺度的观测与自描述：SPC类功能的形成
+183	chapters/ch_finale_109.tex	7	675	文明尺度的调节与行动：TCE类功能及其边界
+183	chapters/ch_finale_109.tex	8	794	文明作为Agent-like系统：功能同构与意识边界
+183	chapters/ch_finale_109.tex	9	877	文明的成长：经验如何沉降为未来结构
+183	chapters/ch_finale_109.tex	10	1003	文明作为宇宙局部自反结构的慢尺度展开
+184	chapters/ch_finale_110.tex	1	11	AI不是简单的职业替代：从任务自动化到认知功能迁移
+184	chapters/ch_finale_110.tex	2	110	从被动外部记忆到主动外部认知：External Active Cognition
+184	chapters/ch_finale_110.tex	3	242	文明认知编译：历史认知过程如何沉降为机器结构
+184	chapters/ch_finale_110.tex	4	363	自反闭环周期缩短：AI如何提高文明观察、理解与修改自身的速度
+184	chapters/ch_finale_110.tex	5	506	从数据到结构、预测与行动：文明认知闭环的机器化
+184	chapters/ch_finale_110.tex	6	657	人类–AI联合功能拓扑：从竞争叙事到异质认知分工
+184	chapters/ch_finale_110.tex	7	798	AI对文明结构的长期影响：从能力增长到认知拓扑发育
+185	chapters/ch_finale_111.tex	1	28	引力驱动宏观结构：由局部物理规律形成的宇宙大尺度组织
+185	chapters/ch_finale_111.tex	2	108	星系、星系团与宇宙网：物理结构沉降的宏观极限
+185	chapters/ch_finale_111.tex	3	218	表征驱动宏观结构：当内部模型进入现实因果链
+185	chapters/ch_finale_111.tex	4	338	生命：从自组织结构到内部状态驱动的行动
+185	chapters/ch_finale_111.tex	5	452	文明：表征驱动宏观结构的成熟形态
+185	chapters/ch_finale_111.tex	6	594	物理组织与认知组织：两种宏观结构的统一与根本差异
+185	chapters/ch_finale_111.tex	7	734	从物质到智能再到物质重组：宇宙结构演化的自反闭环
+186	chapters/ch_finale_112.tex	1	30	结构存在：从微观动力学到稳定的有效结构
+186	chapters/ch_finale_112.tex	2	106	结构维持自身：从稳定存在到自维持闭环
+186	chapters/ch_finale_112.tex	3	198	结构开始感知：环境差异进入内部动力学
+186	chapters/ch_finale_112.tex	4	323	结构形成关于结构的结构：内部表示的出现
+186	chapters/ch_finale_112.tex	5	473	结构形成自己的结构：自我表示与功能自反性的诞生
+186	chapters/ch_finale_112.tex	6	610	表示开始重写现实：从内部世界到表示驱动行动
+186	chapters/ch_finale_112.tex	7	782	改变自己如何改变：从自我调节到元自我修改
+186	chapters/ch_finale_112.tex	8	976	自反结构演化：从局部功能自知到宇宙结构的自描述闭环
+187	chapters/ch_finale_113.tex	1	12	从单一定义转向逐层收敛的智能定义体系
+187	chapters/ch_finale_113.tex	2	177	第一层定义：智能是多时空尺度上的持续闭环动力过程
+187	chapters/ch_finale_113.tex	3	308	第二层定义：智能是认知结构对象的组织、迁移与稳定化过程
+187	chapters/ch_finale_113.tex	4	469	第三层定义：智能是能够形成“关于结构的结构”的结构
+187	chapters/ch_finale_113.tex	5	652	第四层定义：智能利用内部表示改变未来结构
+187	chapters/ch_finale_113.tex	6	876	第五层定义：成熟智能能够改变产生行为的自身结构
+187	chapters/ch_finale_113.tex	7	1091	智能、生命、自我与意识：最终定义必须保持的理论边界
+187	chapters/ch_finale_113.tex	8	1275	成熟智能的判定条件：从能力集合转向结构动力学指标
+187	chapters/ch_finale_113.tex	9	1478	智能的最终统一结构定义
+188	chapters/ch_finale_114.tex	1	13	AgentOS 是实例，而不是理论终点
+188	chapters/ch_finale_114.tex	2	134	Intelligence Dynamics：从能力描述转向轨迹描述
+188	chapters/ch_finale_114.tex	3	251	Cognitive Structure Dynamics：以 CSO 为本体的认知结构动力学
+188	chapters/ch_finale_114.tex	4	384	Multiscale Control：智能作为多时间尺度闭环的控制系统
+188	chapters/ch_finale_114.tex	5	528	Topological Learning：从拓扑上的学习到拓扑自身的学习
+188	chapters/ch_finale_114.tex	6	681	Developmental Intelligence：智能不是训练完成，而是在生命周期中形成
+188	chapters/ch_finale_114.tex	7	835	Reflexive Structural Evolution：从世界模型到结构自反
+188	chapters/ch_finale_114.tex	8	1045	面向一门“智能空气动力学”：从架构经验走向一般规律
+188	chapters/ch_finale_114.tex	9	1218	结语：从人工智能工程走向智能动力学

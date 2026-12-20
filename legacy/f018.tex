@@ -1,0 +1,20 @@
+% chapters/ch_epistemology_011a:393
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[>=Stealth,font=\small,legacyflow]
+\foreach \x/\n/\s in {-4/L/{旧模式},0/K/{保留},4/R/{新模式}}{
+\node[draw=cyanink,fill=cyanink!5,rounded corners,minimum width=2.05cm,minimum height=.55cm,align=center] (\n) at (\x,2.3) {$\n$：\s};}
+\foreach \x/\n/\s in {-4/G/{宿主},0/D/{上下文},4/H/{结果}}{
+\node[draw=warmgold,fill=warmgold!7,rounded corners,minimum width=2.05cm,minimum height=.55cm,align=center] (\n) at (\x,0) {$\n$：\s};}
+\draw[->] (K)--node[above]{$l$}(L);\draw[->] (K)--node[above]{$r$}(R);
+\draw[->] (L)--node[left]{$m$}(G);\draw[->] (K)--(D);\draw[->] (R)--(H);
+\draw[->] (D)--(G);\draw[->] (D)--(H);
+\node[font=\scriptsize,text=cyanink] at (-2,1.15) {推出补};
+\node[font=\scriptsize,text=cyanink] at (2,1.15) {推出};
+\node[font=\small,align=center] at (0,-1.1) {保留外部上下文，删除旧局部结构，加入新局部结构};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{双推出重写的两个交换方块。新图 $H=G'$ 与原宿主共享保留上下文 $D$，并非要求存在全局同态 $G\to G'$。}
+\label{fig:csof-dpo}
+\end{figure}

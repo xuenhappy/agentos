@@ -1,0 +1,17 @@
+% chapters/ch_design_071b:126
+\begin{figure}[!htbp]\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\begin{tikzpicture}[font=\small,b/.style={draw=cyanink,rounded corners,fill=statementbg,align=center,minimum width=28mm,minimum height=9.4mm},a/.style={-{Latex[length=2mm]},thick,draw=cyanink},legacyflow]
+\node[b] (in) at (-4.5,1.4) {局部耦合\\权重 DAC};
+\node[b] (bus) at (-4.5,-.1) {远程通道\\解调/门控};
+\node[b] (sum) at (-.8,.65) {差分电流求和\\$I_x,I_y$};
+\node[b,minimum width=36mm] (int) at (3.3,.65) {双积分器和非线性反馈\\$C_x,C_y$ 与 OTA};
+\node[b] (obs) at (3.3,-1.2) {事件检测 / ADC\\读出、相位估计};
+\node[b,draw=warmgold] (trace) at (-.8,-1.2) {慢积分 / 数字痕迹\\$m_i^{(1,2)}$};
+\node[b,draw=warmgold,minimum width=39mm] (bias) at (1.2,2.5) {Bias DAC / 场控制\\$\mu,\omega,\tau$ 与写入门控};
+\draw[a](in)--(sum);\draw[a](bus)--(sum);\draw[a](sum)--(int);\draw[a](int)--(obs);\draw[a](obs)--(trace);\draw[a](trace)--(sum);\draw[a]([xshift=8mm]bias.south)--(int.north);\draw[a]([xshift=-8mm]bias.south)--(sum.north);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{两路电流进入积分器，读出回到痕迹支路。器件指标待用工艺设计包和 SPICE 复验}
+\label{fig:gcu-gdc}
+\end{figure}

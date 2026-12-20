@@ -1,0 +1,17 @@
+109	chapters/ch_design_058.tex	1–12	ch109roles	三类因果作用、同一事件三路投影
+109	chapters/ch_design_058.tex	13–65	ch109sem,ch109admit	原始观测、语义绑定、四种候选去向
+109	chapters/ch_design_058.tex	66–90	ch109sem	五种证据资格、门与三秒后车辆
+109	chapters/ch_design_058.tex	91–126	ch109admit	六因素、阈值、准入与动态规划证明
+109	chapters/ch_design_058.tex	127–194	ch109mod	35度、人员接近、AHC与通道、增益和职责正交
+109	chapters/ch_design_058.tex	195–248	ch109ahc	连续耦合、状态恢复、SPC三回送和显式化
+109	chapters/ch_design_058.tex	249–321	ch109urgent	紧急保护、15%电量、热风险及独立触发
+109	chapters/ch_design_058.tex	322–392	ch109fan	最小字段、双投递、事后记忆、保护仲裁
+109	chapters/ch_design_058.tex	393–450	ch109time	两个最坏时间预算、时钟与排队示例
+109	chapters/ch_design_058.tex	451–474	ch109isolation	满载和内核失效隔离、共同资源
+109	chapters/ch_design_058.tex	475–502	ch109control	有限保护动作、恢复集合及多约束冲突
+109	chapters/ch_design_058.tex	503–574	ch109priority	六元描述、三种优先关系
+109	chapters/ch_design_058.tex	575–633	ch109overlap	接近车辆三投影、跨路转换和溯源
+109	chapters/ch_design_058.tex	634–660	ch109latch	迟滞、噪声界和解除资格
+109	chapters/ch_design_058.tex	661–769	ch109contract	三投影与机身和内核路径、KRA三项输出
+109	chapters/ch_design_058.tex	770–837	ch109contract,ch109replay	消息契约、稳定接口、期限和权限、重启去重
+109	chapters/ch_design_058.tex	838–871	ch109replay	三尺度闭合及回放检查、进入机身预测环

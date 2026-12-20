@@ -1,0 +1,17 @@
+% chapters/ch_principle_048g:9549
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](a)at(0,0){当前交接\\$P,a_1,r_1,\kappa_1$};
+\node[ew](e)at(0,-2.25){加入 $t_1$ 和来源\\经历 $c_1^E$};
+\node[ew](b)at(5.4,-2.25){跨场景比较\\$c_1^E,\ldots,c_n^E$};
+\node[eo](c)at(10.6,-2.25){有条件的关系\\$P\xrightarrow[\kappa]{\rm Reliable}A$};
+\node[ew](d)at(10.6,0){新交接\\先验与候选};
+\node[eo](x)at(5.4,0){独立现实反馈\\确认、修订或撤销};
+\draw[->](a)--node[right]{事件绑定}(e);\draw[->](e)--(b);\draw[->](b)--node[above]{抽象核验}(c);
+\draw[->](c)--node[right]{应用}(d);\draw[->](d)--(x);\draw[->](x)--(b);
+\end{tikzpicture}
+\caption{新一次交接复用了以往的条件关系，结果仍作为新的独立经历进入复核。关系不代替本次实际交付的证据。}
+\label{fig:cso-mfsc-temporal-consolidation-example}
+
+\end{figure}

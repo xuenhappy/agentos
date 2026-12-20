@@ -1,0 +1,24 @@
+% chapters/ch_principle_048g:12756
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,x=.87cm,y=.89cm]
+\fill[deepblue!4](0,0)rectangle(3.2,5.65);\fill[warmgold!7](3.2,0)rectangle(7.2,5.65);
+\fill[cyanink!6](7.2,0)rectangle(11.5,5.65);
+\draw[->](0,0)--(11.96,0)node[right]{未来};
+\draw[->](0,0)--(0,6)node[above]{预期有效性};
+\draw[dashed,gray](0,1.15)--(11.5,1.15)node[right]{阈值};
+\draw[deepblue,domain=0:11.5,samples=95]plot(\x,{5.3*exp(-.7*\x)});
+\draw[warmgold,domain=0:11.5,samples=95]plot(\x,{4.75*exp(-pow(\x/5.7,2))});
+\draw[cyanink,domain=0:11.5,samples=95]plot(\x,{5.05*exp(-.035*\x)});
+\draw[cyanink,dashed,domain=0:11.5,samples=180]plot(\x,{.15+2.8*exp(-pow((\x-1.6)/.55,2))+2.7*exp(-pow((\x-6.1)/.55,2))+3*exp(-pow((\x-10.3)/.65,2))});
+\node[below]at(1.6,0){瞬时至数天};\node[below]at(5.2,0){数周至数月};
+\node[below]at(9.35,0){季度以上};
+\node[cyanink]at(9.6,4.6){稳定生成条件};
+\node[warmgold]at(5,5.29){历史解释};
+\node[deepblue]at(1.7,3.32){即时信息};
+\node[cyanink]at(8.4,2.34){间歇技能};
+\end{tikzpicture}
+\caption{横向为示意性的未来尺度。虚线技能只在部分情境中起效，若要求全年连续激活就会低估它的保留价值。}
+\label{fig:tvhs-temporal-value-distributions}
+
+\end{figure}

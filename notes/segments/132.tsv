@@ -1,0 +1,14 @@
+132	chapters/ch_design_071a.tex	1–22	ch132levels	基础结构、能力与模块的条件关系
+132	chapters/ch_design_071a.tex	23–77	ch132levels	模块化与涌现映射，谨慎和规划机制
+132	chapters/ch_design_071a.tex	78–178	ch132trajectory,ch132base	主体与环境动力学、轨迹定义及原机制图重绘
+132	chapters/ch_design_071a.tex	179–228	ch132base	基础层、涌现层和工程职责
+132	chapters/ch_design_071a.tex	229–272	ch132world	世界观的生成偏向和情境激活
+132	chapters/ch_design_071a.tex	273–324	ch132value	价值倾向、选择吸引和慢变量保护
+132	chapters/ch_design_071a.tex	325–422	ch132attention	功能注意、资源竞争与相干容量
+132	chapters/ch_design_071a.tex	423–504	ch132plan,ch132search	反事实展开、约束评价、承诺和路线算法
+132	chapters/ch_design_071a.tex	505–570	ch132strategy	中尺度策略、条件映射与技能沉积
+132	chapters/ch_design_071a.tex	571–627	ch132goal	目标残差、跨时间连续和调度
+132	chapters/ch_design_071a.tex	628–675	ch132reflection	过程对象化、功能自反和递归限制
+132	chapters/ch_design_071a.tex	676–712	ch132personality	跨情境吸引子与好奇示例
+132	chapters/ch_design_071a.tex	713–756	ch132creative	高自由度重组、相干筛选与恢复
+132	chapters/ch_design_071a.tex	757–834	ch132reason	约束保持变换、思维链时间展开和边界身份

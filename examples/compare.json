@@ -1,0 +1,34 @@
+{
+  "no_permit": [
+    7,
+    [
+      "single",
+      "roles",
+      "split",
+      "paired"
+    ]
+  ],
+  "permit": [
+    4,
+    [
+      "single",
+      "clock",
+      "split",
+      "paired"
+    ]
+  ],
+  "assignment": {
+    "seal": "B",
+    "wheel": "A"
+  },
+  "witness": [
+    "inspect",
+    "release"
+  ],
+  "sizes": [
+    3,
+    2,
+    0
+  ],
+  "survivors": []
+}

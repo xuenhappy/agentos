@@ -1,0 +1,24 @@
+% chapters/ch_principle_048g:6241
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\foreach \x/\s in {0/活动态,5/液态历史,10/晶态生成}
+\node at(\x,2.3){\s};
+\draw[cyanink,dashed](-1,.7)--(-.4,1.65)--(.6,.88)--(1,1.53)--(-.74,1.22)--(.1,.52);
+\foreach \x/\y in {-1/.7,-.4/1.65,.6/.88,1/1.53,-.74/1.22,.1/.52}\fill[cyanink](\x,\y) circle(3pt);
+\draw[warmgold,fill=orange!8] (3.7,1.12)..controls(4.35,2.9)and(4.8,.98)..(5.68,1.76)..controls(6.5,2)and(6.25,.1)..(4.86,.49)..controls(4,.18)and(3.65,.66)..cycle;
+\draw[warmgold](4.1,1.2)--(4.47,1.49)--(5.25,.8)--(5.65,1.32)--(4.6,.8)--(4.1,1.2);
+\foreach \x/\y in {4.1/1.2,4.47/1.49,5.25/.8,5.65/1.32,4.6/.8}\fill[warmgold](\x,\y)circle(2.7pt);
+\foreach \i in {0,1,2,3}{\draw[cyanink!65](9.1+.6*\i,.48)--(9.1+.6*\i,1.83);\draw[cyanink!65](9.1,.48+.45*\i)--(10.9,.48+.45*\i);
+\foreach \j in {0,1,2,3}\fill[cyanink](9.1+.6*\i,.48+.45*\j)circle(2.3pt);}
+\draw[warmgold,dashed](10.3,1.38)circle(.22);\fill[warmgold](10.3,1.38)circle(3pt);
+\node[ew,minimum width=36mm](h)at(0,-.74){$H=(I,D_F,O)$\\界面与带宽\\选择并组织当前活动};
+\node[ew,minimum width=36mm](e)at(5,-.74){$\mathcal E=(\mu_E,\mathcal G_E)$\\有效历史时间\\重组并提炼已有经历};
+\node[ew,minimum width=36mm](t)at(10,-.74){$\overline{\Theta}=\vartheta\bowtie\Theta$\\生成容量\\泛化、组合与应用};
+\node[eo,minimum width=131mm](q)at(5,-2.55){资源压力使方案竞争，学习改变组织方式，独立反馈检验适应是否改善};
+\foreach \p in {h,e,t}\draw[->](\p.south)--(\p.south|-q.north);
+\end{tikzpicture}
+\caption{三相的数学对象与选择方向。活动态、液态、晶态借用物态形象表示功能动力学。右图被圈出的局部可以调整，其他依赖仍需保持。}
+\label{fig:fcsa-three-phase-memory-finitude}
+
+\end{figure}

@@ -1,0 +1,29 @@
+% chapters/ch_principle_048h:6132
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[eo,minimum width=9.36cm](g)at(0,7.63){受托生命周期内的长期功能有效性};
+\foreach \x/\n/\i in {-4.21/操作空间有限/a,0/操作时间有限/b,4.21/认知资源有限/c}
+\node[ew,minimum width=2.44cm](\i)at(\x,6.34){\n};
+\node[ew,minimum width=11.8cm](o)at(0,5.05){CSO 与 Agent-CSO 的选择、绑定、合并、抽象、迁移、重组和生成};
+\foreach \i in {a,b,c}{
+\draw[->](\i.north|-g.south)--(\i.north);
+\draw[->](\i.south)--(\i.south|-o.north);}
+\node[eo,minimum width=4.04cm](t)at(-3.05,3.43){时间组织与三相记忆\\ FCSA、TVHS、MFSC};
+\node[eo,minimum width=4.04cm](p)at(3.05,3.43){功能位置与结构外化\\内核、机身和技能载体};
+\node[ew,minimum width=4.04cm](h)at(-3.05,1.54){FWLT 的活动生成\\在线推理与高频演化};
+\node[ew,minimum width=4.04cm](l)at(3.05,1.54){持续结构学习\\知识、技能与局部可塑性};
+\foreach \i in {t,p}\draw[->](\i.north|-o.south)--(\i.north);
+\foreach \i/\j in {t/p,t/h,p/l,h/l}\draw[<->](\i)--(\j);
+\node[eo,minimum width=8.96cm](s)at(0,-.36){控制与自指学习\\SPC、AHC、TCE、CCM、Scheduler、Boundary};
+\foreach \i in {h,l}\draw[<->](\i.south)--(\i.south|-s.north);
+\node[ew,minimum width=9.36cm](j)at(0,-1.93){BCRO 评价整体资源使用，CPAR 评价当前功能相态};
+\node[ew,minimum width=11.8cm](k)at(0,-3.18){持续适应中的有效认知、行动、学习、恢复和主体连续性};
+\node[eo,minimum width=11.8cm](w)at(0,-4.43){现实结果、预测残差与资源状态};
+\draw[->](s)--(j);\draw[->](j)--(k);\draw[->](k)--(w);
+\draw[->,dashed,cyanink](w.east)--(6.52,-4.43)|-(o.east);
+\end{tikzpicture}
+\caption{原理论各层的耦合。三种有限性约束同一项组织工作，时间持续与功能放置相互影响。下方的现实证据沿虚线返回，经过受治理的学习可修订组织方式。}
+\label{fig:bsco-agentos-unified-principle}
+
+\end{figure}

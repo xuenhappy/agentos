@@ -1,0 +1,101 @@
+% chapters/ch_principle_048f:16031
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.96\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    region/.style={
+        draw,
+        rounded corners=4pt,
+        minimum width=1.84cm,
+        minimum height=.94cm,
+        align=center
+    }
+,legacyflow]
+
+\node[font=\bfseries] at (0,5.4)
+    {有限工作记忆中的局部相态共存};
+
+\node[region,draw=blue!70!black,fill=blue!7]
+    (A) at (-4.5,3)
+    {现实感知\\基态特征};
+
+\node[region,draw=teal!70!black,fill=teal!12]
+    (B) at (-1.5,3)
+    {关系整合\\临界态特征};
+
+\node[region,draw=purple!70!black,fill=purple!15]
+    (C) at (1.5,3)
+    {候选解释\\湍流态特征};
+
+\node[region,draw=purple!70!black,fill=purple!12]
+    (D) at (4.5,3)
+    {结构搜索\\湍流态特征};
+
+\node[region,draw=blue!70!black,fill=blue!7]
+    (E) at (-4.5,.6)
+    {身份与目标\\稳定保持};
+
+\node[region,draw=teal!70!black,fill=teal!8]
+    (F) at (-1.5,.6)
+    {记忆关联\\局部重组};
+
+\node[region,draw=blue!70!black,fill=blue!9]
+    (G) at (1.5,.6)
+    {输出准备\\局部稳定};
+
+\node[region,draw=blue!70!black,fill=blue!7]
+    (H) at (4.5,.6)
+    {常规控制\\低成本维持};
+
+\node[
+    draw=gray!60,
+    rounded corners=5pt,
+    dashed,
+    fit=(A)(B)(C)(D)(E)(F)(G)(H),
+    inner sep=12.5pt
+] {};
+
+\node[
+    draw=purple!75!black,
+    dashed,
+    very thick,
+    rounded corners=5pt,
+    fit=(B)(C)(D),
+    inner sep=5.7pt
+] {};
+
+\node[font=\scriptsize,purple!75!black]
+    at (1.5,4.42)
+    {当前主要认知扰动与高资源活动区域};
+
+\foreach \a/\b in {A/B,B/C,C/D,E/F,F/G,G/H,A/E,B/F,C/G,D/H}{
+    \draw[<->,gray!64!black,legacybridge] (\a)--(\b);
+}
+
+\draw[->,very thick,orange!80!black,legacybridge]
+    (4.5,5.1)--(D.north);
+
+\node[orange!80!black,font=\scriptsize]
+    at (5.38,4.95) {新颖输入};
+
+\draw[->,very thick,teal!70!black,legacybridge]
+    (G.south)--++(0,-.9)
+    node[below] {必要输出事件};
+
+\node[gray!65!black,font=\scriptsize,align=center]
+    at (0,-2.06)
+    {局部认知结构可以进行高强度重组，\\
+    而其他区域继续维持必要功能。};
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{工作记忆局部相态共存的概念性示意。
+不同功能区域可以具有不同认知活动状态，
+相态调制不必总是作用于整个工作记忆。
+局部认知区域的实际划分及其相态特征需要由具体实现确定。}
+\label{fig:cpar-spatial-heterogeneous-phases}
+\end{figure}

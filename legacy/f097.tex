@@ -1,0 +1,18 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max width=.97\linewidth}
+\begin{tikzpicture}[essay]
+\begin{scope}[x=.1cm,y=.0037cm]
+\draw[->](0,0)--(120,0)node[right]{次数};\draw[->](0,0)--(0,1440)node[above]{累计成本};
+\foreach \x in {25,50,75,100}{\draw(\x,0)--(\x,-23)node[below]{\x};}
+\foreach \y in {0,600,900,1200}{\node[left]at(0,\y){\y};}
+\draw[dashed](0,900)--(75,900)--(75,0);\draw[cyanink,very thick](0,0)--(110,1320)node[right]{$12N$};
+\draw[warmgold,very thick](0,600)--(110,1040)node[right]{$600+4N$};
+\fill[deepblue](75,900)circle(2.3pt);
+\node at(23,1060){尚未收回投入};\node at(95,370){累计节约为正};
+\end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{累计开销在第七十五次相等。若总投入六百，单次从十二降至四，第七十六次才开始有严格节约。}
+\label{fig:sm-amortization}
+\end{figure}

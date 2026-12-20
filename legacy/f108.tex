@@ -1,0 +1,21 @@
+% chapters/ch_principle_048g:9810
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](s)at(0,0){现实结构与反馈};
+\node[ew](h)at(0,-2){高频 $h$ 与 FWLT\\选择、局部组织};
+\node[ew](e)at(5.7,-2){中频 $E$\\事件绑定与凝聚};
+\node[ew](t)at(11.4,-2){慢速 $\overline\Theta$\\规律与技能};
+\node[eo](v)at(11.4,0){代际内核 $\vartheta$};
+\draw[->](s)--(h);\draw[->](v)--(t);
+\draw[->](h.north east)to[bend left=17]node[above]{沉淀}(e.north west);
+\draw[->](e.south west)to[bend left=17]node[below]{召回}(h.south east);
+\draw[->](e.north east)to[bend left=17]node[above]{固化}(t.north west);
+\draw[->](t.south west)to[bend left=17]node[below]{历史解释}(e.south east);
+\draw[->,cyanink](t.south)--++(0,-1.37)-|node[below,pos=.25]{预测、约束与技能应用}(h.south);
+\draw[->,dashed,warmgold](s.east)--node[above]{受治理的直接学习}(9.9,0)--([xshift=-6.2mm]t.north);
+\end{tikzpicture}
+\caption{高频活动向慢结构提供学习材料，慢结构向当前判断提供生成条件。图中虚线是具备独立依据时的直接学习路径。}
+\label{fig:cso-mfsc-cross-frequency-cycle}
+
+\end{figure}

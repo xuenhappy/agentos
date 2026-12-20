@@ -1,0 +1,5 @@
+130	chapters/ch_principle_048g.tex	3519–3649	ch130architecture,ch130schema	十项职责、引用式结构模型与依赖图
+130	chapters/ch_principle_048g.tex	3650–3738	ch130rank,ch130gradient,ch130torch	低秩公式、PyTorch 模块、条件计算、学习与验证
+130	chapters/ch_principle_048g.tex	3739–3856	ch130stage,ch130commit	隔离训练、资格、事务、取消与并发版本冲突
+130	chapters/ch_principle_048g.tex	3857–4002	ch130claim	六项条件命题、证明、反例和摊销
+130	chapters/ch_principle_048g.tex	4003–4218	ch130evaluation,ch130ablation,ch130migration	六类验证、对照配置、坐标迁移和回滚排查

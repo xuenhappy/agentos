@@ -1,0 +1,163 @@
+{
+  "transfer": [
+    {
+      "agent": 0,
+      "policy": [
+        0,
+        0,
+        0
+      ],
+      "learn": 0,
+      "online": 8,
+      "correct": 4,
+      "n": 8
+    },
+    {
+      "agent": 1,
+      "policy": [
+        1,
+        0,
+        0
+      ],
+      "learn": 16,
+      "online": 8,
+      "correct": 4,
+      "n": 8
+    },
+    {
+      "agent": 2,
+      "policy": [
+        1,
+        1,
+        0
+      ],
+      "learn": 32,
+      "online": 16,
+      "correct": 0,
+      "n": 8
+    },
+    {
+      "agent": 3,
+      "policy": [
+        1,
+        1,
+        1
+      ],
+      "learn": 48,
+      "online": 24,
+      "correct": 8,
+      "n": 8
+    }
+  ],
+  "stable": [
+    {
+      "agent": 0,
+      "policy": [
+        0,
+        0,
+        0
+      ],
+      "learn": 0,
+      "online": 8,
+      "correct": 4,
+      "n": 8
+    },
+    {
+      "agent": 1,
+      "policy": [
+        1,
+        0,
+        0
+      ],
+      "learn": 16,
+      "online": 8,
+      "correct": 4,
+      "n": 8
+    },
+    {
+      "agent": 2,
+      "policy": [
+        1,
+        1,
+        0
+      ],
+      "learn": 32,
+      "online": 16,
+      "correct": 8,
+      "n": 8
+    },
+    {
+      "agent": 3,
+      "policy": [
+        1,
+        1,
+        1
+      ],
+      "learn": 48,
+      "online": 24,
+      "correct": 8,
+      "n": 8
+    }
+  ],
+  "wrong": [
+    {
+      "agent": 0,
+      "policy": [
+        0,
+        0,
+        0
+      ],
+      "learn": 0,
+      "online": 8,
+      "correct": 4,
+      "n": 8
+    },
+    {
+      "agent": 1,
+      "policy": [
+        1,
+        0,
+        0
+      ],
+      "learn": 16,
+      "online": 8,
+      "correct": 4,
+      "n": 8
+    },
+    {
+      "agent": 2,
+      "policy": [
+        1,
+        1,
+        0
+      ],
+      "learn": 32,
+      "online": 16,
+      "correct": 8,
+      "n": 8
+    },
+    {
+      "agent": 3,
+      "policy": [
+        1,
+        1,
+        1
+      ],
+      "learn": 48,
+      "online": 24,
+      "correct": 0,
+      "n": 8
+    }
+  ],
+  "recovery": [
+    {
+      "entry": 3,
+      "confirmed": 4
+    },
+    {
+      "entry": 1,
+      "confirmed": 2
+    },
+    null
+  ]
+}

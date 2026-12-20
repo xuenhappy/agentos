@@ -1,0 +1,19 @@
+% chapters/ch_principle_048h:2345
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[essay,legacyflow]
+\node[ew](a)at(0,2.82){有限时空与资源};
+\node[ew](b)at(5.64,2.82){不能同时满足的需求};
+\node[ew](c)at(11.2,2.82){竞争与选择压力};
+\node[eo](f)at(5.64,1.31){局部激活、竞争、绑定、合并、迁移、抑制与学习};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](c)|-(f);
+\foreach \x/\n/\i in {0/注意与选择/g,5.64/记忆与抽象/h,11.2/学习与技能/k}{
+\node[ew](\i)at(\x,-.28){\n};\draw[->](f)--(\i);}
+\node[eo](j)at(5.64,-1.86){现实反馈、长期功能与资源评价};
+\foreach \i in {g,h,k}\draw[->](\i)--(j);
+\draw[->,dashed](j.west)--(-2.34,-1.86)|-node[pos=.75,above]{治理}(f.west);
+\end{tikzpicture}
+\caption{压力使取舍有用，具体机制决定能形成哪些宏观功能。虚线反馈要有证据、可塑性与稳定条件才会改变下一轮组织。}
+\label{fig:bsco-functional-emergence}
+
+\end{figure}

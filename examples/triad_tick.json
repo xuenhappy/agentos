@@ -1,0 +1,470 @@
+[
+  [
+    {
+      "events": [],
+      "state": {
+        "tick": 1,
+        "h": 2,
+        "e": [
+          0
+        ],
+        "theta": 0,
+        "gain": 2,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": 4,
+      "views": {
+        "CW": 2,
+        "WC": 0,
+        "MW": 0,
+        "WM": 0,
+        "CM": true,
+        "MC": 0
+      },
+      "charge": 3,
+      "output": null,
+      "reason": "advanced"
+    },
+    {
+      "events": [
+        "emit"
+      ],
+      "state": {
+        "tick": 2,
+        "h": 4,
+        "e": [
+          0,
+          2
+        ],
+        "theta": 0,
+        "gain": 2,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": 4,
+      "views": {
+        "CW": 2,
+        "WC": 2,
+        "MW": 0,
+        "WM": 2,
+        "CM": true,
+        "MC": 0
+      },
+      "charge": 3,
+      "output": 4,
+      "reason": "advanced"
+    },
+    {
+      "events": [],
+      "state": {
+        "tick": 3,
+        "h": 2,
+        "e": [
+          0,
+          2,
+          4
+        ],
+        "theta": 0,
+        "gain": 1,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": 0,
+      "views": {
+        "CW": 2,
+        "WC": 4,
+        "MW": 0,
+        "WM": 4,
+        "CM": true,
+        "MC": 2
+      },
+      "charge": 3,
+      "output": null,
+      "reason": "advanced"
+    },
+    {
+      "events": [
+        "pause",
+        "emit"
+      ],
+      "state": {
+        "tick": 4,
+        "h": 2,
+        "e": [
+          0,
+          2,
+          4
+        ],
+        "theta": 0,
+        "gain": 1,
+        "paused": true,
+        "quota": 3
+      },
+      "sample": 0,
+      "views": {
+        "CW": 1,
+        "WC": 2,
+        "MW": 0,
+        "WM": 2,
+        "CM": true,
+        "MC": 4
+      },
+      "charge": 0,
+      "output": null,
+      "reason": "paused"
+    },
+    {
+      "events": [
+        "resume"
+      ],
+      "state": {
+        "tick": 5,
+        "h": 1,
+        "e": [
+          0,
+          2,
+          4
+        ],
+        "theta": 0,
+        "gain": 1,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": -2,
+      "views": {
+        "CW": 1,
+        "WC": 2,
+        "MW": 0,
+        "WM": 2,
+        "CM": false,
+        "MC": 4
+      },
+      "charge": 3,
+      "output": null,
+      "reason": "advanced"
+    },
+    {
+      "events": [
+        "emit"
+      ],
+      "state": {
+        "tick": 6,
+        "h": 0,
+        "e": [
+          2,
+          4,
+          1
+        ],
+        "theta": 0,
+        "gain": 1,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": -2,
+      "views": {
+        "CW": 1,
+        "WC": 1,
+        "MW": 0,
+        "WM": 1,
+        "CM": true,
+        "MC": 4
+      },
+      "charge": 3,
+      "output": 0,
+      "reason": "advanced"
+    },
+    {
+      "events": [],
+      "state": {
+        "tick": 7,
+        "h": 0,
+        "e": [
+          4,
+          1,
+          0
+        ],
+        "theta": 0,
+        "gain": 1,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": 0,
+      "views": {
+        "CW": 1,
+        "WC": 0,
+        "MW": 0,
+        "WM": 0,
+        "CM": true,
+        "MC": 4
+      },
+      "charge": 3,
+      "output": null,
+      "reason": "advanced"
+    },
+    {
+      "events": [
+        "emit"
+      ],
+      "state": {
+        "tick": 8,
+        "h": 0,
+        "e": [
+          1,
+          0,
+          0
+        ],
+        "theta": 0,
+        "gain": 1,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": 0,
+      "views": {
+        "CW": 1,
+        "WC": 0,
+        "MW": 0,
+        "WM": 0,
+        "CM": true,
+        "MC": 4
+      },
+      "charge": 3,
+      "output": 0,
+      "reason": "advanced"
+    }
+  ],
+  [
+    {
+      "events": [],
+      "state": {
+        "tick": 1,
+        "h": 2,
+        "e": [
+          0
+        ],
+        "theta": 1,
+        "gain": 2,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": 4,
+      "views": {
+        "CW": 2,
+        "WC": 0,
+        "MW": 1,
+        "WM": 0,
+        "CM": true,
+        "MC": 0
+      },
+      "charge": 3,
+      "output": null,
+      "reason": "advanced"
+    },
+    {
+      "events": [
+        "emit"
+      ],
+      "state": {
+        "tick": 2,
+        "h": 4,
+        "e": [
+          0,
+          2
+        ],
+        "theta": 1,
+        "gain": 2,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": 4,
+      "views": {
+        "CW": 2,
+        "WC": 2,
+        "MW": 1,
+        "WM": 2,
+        "CM": true,
+        "MC": 0
+      },
+      "charge": 3,
+      "output": 4,
+      "reason": "advanced"
+    },
+    {
+      "events": [],
+      "state": {
+        "tick": 3,
+        "h": 2,
+        "e": [
+          0,
+          2,
+          4
+        ],
+        "theta": 1,
+        "gain": 1,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": 0,
+      "views": {
+        "CW": 2,
+        "WC": 4,
+        "MW": 1,
+        "WM": 4,
+        "CM": true,
+        "MC": 2
+      },
+      "charge": 3,
+      "output": null,
+      "reason": "advanced"
+    },
+    {
+      "events": [
+        "pause",
+        "emit"
+      ],
+      "state": {
+        "tick": 4,
+        "h": 2,
+        "e": [
+          0,
+          2,
+          4
+        ],
+        "theta": 1,
+        "gain": 1,
+        "paused": true,
+        "quota": 3
+      },
+      "sample": 0,
+      "views": {
+        "CW": 1,
+        "WC": 2,
+        "MW": 1,
+        "WM": 2,
+        "CM": true,
+        "MC": 4
+      },
+      "charge": 0,
+      "output": null,
+      "reason": "paused"
+    },
+    {
+      "events": [
+        "resume"
+      ],
+      "state": {
+        "tick": 5,
+        "h": 1,
+        "e": [
+          0,
+          2,
+          4
+        ],
+        "theta": 1,
+        "gain": 1,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": -2,
+      "views": {
+        "CW": 1,
+        "WC": 2,
+        "MW": 1,
+        "WM": 2,
+        "CM": false,
+        "MC": 4
+      },
+      "charge": 3,
+      "output": null,
+      "reason": "advanced"
+    },
+    {
+      "events": [
+        "emit"
+      ],
+      "state": {
+        "tick": 6,
+        "h": 0,
+        "e": [
+          2,
+          4,
+          1
+        ],
+        "theta": 1,
+        "gain": 1,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": -2,
+      "views": {
+        "CW": 1,
+        "WC": 1,
+        "MW": 1,
+        "WM": 1,
+        "CM": true,
+        "MC": 4
+      },
+      "charge": 3,
+      "output": 0,
+      "reason": "advanced"
+    },
+    {
+      "events": [],
+      "state": {
+        "tick": 7,
+        "h": 1,
+        "e": [
+          4,
+          1,
+          0
+        ],
+        "theta": 1,
+        "gain": 1,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": 0,
+      "views": {
+        "CW": 1,
+        "WC": 0,
+        "MW": 1,
+        "WM": 0,
+        "CM": true,
+        "MC": 4
+      },
+      "charge": 3,
+      "output": null,
+      "reason": "advanced"
+    },
+    {
+      "events": [
+        "emit"
+      ],
+      "state": {
+        "tick": 8,
+        "h": 1,
+        "e": [
+          1,
+          0,
+          1
+        ],
+        "theta": 1,
+        "gain": 1,
+        "paused": false,
+        "quota": 3
+      },
+      "sample": 0,
+      "views": {
+        "CW": 1,
+        "WC": 1,
+        "MW": 1,
+        "WM": 1,
+        "CM": true,
+        "MC": 4
+      },
+      "charge": 3,
+      "output": 1,
+      "reason": "advanced"
+    }
+  ]
+]

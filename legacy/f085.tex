@@ -1,0 +1,170 @@
+% chapters/ch_principle_048f:14874
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    ctrl/.style={
+        draw=blue!70!black,
+        fill=blue!7,
+        rounded corners=4pt,
+        align=center
+    },
+    phase/.style={
+        draw=teal!70!black,
+        fill=teal!8,
+        rounded corners=4pt,
+        align=center
+    },
+    mem/.style={
+        draw=orange!80!black,
+        fill=orange!8,
+        rounded corners=3pt,
+        align=center
+    }
+,legacyflow]
+
+\node[ctrl,minimum width=11.6cm,minimum height=1.45cm]
+    (C) at (0,8)
+    {\textbf{AgentOS 主体认知控制面}\\[4pt]
+    SPC / AHC / TCE / CCM / Scheduler / Boundary};
+
+\node[phase,minimum width=11.6cm,minimum height=2.0cm]
+    (P) at (0,5.35) {};
+
+\node[font=\bfseries,teal!70!black]
+    at (0,5.98)
+    {工作记忆宏观相态 $\mathbf z(t),q_h(t)$};
+
+\foreach \x/\name in {
+    -3.7/基态,
+    -1.25/临界态,
+    1.2/湍流态,
+    3.65/其他相态
+}{
+    \node[
+        phase,
+        fill=white,
+        minimum width=2.15cm,
+        minimum height=.65cm
+    ] at (\x,5.18) {\name};
+}
+
+\node[font=\scriptsize]
+    at (0,4.67)
+    {活动强度、结构相干性、重组速率、响应性与资源压力};
+
+\draw[->,very thick,blue!70!black]
+    ([xshift=-3cm]C.south)
+    --
+    ([xshift=-3cm]P.north);
+
+\draw[->,very thick,teal!70!black]
+    ([xshift=3cm]P.north)
+    --
+    ([xshift=3cm]C.south);
+
+\node[blue!70!black,font=\scriptsize]
+    at (-2,6.7) {相态调制};
+
+\node[teal!70!black,font=\scriptsize]
+    at (2,6.7) {宏观状态反馈};
+
+\node[
+    draw=purple!70!black,
+    fill=purple!5,
+    rounded corners=4pt,
+    minimum width=11.6cm,
+    minimum height=2.45cm
+] (F) at (0,2.25) {};
+
+\node[font=\bfseries,purple!70!black]
+    at (0,3.13)
+    {FWLT 微观认知动力学 $H(t)$};
+
+\foreach \i in {0,...,9}{
+    \foreach \j in {0,1}{
+        \pgfmathsetmacro{\opa}{.2+.15*mod(\i+\j,5)}
+        \fill[purple!75!black,opacity=\opa]
+            ({-4.7+\i*1.04},{1.8+\j*.65})
+            circle (3.6pt);
+    }
+}
+
+\foreach \i in {0,...,8}{
+    \draw[purple!55,opacity=.65]
+        ({-4.7+\i*1.04},1.8)
+        --
+        ({-4.7+(\i+1)*1.04},2.45);
+
+    \draw[purple!55,opacity=.35]
+        ({-4.7+\i*1.04},2.45)
+        --
+        ({-4.7+(\i+1)*1.04},1.8);
+}
+
+\node[font=\scriptsize]
+    at (0,1.28)
+    {局部激活、结构传播、关系绑定、竞争、融合与重组};
+
+\draw[->,very thick,purple!70!black]
+    (F.north)--(P.south)
+    node[midway,right,font=\scriptsize]
+    {宏观投影 $\mathcal P_h$};
+
+\draw[->,dashed,thick,blue!70!black]
+    (C.west)--++(-.76,0)
+    |- ([yshift=4mm]F.west);
+
+\node[rotate=90,font=\scriptsize,blue!70!black]
+    at (-6.98,5.35)
+    {受治理的微观动力学调制};
+
+\node[mem,minimum width=5.25cm,minimum height=1.05cm]
+    (E) at (-3,-.25)
+    {\textbf{情景记忆 $E$}\\历史扰动与恢复经验};
+
+\node[mem,minimum width=5.25cm,minimum height=1.05cm]
+    (T) at (3,-.25)
+    {\textbf{结构记忆 $\Theta$}\\生成结构、技能与稳定先验};
+
+\draw[<->,thick,orange!80!black]
+    (E.north)--(E.north|-F.south);
+
+\draw[<->,thick,orange!80!black]
+    (T.north)--(T.north|-F.south);
+
+\draw[<->,thick,orange!80!black]
+    (E)--(T);
+
+\node[
+    draw=gray!65,
+    fill=gray!6,
+    rounded corners=3pt,
+    minimum width=11.6cm,
+    minimum height=.7cm,
+    align=center
+] (W) at (0,-2.05)
+    {Body / World：输入、扰动、必要输出与现实验证};
+
+\draw[->,thick,gray!75]
+    (W.west)--++(-1.15,0)
+    |- ([yshift=-4mm]F.west);
+
+\draw[->,thick,gray!75]
+    (F.east)--++(1.2,0)
+    |- (W.east);
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{FWLT 微观动力学、工作记忆宏观相态与 AgentOS
+主体控制面之间的统一关系。
+工作记忆相态是对微观认知活动的宏观组织描述，
+三相记忆改变其历史与生成条件，
+认知控制面通过有限的相态观测对实际认知动力学实施调制。
+宏观相态不是独立于工作记忆之外的额外记忆相位。}
+\label{fig:cpar-micro-macro-subject-dynamics}
+\end{figure}

@@ -1,0 +1,10 @@
+134	chapters/ch_design_057a.tex	1–35	ch134sense,ch134phase	群体梯度感受与跨尺度闭环、机身分层图
+134	chapters/ch_design_057a.tex	36–99	ch134sense	SGC 北墙与 FCS 热压力、感受定义
+134	chapters/ch_design_057a.tex	100–160	ch134coarse	控制对象粗粒化、损失判定与刚性任务边界
+134	chapters/ch_design_057a.tex	161–256	ch134density	显式字段、后果距离、等价类
+134	chapters/ch_design_057a.tex	257–318	ch134where	位置关系与功能编码、角色稳定区
+134	chapters/ch_design_057a.tex	319–406	ch134field,ch134mean,ch134transport	纤维截面、欧氏与流形聚合、多峰和支持量
+134	chapters/ch_design_057a.tex	407–481	ch134shape,ch134phase	群体对象和独立调节、异常职责
+134	chapters/ch_design_057a.tex	482–533	ch134shape	任务势能与目标、搜救和角色迁移
+134	chapters/ch_design_057a.tex	534–588	ch134gradient	联合势、双梯度和离散可行切换
+134	chapters/ch_design_057a.tex	589–692	ch134phase	序参量、动力调节、异常场传播和响应

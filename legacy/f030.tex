@@ -1,0 +1,141 @@
+% chapters/ch_principle_023:1131
+\begin{figure}[!htbp]
+\centering\small
+\begin{adjustbox}{max totalsize={.99\linewidth}{.78\textheight}}
+\adjustbox{max width=.98\linewidth}{
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    memory/.style={
+        draw,
+        rounded corners=4pt,
+        minimum width=3.08cm,
+        minimum height=1.6cm,
+        align=center
+    },
+    resource/.style={
+        draw=gray!65,
+        rounded corners=3pt,
+        fill=gray!6,
+        minimum width=3.65cm,
+        minimum height=1.2cm,
+        align=center
+    }
+,legacyflow]
+
+% 外部资源
+
+\node[resource] (W) at (-4.5,5.6)
+    {\textbf{外部现实}\\
+    对象、事件、环境状态};
+
+\node[resource] (K) at (0,5.6)
+    {\textbf{外部知识与记录}\\
+    文档、知识库、历史数据};
+
+\node[resource] (T) at (4.5,5.6)
+    {\textbf{外部功能资源}\\
+    工具、服务、其他智能体};
+
+\node[font=\bfseries,gray!65!black]
+    at (0,6.65)
+    {主体可利用的外部认知资源};
+
+% 准入与加工
+
+\node[
+    draw=orange!80!black,
+    fill=orange!8,
+    rounded corners=4pt,
+    minimum width=10.75cm,
+    minimum height=.72cm,
+    align=center
+] (B) at (0,3.65)
+    {感知、访问、认知准入与结构加工};
+
+\foreach \n in {W,K,T}{
+    \draw[->,thick,gray!75]
+        (\n.south)--(\n.south|-B.north);
+}
+
+% 三相记忆
+
+\node[memory,draw=blue!70!black,fill=blue!8]
+    (H) at (-4.5,1.1)
+    {\textbf{工作记忆 $h$}\\[3pt]
+    当前活动状态\\
+    State};
+
+\node[memory,draw=orange!80!black,fill=orange!8]
+    (E) at (0,1.1)
+    {\textbf{情景记忆 $E$}\\[3pt]
+    历史经历轨迹\\
+    Trajectory};
+
+\node[memory,draw=teal!70!black,fill=teal!8]
+    (S) at (4.5,1.1)
+    {\textbf{结构记忆 $\Theta$}\\[3pt]
+    长期生成结构\\
+    Generator};
+
+\draw[->,very thick,blue!70!black]
+    (H.north|-B.south)--(H.north);
+
+\draw[->,dashed,orange!80!black,thick]
+    (E.north|-B.south)--(E.north)
+    node[pos=.28,right,font=\scriptsize]
+    {经历组织};
+
+\draw[->,dashed,teal!70!black,thick]
+    (S.north|-B.south)--(S.north)
+    node[pos=.28,right,font=\scriptsize]
+    {受治理导入};
+
+\draw[<->,thick]
+    (H.east)--(E.west);
+
+\draw[<->,thick]
+    (E.east)--(S.west);
+
+\draw[<->,thick]
+    (H.south)
+    to[out=-55,in=-125,looseness=.76]
+    node[midway,below,font=\scriptsize]
+    {生成与受约束的直接结构更新}
+    (S.south);
+
+% 主体记忆边界
+
+\node[
+    draw=teal!70!black,
+    rounded corners=6pt,
+    dashed,
+    very thick,
+    fit=(H)(E)(S),
+    inner xsep=7pt,
+    inner ysep=10pt
+] (M) {};
+
+\node[font=\scriptsize,fill=white,text=teal!70!black]
+    at (-2.25,2.33)
+    {狭义主体记忆的功能边界};
+
+% 说明
+
+\node[align=center,font=\scriptsize,gray!65!black]
+    at (0,-2.56)
+    {外部结构能够参与主体认知，
+    但不因可访问而自动成为主体记忆。\\
+    三相记忆的物理承载可以分布于不同设备与外部载体。};
+
+\end{tikzpicture}
+}
+\end{adjustbox}
+\caption{外部认知资源与狭义主体三相记忆之间的关系。
+感知、访问与认知准入使外部结构获得参与认知的条件，
+而经历组织、结构学习及其他受治理的形成机制
+使相应结构获得跨时间记忆意义。
+图中路径表示可能的功能关系，
+并非要求全部信息遵循固定迁移顺序。}
+\label{fig:subject-memory-cognitive-resource-integration}
+\end{figure}
