@@ -72,15 +72,15 @@ See [information phases of three-phase memory](chapters/ch_principle_024.tex), [
 
 ## Book structure
 
-The book is organized as an introduction, Parts I–VIII, and a final part. The current `includes.tex` incorporates **138 main-text chapters**, with **25 appendices** in addition. Numbers and letter suffixes in filenames organize the sources; the PDF table of contents determines the actual chapter order.
+The book is organized as an introduction, Parts I–VIII, and a final part. The current `includes.tex` incorporates **142 main-text chapters**, with **25 appendices** in addition. Numbers and letter suffixes in filenames organize the sources; the PDF table of contents determines the actual chapter order.
 
 | Part | Chapters | Main topics |
 | --- | ---: | --- |
 | Introduction | 1 | Why intelligence dynamics is needed |
 | Part I: Epistemology | 22 | Spatiotemporal scales of intelligence, intelligence phases, CSO, Agent-CSO, migration, and functional topology |
-| Part II: Principles | 43 | Persistent agents with fixed topology, three-phase memory, self-related slow variables, cognitive control, and learning scheduling |
-| Part III: Engineering Design | 27 | Digital and physical bodies, SGC/FCS, collective embodied coordination, BPCC, KRA, and Reality Authority |
-| Part IV: Engineering Roadmap | 14 | Staged development, physical geometric implementations of three-phase memory, and GPU-based software validation |
+| Part II: Principles | 45 | Persistent agents with fixed topology, three-phase memory, self-related slow variables, cognitive control, and learning scheduling |
+| Part III: Engineering Design | 28 | Digital and physical bodies, SGC/FCS, collective embodied coordination, BPCC, KRA, and Reality Authority |
+| Part IV: Engineering Roadmap | 15 | Staged development, physical geometric implementations of three-phase memory, and GPU-based software validation |
 | Part V: Three Derived Engineering Disciplines | 1 | Relationships among control, cultivation, and psychological engineering |
 | Part VI: Control Engineering | 6 | State observation, homeostatic modulation, TCE, and stability across multiple loops |
 | Part VII: Cultivation Engineering | 7 | Developmental stages, environments, education, and lifecycle evaluation |
@@ -93,7 +93,7 @@ The appendices cover notation and terminology, timescale and feedback-loop speci
 
 - **First reading**: begin with the preface and introduction, then build up the concepts through Epistemology, Principles, and Engineering Design. Later definitions refine some earlier intuitions; consult the appendices when terminology differs.
 - **System architecture**: after becoming familiar with CSO and three-phase memory, focus on Parts III and IV alongside the appendices on component signals, body interfaces, Linux Runtime, and development acceptance criteria.
-- **Learning and memory implementation**: focus on Part II and the chapters on [physical geometric implementation](chapters/ch_roadmap_080a.tex) and [GPU-based software geometric implementation](chapters/ch_roadmap_080b.tex) in Part IV.
+- **Learning and memory implementation**: see [episode generation and conditional recovery](chapters/ch_principle_048fa.tex) in Part II and the chapters on [physical geometric implementation](chapters/ch_roadmap_080a.tex) and [GPU-based software geometric implementation](chapters/ch_roadmap_080b.tex) in Part IV.
 - **Control and long-term operation**: focus on Parts VI–VIII alongside the appendices on stability, cultivation stages, psychological diagnosis, and data logging.
 
 ## Repository layout
@@ -102,7 +102,7 @@ The appendices cover notation and terminology, timescale and feedback-loop speci
 .
 ├── main.tex              # Book entry point, fonts, layout, and cover configuration
 ├── includes.tex          # Part introductions and main-text compilation order
-├── chapters/             # 140 sources, 139 included (138 chapters and one unnumbered overview)
+├── chapters/             # 144 sources, 143 included (142 chapters and one unnumbered overview)
 ├── CSO.lean              # Lean 4 formalization of basic CSO structures
 ├── formal/IVHL.lean      # Discrete thresholds and full-window admission for information validity half-life
 ├── preface.tex           # Preface and overview of the theory

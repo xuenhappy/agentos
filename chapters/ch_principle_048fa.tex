@@ -1,0 +1,1170 @@
+% =====================================================================
+% AgentOS 原理论
+% File: chapters/ch_principle_048fa.tex
+% =====================================================================
+
+\chapter{液态情景记忆中的粒子生成与条件恢复}
+\label{chap:liquid-episode-generation}
+
+\begin{chapterlead}
+前文把情景定义为有限时间区间上的有界轨迹，把情景记忆表示为质量测度与历史关系图组成的动力系统
+$\mathcal E_t=(\mu_t,\mathcal G_t)$。这个表示使我们能够讨论一段经历形成以后怎样流动、凝聚、碎裂、蒸发和沉降。
+现在回到轨迹形成以前。工作记忆在每一个时刻只有一个整体状态，同一状态中却可以有多个认知结构对象同时演化。
+如果其中两个结构暂时结合，随后分离，其中一个又在若干次工作空间重组以后重新出现，主体依据什么把这些变化组织成各自的经历？
+
+这一问题有两个相互制约的方向。从工作记忆 $h$ 到情景记忆 $E$，要从连续演化中生成情景，提取属于各个情景的对象、关系及其变化。
+从 $E$ 回到 $h$，要在原有工作状态已经消失、当前线索又不完整的条件下，恢复足以继续认知活动的结构。
+两个方向通过同一个问题联系起来。将来的主体需要区分哪些可能的过去，决定了现在进行压缩时必须保留哪些差异。
+
+本章先把情景绑定算子展开为时空轨迹编码过程，再考察一种粒子实现。各粒子拥有各自的循环状态，共享同一套编码、演化与恢复参数。
+由单个粒子的演化进入粒子群以后，有限容量限制同时保留的历史结构，有限带宽限制当前能够参与认知的部分，时间有限性则限制一次经历能够以何种精度持续多久。
+最后把这种限制写入液态情景记忆的动力方程，讨论结构记忆 $\Theta$ 对历史选择的反向作用。
+\end{chapterlead}
+
+% ---------------------------------------------------------------------
+\section{从一条工作状态轨迹到多条情景轨迹}
+
+\subsection{时间区间能够确定什么}
+
+设工作记忆状态为 $h(t)\in\mathcal H$。沿用液态情景记忆的表示，
+\begin{equation}
+\boxed{
+ e_i=(\gamma_i,c_i,r_i,\tau_i,m_i,q_i),\qquad
+ \tau_i=[t_i^-,t_i^+].
+}
+\label{eq:lep-episode}
+\end{equation}
+其中 $\gamma_i$ 表示情景轨迹，$c_i$ 表示上下文，$r_i$ 表示情景内部的关系结构，$m_i$ 表示记忆质量，$q_i$ 保存元数据。
+若给定一个时间区间，便可以得到这段时间内完整的工作状态轨迹
+\[
+ \left.h\right|_{\tau_i}=\bigl(h(s)\bigr)_{s\in\tau_i}.
+\]
+在只有一项活动、相关结构始终共同变化的情形下，用这一限制来表示一次经历已经足够。
+此前液态情景记忆一章中按事件边界切分单一活动流的构造，可以看作这种特殊情形。
+
+现在设三个认知结构对象 $C_1,C_2,C_3$ 在主体内部各有相应的 Agent-CSO 表示。起初 $C_1$ 与 $C_2$ 形成关系 $R_{12}$，
+稍后 $C_2$ 又与 $C_3$ 形成关系 $R_{23}$。在一段时间内，这两条关系同时发生变化。
+即使准确知道每条关系开始和结束的时刻，取出相应区间的全部 $h(s)$，仍然不能说明 $C_2$ 的哪一次变化改变了哪一条关系。
+如果两条关系恰好同时建立、同时解除，两个区间甚至完全相同。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.51cm,y=.76cm,font=\small,>=Latex]
+\foreach \k in {0,...,6}{
+  \draw[statementrule!30,densely dashed] (\k,-.1)--(\k,4.38);
+  \node[below] at (\k,-.16) {$t_{\k}$};
+}
+\foreach \y/\l in {4/{C_1},3/{C_2},2/{C_3},.94/{e_1},.16/{e_2}}
+  \node[left] at (-.32,\y) {$\l$};
+\fill[cyanink!11,rounded corners=3pt] (-.16,2.68) rectangle (2.16,4.32);
+\fill[cyanink!11,rounded corners=3pt] (4.84,2.68) rectangle (6.16,4.32);
+\fill[warmgold!16,rounded corners=3pt] (1.84,1.68) rectangle (5.16,3.32);
+\foreach \k in {0,1,2,5,6}{
+ \draw[line width=1.1pt,cyanink] (\k,4)--(\k,3);
+ \fill[cyanink] (\k,4) circle (2.4pt);
+ \fill[cyanink] (\k,3) circle (2.4pt);
+}
+\foreach \k in {2,3,4,5}{
+ \draw[line width=1.1pt,warmgold] (\k,3)--(\k,2);
+ \fill[warmgold] (\k,2) circle (2.4pt);
+ \draw[warmgold,line width=1.1pt] (\k,3) circle (3.8pt);
+}
+\draw[cyanink,line width=1.8pt,line cap=round] (0,.94)--(2,.94) (5,.94)--(6,.94);
+\draw[cyanink,densely dashed] (2,.94)--(5,.94) node[midway,above,font=\footnotesize]{无新观测};
+\draw[warmgold,line width=1.8pt,line cap=round] (2,.16)--(5,.16);
+\node[anchor=west,cyanink] at (6.3,3.54) {$R_{12}$};
+\node[anchor=west,warmgold] at (6.3,2.46) {$R_{23}$};
+\node[anchor=west] at (6.3,.55) {轨迹支持};
+\end{tikzpicture}
+\caption{对象、关系和情景的时间支持。$t_2$ 与 $t_5$ 时两条轨迹共同涉及 $C_2$。虚线只表示前后两次观测被关联，间隔内的状态仍然未知。}
+\label{fig:lep-overlap}
+\end{figure}
+
+图~\ref{fig:lep-overlap} 还给出了相反方向的困难。一条关系在 $t_2$ 以后退出当前工作空间，到 $t_5$ 才再次被观察到。
+把两个时刻之间的全部活动归入原有情景会引入无关内容。只要发生中断就建立互不相关的新情景，又会丢掉同一次活动的延续关系。
+所以，时间区间给出了一段经历的外部范围。在这一范围内，还需要确定它的\textbf{结构支持}。
+
+\subsection{有界轨迹的结构支持}
+
+取一列观测时刻 $t_k$，把 $h(t_k)$ 中当前可辨认的对象状态、关系变化和作用结果分别记为 $x_{j,k}$，合称为 $X_k$。这里先假定各项已经辨认出来，下一节再讨论怎样取得这些表示。
+引入权重
+\begin{equation}
+ M_{ij,k}\in[0,1],\qquad
+ S_i=\{(j,k)\mid M_{ij,k}>\epsilon_M\}.
+\label{eq:lep-support}
+\end{equation}
+$M_{ij,k}$ 表示第 $j$ 项在时刻 $t_k$ 对情景 $i$ 的支持程度。这里不要求 $\sum_i M_{ij,k}=1$。
+同一项变化可以同时参加若干情景，也可以暂时不进入任何情景。对非空的 $S_i$，取
+\[
+ t_i^-=\min_{(j,k)\in S_i}t_k,\qquad
+ t_i^+=\max_{(j,k)\in S_i}t_k .
+\]
+于是，在保留原有有界轨迹定义的条件下，可以把对整条轨迹的取值细化为
+\begin{equation}
+ \gamma_i=\bigl(\Pi_{i,k}X_k,t_k\bigr)_{k:\,\exists j,\,(j,k)\in S_i},
+ \qquad
+ \Pi_{i,k}X_k=\{(x_{j,k},M_{ij,k})\mid(j,k)\in S_i\}.
+\label{eq:lep-projection}
+\end{equation}
+下标按时间排列，空缺由相邻观测的时间和缺测标志共同说明。若一段时间内只有一个情景且各帧全部参与，取 $\Pi_{i,k}$ 为恒等映射，就回到整段工作轨迹的离散表示。$\Pi_{i,k}$ 保留关系的端点引用和方向。
+如果只留下参与对象的加权平均，交换作用者和被作用者就可能得到完全相同的表示。
+
+\begin{statementbox}
+情景的生成决定主体将哪些变化理解为一段可以继续辨认的经历。轨迹的提取决定这段经历由哪些实际出现过的结构变化支持。
+时间边界可以由这种支持导出。仅有边界，通常无法反过来确定支持。
+\end{statementbox}
+
+前文的事件边界强度
+\[
+ b(t)=\alpha\|\dot h(t)\|+\beta N(t)+\gamma\varepsilon(t)+\delta R(t)
+\]
+在这里仍有明确作用。状态快速变化、新颖性升高、预测失配或任务相关性增强时，可以增加采样密度、保留一次较精细的状态或增配寻找新关系的计算量。
+某一关系是否延续，仍须依据该关系本身的证据判断。特别是，一个几乎不改变整体状态范数的确认信号，可能独自决定某个未完成目标是否已经实现。
+
+% ---------------------------------------------------------------------
+\section{工作记忆的时空轨迹编码}
+
+\subsection{一帧工作状态中可以观察到什么}
+
+若把一个时刻的整个工作记忆看成一幅图，$h(t)$ 就构成一段连续到达的高维视频。
+这里的空间坐标包括局部拓扑位置、当前语义关系及二者的绑定。同一对象可以改变承载位置，原位置也可以被另一个对象占用。
+这使我们能够区分两类变化。第一类发生在认知结构中，第二类只发生在它的实现位置上。
+
+沿用局部信息语义结构一章的划分，记 $h_k=(h_{L,k},h_{D,k},h_{LD,k})$，三项依次描述局部状态、分布式关系和当前绑定。
+上一章的有限工作空间循环 Transformer（FWLT）直接承担其中一部分状态变换，其实现映射和语义投影分别为
+\[
+ H_k=\mathcal R_F(h_k)=(I_k,D_{F,k},O_k),\qquad
+ \widehat h_{F,k}=\mathcal P_F(H_k).
+\]
+通常 $\widehat h_{F,k}$ 只能恢复工作记忆的一部分。因此，情景编码需要把输入、草稿和输出的投影与工作区中仍由其他载体维护的任务结构、对象引用和运行状态对齐，按照逻辑版本共同读取。
+输入区保留的历史引用、草稿区尚未验证的假设和输出区已经形成的候选作用，都有可能决定一条情景怎样演化。
+若只在表达完成后读取输出序列，中间被否决的假设及其否决条件便可能完全消失。
+
+\thinknote{相同的输出能否来自互相矛盾的假设？}%
+允许编码器观察整个工作区，要求每个区域的变化都有机会参与提取。工程上可以在相邻版本之间传递变化的槽位、失效的引用和新增的关系，
+再以低频的完整版本核对增量。设 $v_k$ 是本次已发布版本，增量必须声明其基准版本。基准不符时先取最近的一致快照，
+把无法恢复的区间记为缺测。这样，经过增量重建的当前帧与写入长期历史的压缩轨迹具有不同的精度要求。
+
+\subsection{作用过程与作用结果的绑定}
+
+只观察工作区中的激活还会遇到另一种不可辨认性。内部已经形成某个输出，主体可能尚未提交，也可能已经提交但未获反馈。
+因此，把目标 $G_k$、调制量 $u_k$ 和经身体运行时返回的作用记录 $y_k$ 作为带有时间标记的条件，写成
+\begin{equation}
+ X_k=\operatorname{Enc}_{\phi}
+ \bigl(h_k,G_k,u_k,y_k,\Delta t_k\bigr),\qquad
+ \Delta t_k=t_k-t_{k-1}.
+\label{eq:lep-frame}
+\end{equation}
+若 $y_k$ 已经包含在输入区中，按同一来源标识引用一次。
+每个作用至少区分候选形成、实际提交、现实反馈三个时刻。反馈所属的作用由主体、会话及作用标识共同限定。
+迟到的反馈可以指向早先的提交，主体获得这项知识的时刻仍然是反馈到达之时。
+
+为什么连调制量也值得保留？设同一组候选结构在一次计算中迅速集中，在另一次计算中继续扩散。
+两种结果的差异可能来自证据，也可能来自当时的注意分配和探索强度。若这两项因素始终混在一起，主体以后就很难从失败中分辨应当修正知识，还是修正调用知识的方式。
+
+可以把这一点落实到 FWLT 的一种具体构造中。语言模型的主体参数 $W_0$ 已经包含世界结构的编码能力及在多种任务上形成的一般解码倾向。
+对给定任务，使用哪些结构、沿什么方向继续搜索，还取决于当前工作状态。
+令自我感知压缩器 SPC 给出 $s_{\mathrm{SPC},k}$，内稳态与情感协处理器 AHC 给出 $a_k$。
+为判断某种调制是否值得采用，认知动力学控制器 TCE 需要估计它对随后几步认知演化的影响。
+可以在 TCE 内部采用联合嵌入预测架构（JEPA），学习当前表征在给定调制下的短程变化，再由与预测器联合训练的参数生成头产生调制量。
+例如，令
+\begin{align}
+ p_k&=J_\psi(s_{\mathrm{SPC},k},a_k,G_k,\mathcal S_F(H_k)),\\
+ (d_k,T_k)&=g_\psi(p_k,\Theta,\mathbf r_k),\\
+ W_k&=W_0+B\,\operatorname{diag}(d_k)A,\qquad
+ H_{k+1}=F^{\mathrm{loop}}_{W_k}(H_k,u_k,\xi_{F,k}).
+\label{eq:lep-dynamic}
+\end{align}
+这里 $\mathbf r_k$ 是可用资源，$\xi_{F,k}$ 表示循环中的认知输入变化及内部扰动，$A,B$ 给出一组低秩方向，$d_k$ 在每次循环中改变这些方向的组合，$T_k>0$ 调节局部选择分布的温度，
+$u_k$ 包含这一温度及其他控制量。将 $d_k$ 固定就得到一种静态低秩适配（LoRA）。让它随状态变化，作用于同一个循环主体，便可以在一次求解过程中反复改变注意方向与候选结构的相对价值。
+若当前表征为 $p_k$，给定随后采用的调制序列，预测器的训练目标可取为
+\[
+ \widehat p_{k+j}=P_\psi(p_k,u_{k:k+j-1}),\qquad 1\leq j\leq K_{\mathrm{local}} .
+\]
+训练时与随后实际得到的目标表征比较，调制选择另用实际任务收益评价。这里预测的对象是主体在已有知识结构上怎样继续计算。
+超出这一局部时域的任务可以重新取得观测、召回进度并建立新的计算起点。
+
+对情景编码而言，这一构造确定了所需的接口。可以记录模型版本、目标、调制摘要以及调制前后的可辨变化，必要时保留关键轮次的 $d_k,T_k$。
+它们说明过去的认知活动怎样发生。下一次召回时，AHC 的当前状态仍经 TCE 参与调制，新的参数由当前循环重新产生。
+这样便能在不保存整套瞬时参数的条件下，保留一次认知选择所处的条件。
+
+% ---------------------------------------------------------------------
+\section{从认知结构跟踪到情景粒子的生成}
+
+\subsection{对象的延续与关系的延续}
+
+有了每一帧的表示，式~\eqref{eq:lep-support} 中的观测下标 $j$ 还不能直接跨帧比较。
+若将第 $k$ 帧中的第 $j$ 个槽位当作第 $k+1$ 帧中的同一对象，单纯的存储重排便会产生虚假的对象变化。
+反过来，一个对象保持原有标识时，它与其他对象之间的关系却可能已经改变。
+为此，可以把时空轨迹编码器组织成两层。第一层跟踪当前 Agent-CSO 的延续，第二层根据对象及其关系的共同演化生成情景。
+
+设上一步具有延续可能的对象为 $p$，其跟踪状态为 $b_{p,k-1}$。依据已知的作用及实际经过的时间，产生预测查询
+\[
+ \widehat b_{p,k}=F_{\mathrm{pred}}(b_{p,k-1},u_{k-1},\Delta t_k).
+\]
+对于本帧的对象候选 $x_{j,k}$，可以采用如下匹配代价
+\begin{equation}
+ D_{pj}=\alpha_1 d_{\mathrm{rep}}(\widehat b_{p,k},x_{j,k})
+       +\alpha_2 d_{\mathrm{rel}}(p,j)
+       +\alpha_3 d_{\mathrm{time}}(p,j)+D_{\mathrm{id}}(p,j).
+\label{eq:lep-id-cost}
+\end{equation}
+前三项分别考察表征差异、邻接关系变化及时间可达性。最后一项用于已经核实的身份约束。
+两个处在同一标识空间内、按定义互斥的实例取无穷代价。标识缺失只能说明有待辨认，不宜把缺失解释为冲突。
+
+将同一对象的多种模态表示先按绑定信息汇合。在一个对象至多产生一个候选的局部范围内，令 $P_{pj}$ 为二值匹配量，
+引入暂时失去观测的代价 $d_p^-$ 和生成新对象的代价 $d_j^+$，求解
+\begin{equation}
+\begin{aligned}
+ \min_P\quad&
+ \sum_{p,j}D_{pj}P_{pj}+
+ \sum_p d_p^-\Bigl(1-\sum_jP_{pj}\Bigr)+
+ \sum_j d_j^+\Bigl(1-\sum_pP_{pj}\Bigr),\\
+ &\sum_jP_{pj}\leq 1,\qquad \sum_pP_{pj}\leq 1 .
+\end{aligned}
+\label{eq:lep-assign}
+\end{equation}
+不可行的边预先去除。这是加入空匹配的线性指派问题。未匹配的查询可在有限时间内等待，未匹配的观测可进入新生候选集。
+若两个指派的代价接近，延后身份合并并保留有界个数的备选。一个结构分化为多个结构时，另建具有父子关系的标识，
+避免用一对一指派解释真实的结构分化。
+
+这里借用了视频对象跟踪中的一个重要思想。让查询携带前一时刻的对象状态，下一帧就可以从已有的解释出发继续寻找证据。
+条件对象表征与跨帧跟踪查询分别提供了这种实现的两个出发点。\footnote{T. Kipf 等，\href{https://arxiv.org/abs/2111.12594}{Conditional Object-Centric Learning from Video}，2021。F. Zeng 等，\href{https://arxiv.org/abs/2105.03247}{MOTR: End-to-End Multiple-Object Tracking with Transformer}，2021。}
+对于认知状态还要再向前走一步。即使对象跟踪完全正确，只要无法区分对象之间的关系怎样变化，图~\ref{fig:lep-overlap} 中的两条轨迹仍然无法提取。
+
+\subsection{已有情景怎样参与新轨迹的提取}
+
+把完成身份关联的对象及关系组成集合 $V_k$。一条关系的表示至少包括有序端点、关系类型、变化量、来源及有效时间。
+设 $v_{j,k}\in V_k$，用 $Q_{i,k}$ 表示第 $i$ 个情景在本帧提出的查询。查询有三个来源。
+正在演化的粒子由各自的循环状态产生延续查询。潜伏粒子由当前对象、关系及目标线索在历史索引中选出，产生召回查询。
+另为现有解释尚未覆盖的变化保留一组新生查询。于是可以令
+\begin{align}
+ l_{ij,k}&=\frac{\langle W_Q Q_{i,k},W_K v_{j,k}\rangle}{\sqrt d}
+              +\beta_{ij,k},\\
+ M_{ij,k}&=g_{ij,k}\,\sigma(l_{ij,k}),\qquad
+ w_{ij,k}=\frac{M_{ij,k}}{\epsilon+\sum_l M_{il,k}},\\
+ o_{i,k}&=\sum_j w_{ij,k}W_V v_{j,k}.
+\label{eq:lep-mask}
+\end{align}
+$d$ 为查询维数，$\sigma$ 是取值在 $(0,1)$ 内的逻辑函数，$\beta_{ij,k}$ 表示关系连续性和目标相关性产生的偏置，$g_{ij,k}\in\{0,1\}$ 排除已知冲突，$\epsilon>0$。
+每一行内部的归一化用来控制聚合尺度。不同粒子对同一个结构的支持度分别计算，因此一条新证据能够同时改变若干条轨迹。
+后续计算在 $V_k$ 的已关联表示上使用式~\eqref{eq:lep-projection}。所得 $o_{i,k}$ 用于更新循环状态。与它并行保留的离散关系记录用于回答究竟发生过哪一次作用。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small,
+ unit/.style={draw=cyanink,rounded corners=2pt,fill=statementbg,inner xsep=6pt,inner ysep=4pt},
+ link/.style={->,semithick,draw=cyanink,shorten >=2.3pt,shorten <=2.3pt}]
+\node[unit] (frame) at (0,0) {工作状态 $h_k$};
+\node[unit] (track) at (4,0) {对象跟踪};
+\node[unit] (rel) at (8,0) {关系及其变化 $V_k$};
+\node[unit] (old) at (0,-1.23) {延续查询};
+\node[unit] (idx) at (0,-2.43) {召回查询};
+\node[unit] (new) at (0,-3.63) {新生查询};
+\node[unit,align=center] (mask) at (4,-2.43) {情景支持 $M_{ij,k}$};
+\node[unit] (hid) at (8,-1.73) {状态增量 $o_{i,k}$};
+\node[unit] (fact) at (8,-3.13) {有向关系与来源};
+\draw[link] (frame)--(track);
+\draw[link] (track)--(rel);
+\draw[link] (rel.south)--++(0,-.7)-|(mask.north);
+\draw[link] (idx)--(mask);
+\draw[link] (old.east)--([yshift=4pt]mask.west);
+\draw[link] (new.east)--([yshift=-4pt]mask.west);
+\draw[link] ([yshift=4pt]mask.east)--(hid.west);
+\draw[link] ([yshift=-4pt]mask.east)--(fact.west);
+\node[font=\footnotesize,anchor=west,text=warmgold] at (9.92,-1.73) {供演化};
+\node[font=\footnotesize,anchor=west,text=warmgold] at (9.92,-3.13) {供核验};
+\end{tikzpicture}
+\caption{时空轨迹编码器的两层关联。第一层解决对象在相邻工作状态中的延续问题，第二层允许不同情景共同使用同一对象及其变化。}
+\label{fig:lep-queries}
+\end{figure}
+
+\subsection{新情景在什么条件下产生}
+
+若所有查询都从已有粒子中取得，新的经历总会受到原有解释的牵引。一个尤其容易忽略的情形是，两个对象都曾多次出现，它们之间却第一次发生某种关系。
+这时，对象的新颖性可以接近于零，关系的新颖性却很高。为此，先用延续和召回查询组成集合 $\mathcal Q_k^-$，
+在对象和关系上分别计算未解释程度
+\[
+ \nu_{j,k}=\omega_{j,k}\Bigl(1-\max_{i\in\mathcal Q_k^-}M_{ij,k}\Bigr).
+\]
+空集合上的最大支持约定为零。$\omega_{j,k}$ 衡量变化的可信度及其与目标的关系。
+以高 $\nu_{j,k}$ 项作为种子，收集它的端点、前驱作用和局部邻接关系，再在这些子图上生成新的查询。
+另保留少量随机抽检机会，以发现已有查询错误地给予高支持的变化。利用查询直接生成关系实例的思想，也可以在视频关系检测中找到相应的技术依据。\footnote{S. Zheng 等，\href{https://openaccess.thecvf.com/content/CVPR2022/papers/Zheng_VRDFormer_End-to-End_Video_Visual_Relation_Detection_With_Transformers_CVPR_2022_paper.pdf}{VRDFormer: End-to-End Video Visual Relation Detection With Transformers}，CVPR，2022。}
+
+一个种子是否应当独立成粒，还要比较沿用已有解释和增加一个情景所带来的差别。设 $\mathcal P$ 为当前候选粒子集合，
+$\mathcal L(V\mid\mathcal P)$ 为在同一小段已到达观测上计算的解释损失，包含关系漏失、身份冲突和作用顺序错误。
+对候选 $p$ 定义
+\begin{equation}
+ \Delta_p=\mathcal L(V\mid\mathcal P)-
+ \mathcal L(V\mid\mathcal P\cup\{p\})-\lambda_s s_p-\lambda_c c_p^{\mathrm{run}} .
+\label{eq:lep-birth}
+\end{equation}
+$s_p$ 和 $c_p^{\mathrm{run}}$ 分别表示新增存储与计算代价。优先考察正增益较大的候选，每接受一个候选便更新其邻域的剩余增益。
+这可以抑制同一项新变化引起的大量重复生成。尚无法与短暂噪声区分的变化先留在有容量上限的候选区，具有唯一来源的关键作用记录则可以立即获得最低限度的保留。
+
+\begin{table}[htbp]
+\centering\small
+\caption{历史关联中的四种不同结果}
+\label{tab:lep-link}
+\begin{tabularx}{.97\linewidth}{@{}lXX@{}}
+\toprule
+判别结果 & 主要依据 & 对情景系统的作用\\
+\midrule
+同一观测再次到达 & 来源、序号及内容相同 & 核对版本，已有证据只计一次\\
+原有经历继续 & 同一未完成关系得到后续观测 & 续接轨迹，更新 $r_i$ 与本次观测时间\\
+相关的新经历 & 出现新的作用实例或独立阶段 & 生成新粒子，在 $\mathcal G_t$ 中建立联系\\
+原解释受到反证 & 同一对象和适用条件下出现冲突证据 & 并存证据及来源，重估解释或分裂粒子\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+表~\ref{tab:lep-link} 的关键区别在于情景内部关系 $r_i$ 与情景之间关系 $\mathcal G_t$ 的分工。
+历史相似性可以使旧粒子获得参与解释的机会。只有在同一次经历的身份得到支持时，新观测才续接到原有轨迹上。
+如果一次活动长期延续，单个粒子也必须有界。达到轨迹编码预算时，可以封存本阶段，以下一阶段的新观测生成后继粒子，
+并把尚未满足的条件及其来源作为两者间的联系。
+
+% ---------------------------------------------------------------------
+\section{具有独立内部状态的情景粒子}
+
+\subsection{一次经历怎样具有自己的演化状态}
+
+前面的延续查询要求情景在相邻帧之间保持某种状态。
+若每一帧都从头编码全部历史，计算量将随经历的积累而增长。
+若只保留最后一帧，两个当前终点相同、到达过程不同的情景又会失去区别。
+这就要求粒子本身具有对过去演化的有限记忆。
+
+将式~\eqref{eq:lep-episode} 中的情景对象及其运行状态合起来，记为
+\begin{equation}
+ \boxed{\mathfrak p_i(t)=\bigl(e_i(t),z_i(t),\xi_i(t),\ell_i(t)\bigr).}
+\end{equation}
+$z_i$ 仍为情景在表示空间 $\mathcal Z_E$ 中的位置，$\xi_i(t)$ 是粒子私有的循环状态，$\ell_i$ 记录最近一次实际计算的时刻。
+$e_i$ 给出可供历史核验的内容。$\xi_i$ 表示这段经历此刻演化到哪里，以及仍在等待什么。
+两次经历可以暂时重合于同一个 $z_i$，同时保有不同的历史身份和内部状态。
+
+设参与本轮演化的粒子从情景图中取得消息 $\eta_{i,k}$，由共享变换生成候选状态
+\[
+ \widetilde\xi_{i,k}=F_\theta(\xi_{i,k}^-,o_{i,k},\eta_{i,k},c_i,\Delta t_k),
+ \qquad
+ g_{i,k}=\sigma\bigl(G_\theta(\xi_{i,k}^-,o_{i,k},\eta_{i,k})\bigr).
+\]
+上标 $-$ 表示处理新证据以前的状态。一次有证据支持的更新可写为
+\begin{align}
+ \xi_{i,k}^+&=(1-g_{i,k})\odot\xi_{i,k}^-+
+                  g_{i,k}\odot\widetilde\xi_{i,k},\\
+ z_{i,k}^+&=Z_\phi(\xi_{i,k}^+,c_i,r_i),\qquad
+ Q_{i,k+1}=W_\theta(\xi_{i,k}^+,z_{i,k}^+).
+\label{eq:lep-cell}
+\end{align}
+$\odot$ 表示逐分量乘法。新生状态由种子子图初始化。上一轮内部状态影响本轮提取，本轮提取又改变下一轮查询。
+在这个意义上，每一个情景粒子都是一个微型循环模型。随粒子数增长的是状态和有限的历史内容。
+编码器、循环变换及后文的恢复器均以批量方式共享参数。
+
+\subsection{潜伏状态怎样经过时间}
+
+独立演化容易引出一个工程困难。若每个粒子在每个 FWLT 周期都必须更新一次，潜伏粒子同样会占据实时计算带宽。
+可以把无新输入时的状态演化单独写出。令 $\bar\xi_i$ 为根据已保存情景得到的基准状态，$\Lambda_i$ 为对角元为正的对角矩阵。
+在基准和速率不变的潜伏区间上，取
+\begin{equation}
+ \dot\xi_i=-\Lambda_i(\xi_i-\bar\xi_i).
+\end{equation}
+对每个分量积分，有
+\begin{equation}
+ \boxed{\xi_i(t)=\bar\xi_i+
+ \exp[-\Lambda_i(t-\ell_i)]\bigl(\xi_i(\ell_i)-\bar\xi_i\bigr).}
+\label{eq:lep-sleep}
+\end{equation}
+因此，只要保留起点、时标与基准，下一次访问时就可以直接计算中间所有空闲步的合成结果。
+若慢进程在中途修改了基准，应先推进到修改发生的时刻，再从新基准继续。对于一般非线性演化，不能直接套用这一解析式。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.83cm,>=Latex,font=\small]
+\foreach \j/\lab in {0/{t_0},2/{t_1},4/{t_2},6/{t_3},8/{t_4},10/{t_5}}{
+ \draw[statementrule!34,densely dashed] (\j,.24)--(\j,3.65);
+ \node[below] at (\j,.17) {$\lab$};
+}
+\foreach \y/\i in {3/1,2/2,1/3}{
+ \node[left] at (-.35,\y) {$\xi_{\i}$};
+}
+\draw[cyanink,thick] (0,3)--(2,3) (8,3)--(10,3) (2,2)--(6,2) (6,1)--(10,1);
+\draw[warmgold,densely dashed,thick] (2,3)--(8,3) (6,2)--(10,2);
+\foreach \x/\y in {0/3,2/3,8/3,10/3,2/2,4/2,6/2,6/1,8/1,10/1}{
+ \filldraw[fill=statementbg,draw=cyanink,line width=.95pt] (\x-.13,\y-.155) rectangle (\x+.13,\y+.155);
+}
+\draw[<->,warmgold,shorten >=2pt,shorten <=2pt] (2,3.5)--(8,3.5)
+ node[midway,above]{按实际间隔推进};
+\draw[->,warmgold,shorten >=6.5pt,shorten <=6.5pt] (6,2)--(8,3);
+\node[anchor=west,font=\footnotesize,cyanink] at (10.28,3) {重新激活};
+\node[anchor=west,font=\footnotesize,warmgold] at (10.28,2) {潜伏};
+\node[anchor=west,font=\footnotesize,cyanink] at (10.28,1) {持续更新};
+\end{tikzpicture}
+\caption{共享循环变换的异步执行。每个小方格调用同一个变换，读写不同的粒子状态。斜箭头表示关联线索，虚线区间不逐步调用循环模型。}
+\label{fig:lep-cell}
+\end{figure}
+
+式~\eqref{eq:lep-sleep} 还给出释放部分状态的条件。设 $\lambda_{\min,i}$ 是最小对角元，则
+\[
+ \|\xi_i(t)-\bar\xi_i\|_2
+ \leq e^{-\lambda_{\min,i}(t-\ell_i)}
+       \|\xi_i(\ell_i)-\bar\xi_i\|_2 .
+\]
+当右端小于给定容差时，释放临时偏离量只会在这一状态范数下引入有界误差。
+若下游读出在决策边界附近不连续，即使很小的状态误差也可能改变决定。
+因此，已经提交的作用、未完成的承诺以及决定身份的绑定应另有可查的依据。一个粒子可以停止计算而仍保有很高的记忆质量。
+
+
+% ---------------------------------------------------------------------
+\section{情景记忆的有限宽度与有限历史长度}
+
+\subsection{质量、占用量与可访问性}
+
+由单个粒子回到粒子群，仍然采用
+\begin{equation}
+ \mathcal E_t=(\mu_t,\mathcal G_t),\qquad
+ \mu_t=\sum_{i\in\mathcal I_t}m_i(t)\delta_{z_i(t)} .
+\label{eq:lep-measure}
+\end{equation}
+$\mathcal I_t$ 为尚保有情景身份的粒子标识集合。$\mu_t$ 表示记忆强度怎样分布，$\mathcal G_t$ 保留能够区分不同经历的历史联系。
+两个粒子落在同一个表示位置时，质量测度只给出该位置的合计质量。要恢复某一次经历，仍需通过标识回到相应的轨迹和绑定。
+这一点决定了粒子群不能只按质量排序管理。
+
+设 $s_i$ 是粒子的实际占用量，包含编码、来源记录、索引以及分摊到它的关系边开销。共享内容只计一次。
+令 $A_i(t;\kappa)$ 表示在条件 $\kappa$ 指定的线索分布、查询预算与时限下找到粒子 $i$ 的概率，
+$f_i(t;\kappa)$ 表示在已经找到的条件下，正确恢复指定历史关系的概率。于是
+\[
+ \rho_i^E(t;\kappa)=A_i(t;\kappa)f_i(t;\kappa)
+\]
+按条件概率的乘法公式给出有效历史保留程度的一种可测实现。对于不可达粒子令乘积为零。若还要求旧经验适用于当前环境，则要继续检验适用条件。
+一个稳定保留的错误判断也可以被准确恢复。准确恢复当时怎样判断，与认定当时的判断正确，分属两个问题。
+
+现在可以给液态情景记忆一个更直观的几何表示。把工作记忆中连续产生的变化看作源头的降雨。
+一部分变化汇入已有水流，一部分形成新的情景粒子。河流的宽度有限，因而不同经历必须竞争同一段历史能够使用的资源。
+河流的长度也有限，因而一段经历即使没有遇到直接竞争，其原有细节也只能在一定条件下继续存在。
+水流中的共同成分逐渐沉降，沉降形成的河床又改变以后水流的走向。
+下面分别写出这一表示中的容量约束、时间演化以及反向作用。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\path[fill=cyanink!10]
+ (0,2.7) .. controls (3.1,2.85) and (3.7,2.16) .. (6,2.23)
+ .. controls (8.6,2.33) and (10.1,1.56) .. (12,1.71)
+ --(12,.47) .. controls (10,.26) and (8,.94) .. (6,.60)
+ .. controls (4,.25) and (2,.28) .. (0,.17)--cycle;
+\draw[cyanink,thick] (0,2.7) .. controls (3.1,2.85) and (3.7,2.16) .. (6,2.23)
+ .. controls (8.6,2.33) and (10.1,1.56) .. (12,1.71);
+\draw[cyanink,thick] (0,.17) .. controls (2,.28) and (4,.25) .. (6,.6)
+ .. controls (8,.94) and (10,.26) .. (12,.47);
+\foreach \x in {0,.38,.76,1.14,1.52,1.9}{
+ \draw[->,cyanink!75] (\x,3.48)--++(.15,-.62);
+}
+\node at (1,3.89) {工作记忆 $h(t)$};
+\draw[->,cyanink,semithick] (.28,2.12) .. controls (2.5,2.52) and (3.24,1.36) .. (5.3,1.44)
+ .. controls (7.3,1.6) and (9.7,1.12) .. (11.75,1.11);
+\draw[->,cyanink,semithick] (.28,.71) .. controls (2.7,.53) and (3.55,1.52) .. (5.24,1.43);
+\foreach \x/\y/\r in {.52/2.15/2.4,1.21/.72/2.4,2.1/2.10/2.1,3.64/1.32/2.5,5.32/1.44/3.5,6.7/1.45/2.8,8.8/1.27/2.1,10.83/1.12/1.55}
+ \fill[cyanink] (\x,\y) circle (\r pt);
+\draw[<->,deepblue] (2.9,.47)--(2.9,2.48);
+\node[fill=cyanink!10,inner sep=1.4pt] at (2.9,1.43) {$W_b$};
+\node[font=\footnotesize] at (5.28,1.9) {凝聚};
+\draw[->,warmgold,densely dashed,thick] (6.1,1.56) .. controls (6.5,2.45) and (5.65,2.6) .. (6.12,3.35);
+\node[warmgold] at (6.1,3.77) {蒸发};
+\draw[->,warmgold,semithick] (7.45,1.25)--(7.45,-.45);
+\draw[->,warmgold,semithick] (9.25,-.45)--(9.25,.94);
+\node[anchor=east,warmgold,font=\footnotesize] at (7.29,.13) {沉降};
+\node[anchor=west,warmgold,font=\footnotesize] at (9.41,.08) {结构引导};
+\draw[warmgold,line width=1.6pt] (4.2,-.58)--(11.85,-.58);
+\node[below] at (8,-.65) {结构记忆 $\Theta$};
+\draw[deepblue,densely dashed] (12,2.3)--(12,.05);
+\node[above] at (12,2.33) {退出};
+\draw[->,deepblue] (0,-1.47)--(12.48,-1.47);
+\node[below] at (0,-1.47) {$0$};
+\node[below] at (6,-1.47) {沿历史方向的进程 $x$};
+\node[below] at (12,-1.47) {$L$};
+\end{tikzpicture}
+\caption{有限历史的河流表示。横向表示普通情景留存过程的推进，纵向宽度表示分配给相应区段的资源。点的大小示意记忆质量，各段容量可以独立分配。}
+\label{fig:lep-river}
+\end{figure}
+
+\subsection{历史年龄与留存过程的分离}
+
+引入两个不同的时间量。第一个量为历史年龄
+\[
+ a_i^E(t)=t-t_i^0,
+\]
+$t_i^0$ 为情景形成时刻。轨迹中各项观测另存自己的发生时间。即使主体每天回想同一段经历，
+这段经历的形成时刻也不会因此发生变化。第二个量用于表示粒子在有限留存过程中的进程
+\begin{equation}
+ x_i(t)=\int_{t_i^0}^{t}v_i(s)\,\mathrm ds,\qquad 0\leq x_i<L.
+\label{eq:lep-distance}
+\end{equation}
+这里 $v_i$ 为沿历史方向的推进速率，区别于前文描述情景在表示空间中移动的速度 $v_E$。
+重新解释可以使 $z_i$ 发生很大位移，同时 $x_i$ 只前进很小的一段。反之，一个长期处于潜伏状态的粒子可以保持几乎不变的语义位置，逐渐接近其留存边界。
+
+作为一种具体策略，令普通留存状态满足
+\[
+ 0<v_{\min}\leq v_i(t)\leq v_{\max}<\infty .
+\]
+取资源压力 $p(t)$、可替代程度 $d_i(t)$ 和保留价值 $U_i(t)$ 的规范化量，可以令
+\[
+ v_i=v_{\min}+(v_{\max}-v_{\min})
+ \sigma\bigl(\alpha_p p+\alpha_d d_i-\alpha_u U_i\bigr)
+\]
+且三个系数为正。新的使用价值可以降低推进速率。仅由同一条记忆重复激活产生的信号不改变其形成时间。
+由 $x_i(t)\geq v_{\min}(t-t_i^0)$ 可得，若普通状态最迟于 $x_i=L$ 时退出，则其持续时间满足
+\begin{equation}
+ \boxed{T_i^{\mathrm{ord}}\leq L/v_{\min}.}
+\label{eq:lep-life}
+\end{equation}
+这一上界来自所选的正速率下界。单独规定河长有限却允许 $v_i$ 趋于零，便推不出这一结论。
+例如 $v_i(s)=L e^{-(s-t_i^0)}$ 在以单位时间计量时的累计进程始终小于 $L$。
+
+有少数经历需要在很长时期内保留身份依据。可以在普通状态退出前，将必要的来源、时间和未决关系转入有独立预算的保护集合，按期复核。
+新的现实反馈有自己的发生时间，可以成为后继情景，原有的发生时间随引用一起传递。
+合并、分裂、更换索引或者生成一个摘要时，均要继承相应证据的来源和年龄。
+如果每次重新编码都可以使旧证据获得全新的留存期限，式~\eqref{eq:lep-life} 约束的就只是存储条目的寿命。
+
+\subsection{宽度约束怎样变成历史深度的限制}
+
+将 $[0,L)$ 分为若干资源区段 $J_b$，在每段分配预算 $W_b$。设保护集合预算为 $M_{\mathrm p}$，公共索引和运行开销为 $M_0$，则
+\begin{equation}
+ \sum_{i:x_i\in J_b}s_i\leq W_b,\qquad
+ \sum_b W_b+M_{\mathrm p}+M_0\leq M_E .
+\label{eq:lep-width}
+\end{equation}
+第一式对普通粒子计量。新增粒子受到入口处预算的约束，老粒子在进入下一个区段时也要重新竞争。
+保留同一个情景可以有多种代价。去掉部分高频细节、降低查询键的精度、只保留关系和来源，都会改变 $s_i$，也会改变将来所能恢复的内容。
+
+\begin{bookproposition}
+设所考察的连续历史区间长度为 $T$，其中至少有 $rT$ 个需要分别辨认的经历，$r>0$。
+在给定恢复标准下，若联合编码这些经历的总成本至少为每个经历平均 $s_{\min}>0$ 个存储单位，
+则能够连续、完整覆盖的历史长度满足
+\[
+ T\leq\frac{M_E-M_0}{r s_{\min}} .
+\]
+\end{bookproposition}
+
+\begin{proof}
+长度为 $T$ 的区间至少需要 $rT s_{\min}$ 个单位。即使把全部普通留存预算和保护预算都用于这一个区间，
+可用容量也不超过 $M_E-M_0$。比较两者即得结论。
+\end{proof}
+
+这里的条件是联合编码以后仍然存在正的平均成本下界。若大量重复轨迹可以由同一个规律和少数例外恢复，就要重新估计这个下界。
+若只给出长期平均流入率，则可据此估算平稳负荷下的容量需求，无法对任意短期区间作出同样保证。更重要的是，它限制完整覆盖的长度，却允许主体越过大段已经模糊的历史，恢复少量很早的经历。
+
+为了描述这种不连续的保留，令 $\rho_E(t,a;\kappa)$ 为年龄 $a$ 附近在指定条件下的恢复成功率。
+对有观测的年龄区间作分组估计，缺乏依据的区间不计入已验证的覆盖量。取无量纲权重 $0\leq w_E\leq1$，可以写出
+\begin{equation}
+ T_E^{\mathrm{eff}}(t;\epsilon,\kappa)
+ =\int_0^\infty w_E(t,a;\kappa)
+ \mathbf 1\bigl[\rho_E(t,a;\kappa)\geq\epsilon\bigr]\,\mathrm da .
+\end{equation}
+当 $w_E=1$ 时，两个相距很远、各长一天的有效区间只贡献两天。
+它们之间相隔的年数描述了最远能够追溯到哪里，并不说明中间多少经历仍然可用。
+
+% ---------------------------------------------------------------------
+\section{粒子群的竞争、协同与重新激活}
+
+\subsection{留存、计算与回传的分别选择}
+
+满足式~\eqref{eq:lep-width} 只说明一组历史能够被保存。
+全部保存下来的粒子未必都能参加本轮更新，本轮参加更新的粒子也未必都应进入工作记忆。
+因此，在存储选择之后，还要分别作计算选择与恢复选择。
+令 $j_i$ 表示粒子的存储精度等级，$u_i^{E},y_i^E\in\{0,1\}$ 分别表示本轮是否调用粒子模型、是否把恢复结果送回工作空间。
+一种批量调度的约束为
+\begin{equation}
+\begin{aligned}
+ &\sum_i s_i(j_i)\le M_E-M_0,\qquad
+ \sum_i c_i^{\mathrm{run}} u_i^E\le C_E^{\mathrm{step}},\\
+ &\sum_i b_i^{\mathrm{read}} y_i^E\le B_E^{\mathrm{step}},\qquad
+ y_i^E\le u_i^E\le\mathbf 1[j_i>0].
+\end{aligned}
+\end{equation}
+$j_i=0$ 表示退出内部保留。$b_i^{\mathrm{read}}$ 是送回工作记忆的实际占用，$B_E^{\mathrm{step}}$ 同时受回传带宽和本轮可用工作空间约束。
+粗索引扫描与候选生成先从本轮计算预算中扣除。上式对需要本轮解码的恢复成立，缓存命中时应按实际成本另计。
+
+若两个候选都能解释同一项变化，直接把它们的价值相加会重复计算收益。令 $\mathcal D_k$ 为当前待解释的关系集合，
+$p_{ij}\in[0,1]$ 表示粒子 $i$ 对关系 $j$ 的预计支持，定义
+\begin{equation}
+ V(S)=\sum_{j\in\mathcal D_k}\omega_j\max_{i\in S}p_{ij},\qquad V(\varnothing)=0 .
+\end{equation}
+给定已经选出的集合 $S$，再加入 $i$ 所增加的价值为
+\[
+ V(S\cup\{i\})-V(S)
+ =\sum_j\omega_j\left[p_{ij}-\max_{l\in S}p_{lj}\right]_+ .
+\]
+因而在非负权重下，覆盖相同证据的粒子会在竞争中相互降低优先级。
+对任一项预算，可以用单位增量成本所增加的覆盖价值作贪心选择。多项预算同时存在时，每一步都要重新检验可行性。
+若两条关系必须共同出现才能完成推断，应把这一组关系作为联合候选评价，单粒子的最大支持近似无法表达这种互补性。
+
+\subsection{有界的关联激活}
+
+粒子在资源上相互竞争，在解释上却可能相互需要。
+一次作用在情景 $i$ 中开始，在情景 $j$ 中得到迟到的反馈。当前线索只命中 $j$，要恢复完整作用关系，还应沿着历史联系找到 $i$。
+这就需要把情景图转化为有界的激活过程。
+
+由当前部分线索产生非负初始向量 $\mathbf b$。只在检索出的有限邻域内，按关系类型、方向、来源与当前目标选择传播边。
+令 $P_{ij}\geq0$ 表示从 $i$ 传给 $j$ 的比例，$\sum_jP_{ij}\leq1$。
+存在矛盾的粒子可以同时被选入核验集合，矛盾的意义另存于边类型。取 $0<\zeta<1$，作迭代
+\begin{equation}
+ \mathbf a^{(0)}=\mathbf b,\qquad
+ \mathbf a^{(l+1)}=(1-\zeta)\mathbf b+\zeta P^\top\mathbf a^{(l)}.
+\label{eq:lep-propagate}
+\end{equation}
+
+\begin{bookproposition}
+在一次查询中冻结邻域、传播矩阵和初始线索，式~\eqref{eq:lep-propagate} 存在唯一不动点。
+只进行 $l$ 轮传播时，尚未达到不动点所引起的误差满足
+\[
+ \|\mathbf a^{(l)}-\mathbf a^\ast\|_1\leq
+ \frac{\zeta^l}{1-\zeta}\|\mathbf a^{(1)}-\mathbf a^{(0)}\|_1 .
+\]
+\end{bookproposition}
+
+\begin{proof}
+由于 $\|P^\top\|_1=\max_i\sum_jP_{ij}\leq1$，任意两个初值经过一步映射后的距离至多为原距离的 $\zeta$ 倍。
+因此映射在有限维完备空间上为压缩映射。相邻两次迭代之差逐次至多缩小到原来的 $\zeta$ 倍，
+从第 $l$ 次起把这些差的范数按几何级数求和即得误差界。
+\end{proof}
+
+由此，实时过程可以在误差达到要求时提前停止，也可以在计算预算耗尽时返回已有候选。
+这个界只约束固定邻域内的迭代，不能度量最初检索时漏掉了多少相关粒子。
+特别要区分激活强度 $\mathbf a^{(l)}$ 与记忆质量 $m_i$。同一条消息沿环路返回多次仍然只有一个来源。
+若把每一次传播都当作独立证据，图中连接最密的部分将通过自身循环不断获得强化。
+
+
+\subsection{重新激活怎样利用历史索引}
+
+潜伏粒子的 $\xi_i$ 已经不再逐步计算，如果寻找它又必须先得到最新的 $\xi_i$，检索就陷入了循环。
+解决这一问题的方法是从保留内容中导出一组在潜伏期仍可独立使用的查询键
+\[
+ K_i=(K_i^{\mathrm{what}},K_i^{\mathrm{where}},K_i^{\mathrm{when}},
+ K_i^{\mathrm{rel}},K_i^{\mathrm{goal}},K_i^{\mathrm{dyn}}).
+\]
+前三项沿用对象、位置与时间的共同语义协议，后三项描述关系、目标和变化方式。
+例如，同一状态可以经由增加或减少得到，终点键无法区分这两个过程，变化方向键却可以。
+索引键附有编码器版本，旧版本未完成转换时，保留可按来源直接查找的通路。
+
+对部分线索 $Q$，只在已知分量集合 $\mathcal J(Q)$ 上求相似度。先取各路候选的并集，再核对身份与适用条件，
+用归一化加权相似度初始化式~\eqref{eq:lep-propagate} 中的 $\mathbf b$。
+对明确的作用标识还可直接查找其前驱，不让向量近似检索覆盖精确绑定。
+完全没有线索时，只有获得调度许可的主动整理过程才进行探索性激活。
+
+经过传播和计算选择，先按式~\eqref{eq:lep-sleep} 推进被选中的状态，再用当前上下文试算恢复结果。
+可以令激活阈值高于退回潜伏的阈值，并设置有限的连续空闲次数，减少临界附近的反复装入与释放。
+试算所得的临时状态与已经核实的历史记录分开保存。这样，同一粒子同时接受两个互相矛盾的查询时，两个试算结果可以分别接受检验。
+
+% ---------------------------------------------------------------------
+\section{压缩情景的条件恢复}
+
+\subsection{保留什么取决于将来需要区分什么}
+
+到这里，主体已经能够找到一段相关的过去。还有一个更困难的问题。
+如果当时保存下来的两个粒子都指向相同的对象、目标和结果，究竟还要保留多少中间过程，才能区分两次经历？
+
+记一段可能的完整历史为 $\Gamma$，有限编码为 $C(\Gamma)$，查询为 $Q$，在给定判断标准下应当恢复的内容为 $Y(\Gamma,Q)$。
+先固定允许使用的其他条件，包括结构记忆版本。假定所有历史使用同一个允许查询集合，下面的命题给出无误恢复的界限。
+
+\begin{bookproposition}
+存在一个确定的恢复映射 $D$，使得对所有允许的 $\Gamma,Q$ 都有
+$D(C(\Gamma),Q)=Y(\Gamma,Q)$，当且仅当
+\begin{equation}
+ C(\Gamma_1)=C(\Gamma_2)
+ \quad\Longrightarrow\quad
+ Y(\Gamma_1,Q)=Y(\Gamma_2,Q)\quad\text{对每个允许的 }Q\text{ 成立}.
+\label{eq:lep-identify}
+\end{equation}
+\end{bookproposition}
+
+\begin{proof}
+若恢复映射存在，相同输入经同一个映射得到相同输出，必要性成立。
+反过来，对每个能够出现的编码，选取具有这一编码的任意一段历史作为代表，
+用代表历史在查询 $Q$ 下应有的结果定义 $D$。由条件可知，选取不同代表给出的结果相同，因此定义良好。
+在不会出现的编码上任意延拓即可。
+\end{proof}
+
+这一结论只保证集合意义上的映射存在。它没有保证映射容易学习，也没有保证主体能在给定时间内完成计算。
+不过，它已经排除了一个常见的误解。丢失的绑定若使两个需要不同回答的过去变得不可区分，
+增加恢复器的规模可以改变猜测的分布，却不能同时对两个过去给出有保证的正确回答。
+
+\subsection{时空轨迹的有限编码}
+
+于是可以把被保留的内容分为两部分。一部分是查询所必需、不能由相似经验代替的事实依据，记为 $F_i$。
+另一部分是允许近似恢复的演化细节，以有限个隐状态和少量残差表示。
+前者包括主体与来源标识、作用的有序端点、实际发生时间、收到反馈的时间、未决条件和可查的凭据。
+内部推理也可以成为事实依据，但它所证明的是主体当时曾经作出这一判断。
+
+设第 $i$ 条轨迹至多使用 $r$ 个压缩槽，每个槽的维数为 $d_z$，令 $Z_{i,k}\in\mathbb R^{r\times d_z}$。
+按式~\eqref{eq:lep-projection} 取得本轮支持，在每项上加入实际时间差、关系方向及来源类型嵌入，所得矩阵记为 $U_{i,k}$。
+给出一种流式编码
+\begin{align}
+ \Delta Z_{i,k}
+   &=\operatorname{Attn}\bigl(Z_{i,k-1}W_q,U_{i,k}W_{\mathrm{key}},U_{i,k}W_v\bigr),\\
+ Z_{i,k}&=\operatorname{GRU}_{\phi}
+       \bigl(Z_{i,k-1},[\Delta Z_{i,k},\xi_{i,k}^+]\bigr).
+\label{eq:lep-compress}
+\end{align}
+初始槽由种子结构和不同的槽位嵌入产生。$\xi_{i,k}^+$ 按行广播，门控循环单元逐槽共享。
+无支持时跳过该次写入。$Z_{i,k}$ 是封存后仍能参与解码的轨迹表示，$\xi_{i,k}$ 可以在潜伏期间释放临时分量，
+$z_i$ 则服务于粒子在整体记忆空间中的定位。三者可以共享部分计算，保留期限却不相同。
+
+为防止少数决定性变化淹没在长期均值中，可在本轮状态更新以前，根据既有编码预测新到的关系变化。
+对每项计算实测值与预测值的差，在给定字节预算下优先保存那些会改变后续判断的残差 $\mathcal D_i$。
+若某项差异决定了已经确认的历史事实，则应进入 $F_i$。
+于是，原来情景绑定算子 $\mathcal B$ 的一种有限实现，在轨迹部分给出
+\begin{equation}
+ \mathcal C_i=\bigl(F_i,Z_i,\mathcal D_i,\mathcal M_i,\upsilon_i\bigr).
+\label{eq:lep-code}
+\end{equation}
+$\mathcal M_i$ 标记观测时刻、缺测和精度等级，$\upsilon_i$ 记录编解码及所用结构的版本。
+各项仍受式~\eqref{eq:lep-width} 约束。只要原始凭据已经失效，单独留下一个失效引用就无法再提供同等的核验能力。
+
+\subsection{由不完整线索恢复可继续演化的工作状态}
+
+设当前的查询要求为 $\kappa$，被选中的粒子集合为 $S$。从情景图中取出它们之间的关系 $\mathcal G_t[S]$。
+将 $\mathcal C_i$ 与原情景的 $c_i,r_i,\tau_i$ 合并为读取内容 $L_i$。以共享恢复器构造条件分布
+\begin{equation}
+ p_\omega\bigl(\widehat\Gamma,\widehat h_{\mathrm{next}}
+  \mid Q,\{L_i:i\in S\},\mathcal G_t[S],\Theta_t,\kappa\bigr).
+\label{eq:lep-recover}
+\end{equation}
+$\widehat\Gamma$ 表示对过去的候选解释，$\widehat h_{\mathrm{next}}$ 表示用于继续当前求解的候选状态。
+前者受发生时的事实约束，后者还要满足当前目标、可用资源和现实条件。
+即使准确知道过去准备采取什么行动，新的起点也可能是先检查当时的前提是否仍然成立。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+ box/.style={draw=cyanink,fill=statementbg,rounded corners=2pt,inner xsep=6pt,inner ysep=4.5pt},
+ arr/.style={->,draw=cyanink,semithick,shorten >=2.4pt,shorten <=2.4pt}]
+\node[box] (q) at (0,0) {部分线索 $Q$};
+\node[box] (sel) at (4,0) {候选 $S$ 与线索 $Q$};
+\node[box] (cond) at (8.9,0) {当前目标与结构 $\Theta_t$};
+\node[box] (f) at (0,-1.45) {事实依据 $F_i$};
+\node[box] (code) at (4,-1.45) {线索、轨迹与关系};
+\node[box] (dec) at (8.9,-1.45) {条件恢复};
+\node[box] (proof) at (4,-2.92) {核验与来源标记};
+\node[box] (fwlt) at (8.9,-2.92) {工作记忆 $h$};
+\draw[arr] (q)--(sel);
+\draw[arr] (sel)--(code);
+\draw[arr] (sel.south west)--(f.north east);
+\draw[arr] (cond)--(dec);
+\draw[arr] (code)--(dec);
+\draw[arr] (f.south)|-(proof.west);
+\draw[arr] (dec.south west)--(proof.north east);
+\draw[arr] (proof)--node[above,font=\footnotesize] {$R_k^E$}(fwlt);
+\end{tikzpicture}
+\caption{条件恢复的两条通路。可以直接核验的事实保留原有来源。由编码和当前结构生成的候选经过核验，连同仍然缺失的条件一起进入工作记忆。}
+\label{fig:lep-recovery}
+\end{figure}
+
+具体实现时，先为所查询的对象、关系和相对时间建立有限个读出位置，用它们对各粒子的压缩槽和关系边进行交叉注意。
+已核实字段由原记录直接读出。缺失字段产生有限个候选及其置信度，违反来源、时序或身份约束的组合被排除。
+对相互排斥而证据不足的解释保留分支。若保留分支仍超出预算，优先返回共同成立的部分和需要补查的字段。
+用掩码模型从部分轨迹预测其余位置提供了可训练的条件恢复方法，生成式记忆研究则提示我们区分具体经历与一般结构在重建中的作用。\footnote{P. Wu 等，\href{https://arxiv.org/abs/2305.02968}{Masked Trajectory Models for Prediction, Representation, and Control}，2023。E. Spens 与 N. Burgess，\href{https://doi.org/10.1038/s41562-023-01799-z}{A generative model of memory construction and consolidation}，Nature Human Behaviour，2024。}
+这些工作给出了可以借用的机制，本章关于粒子寿命、历史身份及资源分配的联合假设还需要单独检验。
+
+令核验后的回传为
+\[
+ R_k^E=(F_{\mathrm{obs}},H_{\mathrm{hyp}},U_{\mathrm{open}},\mathcal P_{\mathrm{src}}).
+\]
+四项分别给出有记录支持的内容、推断的内容、仍未解决的条件及其来源联系。
+当前 FWLT 可将前两项放入不同性质的输入与草稿位置，以第三项生成下一次查询。
+若原编码版本已无法解释且没有经过验证的转换，只读出仍可核实的字段。
+旧的作用记录也不能使身体运行时再次执行原作用。要继续行动，仍须经过当前的决定和提交过程。
+
+\begin{statementbox}
+一次召回本身可以成为新的认知经历。它增加了“主体在此时想起过什么”的证据。只有出现新的独立观测，才可能增加关于原事件的独立证据。
+\end{statementbox}
+
+这个区别使恢复器能够重新进入工作记忆而不破坏历史。每一个回传字段继承来源标识，下一轮提取时沿来源关系回查。
+如果一项内容的所有前驱都来自同一粒子的解码，实时过程可以记录它被使用过，却不能把这次循环算成对原内容的一次独立验证。
+
+
+% ---------------------------------------------------------------------
+\section{从单粒子动力学到液态情景记忆的整体演化}
+
+\subsection{结构记忆怎样改变蒸发速度}
+
+如果结构记忆已经能够产生一类情景中的共同变化，继续以原有精度保存每一次重复，就会挤占尚未被解释的经历。
+但规律能够解释某个结果，并不等于主体可以由规律反推出这一结果是哪一次发生的。
+因此，先把情景中可由结构替代的部分与仍须独立辨认的部分分开。
+
+设第 $i$ 个情景可用于检验的变化为 $Y_i$，发生前可取得的条件为 $X_i^-$。
+从具有不同来源的情景中提取共同关系，形成候选生成器 $f_{\Theta'}$。
+在未参加本次更新的情景上，同时比较原结构与候选结构的预测损失、作用结果和已有能力的变化。
+通过学习调度的检验并实际采用新结构以后，再以当前结构计算
+\[
+ \varepsilon_i^\Theta=\ell(f_{\Theta}(X_i^-),Y_i).
+\]
+这里把损失按同一类任务的尺度规范化。输入中不含待预测结果，也不允许从历史索引中直接读出本次答案。
+即使这个残差很小，仍应检查解释是否跨独立情景成立、适用条件是否一致、是否存在需要保留的反例。
+
+以 $\chi_i^\Theta\in[0,1]$ 表示通过上述检验的可替代比例。对仍有未决责任、关键反证或不可替代来源的部分令该比例为零。
+沿用液态情景记忆一章的强化与蒸发方程，取
+\begin{align}
+ \lambda_i&=\lambda_{0,i}+\alpha_\Theta\chi_i^\Theta
+                \exp(-\varepsilon_i^\Theta),\\
+ \dot m_i&=-\lambda_i m_i+\alpha_R R_i+\beta_U U_i .
+\label{eq:lep-mass}
+\end{align}
+$\lambda_{0,i}$ 是基础蒸发率，$R_i$ 是经过来源去重并限制频率的有效召回强度，$U_i$ 是经使用结果评估的非负保留价值。
+取 $\chi_i^\Theta=1$ 就得到前文根据解释残差加快蒸发的形式。若一个粒子内部各部分的可替代程度相差很大，
+慢进程可以先将共同轨迹和例外证据分开，再分别更新质量。
+
+将一段时间内的速率和强化量 $b_i^m=\alpha_R R_i+\beta_U U_i$ 视为常量，积分得
+\begin{equation}
+ m_i(t+\Delta)=
+ \begin{cases}
+ e^{-\lambda_i\Delta}m_i(t)+
+ \dfrac{1-e^{-\lambda_i\Delta}}{\lambda_i} b_i^m,&\lambda_i>0,\\[5pt]
+ m_i(t)+\Delta b_i^m,&\lambda_i=0 .
+ \end{cases}
+\label{eq:lep-mass-step}
+\end{equation}
+这就给出了跨越多个空闲周期的非负更新。低频维护时可以按速率发生变化的时刻分段计算。
+还应注意，若始终有 $b_i^m>0$ 且 $\lambda_i>0$，质量会趋近 $b_i^m/\lambda_i$。
+只靠蒸发阈值可能永远无法释放一个频繁被调用的粒子。历史方向上的推进与容量选择因此各有独立的作用。
+
+\subsection{带有历史方向的质量测度}
+
+式~\eqref{eq:lep-measure} 记录了粒子的语义位置，引入历史进程以后，可以将普通留存部分提升为
+\[
+ \widetilde\mu_t=\sum_{i\in\mathcal I_t^{\mathrm{ord}}}
+             m_i(t)\delta_{(x_i(t),z_i(t))}.
+\]
+对历史坐标取边缘分布，再加上受保护的情景测度 $\mu_t^{\mathrm p}$，便回到原来的 $\mu_t$。
+为了容许两个位置相同的粒子具有不同速度，直接从离散粒子求和。
+令 $\varphi(x,z)$ 为光滑检验函数，以下各求和只遍历普通留存粒子，在没有粒子生成、退出和重组的开区间内，链式法则给出
+\begin{equation}
+\begin{aligned}
+ \frac{\mathrm d}{\mathrm dt}\langle\widetilde\mu_t,\varphi\rangle
+ ={}&\sum_i m_i\bigl(v_i\partial_x\varphi_i
+              +\dot z_i\cdot\nabla_z\varphi_i\bigr)\\
+ &+\sum_i(b_i^m-\lambda_i m_i)\varphi_i ,
+ \qquad \varphi_i=\varphi(x_i,z_i).
+\end{aligned}
+\label{eq:lep-weak}
+\end{equation}
+新粒子在 $x=0$ 处产生时增加 $m_i\varphi(0,z_i)$。粒子越过 $L$ 或因竞争提前退出时减去相应的量。
+凝聚、碎裂以及离散的位置重构按操作后与操作前的差记账。记一次操作涉及的旧集合为 $A$、新集合为 $B$，其贡献为
+\[
+ \Delta_{\mathrm{op}}\langle\widetilde\mu,\varphi\rangle
+ =\sum_{j\in B}m_j^+\varphi(x_j^+,z_j^+)
+  -\sum_{i\in A}m_i^-\varphi(x_i^-,z_i^-).
+\]
+因而可以把连续变化与事件变化统一写成分布意义下的输运方程
+\begin{equation}
+\boxed{
+ \partial_t\widetilde\mu+\partial_x J_x+\nabla_z\!\cdot J_z
+ =S_h+\mathcal R_m-\mathcal D_0-\mathcal K_{E\to\Theta}
+  +\mathcal J_{\mathrm{op}}-\mathcal O .
+}
+\label{eq:lep-flow}
+\end{equation}
+其中 $J_x=\sum_i m_i v_i\delta_{(x_i,z_i)}$，$J_z=\sum_i m_i\dot z_i\delta_{(x_i,z_i)}$。
+$\mathcal R_m$ 汇集强化项，$\mathcal D_0$ 汇集基础蒸发，$\mathcal K_{E\to\Theta}$ 汇集式~\eqref{eq:lep-mass} 中因结构吸收而增加的蒸发，
+$\mathcal J_{\mathrm{op}}$ 为重组的有符号增量，$\mathcal O$ 表示退出普通留存的量。
+这里将测度在区间外延拓为零，入口和出口已经按事件计入等式右端。若采用区间内部的边界通量写法，就要移去相应的源汇项。
+
+取 $\varphi=1$，位置变化在总质量中消去。一次纯粹的重新索引若不改变质量，其操作增量也应为零。
+从普通集合转入保护集合时，一侧减少的量应在另一侧得到相应登记。
+同理，结构沉降已经通过 $\mathcal K_{E\to\Theta}$ 反映在质量变化中，不再因同一次沉降重复扣减。
+这一核对只涉及情景强度。知识结构的生成没有理由服从情景质量与参数数量之间的守恒关系。
+
+\subsection{在稳定流入下，蒸发能否直接释放容量}
+
+从式~\eqref{eq:lep-flow} 出发，可以对有限历史作一个更强的检验。假定源头以恒定强度 $r$ 注入同质粒子，
+每个粒子的初始质量为 $m_0$，占用为 $s$，推进速率为 $v>0$，蒸发率为 $\lambda>0$。
+暂时关闭强化、凝聚、碎裂及提前退出。在连续流入的近似下，经过 $L/v$ 的时间以后，长度为 $\mathrm dx$ 的区间内，
+恰好保有在 $\mathrm dx/v$ 这段时间内进入的粒子。因此，单位长度上的粒子数密度 $n(x)$ 与质量密度 $\varrho(x)$ 分别为
+\begin{equation}
+ n(x)=\frac rv,\qquad
+ \varrho(x)=\frac{r m_0}{v}\exp\left(-\frac{\lambda x}{v}\right).
+\end{equation}
+后一个结果也可以由稳态方程 $\partial_x(v\varrho)=-\lambda\varrho$ 与入口条件 $v\varrho(0)=rm_0$ 直接积分得到。
+再沿整个区间积分，有
+\begin{equation}
+ \boxed{
+ M_{\mathrm{used}}=\frac{rsL}{v},\qquad
+ \mu^{\mathrm{ord}}(\mathcal Z_E)
+ =\frac{r m_0}{\lambda}\bigl(1-e^{-\lambda L/v}\bigr).
+ }
+\label{eq:lep-steady}
+\end{equation}
+其中 $M_{\mathrm{used}}$ 只计算这些粒子的存储。增加 $\lambda$ 会降低总质量，粒子数和存储量却都保持不变。
+因此，如果系统只修改强度字段，结构记忆即使已经充分吸收了共同规律，也无法由此获得一个新的存储位置。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\foreach \x/\tit in {0/{相对记忆质量},7/{相对存储占用}}{
+ \begin{scope}[xshift=\x cm]
+ \draw[->,deepblue] (0,0)--(5.58,0) node[right] {$x$};
+ \draw[->,deepblue] (0,0)--(0,2.85);
+ \draw[statementrule!40,densely dashed] (0,2.15)--(5.2,2.15)--(5.2,0);
+ \node[left] at (0,2.15) {$1$};
+ \node[below] at (0,0) {$0$};
+ \node[below] at (5.2,0) {$L$};
+ \node[anchor=west] at (.12,2.7) {\tit};
+ \draw[warmgold!75,densely dashed] (2.6,0)--(2.6,2.15);
+ \node[below] at (2.6,0) {$L/2$};
+ \end{scope}
+}
+\draw[cyanink,very thick] plot[domain=0:5.2,samples=55] (\x,{2.15*exp(-ln(4)*\x/5.2)});
+\draw[warmgold,dashed] (0,1.075)--(2.6,1.075);
+\fill[warmgold] (2.6,1.075) circle (2pt);
+\node[left] at (0,1.075) {$1/2$};
+\draw[cyanink,very thick] (7,2.15)--(12.2,2.15);
+\draw[warmgold,thick,densely dashed] (7,2.04)--(9.6,2.04)--(9.6,.1)--(12.2,.1);
+\node[font=\footnotesize,cyanink,anchor=east] at (12.23,1.8) {保留至出口};
+\node[font=\footnotesize,warmgold,anchor=east] at (12.23,.55) {到阈值即退出};
+\end{tikzpicture}
+\caption{质量衰减与释放容量之间的区别。取 $\lambda L/v=\ln4$，初始质量在 $L/2$ 处减半。右图虚线表示采用半质量退出阈值后的占用，重合的线段略作错开。}
+\label{fig:lep-release}
+\end{figure}
+
+若另规定在 $m_i\leq m_\ast$ 时释放粒子，其中 $0<m_\ast<m_0$，则在上述条件下
+\[
+ T_{\mathrm{keep}}=\min\left\{\frac Lv,\frac1\lambda\log\frac{m_0}{m_\ast}\right\},
+ \qquad M_{\mathrm{used}}=rsT_{\mathrm{keep}} .
+\]
+图~\ref{fig:lep-release} 给出一个可以直接核对的特例。也可以在阈值处只降低表示精度。
+假如前半段占用 $s$，后半段占用 $s/4$，总占用就变为原来的 $5/8$，同时保留了访问后半段摘要的可能。
+由此，蒸发到何种程度、何时改变存储形式、改变以后还能回答哪些查询，必须分别给出。
+
+\subsection{凝聚、碎裂与关系重构}
+
+设若干独立情景具有相同的关系变化规律。慢进程可以把共同变化提取为宏观情景，
+以共享轨迹和每次经历的差异记录替代部分重复编码。若将所依据的成员全部合并为一个没有来源区别的向量，
+就可能把一次反复被召回的经历误当作多次独立验证。
+所以，凝聚首先要辨认独立来源，再比较压缩前后的条件恢复损失与总成本。
+
+反过来，若一个宏观情景在两类条件下持续产生方向相反的残差，就可以提出碎裂候选。
+把原成员按可观察的条件重新分组，用未参加分组拟合的经历检查两组恢复误差是否分别下降，
+再比较增加的表示代价。仅在已有证据支持时更新分组关系。
+若一个共享观测同时属于两组，子粒子可以共同引用它。统计独立证据时仍以原始来源求并集。
+
+重构还可以仅改变解释。设新证据表明两个早先被认为有因果关系的变化都受第三个条件影响，
+就应更新 $\mathcal G_t$ 中相应关系的类型、依据和版本。原来两项变化的发生时间仍然保持。
+这样，主体既能依据较新的结构重新解释过去，也能回答自己在过去某一时刻究竟已经知道什么。
+
+% ---------------------------------------------------------------------
+\section{三个时间尺度上的离散实现}
+
+\subsection{实时生成、历史整理与结构沉降}
+
+前面的推导实际上给出了三个不同的计算过程。第一个过程必须跟上工作状态的演化。
+第二个过程可以在若干次情景更新以后重新考虑历史的组织方式。第三个过程则需要跨越足够多的独立经历，比较采用新生成规律前后的变化。
+三者的执行频率可以随载体和任务改变，读写次序却受到证据依赖的约束。
+
+\begin{table}[htbp]
+\centering\small
+\caption{三个过程的读取范围和可发布的变化}
+\label{tab:lep-process}
+\begin{tabularx}{.98\linewidth}{@{}lXX@{}}
+\toprule
+过程 & 本次读取 & 本次可以发布的变化\\
+\midrule
+实时过程 & 工作区版本、当前作用与反馈、有限历史邻域 & 轨迹支持、新生与续接、循环状态、有限恢复结果\\
+整理过程 & 已发布情景、关系图、索引、容量和访问统计 & 凝聚与碎裂、解释版本、存储精度、激活索引和蒸发\\
+沉降过程 & 按来源分组的情景、反例、原有结构及其适用范围 & 经验证的候选生成规律、适用条件和可替代程度\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+实现时，可以将对象状态和活动粒子状态放在连续张量中，以粒子标识到行号的映射完成批量装入与释放。
+情景存储保存 $e_i$ 的有限编码，关系图以标识连接不同情景，索引保存到指定版本的引用。共享模型参数与这些数据分别管理。
+一轮实时过程可按以下次序执行。
+
+\begin{enumerate}
+ \item 读取已经发布的工作状态，合入本轮新到的外部反馈并核对来源。若同一序号对应不同内容，保留冲突标志，等待核验。
+ \item 在本轮开始时的历史版本上进行对象指派与关系提取。并行取得延续及召回查询，依据未解释的对象和关系产生新生候选。
+ \item 在计算预算内决定本次更新集合，推进所选粒子的潜伏时间，计算支持及循环状态。将新的事实依据与可近似编码的部分分别暂存。
+ \item 对存在召回需求的部分，在已知版本上进行有界传播与条件恢复。令回传 $R_k^E$ 最早参加下一次工作状态更新，保留从输出字段到原证据的联系。
+ \item 校验被修改粒子的版本，发布更新和索引增量。发生并发修改时按标识重新读取受影响的关系，不能让迟到的旧版本覆盖较新的事实。
+\end{enumerate}
+
+如果一个反馈在对应的粒子退出后才到达，而受保护的作用标识仍在，便可按此标识建立新的后继情景。
+若连标识也不能唯一确定，应暂存为待关联反馈。仅凭相似性补接一条确定关系，会使随后所有依赖该关系的恢复都带有同一错误。
+
+整理过程可以按下次检查时间维护到期队列，按区段维护占用量。先释放能够由式~\eqref{eq:lep-sleep} 控制误差的临时状态，
+再尝试共享重复编码、降低非关键细节的精度，最后比较剩余粒子的保留价值。
+若连未决承诺的最低记录都已超出保护预算，应向任务调度返回容量不足，限制继续接收需要同等保证的任务，并明确报告不能保证恢复的范围。
+任何有限算法都无法在持续超额流入下无条件保证全部交接。
+
+\subsection{计算量的主要来源}
+
+设本轮有 $n$ 个对象候选，关系筛选后保留 $m$ 项结构变化，最多实际更新 $K$ 个粒子，
+每个粒子至多读取 $s$ 项支持、维护 $r$ 个轨迹槽，表示维数为 $d$。
+活动区与历史储存区分离以后，可以逐项估计运行代价。
+
+\begin{itemize}
+ \item 若对象候选与跟踪查询的数量同阶，稠密指派可采用三次时间的算法。预先按可靠身份和可达邻域分块，块大小为 $n_b$ 时，指派部分为 $O(\sum_b n_b^3)$。跨块候选应有返回全局核对的机会。
+ \item 不加筛选地构造有向对象对需要 $O(n^2)$ 个候选。优先采用已观测关系和有限邻域，另保留少量跨邻域探索，能够限制常用路径的计算量，同时也引入需要测量的漏检风险。
+ \item 令本轮进入支持计算的查询总数为 $K_q$。已投影表示上的稠密匹配需要 $O(K_qmd)$，选定支持后，槽位交叉注意的点积及聚合为 $O(Krsd)$，稠密门控变换另需 $O(Krd^2)$。
+ \item 若检索邻域有 $N_Q$ 个粒子、$M_Q$ 条边，传播 $l$ 轮的成本为 $O(l(N_Q+M_Q))$。历史索引的搜索代价、候选装入和条件解码另计。只限制返回条数，不能保证查询时间与历史总量无关。
+\end{itemize}
+
+例如，取 $K=64$、$r=8$、$d=256$，每个数占两个字节，一批活动轨迹槽占
+$64\times8\times256\times2=262\,144$ 字节，即 $256$ KiB。
+这个数只给出 $Z$ 张量的占用。若每个潜伏粒子也保留同等精度的八个槽，一百万个粒子的槽就需要约 $3.81$ GiB。
+索引、来源、图边及运行时中间量还会增加占用。潜伏节约的是重复计算，长期存储仍须依靠压缩、整理与退出。
+
+
+% ---------------------------------------------------------------------
+\section{时空轨迹编码器与条件恢复器的联合学习}
+
+\subsection{怎样从工作记忆流取得训练信号}
+
+前面给出的实现中，有些关系由运行时直接提供，有些则必须在连续工作状态中辨认出来。
+已经提交的作用标识、引用关系与实际反馈可以用于监督对象延续和关键绑定。草稿区中一个假设如何演化为另一个假设，
+通常缺少逐帧标注。这时，可以在允许观测的范围内保存短期的高精度训练轨迹，构造已知变换前后的两种表示。
+仅重排槽位时，预期的情景身份应当保持。若交换关系的两个有序端点，相关的作用判断则应随之改变。
+
+设 $\Gamma$ 为训练时可查的轨迹，$C_\phi(\Gamma)$ 为经过容量约束的编码。
+从真实查询分布中取 $Q$，再主动遮去一部分线索。可以遮去对象名称而保留其关系，遮去中间过程而保留首尾，或者只提供一个迟到的作用结果。
+对每一次恢复明确指定所允许使用的证据时刻 $t^\ast$。
+如果问题是主体在 $t^\ast$ 当时能够作出什么判断，训练输入必须限制在当时已经到达的证据上。如果问题是今天如何理解过去，
+则允许加入后来的证据，并标明解释形成的时间。混合两类训练样本会使模型在恢复中使用当时还不可能知道的信息。
+
+一种可训练的目标为
+\begin{equation}
+\begin{aligned}
+ \min_{\phi,\theta,\omega}\quad
+ \mathbb E\big[
+    &\lambda_1\mathcal L_{\mathrm{id}}
+     +\lambda_2\mathcal L_{\mathrm{rel}}
+     +\lambda_3\mathcal L_{\mathrm{rec}}
+     +\lambda_4\mathcal L_{\mathrm{src}}\\
+    &+\lambda_5\mathcal L_{\mathrm{resume}}
+     +\lambda_6\widehat R_{\mathrm{bits}}
+     +\lambda_7\widehat C_{\mathrm{run}}\big].
+\end{aligned}
+\label{eq:lep-training}
+\end{equation}
+
+身份损失 $\mathcal L_{\mathrm{id}}$ 评价跨帧指派。关系损失 $\mathcal L_{\mathrm{rel}}$ 在已知支持处采用逐项二元损失，
+允许同一观测具有多个正标签。未获标注的位置不直接当作负例。
+恢复损失 $\mathcal L_{\mathrm{rec}}$ 在被遮去而实际有记录的字段上计算条件负对数似然，对连续量同时明确容许误差。
+来源损失 $\mathcal L_{\mathrm{src}}$ 检查已观测、由模型推断和暂时未知三种状态的区分。
+$\widehat R_{\mathrm{bits}}$ 与 $\widehat C_{\mathrm{run}}$ 是训练时的码长和运行代价估计，发布时再用实际占用与时延核算。
+
+其中最能反映三相记忆相互作用的是 $\mathcal L_{\mathrm{resume}}$。
+在同一个中断时刻，保留一份完整可用的参考状态，再将另一份工作状态释放，仅允许其由情景恢复。
+固定两者随后可以获得的外部输入和计算预算，考察在有限步 $K$ 内重新满足任务条件的程度。
+记相应的效用为 $U_K^{\mathrm{ref}}$ 与 $U_K^{\mathrm{rec}}$，则可以取
+\[
+ \mathcal L_{\mathrm{resume}}=[U_K^{\mathrm{ref}}-U_K^{\mathrm{rec}}]_+ .
+\]
+对于会主动改变环境的任务，两个分支应从相同的环境初态分别运行，控制外生扰动，允许各自的行动产生不同结果。
+无法复现环境时，只能评价可验证的历史字段及后续决策，不能把观测到的单一路径解释为两个分支的效用差。
+
+编码、更新和条件解码可以在有限的时间展开上联合训练。离散的身份指派、索引替换、粒子退出与结构发布应各有明确的执行条件。
+可以先在已知匹配上训练，再逐步让模型使用自己的匹配结果，比较两种输入下损失增加的幅度。
+需要学习离散选择策略时，用实际选择结果评价策略，或用连续近似训练后再检查离散执行误差。
+这样保留了液态情景记忆中可微计算与离散记忆动力过程的区别。
+
+\subsection{一个可以完全枚举的绑定检验}
+
+考虑 $n$ 个对象、$n$ 个局部标识及 $n$ 种互相区别的结果。初始帧给出对象所处的槽位以及每个对象与局部标识的绑定。
+若干次重排以后，末帧只给出各局部标识及其结果。要求由一个对象的名称恢复它所对应的结果。
+
+令 $\pi_0$ 把初始槽位映射到对象，$\sigma$ 把对象映射到局部标识，$\tau$ 把局部标识映射到结果，
+$\pi_1$ 把末帧槽位映射到局部标识。四个映射分别从 $n!$ 个排列中独立均匀选取。若查询对象为 $q$，则
+\[
+ Y(q)=\tau(\sigma(q)),\qquad
+ Y_{\mathrm{slot}}(q)=\tau\bigl(\pi_1(\pi_0^{-1}(q))\bigr).
+\]
+前一式沿绑定恢复，后一式直接读取原槽位。
+在固定 $\pi_0,\pi_1,\tau,q$ 以后，若编码已经丢掉 $\sigma$ 及一切等价的绑定信息，
+每一种结果仍各有 $(n-1)!$ 种可能的排列与之对应。因此，使用其余全部信息的最优猜测，正确率也只有 $1/n$。
+
+\begin{table}[htbp]
+\centering\small
+\caption{对四个排列和全部查询的穷举。表中各列为组合数或正确次数。}
+\label{tab:lep-exact}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$n$ & $n(n!)^4$ & 读取原槽位 & 无绑定时的最优猜测 & 保留准确绑定\\
+\midrule
+2 & 32 & 16 & 16 & 32\\
+3 & 3888 & 1296 & 1296 & 3888\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+还可以由式~\eqref{eq:lep-identify} 直接给出一个存储下界。
+固定其余映射，只改变 $\sigma$。任意两个不同排列至少在一个对象上不同，而 $\tau$ 为双射，所以至少有一个查询需要不同答案。
+若要求能回答所有查询，就要区分 $n!$ 种绑定。固定长度的二进制编码至少需要
+\[
+ \left\lceil\log_2(n!)\right\rceil
+\]
+位来表示这些区别。只问是否出现过全部结果时，所有排列又给出相同答案。
+这说明压缩下界依赖所保留的认知功能，也说明只用重建全部结果的无序集合来评价情景记忆会遗漏什么。
+
+\subsection{一个有限历史的选择检验}
+
+再考察容量为 $3000$ 个单位的情景系统。每天依次产生 $100$ 个互相独立、各占一个单位的经历，
+每天第一个经历带有一个以后需要单独查询的标记。为单独考察容量竞争，取足够长的普通留存上界，暂不计其他蒸发。
+比较三种策略。
+第一种始终保留最近的 $3000$ 项。
+第二种把反复读取当作更新年龄，每天结束时都重新读取最初的 $500$ 项，使它们持续占用容量。
+第三种优先保留最近的至多 $600$ 个标记项，其余位置由未被优先选择的最新经历填满。
+
+令 $D$ 为运行天数，在当天结束后考察最近三十天仍可辨认的经历数，以及全部历史中仍可辨认的标记数。
+对第三种策略，在 $D\geq 30$ 时，优先保留的标记数是 $P_D=\min(D,600)$。
+其中 $30$ 个本来就在最近三十天内，因此移出近期窗口的占用只有 $P_D-30$ 个单位。
+相应的近期覆盖量为 $3000-(P_D-30)$。同样计算其余两种策略，得到表~\ref{tab:lep-history}。
+
+\begin{table}[htbp]
+\centering\small
+\caption{固定容量下历史覆盖的选择。两组数字分别为近期经历数和全期标记数。}
+\label{tab:lep-history}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{第 $120$ 天}&\multicolumn{2}{c}{第 $1200$ 天}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+策略 & 近期经历 & 全期标记 & 近期经历 & 全期标记\\
+\midrule
+按发生次序保留 & 3000 & 30 & 3000 & 30\\
+重复读取刷新年龄 & 2500 & 30 & 2500 & 30\\
+有限的标记保护 & 2910 & 120 & 2430 & 600\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+第二种策略保住了最初五天中的五个标记，却也保住了另外 $495$ 个未经区分的普通经历。
+余下的 $2500$ 项只覆盖最近二十五天，故标记数仍为 $5+25=30$。
+第三种策略在第 $120$ 天能够保留全部标记，到第 $1200$ 天也只能保留其中一半。
+哪种分配具有更高收益，取决于未来查询落在近期经历和早期标记上的权重。
+即使预先准确知道哪些经历值得优先保留，有限容量仍会限制能够维持的历史深度。
+
+两个算例都可以直接从构造条件算出，因而适宜作为实现时的检验基准。它们没有给出训练所得模型在实际工作状态流上的性能。
+进一步的实验需要固定工作区流、计算时间与存储上限，逐项去掉召回查询、关系残差、来源校验和结构反向调节，
+分别观察身份交换率、错误续接率、不同年龄下的条件恢复率、无依据补全率及恢复以后完成任务的代价。
+将这些指标与实际字节数和高分位访问时延同时报告，才能辨明性能变化究竟来自表示改进，还是来自使用了更多资源。
+
+% ---------------------------------------------------------------------
+\section{本章小结}
+
+我们从一个整体工作状态出发，得到多条可以重叠、暂时中断又继续演化的情景轨迹。
+这里有三个不同层次的延续。对象的延续依靠跨表示的身份辨认，经历的延续依靠关系、时间及来源的绑定，
+认知活动的延续则依靠主体在当前条件下恢复足以继续求解的状态。
+一个层次上的成功并不能自动保证另一个层次上的成功。
+
+在微观上，粒子以自己的循环状态参与下一次轨迹提取，潜伏时仍然经过时间。
+在整体上，记忆质量和历史关系分别由 $\mu_t$ 与 $\mathcal G_t$ 描述。
+沿历史方向的有限进程、各段容量和每轮计算带宽共同限制着哪些过去还能够参与当前认知。
+情景系统所能维持的连续性，由每一次受限的交接逐步形成。
+
+\begin{statementbox}
+同一段过去可以在两个意义上继续发生作用。主体能够恢复那一次经历，因而知道某个判断在什么条件下成立。
+主体也可能已经难以恢复那一次经历，却仍然能够在新的条件下生成经过改进的判断。
+前一种延续要求保存历史差异，后一种延续要求从不同历史中提取可迁移的共同结构。
+\end{statementbox}
+
+到目前为止，我们把 $\Theta$ 作为参加编码、恢复和蒸发调节的生成结构使用。
+一旦允许原有经历在沉降后逐步消退，就必须进一步回答这一结构怎样承接已经失去独立情景身份的经验。
+哪些生成能力由公共认知内核提供，哪些由主体自己的经历形成，它们又在什么条件下能够继续修正？
+这就进入下一章的结构记忆动力学。
