@@ -1,6 +1,6 @@
 # 章节程序与复验入口
 
-本次发现 473 项测试，通过 470 项，跳过 3 项可选 PyTorch 测试。以下按模块列出已通过数量。有些测试在内部枚举多组输入，表中只按测试方法计数。用于核对书中的条件与反例，均为小规模构造试验。
+本次发现 474 项测试，通过 471 项，跳过 3 项可选 PyTorch 测试。以下按模块列出已通过数量。有些测试在内部枚举多组输入，表中只按测试方法计数。用于核对书中的条件与反例，均为小规模构造试验。
 
 在工程根目录运行 python3 -m unittest discover -s tests -v。查看单章时可先阅读对应测试中的断言，再对照程序输入和输出。表格中的样本为已保存的演示数据，未单列样本的模块从测试文件即可查看构造条件。
 
@@ -56,7 +56,7 @@
 | 62 | [thaw_policy.py](../thaw_policy.py) | 4 | [测试](../tests/test_thaw_policy.py) | — |
 | 70 | [route_frontier.py](../route_frontier.py) | 5 | [测试](../tests/test_route_frontier.py) | [样本](../examples/route_frontier.json) |
 | 73 | [bcro_window.py](../bcro_window.py) | 6 | [测试](../tests/test_bcro_window.py) | [样本](../examples/bcro_window.json) |
-| 76 | [watch_recovery.py](../watch_recovery.py) | 6 | [测试](../tests/test_watch_recovery.py) | [样本](../examples/watch_recovery.json) |
+| 76 | [watch_recovery.py](../watch_recovery.py) | 7 | [测试](../tests/test_watch_recovery.py) | [样本](../examples/watch_recovery.json) |
 | 81 | [structure_recheck.py](../structure_recheck.py) | 5 | [测试](../tests/test_structure_recheck.py) | — |
 | 87 | [hypercredit.py](../hypercredit.py) | 5 | [测试](../tests/test_hypercredit.py) | — |
 | 91 | [loop_residual.py](../loop_residual.py) | 6 | [测试](../tests/test_loop_residual.py) | [样本](../examples/loop_residual.json) |

@@ -6,6 +6,7 @@ test:
 	python3 tools/edition.py
 	python3 -m unittest discover -s tests
 	python3 -m unittest discover -s examples/fwlt49a
+	python3 audits/run.py
 	python3 tools/check.py
 	python3 tools/editorial_check.py
 figures:

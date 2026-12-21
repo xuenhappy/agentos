@@ -34,6 +34,15 @@ class TestWatch(unittest.TestCase):
     def test_after_reset(self):
         self.assertEqual([run("reset", k, 80, 1).delay for k in range(12,16)], [3,2,1,1])
 
+    def test_unfunded_tick_cannot_change_binding(self):
+        # Stop just before discarding the binding or before either rebuild step.
+        for quiet, budget, spent, missing in [(4, 3, 3, 0), (4, 5, 3, 0),
+                                               (5, 7, 6, 2), (6, 9, 8, 1)]:
+            with self.subTest(quiet=quiet, budget=budget):
+                r = run('reset', quiet, budget, 3)
+                self.assertEqual(r.status, 'idle_limit')
+                self.assertEqual((r.spent, r.quiet_cost, r.repair), (spent, spent, missing))
+
     def test_deadline(self):
         self.assertEqual(run('wake', 4, 12, 2).status, 'late')
         self.assertEqual(run('wake', 4, 12, 3).status, 'ok')

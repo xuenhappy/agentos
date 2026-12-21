@@ -56,7 +56,7 @@
 \hline
 \end{tabular}}
 
-把表中的五项分开存放，仍回答不了换机身后该改哪一项。沿着交付单查到的是甲承担的责任，沿着旧机身查到的才是那二十次成功所支持的能力判断。把自我看作认知结构图 $\mathcal G_C$ 中有特定作用的子图 $\mathcal G_{\rm self}=(V_\Psi,E_\Psi,W_\Psi)$。在 CSO 的理论描述中，顶点代表与自我有关的认知结构对象，边代表归属、约束、解释和相互支持等关系，权重还应标明依据和可修改性。在 Agent-CSO 实现中，边记录可用稳定标识、关系类型、有效区间、证据索引及修订号表示。身份硬约束不能靠调低一条普通边的权重而取消。
+把表中的五项分开存放，仍回答不了换机身后该改哪一项。沿着交付单查到的是甲承担的责任，沿着旧机身查到的才是那二十次尝试所支持的能力判断。由此可把自我看作认知结构图 $\mathcal G_C$ 中有特定作用的子图 $\mathcal G_{\rm self}=(\mathcal V_\Psi,\mathcal E_\Psi,W_\Psi)$。在 CSO 的理论描述中，顶点代表与自我有关的认知结构对象，边代表归属、约束、解释和相互支持等关系，权重还应标明依据和可修改性。在 Agent-CSO 实现中，边记录可用稳定标识、关系类型、有效区间、证据索引及修订号表示。身份硬约束不能靠调低一条普通边的权重而取消。
 
 \inlinechart{\begin{tikzpicture}[essay,x=1cm,y=1cm]
 \node[eo] (p) at (5.3,1.4){交付单 17};
@@ -81,7 +81,7 @@
 
 甲、乙同时收到一条“二楼已开门”的通知。甲有未完成的交付，乙只负责楼下照明。即使两者对门的位置、开门时间和发信人判断完全一致，通知进入当前工作区的优先级仍可能不同。工作状态从 $R(x_t)$ 扩展为 $R(x_t,\Psi_t)$，多出的信息是门开这件事与自己当前责任的关系。
 
-令一般优先级 $q_i=f(R_i,N_i,G_i,U_i)$，分别综合任务相关性、新颖度、显式目标相关性和不确定性。对候选 $c_i$ 添入一项慢偏置，
+在这一小节里，$\lambda_h$ 指分给自我关联的分数权重，与第 32 章的时间衰减率无关。令一般优先级 $q_i=f(R_i,N_i,G_i,U_i)$，分别综合任务相关性、新颖度、显式目标相关性和不确定性。对候选 $c_i$ 添入一项慢偏置，
 \[
  a_i=q_i+\lambda_h r_\Psi(c_i),\qquad
  P(i\mid\text{选一个})=\frac{\exp(\beta a_i)}{\sum_j\exp(\beta a_j)}.
@@ -113,7 +113,7 @@
 
 \subsection{把一件事记成自己的经历，还要说明自己做了什么}\label{long:ch035history}
 
-先读到开门通知的人，未必就是后来搬了备件的人。要在事后认清甲做过什么，写入经历时还得把“与我有关”细分成具体角色。在区间 $[t,t+\Delta]$ 上，从 $\Gamma_h=\{h(\tau)\}_{\tau\in[t,t+\Delta]}$ 抽取候选段。若不加区分地留存，单位时间产量稳定时会有 $|E(T)|\propto T$。可将写入函数设成 $W_E:\Gamma_h\times\Psi\to[0,1]$，对普通候选采取
+先读到开门通知的人，未必就是后来搬了备件的人。要在事后认清甲做过什么，写入经历时还得把“与我有关”细分成具体角色。在区间 $[t,t+\Delta]$ 上，从 $\Gamma_h=\{h(\tau)\}_{\tau\in[t,t+\Delta]}$ 抽取候选段。若不加区分地留存，单位时间产量稳定时会有 $|E(T)|\propto T$。令 $\mathscr H$ 为候选轨迹空间，$\mathscr S$ 为自我结构的取值空间，可将写入函数设成 $W_E:\mathscr H\times\mathscr S\to[0,1]$，对普通候选采取
 \[
  P(e_i\to E)=\sigma(\alpha R_i+\beta N_i+\gamma V_i+\delta r_\Psi(e_i)-b).
 \]
@@ -275,13 +275,13 @@ $\Delta S_{\rm self}$ 表示对自身状态的影响，$m_\Psi$ 是在当前版�
 \]
 通常 $1\gg\epsilon_E\gg\epsilon_\Psi>0$，$\Theta$ 中有些局部技能比自我变化快，基础关系也可以更慢。若 $\|F_\Psi\|\leq M$，在没有外部边界变更的窗口 $\Delta$ 内，对最后一式积分可知 $\|\Psi(t+\Delta)-\Psi(t)\|\leq\epsilon_\Psi M\Delta$。短窗口可以把 $\Psi$ 近似冻结。若后续选择恰在两个候选分数的交点附近，即使小偏差也可能改变胜者，仍需重新验证。
 
-另一种写法能把每条反馈的作用显出来。工作状态在原前向场上加 $-\alpha_h\nabla_h V_\Psi(h)$，情景迹按 $-\Lambda_E(E,\Psi)E+G_\Psi(h,E)\Phi(h)$ 衰减和写入，结构学习把负梯度及遗忘正则项一起投到可行方向。自我则读取关系权重 $W_\Psi$、价值 $V_\Psi$、经历、结构及长期反馈 $\mathcal F$，可记为 $\tau_\Psi\dot\Psi=Q(\Psi,E,\Theta,W_\Psi,V_\Psi,\mathcal F)$。这些形式是可能的实现。离散角色、权限和证据撤回仍需要专门的变更规则。
+另一种写法能把每条反馈的作用显出来。工作状态在原前向场上加 $-\alpha_h\nabla_h D_\Psi(h)$，其中 $D_\Psi$ 是由价值排序和行动边界确定的非负违背代价，取负梯度是为了降低违背程度，情景迹按 $-\Lambda_E(E,\Psi)E+G_\Psi(h,E)\Phi(h)$ 衰减和写入，结构学习把负梯度及遗忘正则项一起投到可行方向。自我则读取关系权重 $W_\Psi$、价值 $V_\Psi$、经历、结构及长期反馈 $\mathcal F$，可记为 $\tau_\Psi\dot\Psi=Q(\Psi,E,\Theta,W_\Psi,V_\Psi,\mathcal F)$。这些形式是可能的实现。离散角色、权限和证据撤回仍需要专门的变更规则。
 
 \relation{R034}{自我会改变什么被选作经历。反向改变自我时，还要经过独立的跨情境复核，避免只拿自选材料作证。}
 
 定义残差不超过容差的状态区域 $\mathcal F_\Psi=\{h\mid D_\Psi(h)\leq\delta\}$ 和相应的允许策略集合 $\mathcal U(\Psi)$。快控制器在其中选取 $u_t=u(h_t)$。甲是否能调度乙、是否允许单独接单，由边界和能力判断共同限制。迈步时具体怎样调整姿态仍由快速回路和机身执行。若所有候选动作都不满足约束，应返回条件冲突并走已定义的暂停或求助流程，不能挑一个越界程度最小的动作就执行。
 
-在反方向，设 $\langle R_{\rm self}(E,\Theta)\rangle_T$ 为长窗口内去重、分层并注明覆盖率的主体相关残差。可用 $\dot\Psi=\eta_\Psi G(\langle R_{\rm self}\rangle_T)$ 近似慢反馈。普通修订也可写成 $\Psi'=\Psi+\Delta\Psi_{\rm experience}+\Delta\Psi_{\rm reflection}$，限制 $\|\Psi'-\Psi\|\leq\epsilon_\Psi(\Delta t)$。后一个增量表示复核原有证据取得的新解释。反思一百次仍然只有原来那几份实测，不能给它增加一百份独立样本的权重。
+在反方向，设 $\langle R_{\rm self}(E,\Theta)\rangle_T$ 为长窗口内去重、分层并注明覆盖率的主体相关残差。可用 $\dot\Psi=\eta_\Psi G(\langle R_{\rm self}\rangle_T)$ 近似慢反馈。普通修订也可写成 $\Psi'=\Psi+\Delta\Psi_{\rm experience}+\Delta\Psi_{\rm reflection}$，限制 $\|\Psi'-\Psi\|\leq b_\Psi(\Delta t)$。$b_\Psi$ 是随观察时长规定的改动限额。后一个增量表示复核原有证据取得的新解释。反思一百次仍然只有原来那几份实测，不能给它增加一百份独立样本的权重。
 
 \subsection{让选择经历的规则接受一次独立检查}\label{long:ch035bias}
 

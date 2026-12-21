@@ -34,19 +34,21 @@ def run(mode: str, quiet: int, budget: int, deadline: int, period: int = 4) -> R
     missing = 0
     for k in range(1, quiet + 1):
         charge = 1              # monitor
+        next_missing = missing
         if mode == 'continuous':
             charge += 1         # refresh at every quiet tick
         elif mode == 'reset':
             if k % period == 0:
                 charge += 2     # commit and discard transient bindings
-                missing = 2
+                next_missing = 2
             elif missing:
                 charge += 1     # rebuild one binding from persistent state
-                missing -= 1
+                next_missing -= 1
         if remaining < charge:
             spent = budget - remaining
             return Run(mode, quiet, budget, deadline, spent, missing, spent, None, 'idle_limit')
         remaining -= charge
+        missing = next_missing
     if mode == 'wake':
         missing = 2
     idle = budget - remaining

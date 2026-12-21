@@ -29,14 +29,14 @@
 \node[band,minimum width=16.36cm,font=\bfseries\large]at (8.25,4.05){核心命题　智能是时空结构的递归};
 \node at (4.13,4.93){时间递归　$h\longrightarrow E\longrightarrow\Theta$};
 \node at (12.33,4.93){空间递归　微观 $\longrightarrow$ 介观 $\longrightarrow$ 宏观};
-\node[font=\normalsize] at(8.25,5.73){统一动力学　$\dot X=-\nabla_g V+F_{\mathrm{external}}+F_{\mathrm{goal}}+F_{\Psi}+\xi$};
+\node[font=\normalsize] at(8.25,5.73){候选动力学　$\dot X=-\nabla_g V+F_{\mathrm{external}}+F_{\mathrm{goal}}+F_{\Psi}+\xi$};
 \node[sub] at (8.25,6.46){状态 $\longrightarrow$ 势 $\longrightarrow$ 几何 \qquad 局部 $\longrightarrow$ 场 $\longrightarrow$ 整体};
 \foreach \x/\name in {2.65/三相记忆与空间组织,8.25/理论适用范围的层级扩展,13.85/分形递归与尺度扩展}{
 \node[band,minimum width=5.16cm]at(\x,7.29){\name};}
 \foreach \y/\name/\body in {8.4/工作记忆 $h(t)$/当前状态，快速变化，认知总线,9.93/情景记忆 $E$/历史势能，中期巩固，经验惯性,11.46/结构记忆 $\Theta$/长期结构，生成几何，未来潜势}{
 \node[box,minimum width=4.99cm,minimum height=1.08cm]at(2.65,\y){\textbf{\name}\\[-1pt]\footnotesize\body};}
 \foreach \y in {8.4,9.93}{\draw[link] (2.65,\y+.54)--(2.65,\y+.99);}
-\node at (2.65,12.45){$|\dot\Theta|\ll|\dot E|\ll|\dot h|$};
+\node at (2.65,12.45){典型尺度 $\tau_h\ll\tau_E\ll\tau_\Theta$};
 \foreach \y/\name/\body in {13.5/宏观　SPC、TCE、CCM/全局感知、调控与复杂度管理,15.16/介观　认知场与状态传播/局部互动汇成可辨认的模式,16.82/微观　机身与边界/传感器、执行器与世界交换}{
 \node[box,minimum width=4.99cm,minimum height=1.14cm]at(2.65,\y){\textbf{\name}\\[-1pt]\footnotesize\body};}
 \foreach \y in {16.82,15.16}{\draw[link](2.65,\y-.57)--(2.65,\y-1.09);}
@@ -54,12 +54,12 @@
 \foreach \k in {0,...,5}{\fill[sea]({60*\k}:{.08+.036*\j}) circle (.95pt);\draw[sea,thin] ({60*\k}:{.08+.036*\j})--({60*\k+120}:{.08+.036*\j});}
 \node[right]at(.66,0){\name};
 \end{scope}}
-\foreach \y/\name in {13.84/$T$　时间尺度,14.52/$\Omega$　空间尺度,15.2/$S$　结构尺度}{
+\foreach \y/\name in {13.84/$T$　时间尺度,14.52/$L$　空间尺度,15.2/$S$　结构尺度}{
 \node[anchor=west] at (11.48,\y){\name};\draw[link] (14.18,\y)--(16.14,\y);}
 \node[box,minimum width=5cm] at(13.85,16.23){$\mathrm{Macro}_k\longrightarrow\mathrm{Micro}_{k+1}$\\[1pt]$\Theta_k\longrightarrow h_{k+1}$};
 \node[sub]at(13.85,17.32){上一尺度的整体成为下一尺度的局部};
 \node[band,minimum width=16.36cm] at(8.25,18.22){完整智能的关键组件};
-\foreach \j/\name/\body in {0/Boundary/边界,1/$X$ 与 $h$/状态与活动,2/$E$/情景记忆,3/$\Theta$/结构记忆,4/$\Psi$/目的与价值,5/SPC/感知与预测,6/TCE/时空整合,7/CCM/复杂度管理,8/Future Model/未来模型,9/Offloading 与 Me/外部卸载与自我}{
+\foreach \j/\name/\body in {0/Boundary/边界,1/$X$ 与 $h$/状态与活动,2/$E$/情景记忆,3/$\Theta$/结构记忆,4/$\Psi$ 与 $\Omega$/自我与长期方向,5/SPC/自我感知压缩,6/AHC 与 TCE/调制背景与控制,7/CCM/复杂度管理,8/Future Model/未来模型,9/Offloading 与 Me/外部卸载与自我}{
 \node[box,minimum height=1.01cm,minimum width=3.04cm] at ({1.74+3.255*mod(\j,5)},{19.34+1.19*int(\j/5)}){\textbf{\name}\\[-1pt]\footnotesize\body};}
 \node[sub] at(8.25,21.56){按关键组件的缺失模式分类　耗散系统 $\to$ 记忆系统 $\to$ 主体系统 $\to$ 认知系统 $\to$ 目的性系统};
 \draw[sea,thin](.08,22.00)--(16.43,22.00);

@@ -1,4 +1,4 @@
-# 智能动力学与 AgentOS · ElegantBook 2.5 研究稿
+# 智能动力学与 AgentOS · ElegantBook 2.6 研究稿
 
 基线为 [xuenhappy/agentos 的 bd6c59b](https://github.com/xuenhappy/agentos/tree/bd6c59b4c395eee6f428f688555c1c74c62a8c3c)。本目录既可单独使用，也可放在原仓库的 v2 子目录。基线的 main.tex 保持不变。新稿从本目录的 main.tex 构建。
 
@@ -8,10 +8,13 @@
 
 | 阅读入口 | 用途 |
 |---|---|
+| [逐章推导、算法与案例复核](notes/rigor.md) | 189 章、25 组附录的复核依据、反例与修正。四部分用同一项湿滑判断说明 CSO 的实现、资源取舍和现实复核 |
+| [2.6 版陈列公式对照](notes/equation-review-26.json) | 每项保留原式、修订式与修改理由，包括符号和标点变化 |
+| [独立数值复算](audits/run.py) | 七组有限模型、推导边界、穷举与反例，可独立于生产原型核验 |
 | [篇首语与全书目录](notes/reading.md) | 28 段篇首语、各章目标、合订本正文起页 |
-| [原稿对读与本轮补写](notes/restoration.md) | 2.5 版逐章列出原稿位置、缺口、推导与案例的修订内容，另列前言、附录和文献 |
-| [上轮逐章审读记录](notes/editorial-review.md) | 189 章、25 组附录与 6 项跨章实验的具体问题、改动小节数和改写理由，另列[陈列公式对照](notes/equation-review.json) |
-| [逐章衔接复核](notes/continuity.md) | 2.5 版从第 48–50 章的配送车案例进入，按合订本页码对读 189 章各自相邻的两段论证 |
+| [2.5 版原稿对读与补写](notes/restoration.md) | 2.5 版逐章列出原稿位置、缺口、推导与案例的修订内容，另列前言、附录和文献 |
+| [2.4 版逐章审读记录](notes/editorial-review.md) | 189 章、25 组附录与 6 项跨章实验的具体问题、改动小节数和改写理由，另列[陈列公式对照](notes/equation-review.json) |
+| [逐章衔接复核](notes/continuity.md) | 2.6 版从第 48–50 章的配送车案例进入，按合订本页码对读 189 章各自相邻的两段论证 |
 | [前言](preface.tex) | 原稿两张地图、四个检验问题与致读者。[理论总图](front-map.tex) 为可编辑的矢量图 |
 | [CSO 学习与软件工程](chapters/126.tex) | 第 126 章讨论软件对象、操作契约、技能编译与自指学习。第 [127 章](chapters/127.tex) 检验边界，第 [98 章](chapters/098.tex) 以工单为例 |
 | [书末专题索引](concordance.tex) | 从原书 142 份文稿的 2,460 段论述反查 2,386 个新版小节。原稿位置可跳转至固定版本 |
@@ -66,11 +69,15 @@ make check
 
 合订本位于 build/AgentOS.pdf。一次构建合订本、正文单册、四册和全部页码索引可直接用 make release。单独使用 make fwlt 可直接编译第 49A 章，输出 build/fwlt.pdf。独立目标 make excerpt 生成 build/first.pdf，make epistemology 生成 build/epistemology.pdf，make parts 生成 build/part2.pdf、build/part3.pdf 和 build/part4.pdf。make indexes 用六份编译结果刷新索引。书末专题索引以小节标签定位，生成时无须联网。build 仅含可再生文件。
 
+单独核对数学和案例时，在根目录执行 `python3 audits/run.py`。七组复验均在单独的解释器中运行，只使用标准库。`make test` 还会运行原型测试和第 49A 章的实验复核。可选张量测试需要 PyTorch。第 18 章逐项说明 Lean 源码声明与未覆盖范围，当前版本未进行 Lean 编译。
+
+完整构建后可另装 PyMuPDF，运行 [`python3 tools/compare_editions.py`](tools/compare_editions.py)。以正文单册为基准，逐章核对四个分册和合订本的章序与可提取文字。比较时去除页眉、页脚和空白，按 Unicode NFKC 规范化字形。篇首语、导读、附录及图形布局另行检查。
+
 ## 编辑和复核
 
-2.5 版以 2.4 版为修订起点，保留章号、图号与篇章顺序。正文沿问题、必要条件、推导、反例与实验重新组织。第 49A 章先从两张同时有效却不同时到期的许可推出观测条件，再比较隐去操作的损失和同义改写的差别，最后引入联合嵌入预测架构。单步预测、滚动外推、动作净收益和清空工作区后的接续各有检验。
+2.6 版以 2.5 版为修订起点，保留章号、图号与篇章顺序。正文沿问题、必要条件、推导、反例与实验重新组织。第 49A 章先从两张同时有效却不同时到期的许可推出观测条件，再比较隐去操作的损失和同义改写的差别，最后引入联合嵌入预测架构。单步预测、滚动外推、动作净收益和清空工作区后的接续各有检验。
 
-- 有 2.4 版 Git 提交 `5bfdd10` 的本地仓库可在合订本完成排版后执行 `python3 tools/continuity.py`，复核正文小节、标题、公式标记及绘图代码并刷新对读页码。仅下载源码压缩包也可直接阅读表格。另有原版 `bd6c59b` 的独立源码目录时，可用 `python3 tools/evidence.py 原版目录` 重建原文复查表。
+- 有 2.5 版 Git 提交 `7cbf348` 的本地仓库可在合订本完成排版后执行 `python3 tools/continuity.py`，复核正文小节、标题、公式标记及绘图代码并刷新对读页码。仅下载源码压缩包也可直接阅读表格。另有原版 `bd6c59b` 的独立源码目录时，可用 `python3 tools/evidence.py 原版目录` 重建原文复查表。
 
 - chapters 保存数字编号的 188 章，depth/fwlt49a.tex 保存第 49A 章，depth 还保存部分独立算法段，includes.tex 保存分篇结构和篇首语。同步修改 notes/introductions.json 可保持目录与合订本一致。分册入口由 tools/edition.py 自动生成。章目标存放于 notes/editorial-outline.md，重建索引时自动更新 outline.md 与 notes/reading.md。
 - cards.tex 按原序引入 appendix 中 25 篇附录和 6 组跨章实验。guides 为四部分导读。正文直接交代试验输入、步骤、结果、边界条件和反例。实现清单、运行环境及试验入口独立放在 notes/experiments.md 和 notes/validation.md。

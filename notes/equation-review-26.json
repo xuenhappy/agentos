@@ -1,0 +1,731 @@
+{
+  "appendix/U.tex": [
+    {
+      "before": "\\[\n \\tau_T\\dot w_{ij}\n =G\\big(\\langle J_{ij}^{\\rm CSO}\\rangle_T,U,\\Delta\\varepsilon,C,R\\big),\n \\qquad \\tau_T\\gg\\tau_{\\rm ordinary\\ state}.\n\\]",
+      "after": "\\[\n \\tau_T\\dot w_{ij}\n =G\\big(w_{ij},\\langle J_{ij}^{\\rm CSO}\\rangle_T,U,\\Delta\\varepsilon,C,R\\big),\n \\qquad \\tau_T\\gg\\tau_{\\rm ordinary\\ state}.\n\\]",
+      "reason": "拓扑更新显式依赖当前边权，才能描述与权重相关的折旧。"
+    }
+  ],
+  "appendix/V.tex": [
+    {
+      "before": "\\[\n m_t=M(x_t),\\qquad u_t=C(m_t),\\qquad x_{t+1}=F(x_t,u_t).\n\\]",
+      "after": "\\[\n m_t=M(x_t),\\qquad u_t=\\mathcal K(m_t),\\qquad x_{t+1}=F(x_t,u_t).\n\\]",
+      "reason": "控制映射与内容对象分开。"
+    }
+  ],
+  "chapters/004.tex": [
+    {
+      "before": "\\[\n \\mathfrak I_{\\rm feasible}=\\left\\{(S,B,\\tau,\\mathcal T,\\mathcal G)\\ \\middle|\\\n \\begin{aligned}\n  \\tau&\\ge\\tau_{\\rm physical}(S,\\mathcal G),\\\\\n  B&\\ge B_{\\rm required}(\\mathcal T,\\tau),\\\\\n  C_{\\rm coord}(\\mathcal T,\\mathcal G)&\\le C_{\\rm available},\\\\\n  \\tau/\\tau_W&\\le\\chi_{\\max}\n \\end{aligned}\\right\\}.\n\\]",
+      "after": "\\[\n \\mathfrak I_{\\rm feasible}=\\left\\{(S,B,\\tau,\\mathcal T,\\mathcal G)\\ \\middle|\\\n \\begin{aligned}\n  \\tau&\\ge\\tau_{\\rm physical}(S,\\mathcal G),\\\\\n  B_{\\rm required}(\\mathcal T,\\tau)&\\le B\\le B_{\\rm available},\\\\\n  C_{\\rm coord}(\\mathcal T,\\mathcal G)&\\le C_{\\rm available},\\\\\n  \\tau/\\tau_W&\\le\\chi_{\\max}\n \\end{aligned}\\right\\}.\n\\]",
+      "reason": "可用带宽还限制上界。"
+    }
+  ],
+  "chapters/006.tex": [
+    {
+      "before": "\\[\n  \\dot x_i=F_i\\big(x_i,\\{x_j:j\\in\\mathcal N_i\\},u_i,w_i\\big),\n  \\qquad\n  \\mathcal I=\\big(\\{(\\mathcal X_i,F_i,\\tau_i)\\}_{i=1}^n,\\mathcal C\\big).\n\\]",
+      "after": "\\[\n  \\dot x_i=F_i\\big(x_i, (x_j)_{j\\in\\mathcal N_i},u_i,w_i\\big),\n  \\qquad\n  \\mathcal I=\\big(\\{(\\mathcal X_i,F_i,\\tau_i)\\}_{i=1}^n,\\mathcal C\\big).\n\\]",
+      "reason": "按邻居编号保存相同状态的多份来源。"
+    }
+  ],
+  "chapters/007.tex": [
+    {
+      "before": "\\begin{align*}\n \\tau_i\\dot x_i&=f_i(x_i;\\lambda_i(x_{i+1}))+B_i u_i+D_iw_i,\\\\\n \\tau_{i+1}\\dot x_{i+1}&=G_{i+1}\\big(x_{i+1},A_{T_i}[\\varepsilon_i]\\big).\n\\end{align*}",
+      "after": "\\begin{align*}\n \\tau_i\\dot x_i&=f_i(x_i;\\lambda_i(x_{i+1}))+B_i u_i+D_iw_i,\\\\\n \\tau_{i+1}\\dot x_{i+1}&=G_{i+1}\\big(x_{i+1},A_{W_i}[\\varepsilon_i]\\big).\n\\end{align*}",
+      "reason": "区分聚合窗与周期。"
+    }
+  ],
+  "chapters/008.tex": [
+    {
+      "before": "\\begin{align*}\n \\dot x_i&=F_i(x_i,\\{x_j:j\\in\\mathcal N_i\\},A_{ij}),\\\\\n \\tau_T\\dot A_{ij}&=G_{ij}(\\langle J^{\\rm CSO}_{ij}\\rangle_T,U_{ij},C_{ij},R_{ij}),\n \\qquad \\tau_T\\gg\\tau_x .\n\\end{align*}",
+      "after": "\\begin{align*}\n \\dot x_i&=F_i(x_i,\\big((x_j,A_{ij})\\big)_{j\\in\\mathcal N_i}),\\\\\n \\tau_T\\dot A_{ij}&=G_{ij}(\\langle J^{\\rm CSO}_{ij}\\rangle_T,U_{ij},C_{ij},R_{ij}),\n \\qquad \\tau_T\\gg\\tau_x .\n\\end{align*}",
+      "reason": "使各邻居与其边权配对，绑定自由下标。"
+    }
+  ],
+  "chapters/012.tex": [
+    {
+      "before": "\\[\n \\mathcal R_A(t)\\subseteq\\mathcal C\\times\\mathcal A_C,\n \\qquad I_A(C,t)=\\{x:(C,x)\\in\\mathcal R_A(t)\\}.\n\\]",
+      "after": "\\[\n \\mathcal R_A(t)\\subseteq V_C\\times\\mathcal A_C,\n \\qquad I_A(C,t)=\\{x:(C,x)\\in\\mathcal R_A(t)\\}.\n\\]",
+      "reason": "关系以图中的对象为定义域。"
+    },
+    {
+      "before": "\\[\n \\mathcal I_{AB}=w_BD_B+w_CD_C+w_FD_F+w_MD_M,\\qquad\n w_i\\ge0,\\quad\\sum_i w_i=1 .\n\\]",
+      "after": "\\[\n \\mathcal I_{AB}=w_Bs_B+w_Cs_C+w_Fs_F+w_Ms_M,\\qquad\n w_i\\ge0,\\quad\\sum_i w_i=1 .\n\\]",
+      "reason": "相似度与距离的方向不同。"
+    }
+  ],
+  "chapters/013.tex": [
+    {
+      "before": "\\[\n L_A^\\epsilon(C\\mid M,B)\n =\\inf\\{\\ell(q):q\\in\\mathcal Q_{A,B},\\\n          D_B(q,M)\\text{ 有定义},\\ d_Q(C,D_B(q,M))\\le\\epsilon\\}.\n\\]",
+      "after": "\\[\n L_A^\\epsilon(C\\mid M,B)\n =\\inf\\{\\ell(q):q\\in\\mathcal Q_{A,B},\\\n          \\operatorname{Dec}_B(q,M)\\text{ 有定义},\\ d_Q(C,\\operatorname{Dec}_B(q,M))\\le\\epsilon\\}.\n\\]",
+      "reason": "载体解码器与距离分开。"
+    }
+  ],
+  "chapters/015.tex": [
+    {
+      "before": "\\[\n \\Gamma_C=f(\\text{残差},\\text{风险},\\text{新颖性},\\text{持续性},\\text{与目标的关系}).\n\\]",
+      "after": "\\[\n \\Gamma_C^{\\rm err}=f(\\text{残差},\\text{风险},\\text{新颖性},\\text{持续性},\\text{与目标的关系}).\n\\]",
+      "reason": "分开异常评分和迁移轨迹。"
+    },
+    {
+      "before": "\\[\n \\begin{aligned}\n J[\\Gamma_C]\n &=\\int_{t_0}^{t_1}\\big[\n L_{\\rm task}+\\lambda_hC_h+\\lambda_EC_E+\\lambda_FC_F+\\lambda_BC_B\\\\\n &\\hspace{4.6em}+\\lambda_R{\\rm Risk}+\\lambda_M\\|\\dot z\\|^2\\big]\\,dt\n +\\sum_{j:\\,t_0<t_j\\le t_1}K_j .\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n J[\\Gamma_C]\n &=\\int_{t_0}^{t_1}\\big[\n L_{\\rm task}+\\lambda_hC_h+\\lambda_EC_E+\\lambda_FC_F+\\lambda_BC_B\\\\\n &\\hspace{4.6em}+\\lambda_R{\\rm Risk}+\\lambda_M\\|\\dot z\\|^2\\big]\\,dt\n +\\sum_{j:\\,t_0<s_j\\le t_1}K_j .\n \\end{aligned}\n\\]",
+      "reason": "跳变时间与窗口端点分开。"
+    }
+  ],
+  "chapters/019.tex": [
+    {
+      "before": "\\[\n K_T(u)=\\tau_T^{-1}e^{-u/\\tau_T}\\quad(u\\ge0),\\qquad\n w(t)=\\int_{-\\infty}^t K_T(t-s)G(s)\\,ds.\n\\]",
+      "after": "\\[\n k_T(u)=\\tau_T^{-1}e^{-u/\\tau_T}\\quad(u\\ge0),\\qquad\n w(t)=\\int_{-\\infty}^t k_T(t-s)G(s)\\,ds.\n\\]",
+      "reason": "分开低通核与按任务计费的资本。"
+    }
+  ],
+  "chapters/024.tex": [
+    {
+      "before": "\\[\n C_U^{\\rm ext}=\\mathcal F_U\\bigl(\\mathcal E_A(C_A^{\\rm int}),U,\\xi\\bigr).\n\\]",
+      "after": "\\[\n C_U^{\\rm ext}=\\Pi_{\\rm ext}\\mathcal F_U\\bigl(U,\\mathcal E_A(C_A^{\\rm int}),\\xi\\bigr).\n\\]",
+      "reason": "统一世界更新的输入顺序并投影至外部结构。"
+    },
+    {
+      "before": "\\[\n \\mathfrak W_{t+1}=\\mathcal F_{\\rm WAW}(\\mathfrak W_t,\\zeta_t),\\qquad\n A_t=[h_t,E_t,\\Theta_t,\\Psi_t,\\Omega_t,\\mathcal G_F(t),B_t].\n\\]",
+      "after": "\\[\n \\mathfrak W_{t+1}=\\mathcal F_{\\rm WAW}(\\mathfrak W_t,\\zeta_t),\\qquad\n A_t=[h_t,E_t,\\Theta_t,\\Psi_t,\\Omega_t,G_t,\\mathcal G_F(t),B_t].\n\\]",
+      "reason": "加入当前目标。"
+    }
+  ],
+  "chapters/025.tex": [
+    {
+      "before": "\\[\n M_{t+1}=L_M(M_t,e_t),\\qquad\n \\text{或}\\qquad\\Pi_{t+1}=L_\\Pi(\\Pi_t,e_t),\n\\]",
+      "after": "\\[\n M^{[t+1]}=L_M(M^{[t]},e_t),\\qquad\n \\text{或}\\qquad\\Pi_{t+1}=L_\\Pi(\\Pi_t,e_t),\n\\]",
+      "reason": "报告映射的版本与随机报告分开。"
+    }
+  ],
+  "chapters/027.tex": [
+    {
+      "before": "\\[\n\\begin{aligned}\n o_t&=O(W_t,B_t), & x^+&=F_A(x_t,o_t,g_t),\\\\\n a_t&=\\pi_A(x^+,g_t), & W^+&=F_W(W_t,a_t,\\xi_t),\\\\\n M^+&=U_M(M_t,x^+,O(W^+,B^+)),\\\\\n S^+&=U_S(S_t,M^+), &G^+&=U_G(G_t,S^+,O(W^+,B^+)).\n\\end{aligned}\n\\]",
+      "after": "\\[\n\\begin{aligned}\n o_t&=O(W_t,B_t), & x^+&=F_A(x_t,o_t,g_t),\\\\\n a_t&=\\pi_A(x^+,g_t), & W^+&=F_W(W_t,a_t,\\xi_t),\\\\\n M^+&=U_M(M_t,x^+,o^+),\\\\\n S^+&=U_S(S_t,M^+), &G^+&=U_G(G_t,S^+,o^+).\n\\end{aligned}\n\\]",
+      "reason": "两次更新引用同一次观测，避免重新抽样。"
+    }
+  ],
+  "chapters/029.tex": [
+    {
+      "before": "\\[\n \\tilde u_t=\\Pi(x_t,i_t),\\qquad\n u_t=\\operatorname{Admit}(\\tilde u_t,\\mathcal B_t,d_t).\n\\]",
+      "after": "\\[\n \\tilde u_t=\\Pi_{\\rm req}(x_t,i_t),\\qquad\n u_t=\\operatorname{Admit}(\\tilde u_t,\\mathcal B_t,d_t).\n\\]",
+      "reason": "区分动作申请与最终策略。"
+    },
+    {
+      "before": "\\[\n\\begin{aligned}\n \\Pi&:X\\times I\\to U,& F&:X\\times I\\times U\\times\\Xi\\to X,\\\\\n R_C&:\\mathrm{History}\\times\\mathrm{Outcome}\\to C,&\n G&:\\Xi\\times C\\to\\Xi .\n\\end{aligned}\n\\]",
+      "after": "\\[\n\\begin{aligned}\n \\Pi&:X\\times I\\to U,& F&:X\\times I\\times U\\times\\mathfrak X\\to X,\\\\\n R_C&:\\mathrm{History}\\times\\mathrm{Outcome}\\to C,&\n G&:\\mathfrak X\\times C\\to\\mathfrak X .\n\\end{aligned}\n\\]",
+      "reason": "区分状态空间与取值。"
+    }
+  ],
+  "chapters/032.tex": [
+    {
+      "before": "\\[\n e_k=\\{(x(t),u(t),y(t)):t_k^{\\rm start}\\le t\\le t_k^{\\rm end}\\}\n     =(G_k(\\tau),\\mathcal T_k,\\mathcal C_k)\n\\]",
+      "after": "\\[\n e_k=\\bigl((x(t),u(t),y(t))\\bigr)_{t\\in[t_k^{\\rm start},t_k^{\\rm end}]}\n     =(G_k(\\tau),\\mathcal T_k,\\mathcal C_k)\n\\]",
+      "reason": "时间下标保留重复状态和先后。"
+    }
+  ],
+  "chapters/040.tex": [
+    {
+      "before": "\\[p(h'\\mid o,a)=\\frac{\\sum_h p(h',o\\mid h,a)p(h)}{\\sum_{\\tilde h,h}p(\\tilde h,o\\mid h,a)p(h)}.\\]",
+      "after": "\\[p(x'\\mid o,a)=\\frac{\\sum_x p(x',o\\mid x,a)p(x)}{\\sum_{\\tilde x,x}p(\\tilde x,o\\mid x,a)p(x)}.\\]",
+      "reason": "分开环境隐状态与工作记忆。"
+    }
+  ],
+  "chapters/043.tex": [
+    {
+      "before": "\\[\n \\Delta J(a)=\\mathbb E[J\\mid\\text{采用 }a]-\\mathbb E[J\\mid\\text{维持现状}].\n\\]",
+      "after": "\\[\n \\Delta J(a)=J(\\pi^{(a)})-J(\\pi^{(0)}).\n\\]",
+      "reason": "直接比较策略，避免按已选择的动作分组引入选择偏差。"
+    }
+  ],
+  "chapters/045.tex": [
+    {
+      "before": "\\[\n \\mathcal C_\\Theta^{\\rm src}\\subseteq\\mathcal C_E^{\\rm src}\n   \\subseteq\\mathcal C_h\\subseteq\\mathcal C_0.\n\\]",
+      "after": "\\[\n \\mathcal C_\\Theta^{\\rm src}\\subseteq\\mathcal C_E^{\\rm src}\n   \\subseteq\\mathcal C_h^{\\rm src}\\subseteq\\mathcal C_0^{\\rm src}.\n\\]",
+      "reason": "内含关系只适用于来源集合。"
+    },
+    {
+      "before": "\\[\n \\Pr(K_s)\\,\\Pr(A_s\\mid K_s)\\,\n          \\mathbb E[R_s\\mid A_s,K_s].\n\\]",
+      "after": "\\[\n \\Pr(K_s)\\,\\Pr(A_s\\mid K_s)\\,\\Pr(D_s\\mid A_s,K_s)\\,\n          \\mathbb E[R_s\\mid D_s,A_s,K_s].\n\\]",
+      "reason": "在适用且可用之后增加获得调用的条件概率，同步限定收益的条件。"
+    }
+  ],
+  "chapters/046.tex": [
+    {
+      "before": "\\[b=L_E\\epsilon_E M_E+L_\\Theta\\epsilon_\\Theta M_\\Theta,\\qquad e(s)=\\|H(s)-\\widetilde H(s)\\| .\\]",
+      "after": "\\[b=L_E\\epsilon_E K_E+L_\\Theta\\epsilon_\\Theta K_\\Theta,\\qquad e(s)=\\|H(s)-\\widetilde H(s)\\| .\\]",
+      "reason": "区分误差界系数与记忆变量。"
+    },
+    {
+      "before": "\\[\n \\begin{aligned}\n \\max_{P(M_p\\mid X_{\\rm past})}\\quad&\n \\mathbb E[U_p(M_p,Y_p)]-\\beta_p I(M_p;X_{\\rm past})\n        -\\boldsymbol\\lambda_p^\\mathsf T\\mathbf C_p(M_p),\\\\\n &M_p\\in\\mathcal K_p^{\\rm adm}.\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n \\max_{P(M_p\\mid X_{\\rm past})}\\quad&\n \\mathbb E[U_p(M_p,Y_p)]-\\beta_p I(M_p;X_{\\rm past})\n        -\\mathbb E[\\boldsymbol\\lambda_p^\\mathsf T\\mathbf C_p(M_p)],\\\\\n &M_p\\in\\mathcal K_p^{\\rm adm}.\n \\end{aligned}\n\\]",
+      "reason": "随机费用和收益都取期望。"
+    }
+  ],
+  "chapters/049.tex": [
+    {
+      "before": "\\[\n D_F(t)=\\operatorname{Flow}(D_F(t_j^+),I,u,t-t_j).\n\\]",
+      "after": "\\[\n D_F(t)=\\bigl[\\operatorname{Flow}(H(t_j^+),\\omega_j(t),t-t_j)\\bigr]_{D_F}.\n\\]",
+      "reason": "推进完整状态后再取草稿投影。"
+    }
+  ],
+  "chapters/050.tex": [
+    {
+      "before": "\\[\n \\mathcal Y=\\{(t_j,m_j,Y_j)\\}_j,\\qquad\n \\mathcal F=\\{(\\tau_\\ell,f_\\ell)\\}_\\ell,\\qquad\n \\mathcal L=\\{(t_p^L,\\xi_p,\\Delta\\xi_p)\\}_p.\n\\]",
+      "after": "\\[\n \\mathcal Y=\\{(t_j,m_j,Y_j)\\}_j,\\qquad\n \\mathcal F=\\{(\\tau_\\ell,f_\\ell)\\}_\\ell,\\qquad\n \\mathcal L=\\{(t_p^L,\\xi_p^L,\\Delta\\xi_p^L)\\}_p.\n\\]",
+      "reason": "区分学习事件和其他事件的记号。"
+    }
+  ],
+  "chapters/051.tex": [
+    {
+      "before": "\\[h_k=4(1-2^{-k}).\\]",
+      "after": "\\[T_k=4(1-2^{-k}).\\]",
+      "reason": "热量与工作记忆分开。"
+    },
+    {
+      "before": "\\[\n \\mathcal D_i=(\\mu_i^0,\\mathcal I_i,\\mathcal R_i,G_i,\\mathcal W_i,\n                         \\mathcal Y_i^*,\\mathcal Q_i),\n \\qquad \\Gamma_i^\\pi\\sim\\mathbb P_{\\mathcal T_i}^\\pi.\n\\]",
+      "after": "\\[\n \\mathcal D_i=(\\mu_i^0,\\mathcal I_i,\\mathcal R_i,G_i,\\mathcal W_i,\n                         \\mathcal Y_i^*,\\mathcal Q_i),\n \\qquad \\Gamma^\\pi\\sim\\mathbb P_{\\mathcal T_i}^\\pi.\n\\]",
+      "reason": "先抽取完整轨迹，再截窗投影。"
+    },
+    {
+      "before": "\\[\n \\pi:(\\mathcal X(t),H(t),\\mathscr F_t,\\mathbf r(t))\n                    \\longmapsto (u(t),\\mathcal Y(t)).\n\\]",
+      "after": "\\[\n \\pi:B_t\n                    \\longmapsto (u(t),\\mathcal Y(t)).\n\\]",
+      "reason": "策略只读合法可用材料，不把信息集或不可见真值直接交给决策器。"
+    }
+  ],
+  "chapters/052.tex": [
+    {
+      "before": "\\[\n x_t\\xrightarrow{\\mathcal O_{\\rm int}}z_t\n      \\xrightarrow{\\mathcal E_{\\rm SPC}}\\hat s_t,\\qquad\n z_t=\\mathcal O_{\\rm int}(x_{t-\\delta:t})+\\nu_t,\\qquad\n \\hat s_t=\\mathcal E_{\\rm SPC}(z_{\\le t},E_t,\\Theta_t,\\Psi_t).\n\\]",
+      "after": "\\[\n x_t\\xrightarrow{\\mathcal O_{\\rm int}}z_t\n      \\xrightarrow{\\mathcal E_{\\rm SPC}}\\hat s_t,\\qquad\n z_t=\\mathcal O_{\\rm int}(x_{t-\\Delta_o:t})+\\nu_t,\\qquad\n \\hat s_t=\\mathcal E_{\\rm SPC}(z_{\\le t},E_t,\\Theta_t,\\Psi_t).\n\\]",
+      "reason": "观测窗宽与延迟分开。"
+    }
+  ],
+  "chapters/053.tex": [
+    {
+      "before": "\\[\n r_t=R_{\\rm task}-\\lambda_1C_{\\rm compute}-\\lambda_2 C_{\\rm cognitive}\n     -\\lambda_3R_{\\rm instability}-\\lambda_4R_{\\rm unsafe},\\quad\n J_{\\rm TCE}=\\mathbb E\\!\\left[\\sum_{t=0}^T\\gamma^tr_t+\\lambda_F V_F(x_T)\\right].\n\\]",
+      "after": "\\[\n r_t=R_{\\rm task}-\\lambda_1C_{\\rm compute}-\\lambda_2 C_{\\rm cognitive}\n     -\\lambda_3R_{\\rm instability}-\\lambda_4R_{\\rm unsafe},\\quad\n J_{\\rm TCE}=\\mathbb E\\!\\left[\\sum_{t=0}^T\\gamma^tr_t+\\lambda_F V_F(x_{T+1})\\right].\n\\]",
+      "reason": "含第 T 拍奖励时，终值用第 T 拍执行后的状态。"
+    }
+  ],
+  "chapters/056.tex": [
+    {
+      "before": "\\[\n u^*=\\arg\\min_{u\\in\\mathcal U(\\Psi,G,a)}\n  \\mathbb E\\int_t^{t+H}\\!\n \\left(\\ell_{\\rm task}+\\lambda_C\\ell_{\\rm cog}+\n       \\lambda_R\\ell_{\\rm risk}+\\lambda_S\\ell_{\\rm self}\\right)\\mathrm d\\tau .\n\\]",
+      "after": "\\[\n u^*\\in\\arg\\min_{u\\in\\mathcal U(\\Psi,G,a)}\n  \\mathbb E\\int_t^{t+H}\\!\n \\left(\\ell_{\\rm task}+\\lambda_C\\ell_{\\rm cog}+\n       \\lambda_R\\ell_{\\rm risk}+\\lambda_S\\ell_{\\rm self}\\right)\\mathrm d\\tau .\n\\]",
+      "reason": "允许多个极小点。"
+    }
+  ],
+  "chapters/061.tex": [
+    {
+      "before": "\\[\\min_{j\\in S}\\ \\max_{j\\le i<j+l}r_i.\\]",
+      "after": "\\[\\min_{j\\in S}\\ \\max_{j\\le i<j+l}a_i^{\\rm ack}.\\]",
+      "reason": "最大值作用于回执到达时间。"
+    }
+  ],
+  "chapters/062.tex": [
+    {
+      "before": "\\[\n J_i=\\mathcal Q_i(\\mathcal P_i[\\Gamma_A|_{\\mathcal W_i}]),\\qquad\n \\Gamma_{q,i}=\\{(\\mathbf z_h(t),q_h(t),u_h(t)):t\\in\\mathcal W_i\\}.\n\\]",
+      "after": "\\[\n J_i=\\mathcal Q_i(\\mathcal P_i[\\Gamma_A|_{\\mathcal W_i}]),\\qquad\n \\Gamma_{q,i}=\\big((\\mathbf z_h(t),q_h(t),u_h(t))\\big)_{t\\in\\mathcal W_i}.\n\\]",
+      "reason": "轨迹保留时间顺序。"
+    }
+  ],
+  "chapters/063.tex": [
+    {
+      "before": "\\[\n R_C=\\alpha\\frac{C_{\\rm run}}{C_{\\max}}+\n       \\beta\\,\\sigma(\\dot C_{\\rm run})+\\gamma U_h+\\delta X_h,\n \\qquad \\sigma(v)=\\max(0,v)/v_0,\\quad v_0>0 .\n\\]",
+      "after": "\\[\n R_C=\\alpha\\frac{C_{\\rm run}}{C_{\\max}}+\n       \\beta\\,\\sigma_C(\\dot C_{\\rm run})+\\gamma U_h+\\delta X_h,\n \\qquad \\sigma_C(v)=\\max(0,v)/v_0,\\quad v_0>0 .\n\\]",
+      "reason": "单独命名正增长率的归一化函数。"
+    }
+  ],
+  "chapters/064.tex": [
+    {
+      "before": "\\[\n \\bar r_i^{(T)}=T^{-1}\\int_{t-T}^t r_i(s)\\,ds>\\theta_T\n\\]",
+      "after": "\\[\n \\bar\\rho_i^{(T)}=T^{-1}\\int_{t-T}^t \\rho_i(s)\\,ds>\\theta_T\n\\]",
+      "reason": "区分长期残差与各类资源需求。"
+    },
+    {
+      "before": "\\[p_j\\gets\\max(p_j,p_i),\\qquad p_i^{(0)}=b_i.\\]",
+      "after": "\\[\n p_j^{(0)}=b_j,\\qquad p_j^{(r+1)}=\\max\\big(\\{p_j^{(r)}\\}\\cup\\{p_i^{(r)}:i\\to j\\}\\big).\n\\]",
+      "reason": "逐轮传递并保留原值，覆盖无前驱的情况。"
+    }
+  ],
+  "chapters/065.tex": [
+    {
+      "before": "\\[S_0=0,\\qquad S_k=\\max(0,S_{k-1}+e_k-a).\\]",
+      "after": "\\[{D}^{+}_0=0,\\qquad {D}^{+}_k=\\max(0,{D}^{+}_{k-1}+e_k-a).\\]",
+      "reason": "区分单侧累积量与状态。"
+    },
+    {
+      "before": "\\[\\operatorname{Var}(\\widehat p)=\\frac{N-n}{N-1}\\frac{p(1-p)}{n}.\\]",
+      "after": "\\[\n \\operatorname{Var}(\\widehat p)=\\frac{\\mathbb E[Y(Y-1)]+\\mathbb E Y-(\\mathbb E Y)^2}{n^2}=\\frac{N-n}{N-1}\\frac{p(1-p)}{n}.\n\\]",
+      "reason": "通过二阶阶乘矩展开不放回抽样方差。"
+    }
+  ],
+  "chapters/073.tex": [
+    {
+      "before": "\\[\n V_k(s,b)=\\max_{e\\in A_k(s,b)}\n \\sum_{s'}p(s'\\mid s,e)\\,[g_e(s')+V_{k+1}(s',b-q_e)] .\n\\]",
+      "after": "\\[\n V_k(s,b)=\\max_{e\\in A_k(s,b)}\n \\sum_{s':\\,p(s'\\mid s,e)>0}p(s'\\mid s,e)\\,[g_e(s')+V_{k+1}(s',b-q_e)] .\n\\]",
+      "reason": "避免零概率乘以无穷代价。"
+    }
+  ],
+  "chapters/078.tex": [
+    {
+      "before": "\\[\n D_i=\\{(h_t,u_t,c_t,h_{t+\\Delta})\\mid [t,t+\\Delta]\\text{ 是有效观测区间}\\}.\n\\]",
+      "after": "\\[\n D_i=\\{(t,h_t,u_t,c_t,h_{t+\\Delta})\\mid [t,t+\\Delta]\\text{ 是有效观测区间}\\}.\n\\]",
+      "reason": "相同转移在不同时刻分别计数。"
+    }
+  ],
+  "chapters/079.tex": [
+    {
+      "before": "\\[\n \\mathcal L_{\\mathrm{sep}}=\\sum_{i,j}y_{ij}^{\\mathrm{diff}}\n \\max\\{0,m_{\\mathrm{sep}}-D(z_i^{\\mathrm{id}},z_j^{\\mathrm{id}})\\}.\n\\]",
+      "after": "\\[\n \\mathcal L_{\\mathrm{sep}}=\\sum_{i<j}y_{ij}^{\\mathrm{diff}}\n \\max\\{0,m_{\\mathrm{sep}}-D(z_i^{\\mathrm{id}},z_j^{\\mathrm{id}})\\}.\n\\]",
+      "reason": "每个无序对只计一次。"
+    },
+    {
+      "before": "\\[\n a_i=\\frac{\\exp(s(q_t,k_i)/T_R)}{\\sum_{j\\in J}\\exp(s(q_t,k_j)/T_R)},\\quad\n z^{(0)}=\\sum_{i\\in J}a_i z_i,\\quad\n z^{(l+1)}=F_{\\mathrm{comp}}(z^{(l)},E).\n\\]",
+      "after": "\\[\n a_i=\\frac{\\exp(s(q_t,k_i)/T_R)}{\\sum_{j\\in J}\\exp(s(q_t,k_j)/T_R)},\\quad\n z^{(0)}=\\sum_{i\\in J}a_i z_i,\\quad\n z^{(l+1)}=F_{\\mathrm{comp}}(z^{(l)},E|_J,q_t).\n\\]",
+      "reason": "补全只读获选的经历与当前查询。"
+    },
+    {
+      "before": "\\[\n \\mathcal L_\\Theta=\\sum_i w_i\\sum_{t\\in e_i}D(F_\\Theta(h_t,a_t),h_{t+1}).\n\\]",
+      "after": "\\[\n \\mathcal L_\\Theta=\\sum_i w_i\\sum_{t\\in e_i}D(f_\\Theta(h_t,a_t),h_{t+1}).\n\\]",
+      "reason": "一步预测器与结构更新算子分开。"
+    }
+  ],
+  "chapters/080.tex": [
+    {
+      "before": "\\[\n \\begin{aligned}\n \\mathcal A_{\\Theta_i,k}&=\\Pi_\\Theta(\\Theta_i,h_{i,k},G_{i,k},u_{i,k}),\\\\\n H_{i,k+1}&=\\mathcal F_{\\vartheta_f^{(g)}}\n (H_{i,k},\\mathcal A_{\\Theta_i,k},\\widehat E_{i,k},I_{i,k},u_{i,k}).\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n \\mathcal A_{\\Theta_i,k}&=\\Pi_\\Theta(\\Theta_i,h_{i,k},G_{i,k},u_{i,k}),\\\\\n H_{i,k+1}&=\\mathcal F_{\\vartheta_f^{(g)}}\n (H_{i,k},\\mathcal A_{\\Theta_i,k},\\widehat E_{i,k},I_{i,k}^{+},u_{i,k}).\n \\end{aligned}\n\\]",
+      "reason": "使用当前准入输入。"
+    }
+  ],
+  "chapters/082.tex": [
+    {
+      "before": "\\[\n \\dot\\xi_\\Theta=F_\\Theta(\\xi_\\Theta,\\widehat E,\\mathbf c^L,\\boldsymbol\\eta,u^L)\n\\]",
+      "after": "\\[\n \\dot\\xi_\\Theta=F_{\\xi_\\Theta}(\\xi_\\Theta,\\widehat E,\\mathbf c^L,\\boldsymbol\\eta,u^L)\n\\]",
+      "reason": "区分结构坐标更新场与生成作用。"
+    }
+  ],
+  "chapters/083.tex": [
+    {
+      "before": "\\[\n H_{k+1}=\\mathcal F_\\vartheta\n (H_k,I_{\\mathrm{env},k},\\widehat E_k,\\mathcal A_{\\Theta,k},u_k).\n\\]",
+      "after": "\\[\n H_{k+1}=\\mathcal F_\\vartheta\n (H_k,\\mathcal A_{\\Theta,k},\\widehat E_k,I_k^+,u_k).\n\\]",
+      "reason": "按统一工作循环的准入规则与顺序传参。"
+    }
+  ],
+  "chapters/084.tex": [
+    {
+      "before": "\\[\n Z_A^-\\xrightarrow{\\mathcal E_L} Z_A^+\\quad\\not\\Rightarrow\\quad \\Delta J_A>0.\n\\]",
+      "after": "\\[\n Z_A^-\\xrightarrow{e_L} Z_A^+\\quad\\not\\Rightarrow\\quad \\Delta J_A>0.\n\\]",
+      "reason": "单次学习事件与事件集合分开。"
+    }
+  ],
+  "chapters/087.tex": [
+    {
+      "before": "\\[\n \\mathbf g_t=S_{\\Phi_S}(\\mathcal X_t,\\mathbf s_t^L,B_L(t)),\\qquad\n 0\\le g_i\\le1,\\qquad\n \\mathbf c_i=g_i\\mathcal Q_i(\\mathbf s_t^L,\\mathcal X_t).\n\\]",
+      "after": "\\[\n \\mathbf g_t=S_{\\Phi_S}(\\mathcal X_t,\\mathbf s_t^L,B_L(t)),\\qquad\n 0\\le g_i\\le1,\\qquad\n \\mathbf c_i=g_i\\mathcal Q_i(\\mathbf s_t^L,\\mathcal X_t,\\mathcal H_L).\n\\]",
+      "reason": "显式传入信用分配所用历史。"
+    }
+  ],
+  "chapters/089.tex": [
+    {
+      "before": "\\[\n g_t=S_{\\Phi_S}(X_t,s_t^L),\\qquad\n c_{\\Phi_S}=\\widehat{\\frac{\\partial J_{t:T}}{\\partial\\Phi_S}},\n \\qquad\n \\Phi_{S,t+1}^{\\rm cand}=\\Phi_{S,t}+\\eta_Sc_{\\Phi_S}.\n\\]",
+      "after": "\\[\n g_t=S_{\\Phi_S}^{\\rm gate}(X_t,s_t^L),\\qquad\n c_{\\Phi_S}=\\widehat{\\frac{\\partial J_{t:T}}{\\partial\\Phi_S}},\n \\qquad\n \\Phi_{S,t+1}^{\\rm cand}=\\Phi_{S,t}+\\eta_Sc_{\\Phi_S}.\n\\]",
+      "reason": "门控输出单独记号。"
+    },
+    {
+      "before": "\\[\n u_t^L=C_{\\Phi_C}(X_t,\\mathbf c_t),\\qquad \\Phi_C\\in X_t .\n\\]",
+      "after": "\\[\n u_t^L=C_{\\Phi_C}(X_t,\\mathbf c_t),\\qquad \\Phi_C\\ \\text{为}\\ X_t\\ \\text{的一个分量} .\n\\]",
+      "reason": "控制参数是状态分量，避免集合隶属误写。"
+    }
+  ],
+  "chapters/090.tex": [
+    {
+      "before": "\\[\n \\mathbf s_t^L=(\\varepsilon_{\\rm pred},\\varepsilon_{\\rm goal},r_t,\\nu_t,\n \\mathbf b_t^{\\rm used},\\varepsilon_{\\rm time},\n \\varepsilon_{\\rm emit},\\varepsilon_{\\rm constraint}).\n\\]",
+      "after": "\\[\n \\mathbf s_t^{L,\\rm res}=(\\varepsilon_{\\rm pred},\\varepsilon_{\\rm goal},r_t,\\nu_t,\n \\mathbf b_t^{\\rm used},\\varepsilon_{\\rm time},\n \\varepsilon_{\\rm emit},\\varepsilon_{\\rm constraint}).\n\\]",
+      "reason": "标明残差信号只是学习信号的一部分。"
+    },
+    {
+      "before": "\\[\n A_t(\\mathcal R;\\mathcal D)=\n \\mathbb E_{\\Pi\\sim\\mathcal D}[U(\\Pi)\\mid\\mathcal M_t,\\mathcal R].\n\\]",
+      "after": "\\[\n A_t(\\mathcal R;\\mathcal D)=\n \\mathbb E_{\\Pi\\sim\\mathcal D}[U_t(\\Pi;\\mathcal M_t,\\mathcal R)].\n\\]",
+      "reason": "背景和资源为给定参数，期望对任务分布取。"
+    }
+  ],
+  "chapters/091.tex": [
+    {
+      "before": "\\[\n E_{t+1}=E_t\\oplus W_E(h_t,A_t,G_t,\\varepsilon_t).\n\\]",
+      "after": "\\[\n E_{t+1}=E_t\\oplus W_E(h_t,A_t^{\\rm act},G_t,\\varepsilon_t).\n\\]",
+      "reason": "经历写入取实际动作。"
+    },
+    {
+      "before": "\\[\n \\begin{aligned}\n C_t&=F_C(\\Theta_t,\\mathrm{Skills}_t,\\mathrm{BodySkills}_t,\n                 \\mathrm{Tools}_t,\\mathrm{History}_t),\\\\\n A_{t+\\Delta}&=F_A(C_t,\\mathrm{Reliability}_t,\\mathrm{Risk}_t,\n                 \\mathrm{Recovery}_t,\\mathrm{Trust}_t),\\\\\n x^{\\rm life}_t&=(C_t,R_t,A_t,U_t,H_t).\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n C_t&=F_C(\\Theta_t,\\mathrm{Skills}_t,\\mathrm{BodySkills}_t,\n                 \\mathrm{Tools}_t,\\mathrm{History}_t),\\\\\n A_{t+\\Delta}&=F_A(C_t,\\mathrm{Reliability}_t,\\mathrm{Risk}_t,\n                 \\mathrm{Recovery}_t,\\mathrm{Trust}_t),\\\\\n x^{\\rm life}_t&=(C_t,R_t^{\\rm rel},A_t,U_t,H_t).\n \\end{aligned}\n\\]",
+      "reason": "单列关系分量。"
+    }
+  ],
+  "chapters/092.tex": [
+    {
+      "before": "\\[\n \\mathcal X_A=(h,E,\\Theta,a,\\Psi,\\Omega,G,Q).\n\\]",
+      "after": "\\[\n \\mathcal X_A^{\\rm life}=(h,E,\\Theta,a,\\Psi,\\Omega,G,Q).\n\\]",
+      "reason": "生命周期坐标与其他状态空间分开。"
+    },
+    {
+      "before": "\\[\n c^*=\\arg\\min_{c\\in\\{-4,\\ldots,4\\}}\\sum_j|b_j+c-y_j|.\n\\]",
+      "after": "\\[\n c^*\\in\\arg\\min_{c\\in\\{-4,\\ldots,4\\}}\\sum_j|b_j+c-y_j|.\n\\]",
+      "reason": "允许多个极小点。"
+    }
+  ],
+  "chapters/093.tex": [
+    {
+      "before": "\\[\n H_{k+1}=F_\\vartheta^{\\rm loop}(H_k,I_k,u_k).\n\\]",
+      "after": "\\[\n H_{k+1}=F_\\vartheta^{\\rm loop}(H_k,I_k^+,R_k^E,u_k\\,;S_{m_H(k)}).\n\\]",
+      "reason": "统一第 49A 章中准入输入、情景召回与工作拍可读的结构版本。"
+    }
+  ],
+  "chapters/094.tex": [
+    {
+      "before": "\\[\n \\sup_{\\pi,\\pi_L}\\mathbb E\\!\\left[\n   \\int_{[0,T]}D(t)\\,\\mathrm dR(t)\n   -\\int_0^T D(t)\\boldsymbol\\lambda^\\mathsf T\\mathbf c_A(t)\\,\\mathrm dt\n   -\\sum_{\\ell:\\,t_\\ell^L\\le T}D(t_\\ell^L)C_\\ell^L\n \\right].\n\\]",
+      "after": "\\[\n \\sup_{\\pi,\\pi_L}\\mathbb E\\!\\left[\n   \\int_{[0,T]}D(t)\\,\\mathrm dR(t)\n   -\\int_0^T D(t)\\boldsymbol\\lambda^\\mathsf T\\mathbf c_A(t)\\,\\mathrm dt\n   -\\sum_{\\ell:\\,0\\le t_\\ell^L\\le T}D(t_\\ell^L)C_\\ell^L\n \\right].\n\\]",
+      "reason": "限定在评价窗内收费。"
+    }
+  ],
+  "chapters/100.tex": [
+    {
+      "before": "\\[\n x_B=(q,\\dot q,e,T,s,r,\\ldots),\\qquad\n \\dot x_B=F_B(x_B,u_B,x_W,d_B).\n\\]",
+      "after": "\\[\n x_B=(q,\\dot q,e,T,s,r,\\ldots),\\qquad\n \\dot x_B=F_B(x_B,x_W,u_B,d_B).\n\\]",
+      "reason": "统一身体方程的参数次序。"
+    },
+    {
+      "before": "\\[\n \\begin{aligned}\n y_B&=O_B(x_B,x_W), & \\dot x_C&=F_C(x_C,y_B,g,m),\\\\\n u_C&=\\pi_C(x_C), & \\dot x_B&=F_B(x_B,u_C,x_W),\\\\\n a_B&=A_B(x_B,u_C), & \\dot x_W&=F_W(x_W,a_B,x_{\\rm other}).\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n y_B&=O_B(x_B,x_W), & \\dot x_C&=F_C(x_C,y_B,g,m),\\\\\n u_C&=\\pi_C(x_C), & \\dot x_B&=F_B^{\\rm cl}(x_B,x_W,u_C),\\\\\n a_B&=A_B(x_B,u_C), & \\dot x_W&=F_W(x_W,a_B,x_{\\rm other}).\n \\end{aligned}\n\\]",
+      "reason": "另记闭环动力学。"
+    }
+  ],
+  "chapters/102.tex": [
+    {
+      "before": "\\[\n C_{\\rm run}(h)\\ge C_0+c\\,n f_s\\Delta T,\\qquad\n n f_s\\Delta T\\le\\frac{C_{\\max}-C_0}{c}.\n\\]",
+      "after": "\\[\n W_c\\ge W_0+c\\,n f_s\\Delta T,\\qquad\n n f_s\\Delta T\\le\\frac{B_{\\max}\\Delta T-W_0}{c}.\n\\]",
+      "reason": "窗内工作量与可用带宽乘窗长比较。"
+    },
+    {
+      "before": "\\[\n z_B^{\\rm cog}=\\Gamma_B(x_B;G,\\text{当前残差}),\\qquad\n h=\\Pi_{\\rm cog}(x_B,x_C,G).\n\\]",
+      "after": "\\[\n z_B^{\\rm cog}=\\Gamma_B(x_B;G,\\text{当前残差}),\\qquad\n h(t^+)=\\Pi_{\\rm cog}(z_B^{\\rm cog},x_C(t^-),G).\n\\]",
+      "reason": "采用可见材料和提交前状态。"
+    },
+    {
+      "before": "\\[\n \\begin{aligned}\n u_B^\\star(r_C)&\\in\\arg\\min_{u\\in\\mathcal U_B(r_C)}J_B(x_B,o_B,u,r_C),\\\\\n x_{B,k+1}&=F_B(x_{B,k},u_k,w_k),\\qquad x_{B,k}\\in\\mathcal X_B^{\\rm safe}.\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n u_B^\\star(r_C)&\\in\\arg\\min_{u\\in\\mathcal U_B(r_C)}J_B(x_B,o_B,u,r_C),\\\\\n x_{B,k+1}&=D_B(x_{B,k},u_k,w_k),\\qquad x_{B,k}\\in\\mathcal X_B^{\\rm safe}.\n \\end{aligned}\n\\]",
+      "reason": "离散步进与连续场分开。"
+    },
+    {
+      "before": "\\[\n \\begin{aligned}\n \\dot x_C&=F_C(x_C,z_{B\\to C},G,E,\\Theta,\\Psi,\\Omega),\\\\\n \\dot x_B&=F_B(x_B,r_{C\\to B},w).\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n \\dot x_C&=F_C(x_C,z_{B\\to C},G,E,\\Theta,\\Psi,\\Omega),\\\\\n \\dot x_B&=F_B^{\\rm cl}(x_B,r_{C\\to B},w).\n \\end{aligned}\n\\]",
+      "reason": "闭环接受参考量。"
+    }
+  ],
+  "chapters/103.tex": [
+    {
+      "before": "\\[\n \\begin{aligned}\n \\Phi_i^{\\rm state}&:(\\mathcal X_i,\\mathcal Y_i)\\to\\mathcal X_B^{\\rm pub},&\n \\Phi_i^{\\rm SGC}&:(\\mathcal X_i,\\mathcal Y_i)\\to\\mathcal Z_{\\rm SGC},\\\\\n \\Phi_i^{\\rm FCS}&:(\\mathcal X_i,\\mathcal Y_i)\\to\\mathcal Z_{\\rm FCS},&\n \\Psi_i^{\\rm ctrl}&:\\mathcal R_B\\rightharpoonup\\mathcal R_i^{\\rm local},\\\\\n \\Gamma_i^{\\rm cap}&:\\mathcal X_i\\to\\mathcal K_B(t).\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n \\Phi_i^{\\rm state}&:(\\mathcal X_i,\\mathcal Y_i)\\to\\mathcal X_B^{\\rm pub},&\n \\Phi_i^{\\rm SGC}&:(\\mathcal X_i,\\mathcal Y_i)\\to\\mathcal Z_{\\rm SGC},\\\\\n \\Phi_i^{\\rm FCS}&:(\\mathcal X_i,\\mathcal Y_i)\\to\\mathcal Z_{\\rm FCS},&\n \\Psi_i^{\\rm ctrl}&:\\mathcal R_B\\rightharpoonup\\mathcal R_i^{\\rm local},\\\\\n \\Gamma_i^{\\rm cap}&:\\mathcal X_i\\to\\mathcal K_i.\n \\end{aligned}\n\\]",
+      "reason": "组件的能力值先落入自身的类型空间。"
+    }
+  ],
+  "chapters/108.tex": [
+    {
+      "before": "\\[\n \\mathcal F_A=\\Phi_{\\rm FCS}(W_A^{\\rm obs},B_A,D_A,C_A),\\qquad\n f_k=g_k(z_k,z_k^{\\rm safe},\\dot z_k,u_A,\\theta_A).\n\\]",
+      "after": "\\[\n \\mathcal F_A=\\Phi_{\\rm FCS}(W_A^{\\rm obs},B_A,D_A,C_{\\rm cap}),\\qquad\n f_k=g_k(z_k,z_k^{\\rm safe},\\dot z_k,u_A,\\theta_A).\n\\]",
+      "reason": "区分能力与内容对象。"
+    },
+    {
+      "before": "\\[\n \\Delta F_k^{(i)}=\\gamma_k(o_i,B_A,C_A),\\qquad\n F_k=\\mathcal A_k\\bigl(\\{\\Delta F_k^{(i)}\\}_{i=1}^n,\n                F_k^{\\rm body},F_k^{\\rm background}\\bigr).\n\\]",
+      "after": "\\[\n \\Delta F_k^{(i)}=\\gamma_k(o_i,B_A,C_{\\rm cap}),\\qquad\n F_k=\\mathcal A_k\\bigl(\\{\\Delta F_k^{(i)}\\}_{i=1}^n,\n                F_k^{\\rm body},F_k^{\\rm background}\\bigr).\n\\]",
+      "reason": "影响增量取同一套能力参数。"
+    }
+  ],
+  "chapters/110.tex": [
+    {
+      "before": "\\[\n z_{j+1}=f_z(z_j,o_j,u_j,\\varepsilon_j),\\qquad\n \\hat x_{j+1}=f_p(z_j,u_j),\\qquad u_j=\\pi_B(z_j,r_j)\n\\]",
+      "after": "\\[\n z_{j+1}=f_z(z_j,o_{j+1},u_j,\\varepsilon_{j+1}),\\qquad\n \\hat x_{j+1}=f_p(z_j,u_j),\\qquad u_j=\\pi_B(z_j,r_j)\n\\]",
+      "reason": "动作产生的观测和残差在下一拍才可读取。"
+    }
+  ],
+  "chapters/115.tex": [
+    {
+      "before": "\\[\n P(e_t\\to E)=\\sigma(\\alpha S_t+\\beta V_t+\\gamma N_t+\\delta R_t-\\lambda U_t).\n\\]",
+      "after": "\\[\n P(e_t\\to E)=\\sigma(\\alpha S_t+\\beta V_t+\\gamma N_t+\\delta Q_t-\\lambda U_t).\n\\]",
+      "reason": "单列现实证据支持程度。"
+    },
+    {
+      "before": "\\[\\Pr(E_i\\to h\\mid q)=f(S_i,V_i,R_i,N_i\\,;\\,q),\\]",
+      "after": "\\[\\Pr(E_i\\to h\\mid q)=f(S_i,V_i,Q_i,N_i\\,;\\,q),\\]",
+      "reason": "召回与写入的证据量记号一致。"
+    }
+  ],
+  "chapters/119.tex": [
+    {
+      "before": "\\[\n \\min_{u_i(\\cdot)}\\int_t^{t+T_i}\n      [\\ell_i(x_i(\\tau),u_i(\\tau))+\\lambda_iR_i(\\tau)]\\,\\mathrm d\\tau,\n \\qquad x_i(\\tau)\\in\\mathcal C_i .\n\\]",
+      "after": "\\[\n \\min_{u_i(\\cdot)}\\int_t^{t+T_i}\n      [\\ell_i(x_i(\\tau),u_i(\\tau))+\\lambda_i\\widehat R_i(\\tau\\mid t)]\\,\\mathrm d\\tau,\n \\qquad x_i(\\tau)\\in\\mathcal C_i .\n\\]",
+      "reason": "在决策时只可使用当时可得的风险预测。"
+    }
+  ],
+  "chapters/120.tex": [
+    {
+      "before": "\\[\n \\mathbb E[V_s(x_{t+1})-V_s(x_t)\\mid x_t]\n \\leq-\\alpha_s\\|e_t\\|^2+\\beta_s\\,\\mathbb E[\\|w_t\\|^2\\mid x_t].\n\\]",
+      "after": "\\[\n \\mathbb E[V_s(x_{t+1})-V_s(x_t)\\mid\\mathcal H_t]\n \\leq-\\alpha_s\\|e_t\\|^2+\\beta_s\\,\\mathbb E[\\|w_t\\|^2\\mid\\mathcal H_t].\n\\]",
+      "reason": "以可用历史为条件，避免未经证明的马尔可夫假设。"
+    }
+  ],
+  "chapters/121.tex": [
+    {
+      "before": "\\[\n \\min_{\\pi_{\\rm adapt}}\\int_0^T\n \\big(L_R+\\lambda_s L_{\\rm sem}+\\lambda_c L_{\\rm ctrl}\n           +\\lambda_d L_{\\rm drift}+\\lambda_a C_{\\rm adapt}\\big)\\,dt .\n\\]",
+      "after": "\\[\n \\min_{\\pi_{\\rm adapt}}\\int_0^T\n \\big(L_R+\\lambda_s L_{\\rm sem}+\\lambda_c L_{\\rm ctrl}\n           +\\lambda_d L_{\\rm drift}\\big)\\,dt+\\lambda_a\\sum_{j:\\,0\\le t_j<T} C_{\\rm adapt}^{(j)} .\n\\]",
+      "reason": "将持续代价率和只在适配事件收取的费用分开。"
+    }
+  ],
+  "chapters/125.tex": [
+    {
+      "before": "\\[\n \\mathcal R_t^C=(X_t^{\\rm target},\\mathcal E_t,C_t,W_t,\\tau_t,\n                         \\mathrm{Priority}_t,\\mathrm{Authority}_t).\n\\]",
+      "after": "\\[\n \\mathcal R_t^C=(X_t^{\\rm target},\\mathcal E_t,C_t,W_t^{\\rm cost},\\tau_t,\n                         \\mathrm{Priority}_t,\\mathrm{Authority}_t).\n\\]",
+      "reason": "成本与世界状态分开。"
+    }
+  ],
+  "chapters/135.tex": [
+    {
+      "before": "\\[\n B=\\sum_ja_j(z_j-\\widehat F_i)^2\n   =\\tfrac23(0.2-0.4)^2+\\tfrac13(0.8-0.4)^2=0.08\n\\]",
+      "after": "\\[\n B=\\sum_ja_j(z_j-\\widehat F_i)^2\n   =\\tfrac23(0.2-0.4)^2+\\tfrac13(0.8-0.4)^2=0.08 .\n\\]",
+      "reason": "补公式句末标点。"
+    }
+  ],
+  "chapters/141.tex": [
+    {
+      "before": "\\[\n S_i=\\frac{\\sum_j m_j w_j q_{ij}s_{ij}}{\\sum_j m_jw_j},\\qquad\n C_i=\\frac{\\sum_j m_j w_j q_{ij}}{\\sum_jm_jw_j}.\n\\]",
+      "after": "\\[\n S_i^{\\rm match}=\\frac{\\sum_j m_j w_j q_{ij}s_{ij}}{\\sum_j m_jw_j},\\qquad\n C_i=\\frac{\\sum_j m_j w_j q_{ij}}{\\sum_jm_jw_j}.\n\\]",
+      "reason": "单列匹配量。"
+    },
+    {
+      "before": "\\[\n p_i=P(E_i\\ \\mathrm{write})=\\sigma(\\alpha N_i+\\beta V_i+\n                   \\gamma G_i+\\delta S_i+\\eta\\varepsilon_i-b).\n\\]",
+      "after": "\\[\n p_i=P(E_i\\ \\mathrm{write})=\\sigma(\\alpha N_i+\\beta V_i+\n                   \\gamma G_i+\\delta S_i^{\\rm self}+\\eta\\varepsilon_i-b).\n\\]",
+      "reason": "自我相关量与匹配量分开。"
+    }
+  ],
+  "chapters/144.tex": [
+    {
+      "before": "\\[\n s_i^{\\rm write}=\\alpha N_i+\\beta R_i+\\gamma G_i+\\delta S_i+\n                  \\eta A_i-\\lambda C_i,\\qquad\n p_i^{\\rm write}=\\sigma(s_i^{\\rm write}).\n\\]",
+      "after": "\\[\n s_i^{\\rm write}=\\alpha N_i+\\beta R_i^{\\rm pred}+\\gamma G_i+\\delta S_i^{\\rm self}+\n                  \\eta A_i^{\\rm val}-\\lambda C_i,\\qquad\n p_i^{\\rm write}=\\sigma(s_i^{\\rm write}).\n\\]",
+      "reason": "区分预测、价值与自我相关分量。"
+    },
+    {
+      "before": "\\[\n \\tau_E\\dot m_i=-\\lambda_i m_i+\\alpha_rR_i(t)+\\alpha_vV_i+\\alpha_uU_i(t).\n\\]",
+      "after": "\\[\n \\tau_E\\dot m_i=-\\lambda_i m_i+\\alpha_rR_i^{\\rm use}(t)+\\alpha_vV_i^{\\rm val}+\\alpha_uU_i(t).\n\\]",
+      "reason": "区分使用强度与价值信号。"
+    }
+  ],
+  "chapters/145.tex": [
+    {
+      "before": "\\[\n \\begin{aligned}\n dh&=F(h,\\Theta,E_{\\rm active},u,T)\\,dt+G_\\Sigma(T)\\,dW_t,\\\\\n E_i&=\\mathcal B(h[t_i^{\\rm start}:t_i^{\\rm end}])\n          &&\\text{当 }p_i^{\\rm write}>\\theta_E,\\\\\n \\tau_E\\dot m_i&=-\\lambda_i m_i+\\alpha_r R_i+\\alpha_vV_i+\\alpha_uU_i,\\\\\n \\tau_\\Theta\\dot\\Theta&=P_\\Theta(\\{E_i\\},\\varepsilon,V,\\Theta).\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n dh&=F(h,\\Theta,E_{\\rm active},u,T)\\,dt+G_\\Sigma(T)\\,dW_t,\\\\\n E_i&=\\mathcal B(h[t_i^{\\rm start}:t_i^{\\rm end}])\n          &&\\text{当 }p_i^{\\rm write}>\\theta_E,\\\\\n \\tau_E\\dot m_i&=-\\lambda_i m_i+\\alpha_r R_i^{\\rm use}+\\alpha_vV_i^{\\rm val}+\\alpha_uU_i,\\\\\n \\tau_\\Theta\\dot\\Theta&=P_\\Theta(\\{E_i\\},\\varepsilon,V,\\Theta).\n \\end{aligned}\n\\]",
+      "reason": "沿用前章的强度和价值标记。"
+    }
+  ],
+  "chapters/147.tex": [
+    {
+      "before": "\\[\n \\Gamma_t=f(\\|\\varepsilon_t\\|,R_t,N_t,P_t,G_t)\n\\]",
+      "after": "\\[\n \\Gamma_t=f(\\|\\varepsilon_t\\|,R_t,N_t,P_t,r_G(t))\n\\]",
+      "reason": "将目标相关度与目标本身分开。"
+    }
+  ],
+  "chapters/148.tex": [
+    {
+      "before": "\\[\n \\min_{u_{0:H-1}} J(u)\\quad\n \\text{满足}\\quad \\widehat x_{t+k}\\in\\mathcal X_{\\rm op},\n \\qquad 1\\le k\\le H .\n\\]",
+      "after": "\\[\n \\min_{u_{t:t+H-1}} J(u)\\quad\n \\text{满足}\\quad \\widehat x_{t+k}\\in\\mathcal X_{\\rm op},\n \\qquad 1\\le k\\le H .\n\\]",
+      "reason": "预测窗从当前控制时刻开始。"
+    }
+  ],
+  "chapters/149.tex": [
+    {
+      "before": "\\[\n p(X_{t+\\Delta}\\mid z,x)\\ne p(X_{t+\\Delta}\\mid z,x').\n\\]",
+      "after": "\\[\n p(Y_{t+\\Delta}\\mid z,x)\\ne p(Y_{t+\\Delta}\\mid z,x').\n\\]",
+      "reason": "只预测后续可观测结果。"
+    },
+    {
+      "before": "\\[\n \\Theta'=\\arg\\min_{T\\in\\mathcal T}\n \\big[\\mathcal L_{\\rm pred}(T;\\mathcal E_C)+\\lambda_C\\mathcal C(T)\n                  +\\lambda_S\\mathcal L_{\\rm stability}(T,\\Theta_{\\rm old})\\big].\n\\]",
+      "after": "\\[\n \\Theta'\\in\\arg\\min_{T\\in\\mathcal T}\n \\big[\\mathcal L_{\\rm pred}(T;\\mathcal E_C)+\\lambda_C\\mathcal C(T)\n                  +\\lambda_S\\mathcal L_{\\rm stability}(T,\\Theta_{\\rm old})\\big].\n\\]",
+      "reason": "允许多个极小点。"
+    },
+    {
+      "before": "\\[\n \\widehat X_t^{\\rm self}=\\mathbb E[X_t^{\\rm int}\\mid z_{\\le t}^{\\rm SPC}],\n \\qquad S_{\\rm self}=(\\widehat X_t,\\Sigma_t,\\tau_{\\rm obs}).\n\\]",
+      "after": "\\[\n \\widehat X_t^{\\rm self}=\\mathbb E[L X_t^{\\rm int}\\mid z_{\\le t}^{\\rm SPC}],\n \\qquad S_{\\rm self}=(\\widehat X_t^{\\rm self},\\Sigma_t,\\tau_{\\rm obs}).\n\\]",
+      "reason": "估计可读出的状态分量，保持观测维数。"
+    },
+    {
+      "before": "\\[\n C_{\\rm run}=\\sum_i w_i c_i+\\sum_{ij}r_{ij}+\\lambda_\\chi\\chi,\\qquad\n u_{\\rm CCM}=\\pi_C(C_{\\rm run},\\dot C_{\\rm run},C_{\\max}(W),S_{\\rm self}).\n\\]",
+      "after": "\\[\n C_{\\rm run}=\\sum_i w_i d_i+\\sum_{ij}r_{ij}+\\lambda_\\chi\\chi,\\qquad\n u_{\\rm CCM}=\\pi_C(C_{\\rm run},\\dot C_{\\rm run},C_{\\max}(W),S_{\\rm self}).\n\\]",
+      "reason": "区分单位负担与其他成本。"
+    }
+  ],
+  "chapters/150.tex": [
+    {
+      "before": "\\[\n \\dot x_B=F_B(x_B,u_B,w_B),\\quad\n u_B=\\pi_B(x_B,r_K,\\mathcal E_K),\\quad\n \\varepsilon_B=y_B-\\widehat y_B .\n\\]",
+      "after": "\\[\n \\dot x_B=F_B(x_B,u_B,w_B),\\quad\n u_B=\\pi_B(\\widehat x_B,r_K,\\mathcal E_K),\\quad\n \\varepsilon_{\\rm pred}=y_B-\\widehat y_B .\n\\]",
+      "reason": "控制取估计值，预测误差单列。"
+    },
+    {
+      "before": "\\[\n \\Gamma=\\alpha_rR+\\alpha_nN+\\alpha_uU+\\alpha_pP .\n\\]",
+      "after": "\\[\n \\Gamma=\\alpha_rR+\\alpha_bB_{\\rm risk}+\\alpha_nN+\\alpha_pP .\n\\]",
+      "reason": "风险与其他标量分开。"
+    }
+  ],
+  "chapters/151.tex": [
+    {
+      "before": "\\[\n \\widehat s_t^{\\rm self}=\\mathrm{SPC}(h_t,E_t^\\ast,\\Theta_t,\\Psi_t,r_t),\\qquad\n \\varepsilon_t^{\\rm SPC}=s_t^{\\rm self}-\\widehat s_t^{\\rm self}.\n\\]",
+      "after": "\\[\n \\widehat s_t^{\\rm self}=\\mathrm{SPC}(h_t,E_t^\\ast,\\Theta_t,\\Psi_t,r_t^{\\rm run}),\\qquad\n \\varepsilon_t^{\\rm SPC}=s_t^{\\rm self}-\\widehat s_t^{\\rm self}.\n\\]",
+      "reason": "单列运行时资源读数。"
+    }
+  ],
+  "chapters/153.tex": [
+    {
+      "before": "\\[\n \\mathcal E_H=(\\mathrm{SGC}^{\\rm target},\\mathrm{FCS}^{\\rm constraint},\n                       G,\\mathrm{RiskEnvelope}),\\qquad\n u^\\star\\in\\arg\\min_{u\\in\\mathcal U(\\mathcal E_H)}\n                     \\sum_{j=0}^{H}\\ell(x_j,u_j,\\mathcal E_H).\n\\]",
+      "after": "\\[\n \\mathcal E_H=(\\mathrm{SGC}^{\\rm target},\\mathrm{FCS}^{\\rm constraint},\n                       G,\\mathrm{RiskEnvelope}),\\qquad\n u^\\star\\in\\arg\\min_{u\\in\\mathcal U(\\mathcal E_H)}\n                     \\sum_{j=0}^{H}\\ell(x_{j+1},u_j,\\mathcal E_H).\n\\]",
+      "reason": "对动作后的状态计费。"
+    }
+  ],
+  "chapters/158.tex": [
+    {
+      "before": "\\[\n \\tau_a\\dot a=-a+F_{\\rm AHC}(\\mathrm{FCS},h,G).\n\\]",
+      "after": "\\[\n \\tau_a\\dot a=-a+F_{\\rm AHC}(\\widehat x_c,\\mathrm{FCS},h,G).\n\\]",
+      "reason": "纳入主体内部状态的估计。"
+    },
+    {
+      "before": "\\[\n P(E_{t+1}\\mid\\alpha_{t+1})\\ne P(E_{t+1}\\mid\\alpha_t),\n\\]",
+      "after": "\\[\n P_{\\alpha_{t+1}}(e_{t+1}\\in S)\\ne P_{\\alpha_t}(e_{t+1}\\in S),\n\\]",
+      "reason": "在共同事件上比较两种制度下的概率。"
+    }
+  ],
+  "chapters/159.tex": [
+    {
+      "before": "\\[\n \\begin{gathered}\n X(t)\\in\\mathcal X_{\\rm feasible},\\quad\n C_{\\rm run}\\le C_{\\max}(W),\\quad X_B\\in\\mathcal X_{\\rm safety},\\\\\n \\|\\dot\\Psi\\|\\le\\epsilon_\\Psi,\\quad\\|\\dot\\Omega\\|\\le\\epsilon_\\Omega,\\quad\n u_i\\in\\mathcal U_i(\\mathrm{Authority}_i).\n \\end{gathered}\n\\]",
+      "after": "\\[\n \\begin{gathered}\n X(t)\\in\\mathcal X_{\\rm feasible},\\quad\n C_{\\rm run}\\le C_{\\max}(W),\\quad X_B\\in\\mathcal X_{\\rm safety},\\\\\n \\|\\dot\\Psi\\|\\le\\nu_\\Psi,\\quad\\|\\dot\\Omega\\|\\le\\nu_\\Omega,\\quad\n u_i\\in\\mathcal U_i(\\mathrm{Authority}_i).\n \\end{gathered}\n\\]",
+      "reason": "变化速率上限与静态误差容限分开。"
+    }
+  ],
+  "chapters/161.tex": [
+    {
+      "before": "\\[ T_R=\\frac{\\tau}{1+r}\\ln\\frac{a_0-m}{h-m}. \\]",
+      "after": "\\[ T_R=\\frac{\\tau}{1+r}\\ln\\frac{a_0-m}{h_{\\rm fa}-m}. \\]",
+      "reason": "误报门槛与工作记忆分开。"
+    }
+  ],
+  "chapters/163.tex": [
+    {
+      "before": "\\[\n \\begin{aligned}\n \\tau_h\\dot h&=F_h(h,E,\\Theta,u_h),\\\\\n \\tau_E\\dot E&=F_E(E,h,\\Theta,\\Psi),\\\\\n \\tau_\\Theta\\dot\\Theta&=F_\\Theta(\\Theta,E,h,\\Psi),\\qquad\n \\tau_h\\ll\\tau_E\\ll\\tau_\\Theta .\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n \\tau_h\\dot h&=F_h(h,E,\\Theta,u_h^{\\rm ctrl}),\\\\\n \\tau_E\\dot E&=F_E(E,h,\\Theta,\\Psi),\\\\\n \\tau_\\Theta\\dot\\Theta&=F_\\Theta(\\Theta,E,h,\\Psi),\\qquad\n \\tau_h\\ll\\tau_E\\ll\\tau_\\Theta .\n \\end{aligned}\n\\]",
+      "reason": "单列控制输入。"
+    }
+  ],
+  "chapters/167.tex": [
+    {
+      "before": "\\[\n u_{\\rm exp}=(D_{\\rm div},D_{\\rm diff},N,R_{\\rm rec},R_{\\rm ref},\n A_{\\rm aut},R_{\\rm resp},F_{\\rm fail},S_{\\rm soc}).\n\\]",
+      "after": "\\[\n u_{\\rm exp}=(D_{\\rm div},D_{\\rm diff},N,R_{\\rm slot},R_{\\rm ref},\n A_{\\rm aut},R_{\\rm resp},F_{\\rm fail},S_{\\rm soc}).\n\\]",
+      "reason": "区分课程的恢复时隙与其他恢复量。"
+    }
+  ],
+  "chapters/170.tex": [
+    {
+      "before": "\\[\n G_t=\\mathcal G(h_t,\\Theta_t,\\Psi_t,\\Omega_t),\\qquad\n \\pi_t=\\Pi(h_t,\\Theta_t,G_t,B_t).\n\\]",
+      "after": "\\[\n G_t=\\mathcal G(h_t,\\Theta_t,\\Psi_t,\\Omega_t),\\qquad\n \\pi_t=\\Pi(h_t,\\Theta_t,G_t,A_t,B_t).\n\\]",
+      "reason": "策略以当前授权范围为条件。"
+    }
+  ],
+  "chapters/172.tex": [
+    {
+      "before": "\\[\n \\forall d\\in\\mathcal D_{\\rm ord},\\ \\exists T_r<\\infty:\n \\quad X_A(t_0+T_r)\\in\\mathcal K_{\\rm viable}.\n\\]",
+      "after": "\\[\n \\forall d\\in\\mathcal D_{\\rm ord},\\ \\exists 0\\le T_r<\\infty:\n \\quad X_A(t_0+T_r)\\in\\mathcal K_{\\rm viable}.\n\\]",
+      "reason": "恢复时长不能为负。"
+    }
+  ],
+  "chapters/174.tex": [
+    {
+      "before": "\\[\n H_{\\rm SPC}=(E_{\\rm state},L_{\\rm delay},B_{\\rm bias},C_{\\rm cal},\n O_{\\rm coverage},M_{\\rm monitor},S_{\\rm stability}).\n\\]",
+      "after": "\\[\n \\mathbf H_{\\rm SPC}=(E_{\\rm state},L_{\\rm delay},B_{\\rm bias},C_{\\rm cal},\n O_{\\rm coverage},M_{\\rm monitor},S_{\\rm stability}).\n\\]",
+      "reason": "明确观察健康指标是向量。"
+    }
+  ],
+  "chapters/175.tex": [
+    {
+      "before": "\\[\n \\tau_T\\dot T=-T+g_Tf_T+\\sum_j c_ja_j .\n\\]",
+      "after": "\\[\n \\tau_T\\dot T=-T+g_Tf_T+\\sum_{j\\ne T} c_ja_j .\n\\]",
+      "reason": "排除重复的自身耦合。"
+    },
+    {
+      "before": "\\[\n z_i=\\sum_j W_{ij}c_j\\,\\phi(f_j,\\dot f_j),\\qquad 0\\le c_j\\le1.\n\\]",
+      "after": "\\[\n z_i=\\sum_j W_{ij}\\zeta_j\\,\\phi(f_j,\\dot f_j),\\qquad 0\\le \\zeta_j\\le1.\n\\]",
+      "reason": "将信号可信度与耦合系数分开。"
+    },
+    {
+      "before": "\\[\n \\begin{aligned}\n T_{\\rm rec}&=\\inf\\{s\\ge0:\\|a(t_0+s)-b\\|<\\epsilon\\},\\\\\n R_{{\\rm sat},i}&=\\frac1T\\int_{t_0}^{t_0+T}\n           \\mathbf1[a_i(t)\\in\\mathcal S_i^{\\rm sat}]\\,dt .\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n T_{\\rm rec}&=\\inf\\{s\\ge0:\\|a(t_0+s)-b\\|\\le\\epsilon\\},\\\\\n R_{{\\rm sat},i}&=\\frac1T\\int_{t_0}^{t_0+T}\n           \\mathbf1[a_i(t)\\in\\mathcal S_i^{\\rm sat}]\\,dt .\n \\end{aligned}\n\\]",
+      "reason": "采用闭邻域，边界等号可命中。"
+    }
+  ],
+  "chapters/180.tex": [
+    {
+      "before": "\\[\n \\int_{t_0}^{t_f}\\left[P(x)+\\lambda_R L_{\\rm reality}\n      +\\lambda_I C_I(u)+\\lambda_C L_{\\rm continuity}\\right]dt .\n\\]",
+      "after": "\\[\n \\int_{t_0}^{t_f}\\left[P(x)+\\lambda_R L_{\\rm reality}\n      +\\lambda_I c_I(u)+\\lambda_C L_{\\rm continuity}\\right]dt .\n\\]",
+      "reason": "费用率与累计量分开。"
+    }
+  ],
+  "chapters/181.tex": [
+    {
+      "before": "\\[\n D_G(t)=\\sum_{i\\ \\rm open} w_i\\,{\\rm Age}_i\\,{\\rm Uncertainty}_i\\,{\\rm Importance}_i\n\\]",
+      "after": "\\[\n D_{\\rm debt}(t)=\\sum_{i\\ \\rm open} w_i\\,{\\rm Age}_i\\,{\\rm Uncertainty}_i\\,{\\rm Importance}_i\n\\]",
+      "reason": "未完成承诺的债务另记。"
+    }
+  ],
+  "chapters/182.tex": [
+    {
+      "before": "\\[ q_{ij}=\\frac{\\sum_{b\\in B}\\mathbf 1\\{J^C_{ij}(b)>0\\}}{|B|} . \\]",
+      "after": "\\[ \\rho^C_{ij}=\\frac{\\sum_{b\\in B}\\mathbf 1\\{N^C_{ij}(b)>0\\}}{|B|} . \\]",
+      "reason": "以实际交接数判断活跃窗，正负效用相抵仍可能有交接。"
+    }
+  ],
+  "chapters/183.tex": [
+    {
+      "before": "\\[\n d_i-2\\le b\\le d_i+2 .\n\\]",
+      "after": "\\[\n \\delta_i-2\\le b_{12}\\le \\delta_i+2 .\n\\]",
+      "reason": "标明差值方向和两把尺的顺序。"
+    }
+  ],
+  "chapters/184.tex": [
+    {
+      "before": "\\[\n C_{\\rm active}:(I,M,X,G)\\mapsto C_{\\rm new},\n\\]",
+      "after": "\\[\n C_{\\rm active}:(I,M,X_{\\rm ctx},G)\\mapsto C_{\\rm new},\n\\]",
+      "reason": "上下文与完整状态分开。"
+    }
+  ],
+  "chapters/186.tex": [
+    {
+      "before": "\\[\n a_t^\\ast\\in\\arg\\max_{a\\in\\mathcal A_{\\rm adm}(t)}\n \\mathbb E[V(\\widehat W_{t+\\Delta})\\mid a,z_t].\n\\]",
+      "after": "\\[\n a_t^\\ast\\in\\arg\\max_{a\\in\\mathcal A_{\\rm adm}(t)}\n \\mathbb E[U_{\\rm val}(\\widehat W_{t+\\Delta})\\mid a,z_t].\n\\]",
+      "reason": "用价值函数专用记号，避免与对象集或其他评价量混用。"
+    }
+  ],
+  "chapters/187.tex": [
+    {
+      "before": "\\[\n P_0=p_0+p_3,\\qquad\n P_1=p_0+p_1+p_2,\\qquad\n P_1-P_0=p_1+p_2-p_3.\n\\]",
+      "after": "\\[\n P_{\\rm before}=p_0+p_3,\\qquad\n P_{\\rm after}=p_0+p_1+p_2,\\qquad\n P_{\\rm after}-P_{\\rm before}=p_1+p_2-p_3.\n\\]",
+      "reason": "分开调整前后的总概率与各项概率。"
+    }
+  ],
+  "chapters/188.tex": [
+    {
+      "before": "\\[\n p(e_{t+1}\\mid A_t,\\pi_t,\\mathcal W_t).\n\\]",
+      "after": "\\[\n p(e_{t+1}\\mid \\mathcal A_t,\\pi_t,\\mathcal W_t).\n\\]",
+      "reason": "统一主体状态的条件记号。"
+    }
+  ],
+  "depth/fwlt49a.tex": [
+    {
+      "before": "\\[\n\\begin{aligned}\n H_{k+1}&=F_\\vartheta^{\\rm loop}(H_k,I_k^+,R_k^E,u_k\\,;S_{m(k)}),\\\\\n E_{n+1}&=F_E(E_n,\\mathcal T_n,S_{m(n)}),\\\\\n S_{m+1}&=F_C(S_m,\\mathcal A_m(E)).\n\\end{aligned}\n\\]",
+      "after": "\\[\n\\begin{aligned}\n H_{k+1}&=F_\\vartheta^{\\rm loop}(H_k,I_k^+,R_k^E,u_k\\,;S_{m_H(k)}),\\\\\n E_{n+1}&=F_E(E_n,\\mathcal T_n,S_{m_E(n)}),\\\\\n S_{m+1}&=F_C(S_m,\\mathcal A_m(E)).\n\\end{aligned}\n\\]",
+      "reason": "工作拍和情景提交各用自己的时钟取得可见的结构版本。"
+    }
+  ]
+}

@@ -1022,7 +1022,7 @@
       "budget": 24,
       "deadline": 1,
       "quiet_cost": 24,
-      "repair": 0,
+      "repair": 1,
       "spent": 24,
       "delay": null,
       "status": "idle_limit"
@@ -1033,7 +1033,7 @@
       "budget": 24,
       "deadline": 3,
       "quiet_cost": 24,
-      "repair": 0,
+      "repair": 1,
       "spent": 24,
       "delay": null,
       "status": "idle_limit"
@@ -1066,7 +1066,7 @@
       "budget": 24,
       "deadline": 1,
       "quiet_cost": 24,
-      "repair": 0,
+      "repair": 1,
       "spent": 24,
       "delay": null,
       "status": "idle_limit"
@@ -1077,7 +1077,7 @@
       "budget": 24,
       "deadline": 3,
       "quiet_cost": 24,
-      "repair": 0,
+      "repair": 1,
       "spent": 24,
       "delay": null,
       "status": "idle_limit"
