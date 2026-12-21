@@ -43,7 +43,7 @@ supp_tests=unittest.TestLoader().discover(support)
 supp_result=unittest.TextTestRunner(verbosity=0).run(supp_tests)
 assert supp_result.wasSuccessful() and supp_result.testsRun>0 and not supp_result.skipped
 out+=['','## 第 49A 章的实验复核','',
-      f'另做 {supp_result.testsRun} 项独立复核，全部通过。[实验说明与记录](../examples/fwlt49a/README.md)列出四行表枚举、分支收益和跨种子汇总的方法。这里复算已有记录，未重新训练模型。']
+      f'另做 {supp_result.testsRun} 项独立复核，全部通过。[实验说明与记录](../examples/fwlt49a/README.md)列出四行表枚举、分支收益和跨种子汇总的方法。两条边的导航算例从头拟合六个参数，另测 AHC 背景与回执的可见时刻。四行表部分只复算归档记录。']
 if res.skipped:
     out+=['','## 当前环境未执行的可选路径','']+[f'- {t.id()} （{reason}）' for t,reason in res.skipped]
 P('notes/experiments.md').write_text('\n'.join(out)+'\n')
@@ -56,7 +56,7 @@ added=[x for x in e if x.startswith(SUPPLEMENT+'.')]
 assert added and added==[x for x in f if x.startswith(SUPPLEMENT+'.')]
 assert len(f)>=len(e)>len(i)
 t=read('notes/validation.md')
-row='| 49A | [有限查表与预测复核](../examples/fwlt49a/README.md) | 逐一枚举 4,096 种留出准备 | 核对来源遮蔽、召回遮蔽、分支收益与跨种子汇总。独立检验局部外推与跨阶段交接 |'
+row='| 49A | [动态导航与查表复核](../examples/fwlt49a/README.md) | 导航算例训练 20 份、留出 12 份。四行表枚举 4,096 种留出准备 | 检验改向、调温、背景、授权与回执到达顺序，核对来源遮蔽、召回遮蔽、分支收益与跨种子汇总。独立检验局部外推与跨阶段交接 |'
 t=re.sub(r'^\| 49A \| .*?\n','',t,flags=re.M)
 t=t.replace('| 52–56 | control |',row+'\n| 52–56 | control |')
 t=re.sub('共运行 [0-9]+ 项单元测试[。，].*?(?=实验结果用于)',f'共运行 {res.testsRun} 项单元测试，{summary}。第 49A 章另通过 {supp_result.testsRun} 项独立复核。各章新增实现和测试入口见 [程序清单](experiments.md)。',t)

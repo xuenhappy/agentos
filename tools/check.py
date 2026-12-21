@@ -13,7 +13,9 @@ for path in ['includes.tex','part2.tex','first.tex']:
 assert supplement.count(r'\chapter{')==1 and supplement.count(r'\label{fw:chapter}')==1
 assert all(r'\label{fw:eq'+str(i)+'}' in supplement for i in range(1,30))
 supplement_figs=supplement.count(r'\inlinechart{')
-assert supplement_figs>=10,supplement_figs
+assert all(supplement.count(r'\label{fw:'+tag+'}')==1 for tag in
+           ('interfaces','nav','rankq','route','two'))
+assert supplement_figs>=21,supplement_figs
 chapters=re.findall(r'\\input\{chapters/(\d{3})\}',src)
 assert chapters==['%03d'%k for k in range(1,189)]
 assert re.findall(r'\\part\{(.*?)\}',src)==['认识论','原理论','工程篇','衍生工程']

@@ -81,7 +81,7 @@
 
 - 048　[从自回归到有限工作空间](chapters/048.tex)
 - 049　[循环演化与事件输出](chapters/049.tex)
-- 49A　[FWLT 的一种实现：知识结构生成与认知动力学预测](depth/fwlt49a.tex)
+- 49A　[FWLT 的一种实现：逐轮生成参数的语言模型](depth/fwlt49a.tex)
 - 050　[任务窗口与相对复杂度](chapters/050.tex)
 - 051　[窗口重叠、评价与归因](chapters/051.tex)
 

@@ -724,8 +724,33 @@
   "depth/fwlt49a.tex": [
     {
       "before": "\\[\n\\begin{aligned}\n H_{k+1}&=F_\\vartheta^{\\rm loop}(H_k,I_k^+,R_k^E,u_k\\,;S_{m(k)}),\\\\\n E_{n+1}&=F_E(E_n,\\mathcal T_n,S_{m(n)}),\\\\\n S_{m+1}&=F_C(S_m,\\mathcal A_m(E)).\n\\end{aligned}\n\\]",
-      "after": "\\[\n\\begin{aligned}\n H_{k+1}&=F_\\vartheta^{\\rm loop}(H_k,I_k^+,R_k^E,u_k\\,;S_{m_H(k)}),\\\\\n E_{n+1}&=F_E(E_n,\\mathcal T_n,S_{m_E(n)}),\\\\\n S_{m+1}&=F_C(S_m,\\mathcal A_m(E)).\n\\end{aligned}\n\\]",
-      "reason": "工作拍和情景提交各用自己的时钟取得可见的结构版本。"
+      "after": "\\[\n\\begin{aligned}\n H_{k+1}&=F_{\\theta_k^{\\rm eff}}^{\\rm loop}(H_k,I_k^+,R_k^E,u_k\\,;S_{m_H(k)}),\\\\\n E_{n+1}&=F_E(E_n,\\mathcal T_n,S_{m_E(n)}),\\\\\n S_{m+1}&=F_C(S_m,\\mathcal A_m(E)).\n\\end{aligned}\n\\]",
+      "reason": "工作与情景各按自己的时钟取得结构版本，工作循环使用当轮实际生成的参数。"
+    },
+    {
+      "before": "\\begin{equation}\\label{fw:eq1}\nH_k=(I_k,D_{F,k},O_k),\\qquad\nH_{k+1}=F^{\\rm loop}_{\\vartheta}(H_k,u_k,\\xi_k).\n\\end{equation}",
+      "after": "\\begin{equation}\\label{fw:eq1}\nH_k=(I_k,D_{F,k},O_k),\\qquad\nH_{k+1}=F^{\\rm loop}_{\\theta_k^{\\rm eff}}(H_k,u_k,\\xi_k).\n\\end{equation}",
+      "reason": "用逐轮有效参数表示工作状态的更新。"
+    },
+    {
+      "before": "\\begin{equation}\\label{fw:eq5}\n\\begin{aligned}\n\\bar H_k&=(I_k^+,D_{F,k},O_k),\\\\\nR_k^E&=\\mathcal R(\\bar H_k,E^{[v_k]},u_k),\\\\\n(\\widetilde D_{F,k+1},\\widetilde O_{k+1},g_k)\n &=F_\\vartheta(\\bar H_k,R_k^E,u_k,\\boldsymbol\\ell_k),\\\\\n(D_{F,k+1},O_{k+1})&=\\mathcal W_k\n   (D_{F,k},O_k,\\widetilde D_{F,k+1},\\widetilde O_{k+1},g_k).\n\\end{aligned}\n\\end{equation}",
+      "after": "\\begin{equation}\\label{fw:eq5}\n\\begin{aligned}\n\\bar H_k&=(I_k^+,D_{F,k},O_k),\\\\\n\\theta_k^{\\rm eff}&=\\mathcal N_\\psi(\\vartheta_0;s_k,a_k^{\\rm A},c_k,u_k),\\\\\nR_k^E&=\\mathcal R(\\bar H_k,E^{[v_k]},u_k),\\\\\n(\\widetilde D_{F,k+1},\\widetilde O_{k+1},g_k)\n &=F_{\\theta_k^{\\rm eff}}(\\bar H_k,R_k^E,u_k,\\boldsymbol\\ell_k),\\\\\n(D_{F,k+1},O_{k+1})&=\\mathcal W_k\n   (D_{F,k},O_k,\\widetilde D_{F,k+1},\\widetilde O_{k+1},g_k).\n\\end{aligned}\n\\end{equation}",
+      "reason": "TCE 内的导航从 SPC、AHC、目标及许可条件生成权重和温度。情景读出与生成并列，改稿由同一个语言模型完成。"
+    },
+    {
+      "before": "\\[\n \\widehat z_{k+j}=P_\\psi(z_k,u_{k:k+j-1},c_k),\n \\qquad 1\\le j\\le K_{\\rm local}.\n\\]",
+      "after": "\\[\n \\widehat z_{k+j}=P_\\psi(z_k,a_k^{\\rm A},u_{k:k+j-1},c_k),\n \\qquad 1\\le j\\le K_{\\rm local}.\n\\]",
+      "reason": "局部预测以起点可见的 AHC 输出为条件。"
+    },
+    {
+      "before": "\\begin{equation}\\label{fw:eq17}\n\\begin{aligned}\nz_k &= E_\\omega(P_{\\rm SPC}(W_k)),\\\\\n\\hat z_{k+j} &= P_\\psi^{[j]}(z_k,u_{k:k+j-1},c_k),\\\\\n\\mathcal L_{\\rm pred}\n &=\\sum_{j=1}^{K}w_j\n d\\!\\left(\\hat z_{k+j},\n {\\rm sg}\\!\\left[E_{\\bar\\omega}(P_{\\rm SPC}(W_{k+j}))\\right]\\right).\n\\end{aligned}\n\\end{equation}",
+      "after": "\\begin{equation}\\label{fw:eq17}\n\\begin{aligned}\nz_k &= E_\\omega(P_{\\rm SPC}(W_k)),\\\\\n\\hat z_{k+j} &= P_\\psi^{[j]}(z_k,a_k^{\\rm A},u_{k:k+j-1},c_k),\\\\\n\\mathcal L_{\\rm pred}\n &=\\sum_{j=1}^{K}w_j\n d\\!\\left(\\hat z_{k+j},\n {\\rm sg}\\!\\left[E_{\\bar\\omega}(P_{\\rm SPC}(W_{k+j}))\\right]\\right).\n\\end{aligned}\n\\end{equation}",
+      "reason": "训练和执行采用相同的背景输入，后继读数只供核对。"
+    },
+    {
+      "before": "\\[\n \\boxed{\\displaystyle\\max_{\\vartheta,\\psi,\\Phi}\\ \\mathbb E\n \\big[U_{\\rm local}-\\lambda_C C_{\\rm compute}\n             -\\lambda_T C_{\\rm time}-\\lambda_E C_{\\rm error}\\big]} .\n\\]",
+      "after": "\\[\n \\boxed{\\displaystyle\\max_{\\vartheta_0,\\psi,\\Phi}\\ \\mathbb E\n \\big[U_{\\rm local}-\\lambda_C C_{\\rm compute}\n             -\\lambda_T C_{\\rm time}-\\lambda_E C_{\\rm error}\\big]} .\n\\]",
+      "reason": "可学习的底座与当轮生成的有效权重分别记号。"
     }
   ]
 }
