@@ -1,4 +1,4 @@
-# 智能动力学与 AgentOS · ElegantBook 2.3 研究稿
+# 智能动力学与 AgentOS · ElegantBook 2.4 研究稿
 
 基线为 [xuenhappy/agentos 的 bd6c59b](https://github.com/xuenhappy/agentos/tree/bd6c59b4c395eee6f428f688555c1c74c62a8c3c)。本目录既可单独使用，也可放在原仓库的 v2 子目录。基线的 main.tex 保持不变。新稿从本目录的 main.tex 构建。
 
@@ -9,7 +9,8 @@
 | 阅读入口 | 用途 |
 |---|---|
 | [篇首语与全书目录](notes/reading.md) | 28 段篇首语、各章目标、合订本正文起页 |
-| [逐章衔接复核](notes/continuity.md) | 2.3 版从第 48–50 章的配送车案例进入，按合订本页码对读 189 章各自相邻的两段论证 |
+| [逐章审读记录](notes/editorial-review.md) | 189 章、25 组附录与 6 项跨章实验的具体问题、改动小节数和改写理由，另列[陈列公式对照](notes/equation-review.json) |
+| [逐章衔接复核](notes/continuity.md) | 2.4 版从第 48–50 章的配送车案例进入，按合订本页码对读 189 章各自相邻的两段论证 |
 | [前言](preface.tex) | 原稿两张地图、四个检验问题与致读者。[理论总图](front-map.tex) 为可编辑的矢量图 |
 | [CSO 学习与软件工程](chapters/126.tex) | 第 126 章讨论软件对象、操作契约、技能编译与自指学习。第 [127 章](chapters/127.tex) 检验边界，第 [98 章](chapters/098.tex) 以工单为例 |
 | [书末专题索引](concordance.tex) | 从原书 142 份文稿的 2,460 段论述反查 2,386 个新版小节。原稿位置可跳转至固定版本 |
@@ -64,9 +65,9 @@ make check
 
 ## 编辑和复核
 
-2.3 版保留原有章号、图号与篇章顺序，修订四部分导读、28 篇篇首语、正文和附录。第 49A 章先用通报改写说明预测对象，再引出联合嵌入预测架构。读者可沿“先读到什么、怎样分配下一轮计算、哪些责任要留给明天”复查三相记忆的分工。
+2.4 版保留章号、图号与篇章顺序。正文沿问题、必要条件、推导、反例与实验重新组织。第 49A 章先从两张同时有效却不同时到期的许可推出观测条件，再比较隐去操作的损失和同义改写的差别，最后引入联合嵌入预测架构。单步预测、滚动外推、动作净收益和清空工作区后的接续各有检验。
 
-- 有 2.2 版 Git 提交 `1130cad` 的本地仓库可在合订本完成排版后执行 `python3 tools/continuity.py`，复核正文小节、标题、公式标记及绘图代码并刷新对读页码。仅下载源码压缩包也可直接阅读表格。另有原版 `bd6c59b` 的独立源码目录时，可用 `python3 tools/evidence.py 原版目录` 重建原文复查表。
+- 有 2.3 版 Git 提交 `814fad8` 的本地仓库可在合订本完成排版后执行 `python3 tools/continuity.py`，复核正文小节、标题、公式标记及绘图代码并刷新对读页码。仅下载源码压缩包也可直接阅读表格。另有原版 `bd6c59b` 的独立源码目录时，可用 `python3 tools/evidence.py 原版目录` 重建原文复查表。
 
 - chapters 保存数字编号的 188 章，depth/fwlt49a.tex 保存第 49A 章，depth 还保存部分独立算法段，includes.tex 保存分篇结构和篇首语。同步修改 notes/introductions.json 可保持目录与合订本一致。分册入口由 tools/edition.py 自动生成。章目标存放于 notes/editorial-outline.md，重建索引时自动更新 outline.md 与 notes/reading.md。
 - cards.tex 按原序引入 appendix 中 25 篇附录和 6 组跨章实验。guides 为四部分导读。正文直接交代试验输入、步骤、结果、边界条件和反例。实现清单、运行环境及试验入口独立放在 notes/experiments.md 和 notes/validation.md。

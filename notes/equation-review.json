@@ -1,0 +1,79 @@
+{
+  "appendix/L.tex": [
+    {
+      "reason": "补出内核编码，使转换函数取得约定的输入。",
+      "before": "\\[\n \\mathrm{Behavior}_K(C)\\approx\\mathrm{Behavior}_B(T(C)).\n\\]",
+      "after": "\\[\n \\mathrm{Behavior}_K(C)\\approx\\mathrm{Behavior}_B(T(e_K(C))).\n\\]"
+    }
+  ],
+  "depth/fwlt49a.tex": [
+    {
+      "reason": "按当前轮准入后的快照发起查询。",
+      "before": "\\begin{equation}\\label{fw:eq2}\n\\begin{aligned}\nq_i&=f_{Q,i}(I_k,D_{F,k},O_k),\\\\\na_{ij}&=\\frac{\\exp(q_i^\\top k_j/\\sqrt{d_q}+b_{ij})}\n{\\sum_{p\\in C_i}\\exp(q_i^\\top k_p/\\sqrt{d_q}+b_{ip})},\\\\\nr_i^E&=\\sum_{j\\in C_i} a_{ij}v_j,\\qquad C_i\\ne\\varnothing .\n\\end{aligned}\n\\end{equation}",
+      "after": "\\begin{equation}\\label{fw:eq2}\n\\begin{aligned}\nq_i&=f_{Q,i}(I_k^+,D_{F,k},O_k),\\\\\na_{ij}&=\\frac{\\exp(q_i^\\top k_j/\\sqrt{d_q}+b_{ij})}\n{\\sum_{p\\in C_i}\\exp(q_i^\\top k_p/\\sqrt{d_q}+b_{ip})},\\\\\nr_i^E&=\\sum_{j\\in C_i} a_{ij}v_j,\\qquad C_i\\ne\\varnothing .\n\\end{aligned}\n\\end{equation}"
+    }
+  ],
+  "chapters/006.tex": [
+    {
+      "reason": "把实际动作写入状态动力学。",
+      "before": "\\[\n             \\dot x=F(x;\\theta(z),w),\\qquad\n             (x,u)\\in\\mathcal F(z),\\qquad\n u^*_{\\rm low}\\in\\arg\\min_{u:(x,u)\\in\\mathcal F(z)}J_{\\rm local}(x,u).\n\\]",
+      "after": "\\[\n             \\dot x=F(x,u;\\theta(z),w),\\qquad\n             (x,u)\\in\\mathcal F(z),\\qquad\n u^*_{\\rm low}\\in\\arg\\min_{u:(x,u)\\in\\mathcal F(z)}J_{\\rm local}(x,u).\n\\]"
+    }
+  ],
+  "chapters/016.tex": [
+    {
+      "reason": "统一状态与结构的参数次序。",
+      "before": "\\[\n F_i:(C_i,x_i,u_i)\\longmapsto(C_i',x_i',y_i).\n\\]",
+      "after": "\\[\n F_i:(x_i,C_i,u_i)\\longmapsto(x_i',C_i',y_i).\n\\]"
+    }
+  ],
+  "chapters/017.tex": [
+    {
+      "reason": "把未形成连边的需求纳入拓扑更新的证据。",
+      "before": "\\[\n \\begin{aligned}\n \\dot{\\mathcal G}_U&=F_U(\\mathcal G_U,\\operatorname{Act}(\\mathcal G_F,X,\\mu),\\xi_t),\\\\\n \\dot{\\mathcal G}_C&=F_C(\\mathcal G_C,O(\\mathcal G_U),\\mu_t,M_t),\\\\\n \\dot\\mu&=F_\\mu(\\mathcal G_C,\\mathcal G_F,\\text{残差},\\text{效用},\\text{成本}),\\\\\n \\tau_F\\dot Z_F&=F_F(\\langle J_C\\rangle_T,\\text{残差},\\text{效用},\\text{风险}),\\\\\n \\mathcal G_F^+&=\\mathcal R(\\mathcal G_F^-,Z_F,B).\n \\end{aligned}\n\\]",
+      "after": "\\[\n \\begin{aligned}\n \\dot{\\mathcal G}_U&=F_U(\\mathcal G_U,\\operatorname{Act}(\\mathcal G_F,X,\\mu),\\xi_t),\\\\\n \\dot{\\mathcal G}_C&=F_C(\\mathcal G_C,O(\\mathcal G_U),\\mu_t,M_t),\\\\\n \\dot\\mu&=F_\\mu(\\mathcal G_C,\\mathcal G_F,\\text{残差},\\text{效用},\\text{成本}),\\\\\n \\tau_F\\dot Z_F&=F_F(\\langle J_C\\rangle_T,\\langle D\\rangle_T,\\text{残差},\\text{效用},\\text{风险}),\\\\\n \\mathcal G_F^+&=\\mathcal R(\\mathcal G_F^-,Z_F,B).\n \\end{aligned}\n\\]"
+    }
+  ],
+  "chapters/062.tex": [
+    {
+      "reason": "先定义给定策略的收益，再对策略取上确界。",
+      "before": "\\[\n \\sup_{\\pi,\\pi_L}J_{\\rm CPAR}\n =\\mathbb E[J_{\\rm fun}-\\lambda_C C_{\\rm total}\n -\\lambda_D L_{\\rm disruption}-\\lambda_T L_{\\rm deadline}].\n\\]",
+      "after": "\\[\n J_{\\rm CPAR}(\\pi,\\pi_L)\n =\\mathbb E[J_{\\rm fun}-\\lambda_C C_{\\rm total}\n -\\lambda_D L_{\\rm disruption}-\\lambda_T L_{\\rm deadline}].\n\\]"
+    }
+  ],
+  "chapters/064.tex": [
+    {
+      "reason": "标明紧迫、等待和切换量，避免与其他符号混用。",
+      "before": "\\[\n \\Pi_i=\\alpha_g g_i+\\alpha_u u_i+\\alpha_r q_i+\\alpha_n n_i+\n \\alpha_p p_i+\\alpha_v v_i+\\alpha_d\\gamma_i w_i^{\\rm wait}\n +\\alpha_I I_i-\\beta_c k_i-\\beta_s s_i .\n\\]",
+      "after": "\\[\n \\Pi_i=\\alpha_g g_i+\\alpha_u u_i^{\\rm urg}+\\alpha_r q_i^{\\rm wait}+\\alpha_n n_i+\n \\alpha_p p_i+\\alpha_v v_i+\\alpha_d\\gamma_i w_i^{\\rm wait}\n +\\alpha_I I_i-\\beta_c k_i-\\beta_s\\ell_i .\n\\]"
+    }
+  ],
+  "chapters/066.tex": [
+    {
+      "reason": "将释放的槽位开销与整体工作状态分开。",
+      "before": "\\[\n B_{\\rm env}=\\Delta C_h+\\Delta C_{\\rm planning}+\\Delta C_{\\rm action}\n                                      +\\Delta C_{\\rm future}.\n\\]",
+      "after": "\\[\n B_{\\rm env}=\\Delta C_{\\rm slot}+\\Delta C_{\\rm planning}+\\Delta C_{\\rm action}\n                                      +\\Delta C_{\\rm future}.\n\\]"
+    }
+  ],
+  "chapters/091.tex": [
+    {
+      "reason": "用执行后的观测时刻计算目标残差。",
+      "before": "\\[\n P_t=\\operatorname{Planner}(h_t,G_t,\\Theta_t,B_t),\\qquad\n u_t^{\\rm cmd}=\\pi(P_t,h_t,x^B_t),\\qquad\n \\varepsilon^G_t=D_G(x^{\\rm obs}_t,\\mathcal X_G).\n\\]",
+      "after": "\\[\n P_t=\\operatorname{Planner}(h_t,G_t,\\Theta_t,B_t),\\qquad\n u_t^{\\rm cmd}=\\pi(P_t,h_t,x^B_t),\\qquad\n \\varepsilon^G_{t'}=D_G(x^{\\rm obs}_{t'},\\mathcal X_G).\n\\]"
+    }
+  ],
+  "chapters/112.tex": [
+    {
+      "reason": "标出机身把现实映射到可用表示的投影。",
+      "before": "\\[\n C_U\\ \\longrightarrow\\ \\mathcal G_t^{\\rm full}\n \\xrightarrow{\\rho_{A_t}}\\mathcal G_t^{\\rm view}\n \\longrightarrow C_{A,t}^{(r,e)} .\n\\]",
+      "after": "\\[\n C_U\\xrightarrow{\\pi^B}\\mathcal G_t^{\\rm full}\n \\xrightarrow{\\rho_{A_t}}\\mathcal G_t^{\\rm view}\n \\longrightarrow C_{A,t}^{(r,e)} .\n\\]"
+    }
+  ],
+  "chapters/118.tex": [
+    {
+      "reason": "写明对应传感证据的存在量词和对象绑定。",
+      "before": "\\[\n \\mathrm{Observed}(x)\\Rightarrow\\exists\\,\\mathrm{SensorEvidence}(x),\n \\qquad u\\in\\mathcal U_{\\rm forbidden}\\Rightarrow\\mathrm{Denied}(u).\n\\]",
+      "after": "\\[\n \\mathrm{Observed}(x)\\Rightarrow\\exists e:\\mathrm{SensorEvidence}(e,x),\n \\qquad u\\in\\mathcal U_{\\rm forbidden}\\Rightarrow\\mathrm{Denied}(u).\n\\]"
+    }
+  ]
+}
