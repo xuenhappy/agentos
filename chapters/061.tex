@@ -8,7 +8,7 @@
 
 \subsection{一次正确读出以后还要观察什么}\label{long:ch061cpar}
 
-以终端求解为目的的循环可以写成
+把评价停在甲机报出位置的那一秒，它已经交出了一个答案。若只要求一次读出，我们习惯怎样给这种计算打分？以终端求解为目的的循环可以写成
 \[
  H_{k+1}=F_\vartheta(H_k,X),\qquad Y_K=\mathcal P_{\rm out}(H_K).
 \]
@@ -44,7 +44,7 @@ FWLT 的一次循环只是内部演化的一步。若用连续时间近似，演
 
 \subsection{主体能看见工作记忆的多少细节}\label{long:ch061projection}
 
-记 $h=(h_{\rm aux},H)$，其中 $H=(I,D_F,O)$ 分别包含输入区、可用非词元表示的草稿区和多模态输出区。辅助状态保存对象身份、语义绑定、结构引用及其他运行信息。对每个局部状态逐个建立控制副本，会让观察活动本身占满有限界面。因而采用有限投影
+现在让乙机在收到改号通知的同时，报告自己是否还在反复核对旧地图。要回答这个问题，它能像事后查日志的人一样看见全部计算细节吗？记 $h=(h_{\rm aux},H)$，其中 $H=(I,D_F,O)$ 分别包含输入区、可用非词元表示的草稿区和多模态输出区。辅助状态保存对象身份、语义绑定、结构引用及其他运行信息。对每个局部状态逐个建立控制副本，会让观察活动本身占满有限界面。因而采用有限投影
 \[
  \Gamma_h^\delta(t)=h\big|_{[t-\delta,t]},\qquad
  \mathbf z_h(t)=\mathcal P_h(h(t),H(t),\Gamma_h^\delta(t)),\qquad
@@ -58,7 +58,7 @@ FWLT 的一次循环只是内部演化的一步。若用连续时间近似，演
 
 \subsection{给七组观测量安排可核查的来源}\label{long:ch061observe}
 
-把可调制区域写成 $\mathcal V_H=\{v_1,\ldots,v_N\}$。它可以按槽位、局部关系簇、计算区域或有功能含义的状态子空间划分。先固定区域表、测量版本与时间基准，再构造
+一条简报若只写着“反复核对”，无法区分三个假设各查一次和同一假设连查三遍。要使这种差别在重放时仍看得见，先要把每组统计量追到原来计数的位置。把可调制区域写成 $\mathcal V_H=\{v_1,\ldots,v_N\}$。它可以按槽位、局部关系簇、计算区域或有功能含义的状态子空间划分。先固定区域表、测量版本与时间基准，再构造
 \[
  \mathbf z_h=(A_h,V_h,K_h,U_h,\chi_h^{\rm resp},\mathbf P_h,\boldsymbol\varepsilon_h).
 \]
@@ -120,7 +120,7 @@ FWLT 的一次循环只是内部演化的一步。若用连续时间近似，演
 
 \subsection{相态判别要经得起反例}\label{long:ch061judge}
 
-相态观测窗 $\mathcal W_h(t)=[t-\delta_h,t]$ 可以比任务窗口短，也可跨过几个任务。令 $q_h(t)=\mathcal Q_{\rm phase}(\mathbf z_h|_{\mathcal W_h(t)})$，结合均值、变化趋势、结构保持和受扰响应来估计。无需为每个窗口重新初始化 FWLT。一个短暂峰值可能只对应一次输出准备，切换次数多也可能只是排序接近。实践中可同时保留短窗峰值和长窗趋势，报告观察覆盖率与模型不确定性。
+试着抹去采样表上的任务名称，只看某个窗口的激活忽高忽低。若据此就认定系统正在失稳，一次有用的改道也很可能被拦住。为每类判断保留一个会令它出错的例子，比只给出典型曲线更容易校准。相态观测窗 $\mathcal W_h(t)=[t-\delta_h,t]$ 可以比任务窗口短，也可跨过几个任务。令 $q_h(t)=\mathcal Q_{\rm phase}(\mathbf z_h|_{\mathcal W_h(t)})$，结合均值、变化趋势、结构保持和受扰响应来估计。无需为每个窗口重新初始化 FWLT。一个短暂峰值可能只对应一次输出准备，切换次数多也可能只是排序接近。实践中可同时保留短窗峰值和长窗趋势，报告观察覆盖率与模型不确定性。
 
 基态应能以较低成本维持必要感知、身份和目标背景，复用有效关系，完成常规预测与行为，并随时响应新输入。它可以表现为局部周期或随环境缓慢迁移的动态平衡。若 $V_h$ 接近零却对有明确意义的安全测试输入没有反应，应检查冻结、输入失联与调度饥饿。
 
@@ -134,7 +134,7 @@ FWLT 的一次循环只是内部演化的一步。若用连续时间近似，演
 
 \subsection{从转换箭头到有条件的可达性}\label{long:ch061reach}
 
-取情境 $\kappa=(G,x_{\rm obs},E,\Theta,\mathbf r,\Psi,\Omega)$，包含目标、观测、记忆、资源、自我约束和 DGA 方向。这里 $\kappa$ 是情境元组，关系兼容度仍带边下标。对于 $q_i\in\mathcal Q_h=\{q_G,q_C,q_T,\ldots\}$，可将一次宏观变化记作
+给上一窗定了类，恰好就有了描述一次转换的起点。至于能不能顺利走到另一种组织，要看允许经过哪些中间状态。取情境 $\kappa=(G,x_{\rm obs},E,\Theta,\mathbf r,\Psi,\Omega)$，包含目标、观测、记忆、资源、自我约束和 DGA 方向。这里 $\kappa$ 是情境元组，关系兼容度仍带边下标。对于 $q_i\in\mathcal Q_h=\{q_G,q_C,q_T,\ldots\}$，可将一次宏观变化记作
 \[
  q_h(t^+)=\mathcal J_q(q_h(t^-),\mathbf z_h(t),\kappa(t),u(t)).
 \]
@@ -157,7 +157,7 @@ FWLT 的一次循环只是内部演化的一步。若用连续时间近似，演
 
 \subsection{压缩会丢掉决定下一步的量}\label{long:ch061closure}
 
-在投影可微、使用当前状态局部连续坐标的区间里，对 $\mathbf z_h=\mathcal P_h(h)$ 求导，
+用相态作路径搜索的节点，暗含一个要求。同一节点若有两种内部准备，它们至少应当允许选定的下一步。这个要求可以从宏观读数的变化率查起。在投影可微、使用当前状态局部连续坐标的区间里，对 $\mathbf z_h=\mathcal P_h(h)$ 求导，
 \[
  \dot{\mathbf z}_h=D_h\mathcal P_h(h)\,\dot h
  =D_h\mathcal P_h(h)F_h(h,E,\Theta,Z_C,x_{\rm obs},\mathbf r).
@@ -189,7 +189,7 @@ $\eta_h$ 收纳有限近期历史或隐状态估计，带帽量仅为有资格�
 
 \subsection{把高成本重组留在需要它的区域}\label{long:ch061local}
 
-将工作记忆描述为 $h=\operatorname{Couple}(h_1,\ldots,h_{N_R})$。由有效依赖邻域 $\mathcal N(i)$ 得到局部投影 $\mathbf z_i=\mathcal P_i(h_i,h_{\mathcal N(i)})$ 及相态 $q_i=\mathcal Q_i^{\rm phase}(\mathbf z_i)$。记录局部组合 $(q_1,\ldots,q_{N_R})$，可以看到查证区竞争激烈的同时，身份、常规感知和动作维持仍然稳定。两个区域一个升高、一个降低，总平均甚至完全不动。
+乙机只需重新查明入口，沿途的避障却一刻也不能停。把整份工作记忆归在一个相态名下，也就看不见哪里该变、哪里必须照常运转。将工作记忆描述为 $h=\operatorname{Couple}(h_1,\ldots,h_{N_R})$。由有效依赖邻域 $\mathcal N(i)$ 得到局部投影 $\mathbf z_i=\mathcal P_i(h_i,h_{\mathcal N(i)})$ 及相态 $q_i=\mathcal Q_i^{\rm phase}(\mathbf z_i)$。记录局部组合 $(q_1,\ldots,q_{N_R})$，可以看到查证区竞争激烈的同时，身份、常规感知和动作维持仍然稳定。两个区域一个升高、一个降低，总平均甚至完全不动。
 
 \input{legacy/f087.tex}
 
@@ -204,6 +204,8 @@ $\eta_h$ 收纳有限近期历史或隐状态估计，带帽量仅为有资格�
 
 \section{测量恢复时间、功能损失与必要结构保留}
 
+保住避障区域，给入口核验腾出空间，已经说明了乙机在内部怎样安排工作。巡检员要问的却是何时可以重新带队通过。这需要把几个区域的读数合到同一项现实要求下。
+
 \subsection{恢复到哪里才算可用}\label{long:ch061domain}
 
 给定情境 $\kappa$，定义宏观功能可接受域
@@ -213,7 +215,7 @@ $\eta_h$ 收纳有限近期历史或隐状态估计，带帽量仅为有资格�
 \]
 判据要检查必要关系能否维持，相关区域能否在截止前形成输出，工作界面和资源是否越界，身份与目标约束是否得到保护，受扰后是否还有足够的响应和恢复能力。常规巡检中低成本保持即可，若陌生路口出现互相矛盾的标志，同样的活动范围可能根本不足以完成核验。因此 $\mathcal K_h^{\rm fun}(\kappa_1)$ 与 $\mathcal K_h^{\rm fun}(\kappa_2)$ 可以不同。
 
-认知层的检查通过后，仍要确认完整主体状态 $\mathcal X_A$ 是否满足全部约束 $\mathcal K_A$。两台机器可能给出同样高质量的路线，其中一台的通行授权已失效。即使当前身份、权限、机身条件都合格，也可能剩余资源不足以在下一次允许扰动下维持这些条件。若要保证持续满足，必须进一步研究完整主体的可生存核 $\operatorname{Viab}(\mathcal K_A)$。
+就算乙机已经找到通往新入口的路线，若绕行需要的电量超过机身余量，巡检员仍不能据此出发。认知层的检查通过后，仍要确认完整主体状态 $\mathcal X_A$ 是否满足全部约束 $\mathcal K_A$。两台机器可能给出同样高质量的路线，其中一台的通行授权已失效。即使当前身份、权限、机身条件都合格，也可能剩余资源不足以在下一次允许扰动下维持这些条件。若要保证持续满足，必须进一步研究完整主体的可生存核 $\operatorname{Viab}(\mathcal K_A)$。
 
 \readtable{\begin{tabular}{@{}p{3.7cm}p{5.9cm}p{5.7cm}@{}}
 \hline
@@ -229,7 +231,7 @@ $\mathcal X_A\in\operatorname{Viab}(\mathcal K_A)$&给定扰动集、时域与�
 
 \subsection{状态复原与适应性恢复}\label{long:ch061restore}
 
-设扰动时刻为 $t_d$，此前状态 $H^-=H(t_d^-)$，情境由 $\kappa^-$ 变到 $\kappa^+$。用 $d_H(H(t_r),H^-)\le\epsilon_H$ 检查状态复原，用 $\mathbf z_h(t_r)\in\mathcal K_h^{\rm fun}(\kappa(t_r))$ 并通过现实与治理验收来检查功能恢复。前者度量接近过去的程度，后者要求当下能用。入口和授权未变、临时缓存损坏时，恢复旧快照可能同时满足二者。
+只要入口还在原处，让甲机重新装入旧地图似乎再合理不过。这项恢复方法究竟用到了环境的哪一个条件？设扰动时刻为 $t_d$，此前状态 $H^-=H(t_d^-)$，情境由 $\kappa^-$ 变到 $\kappa^+$。用 $d_H(H(t_r),H^-)\le\epsilon_H$ 检查状态复原，用 $\mathbf z_h(t_r)\in\mathcal K_h^{\rm fun}(\kappa(t_r))$ 并通过现实与治理验收来检查功能恢复。前者度量接近过去的程度，后者要求当下能用。入口和授权未变、临时缓存损坏时，恢复旧快照可能同时满足二者。
 
 \input{legacy/f088.tex}
 
@@ -237,7 +239,7 @@ $\mathcal X_A\in\operatorname{Viab}(\mathcal K_A)$&给定扰动集、时域与�
 
 \subsection{扰动中保持、退化后恢复和改变组织}\label{long:ch061abilities}
 
-对扰动集合 $\mathcal D_{\rm adm}$ 及固定窗口 $[t_d,t_d+T]$，把必要功能写成向量 $\mathbf Q_{\rm ess}=(Q_1,\ldots,Q_m)$，情境门槛为 $\mathbf q_{\min}(\kappa(t))$。若在指定扰动下整个窗口都有
+再加一台丙机。它在施工期间一直维持最低巡检能力，根本没有出现待恢复的中断。若只在中断后启动秒表，表现最稳的一台反而不会进入样本。对扰动集合 $\mathcal D_{\rm adm}$ 及固定窗口 $[t_d,t_d+T]$，把必要功能写成向量 $\mathbf Q_{\rm ess}=(Q_1,\ldots,Q_m)$，情境门槛为 $\mathbf q_{\min}(\kappa(t))$。若在指定扰动下整个窗口都有
 \[
  \mathbf Q_{\rm ess}(t)\succeq\mathbf q_{\min}(\kappa(t)),
 \]
@@ -263,7 +265,7 @@ $\mathcal X_A\in\operatorname{Viab}(\mathcal K_A)$&给定扰动集、时域与�
 
 \subsection{先定义连续达标，再确定何时可以确认}\label{long:ch061time}
 
-令 $\mathcal V_{\rm fun}(t)=1$ 表示必要宏观组织、现实功能、安全和资源治理条件联合合格。在线系统只能得到有限估计 $\widehat{\mathcal V}_{\rm fun}$，有些条件还须等待外部回执。给定保持时长 $\Delta_{\rm hold}>0$，令
+即便约定了哪些功能必须始终满足、哪些允许短时下降，读秒还有一个歧义。一次刚好达标的回执，究竟标志着恢复开始了，还是已经足以宣布恢复？令 $\mathcal V_{\rm fun}(t)=1$ 表示必要宏观组织、现实功能、安全和资源治理条件联合合格。在线系统只能得到有限估计 $\widehat{\mathcal V}_{\rm fun}$，有些条件还须等待外部回执。给定保持时长 $\Delta_{\rm hold}>0$，令
 \[
  T_{\rm rec}=\inf\{\tau\ge0:\mathcal V_{\rm fun}(s)=1,\
  \forall s\in[t_d+\tau,t_d+\tau+\Delta_{\rm hold}]\}.
@@ -293,7 +295,7 @@ $\Delta s_{\rm rec}=s(t_d+T_{\rm rec})-s(t_d)$。相同的内部更新量可能�
 
 \subsection{同样四拍恢复，哪条轨迹损失更大}\label{long:ch061loss}
 
-将参考水平记作 $Q_{\rm ref}$，实际表现记作 $Q_{\rm act}$。固定比较期限 $T$，定义
+从第一次连续合格的左端点往前看，有的机身只短暂失去导航提示，有的机身却在整段等待中无法报告位置。秒表会给它们同一个读数。将参考水平记作 $Q_{\rm ref}$，实际表现记作 $Q_{\rm act}$。固定比较期限 $T$，定义
 \[
  L_{\rm disruption}(T)=\int_{t_d}^{t_d+T}[Q_{\rm ref}(t)-Q_{\rm act}(t)]_+\,\mathrm dt,
  \qquad [x]_+=\max(x,0).
@@ -334,7 +336,7 @@ $\Delta s_{\rm rec}=s(t_d+T_{\rm rec})-s(t_d)$。相同的内部更新量可能�
 
 \subsection{哪些结构在重组以后仍算保留}\label{long:ch061preserve}
 
-设 $\mathcal C_{\rm valid}^-$ 是扰动前有持续价值的结构。先检查它们在新情境下的有效性，再检查恢复后能否保持或等价重建，
+功能损失和资源账都算清了，重组时丢掉的东西仍可能要到下次值班才显出代价。例如乙机更新了入口，却忘了受托复查另一条支路。要查出这类损失，必须先从旧图中挑出今天仍然有效的部分。设 $\mathcal C_{\rm valid}^-$ 是扰动前有持续价值的结构。先检查它们在新情境下的有效性，再检查恢复后能否保持或等价重建，
 \[
  \begin{aligned}
  \mathcal C_{\rm keep}&=\{c\in\mathcal C_{\rm valid}^-:\operatorname{Valid}(c,\kappa^+)=1\},\\
@@ -368,7 +370,7 @@ $\Delta s_{\rm rec}=s(t_d+T_{\rm rec})-s(t_d)$。相同的内部更新量可能�
 
 \subsection{把指标写入可重放的评价记录}\label{long:ch061implementation}
 
-将上述结果合成
+把甲乙两机的记录交给没有参加这次巡检的人，他应能独立判定谁在何时重新可用、谁还欠一项复查。将上述结果合成
 $\mathcal M_{\rm rec}=(T_{\rm rec},L_{\rm disruption},C_{\rm window},P_{\rm fail},R_{\rm retain},R_{\rm adapt})$。
 其中 $P_{\rm fail}$ 按预先定义的期限与失败口径在可比较试验中估计。$R_{\rm adapt}$ 可选用新条件下独立检验项目的通过比例，并同时列出原条件下的退化。只针对同一条变更记录反复重试，不足以说明适应能够迁移。尚未完成观察的样本数与失败计数应分列。
 

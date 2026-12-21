@@ -4,7 +4,7 @@ No automatic claim of semantic equivalence. Run beside the original sources.
 from pathlib import Path as P
 from collections import Counter,defaultdict
 from edition import read,index
-import re,json
+import re,json,sys
 url='https://github.com/xuenhappy/agentos/blob/bd6c59b4c395eee6f428f688555c1c74c62a8c3c/'
 cats={
  '陈列公式':r'\\\[|\$\$|\\begin\{(?:equation|align|alignat|gather|multline|displaymath|eqnarray)\*?\}|\\\(\\displaystyle',
@@ -26,9 +26,9 @@ def marks(s):
  return c
 def labels(fn):
  return {k:(ch,pg) for k,ch,pg in re.findall(r'\\newlabel\{long:([^}]+)\}\{\{([^}]+)\}\{(\d+)\}',read('build/'+fn+'.aux'))}
-def run():
+def run(source_dir=P('..')):
     idx=index()
-    src={s:marks(read('../'+s)) for s in {name for items in idx.values() for name,*_ in items}}
+    src={s:marks(read(source_dir/s)) for s in {name for items in idx.values() for name,*_ in items}}
     assert len(src)==142
     total=Counter()
     for d in src.values():
@@ -60,4 +60,4 @@ def run():
     P('notes/review.md').write_text('\n'.join(out)+'\n')
     P('notes/review.tsv').write_text('\n'.join(rows)+'\n')
     print(len(rows)-1,total)
-if __name__=='__main__':run()
+if __name__=='__main__':run(P(sys.argv[1]) if len(sys.argv)>1 else P('..'))

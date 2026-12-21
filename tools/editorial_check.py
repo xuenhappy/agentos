@@ -54,7 +54,7 @@ if '--print' in sys.argv:
     assert list(goals)==list(starts)
     header=source.split('## 先看篇章总目录',1)[1].split('\n---\n',1)[0]
     rows=['# 《智能动力学与 AgentOS》篇首语与全书目录','',
-          f'**四部分 · {len(intros)} 篇 · {len(starts)} 章**　｜　ElegantBook 2.2　｜　2026 年 12 月 21 日','',
+          f'**四部分 · {len(intros)} 篇 · {len(starts)} 章**　｜　ElegantBook 2.3　｜　2026 年 12 月 21 日','',
           '页码以合订本的正文页脚为准。第 49A 章补入第二部分第 10 篇，第 50 章及后续章号沿用原编号。']
     seen=[]; parts=0; volumes=0
     for line in header.splitlines():
