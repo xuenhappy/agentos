@@ -30,6 +30,17 @@ def run(source_dir=P('..')):
     idx=index()
     src={s:marks(read(source_dir/s)) for s in {name for items in idx.values() for name,*_ in items}}
     assert len(src)==142
+    # Check every original body line, including passages without any category marker.
+    covered = defaultdict(set)
+    for entries in idx.values():
+        for file, span, *_ in entries:
+            lo, hi = map(int, span.split('–'))
+            covered[file].update(range(lo, hi + 1))
+    for file, positions in covered.items():
+        content = read(source_dir / file).splitlines()
+        missing = [i for i, text in enumerate(content, 1)
+                   if i not in positions and text.strip() and not text.lstrip().startswith('%')]
+        assert not missing, (file, missing)
     total=Counter()
     for d in src.values():
         for k,positions in d.items():total[k]+=len(positions)

@@ -27,7 +27,7 @@
 \title{智能动力学与 AgentOS}
 \subtitle{从一次落足到持续主体}
 \author{XuEn}
-\version{2.4}
+\version{2.5}
 \date{2026 年 12 月}
 \cover{covers/loops.png}
 \hypersetup{unicode,bookmarksdepth=chapter,colorlinks=true,linkcolor=cyanink,urlcolor=cyanink,pdftitle={智能动力学与 AgentOS},pdfauthor={XuEn}}
@@ -41,7 +41,7 @@
   \begin{titlepage}
     \AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{\@cover}}
     \AddToShipoutPictureFG*{\AtPageUpperLeft{%
-      \put(\LenToUnit{137mm},\LenToUnit{-24mm}){\makebox(0,0){\color{warmgold}\sffamily\small 智 能 动 力 学 研 究 \quad / \quad 2.4}}
+      \put(\LenToUnit{137mm},\LenToUnit{-24mm}){\makebox(0,0){\color{warmgold}\sffamily\small 智 能 动 力 学 研 究 \quad / \quad 2.5}}
       \put(\LenToUnit{137mm},\LenToUnit{-43mm}){\makebox(0,0){\color{deepblue}\bfseries\fontsize{49}{58}\selectfont 智能动力学}}
       \put(\LenToUnit{137mm},\LenToUnit{-62mm}){\makebox(0,0){\color{deepblue}\fontsize{45}{52}\selectfont 与\,\textbf{AgentOS}}}
       \put(\LenToUnit{137mm},\LenToUnit{-74mm}){\makebox(0,0){\color{warmgold}\rule{30mm}{.75pt}}}
@@ -63,7 +63,42 @@
 \setlength\cftbeforepartskip{1.4em}
 \setcounter{tocdepth}{0}
 \setlength\cftpartnumwidth{6em}
-\newcommand{\bookcontents}{{\setlength{\parskip}{0pt}\linespread{1.09}\selectfont\tableofcontents\clearpage}\hypersetup{linkcolor=cyanink}}
+% Three levels of the book share a folio column. Scope the entries and
+% number widths to this list so that headings and PDF outlines stay intact.
+\makeatletter
+\newcommand{\aostocdots}{\nobreak\hspace{.6em}{\color{deepblue!38}\leaders\hbox to .63em{\hss.\hss}\hfill}\nobreak}
+\newcommand{\aostocpage}[1]{\hbox to 29pt{\hfil\color{deepblue}\sffamily\mdseries\fontsize{9}{11}\selectfont #1}}
+\newcommand{\aostocstyle}[2]{\parindent=0pt\leftskip=#1\relax
+  \rightskip=35pt plus 1fil\parfillskip=-35pt plus -1fil
+  \interlinepenalty=\@M\linespread{1}\normalfont\mdseries\fontsize{#2}{14pt}\selectfont}
+\newcounter{aostocpartcount}
+\newif\ifaosnumbered
+\newcommand{\aosbacklist}{\aosnumberedfalse}
+\newcommand{\aostocpart}[2]{\par\stepcounter{aostocpartcount}%
+  \ifnum\value{aostocpartcount}>4\relax
+    \aostocchapter{#1}{#2}%
+  \else
+  \ifnum\value{aostocpartcount}>1\relax\clearpage\fi
+  \Needspace{68pt}\addvspace{12pt}%
+  \begingroup\aostocstyle{0pt}{12pt}\sffamily\color{deepblue}%
+  \noindent{\color{warmgold}\rule[-1.4pt]{2pt}{10pt}}\hspace{7pt}#1\nobreak\hfill\aostocpage{#2}\par
+  \vskip 3pt{\color{deepblue!32}\hrule height .45pt}\endgroup\nobreak\fi}
+\newcommand{\aostocvolume}[2]{\aosnumberedtrue\par\Needspace{58pt}\addvspace{6.3pt}%
+  \begingroup\aostocstyle{15pt}{10.1pt}\sffamily\color{cyanink}%
+  \noindent #1\nobreak\hfill\aostocpage{#2}\par\endgroup\nobreak}
+\newcommand{\aostocchapter}[2]{\par\addvspace{1.5pt}%
+  \begingroup%
+  \ifaosnumbered\aostocstyle{33pt}{9.4pt}\color{bodyink}%
+  \else\aostocstyle{0pt}{10pt}\sffamily\color{deepblue}\addvspace{4pt}\fi
+  \def\numberline##1{\hangindent=49pt\hangafter=1\makebox[49pt][l]{\sffamily\fontsize{8.6pt}{11pt}\selectfont\color{deepblue!82}##1}}%
+  \noindent #1\aostocdots\aostocpage{#2}\par\endgroup}
+\newcommand{\bookcontents}{%
+  \begingroup\parskip=0pt\relax
+  \let\l@part\aostocpart \let\l@volume\aostocvolume \let\l@chapter\aostocchapter
+  \hypersetup{linktoc=all,linkcolor=.}%
+  \chapter*{\sffamily\mdseries\fontsize{17pt}{24pt}\selectfont 目\quad 录}\markboth{目录}{目录}%
+  \@starttoc{toc}\clearpage\endgroup\hypersetup{linkcolor=cyanink}}
+\makeatother
 \renewcommand{\headrulewidth}{.55pt}
 \fancyhead[L]{\small\color{structurecolor}\sffamily 智能动力学与 AgentOS}
 \fancyhead[R]{\small\color{structurecolor}\sffamily\adjustbox{max width=.735\textwidth}{\nouppercase{\leftmark}}}

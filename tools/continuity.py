@@ -1,4 +1,4 @@
-"""Compare the manuscript with the 2.3 release and index adjacent arguments.
+"""Compare the manuscript with the 2.4 release and index adjacent arguments.
 
 Run from the repository root after the full edition is built. A shallow
 checkout may need to fetch the baseline commit first.
@@ -11,11 +11,11 @@ import subprocess
 
 from part_index import chapter_file, chapter_keys, display, records
 
-BASE = '814fad8c2fb5df41ad2e52249377d12fbd7d1ba6'
+BASE = '5bfdd1077ff8ea41f2ae133190a3a86414bbf59d'
 # The identified revisions reflect changes in notation, the time at
 # which evidence is available, or the definition of the function.
 # Keep both the previous and corrected expression for review.
-CORRECTIONS = json.loads(Path('notes/equation-review.json').read_text())
+CORRECTIONS = json.loads(Path('notes/equation-review-25.json').read_text())
 changes = Counter()
 metrics = Counter()
 PATTERNS = {
@@ -112,11 +112,11 @@ def main():
     assert changes == Counter({k:len(v) for k,v in CORRECTIONS.items()})
     print(metrics)
     fw=starts['49A']
-    report = f"""# 智能动力学与 AgentOS 2.4　逐章衔接复核
+    report = f"""# 智能动力学与 AgentOS 2.5　逐章衔接复核
 
 ## 先读配送车绕行的这几页
 
-[逐章审读记录](editorial-review.md)列出各章的具体问题与改动。下表给出合订本印刷页码。
+[逐章对读与本轮补写](restoration.md)列出各章的具体问题与改动。下表给出合订本印刷页码。
 
 第 48 章给了车三秒，算清全程却要五秒。读者可以先问，第几秒已有足够证据转弯？到第 49 章，再看同一地址参与多轮路线比较，为何自身一次也没变。第 49A 章把时间停在第一句出库通知已发出、第二句路线通知尚未发出的瞬间。桥封了，车应撤下哪一句，又欠谁一个交代？
 
@@ -142,9 +142,9 @@ def main():
 
 表内为合订本正文页脚。每章列出两个相邻的小节标题。除第 2、44、83、98 章各只有一节，取节内转折外，其余均跨节选取，括号中是小节起页。建议从左栏所在小节的最后一段读至右栏的第一个例子或公式，检查前一段留下的问题能否说明后文为何需要这一步。
 
-对照 2.3 版 814fad8，正文共 {len(keys)} 章、{sections} 节、{subsections:,} 个小节，附录含 {app} 个小节。按相同标题下的源文比较，略去空白后有 {metrics['正文节']} 节、{metrics['正文小节']:,} 个正文小节及 {metrics['附录小节']} 个附录小节发生直接改动。章首、独立插段及导读另计。未改动的段落保留原文。文字差异不能衡量行文质量。
+对照 2.4 版 5bfdd10，正文共 {len(keys)} 章、{sections} 节、{subsections:,} 个小节，附录含 {app} 个小节。按相同标题下的源文比较，略去空白后有 {metrics['正文节']} 节、{metrics['正文小节']:,} 个正文小节及 {metrics['附录小节']} 个附录小节发生直接改动。章首、独立插段及导读另计。未改动的段落保留原文。文字差异不能衡量行文质量。
 
-各章与附录的标题、标签、插图代码和引用均作了对照。对识别到的 {metrics['陈列公式']:,} 组陈列公式，保留原式或依[公式修订对照](equation-review.json)核对 {sum(changes.values())} 处改写，另增 {metrics['新增公式']} 组。行内数学按源码统计，有 {metrics['行内修改']} 项原写法改变或移出行内，新增或改写后出现 {metrics['行内新增']} 项。此项不判断数学等价性。
+各章与附录的标题、标签、插图代码和引用均作了对照。对识别到的 {metrics['陈列公式']:,} 组陈列公式，保留原式或依[公式修订对照](equation-review-25.json)核对 {sum(changes.values())} 处改写，另增 {metrics['新增公式']} 组。行内数学按源码统计，有 {metrics['行内修改']} 项原写法改变或移出行内，新增或改写后出现 {metrics['行内新增']} 项。此项不判断数学等价性。
 """
     Path('notes/continuity.md').write_text(report+'\n'.join(rows)+'\n')
     print(len(keys),sections,subsections,app)

@@ -49,6 +49,7 @@ if res.skipped:
 P('notes/experiments.md').write_text('\n'.join(out)+'\n')
 n=len(chapter_keys())
 sizes=[pages('build/'+fn+'.pdf') for fn in ['AgentOS','first','epistemology']]
+assert sizes[1] >= 2415, ('正文单册页数低于复排下限', sizes[1])
 f,e,i=[figures(name) for name in ['main','first','epistemology']]
 assert {x for x in e if x.split('.')[0].isdigit() and int(x.split('.')[0])<=26}==set(i)
 added=[x for x in e if x.startswith(SUPPLEMENT+'.')]
@@ -73,13 +74,14 @@ else:
         toc=doc.get_toc()
         body=next(p for _,label,p in toc if label.startswith('第一部分 '))
         appendix=next(p for _,label,p in toc if label.startswith('附录　符号'))
+    assert appendix - body >= 2415, ('正文页数不足', appendix - body)
     without=sizes[0]-result['index_pages']
     t+=f'''
 ## 5　分页说明与成书抽查
 
 合订本 {sizes[0]:,} 页，其中书末专题索引 {result["index_pages"]:,} 页。扣除专题索引、保留封底后共 {without:,} 页，较发布说明的 2,232 页相差 {without-2232:+,} 页，较本地复排的 2,522 页相差 {without-2522:+,} 页。复排原书有部分引文键未解析，此处仅比较版面体量。
 
-以第一部分扉页为起点，至附录前一页为止，复排原稿为第 52 至 2,466 个 PDF 页面，共 2,415 页。新版为第 {body} 至 {appendix-1:,} 个 PDF 页面，共 {appendix-body:,} 页，包含图表、标题页、四部分导读与篇首语。两版分章与附录编排不同，页数和目录覆盖都不足以确认每一项推导与案例等价。
+以第一部分扉页为起点，至附录前一页为止，复排原稿为第 52 至 2,466 个 PDF 页面，共 2,415 页。新版为第 {body} 至 {appendix-1:,} 个 PDF 页面，共 {appendix-body:,} 页，包含图表、标题页、四部分导读与篇首语。按此口径，比 2.4 版的 2,299 页多 {appendix-body-2299} 页，比复排原稿多 {appendix-body-2415} 页。正文单册再扣除四部分扉页与导读后为 {sizes[1]:,} 页，比复排原稿多 {sizes[1]-2415} 页。另见[逐章修订记录](restoration.md)。两版分章与附录编排不同，页数和目录覆盖都不足以确认每一项推导与案例等价。
 
 已核对 {result["bookmarks"]:,} 个书签和 {result["internal"]:,} 处内部链接的目标页范围。书末 {result["sources"]:,} 处原稿链接按地址逐项核对，指向新版 {result["destinations"]:,} 个不同小节的链接按排印标签和页码复核。书前目录与正文书签截止于章，专题索引仍可直达小节。本轮未执行 Lean 编译。
 '''
