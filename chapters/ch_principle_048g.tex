@@ -3,8 +3,7 @@
 % AgentOS 原理论
 % File: chapters/ch_principle_048g.tex
 %
-% 结构记忆动力学：
-% 从公共认知内核到个体生成结构的持续演化
+% 结构记忆与基于 FWLT 的三相记忆统一动力学
 %
 % Structural Memory Dynamics:
 % From Shared Cognitive Kernels to Individual Generative Structures
@@ -31,82 +30,114 @@
 % =====================================================================
 
 
-\chapter{结构记忆动力学：从公共认知内核到个体生成结构的持续演化}
+\chapter{结构记忆与基于 FWLT 的三相记忆统一动力学}
 \label{chap:structural-memory-dynamics}
 
 
 \begin{chapterlead}
+给出 $C_1$ 与 $C_3$，主体能否想起上一次为什么撤回了关系 $R_{13}$？再换三个从未见过的对象，主体能否在合成关系以前，主动检查中间条件是否相容？这两次检验可以给出不同的结果。前者要求找回特定的历史依据，后者要求过去的经验已经改变了今天的计算。
 
-再看讨论 FWLT 时的配送机器人。第一次遇到通道封闭时，它临时比较支路；任务结束后，它可以保留当时的路线、观测与决定。几周后，另一处路口出现相似情形。机器人还没有调取上次的记录，就先检查了绕行所需的时间。过去的经历究竟通过什么机制改变了这一次判断？
+第~\ref{chap:fwlt-bounded-cognitive-resource-optimization} 章给出了有限工作空间。第~\ref{chap:fwlt-diffusion-topology} 章说明证据沿不同路径到达，能够改变假设的保留与撤销。第~\ref{chap:liquid-episode-generation} 章继续追踪这些变化，直到它们成为事件雨、被情景粒子吸收，并从部分线索恢复。上一章最后的实验留下了一个值得追问的结果。一个八维向量能够在原情景退出以后继续参与新的判断。它怎样取得这种作用，又怎样在规律失效以后接受修正？
 
-用三相记忆的记号表示：
-\[
-h=\mathrm{State},\qquad E=\mathrm{Trajectory},\qquad \Theta=\mathrm{Generator}.
-\]
-当前候选路线及其比较过程属于工作记忆 $h$。某日某地的封路记录保存在情景记忆 $E$ 中，主体可以回查当时的证据。若主体学会在接近岔路口时优先估计剩余决策时间，这条规律就可能成为结构记忆 $\Theta$ 的一部分。它会改变后续计算从哪里开始、先检查哪些条件。
-
-FWLT 描述当前工作空间如何演化，上一章进一步说明了工作侧怎样凝结事件粒子，情景侧怎样从降雨中生成和续接轨迹，并在需要时恢复一次尚未完成的判断。现在，即使某一条轨迹已经很难恢复，主体的判断习惯仍然可能发生持久的改变。哪些经历有资格改变生成规律？自指学习调度约束更新权限，局部拓扑结构 $L$、分布式关系结构 $D$ 及其语义绑定提供可能的实现方式。本章研究这些更新如何在有限容量内积累，以及为什么共享同一基础模型的主体会逐渐形成不同的判断习惯。
-
-为此，先把代际继承的公共参数记忆与主体在自身经历中形成的个体结构记忆合起来，记作广义结构记忆：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-\overline{\Theta}_i^{(g)}
-=
-\vartheta_f^{(g)}
-\bowtie
-\Theta_i
-\)}
-\end{statementbox}
-
-其中 $\vartheta_f^{(g)}$ 表示第 $g$ 代、第 $f$ 族智能体
-共同继承的公共认知生成内核，
-$\Theta_i$ 表示第 $i$ 个主体在生命周期中形成的
-个体生成结构。
-这一组织关系可以借助当前机器学习中的
-Base Model 与 Adapter 关系获得直观理解，
-但本章并不将结构记忆局限于 LoRA 或其他参数高效微调技术。
-
-本章进一步从神经生成结构、局部拓扑结构、
-分布式关系结构、语义绑定及程序性技能等方面
-建立结构记忆的异构数学表示，
-研究其形成、强化、晶化、重组、结构冲突、
-选择性遗忘与知识外化机制，
-并将其纳入此前建立的有限资源认知最优化
-及自指学习调度体系。
-
-最终，本章试图建立如下认识：
-
-\begin{statementbox}
-结构记忆不是对历史信息的长期保存，
-而是历史经过选择、抽象与内化之后，
-对未来认知生成空间所形成的持久塑造。
-\end{statementbox}
-
-至此，工作记忆的持续活动动力学、
-情景记忆的液态历史动力学与结构记忆的晶态生成动力学，
-将共同构成三相记忆的完整内部理论。
-
+本章从这两个检验出发，把公共认知内核、个体生成结构和当轮控制放回同一次 FWLT 循环。沿着一条证据的去向，可以看到工作侧何时凝结，情景侧怎样维持历史身份，哪些验证结果有权改变个体参数。再沿着参数的作用方向回到下一轮计算，就能说明一个主体怎样在有限的活动空间、历史时间和结构容量内逐渐改变自己的认知方式。
 \end{chapterlead}
 
 
-% =====================================================================
 \section{从长期知识存储转向长期生成结构}
 
-\thinknote{撤去日志，哪种改变还能留在判断中？}%
-在此前关于记忆概念边界的讨论中，
-本书已经区分了广义记忆与狭义主体记忆，
-并明确指出：
+\subsection{一次判断的三种延续}
+
+设在条件 $b$ 下，主体先后取得 $R_{12}$ 与 $R_{23}$，依据一条有条件的合成规则提出 $R_{13}$。迟到的观测表明两条关系各自成立时的条件并不相容。此刻需要撤销的是这一次合成的依据。两条原始关系各自在什么条件下成立，仍值得分别保留。
+
+撤销可以立即改变工作草稿。若相同的两个端点在一周后重新出现，历史召回要交代那次撤销的依据。若端点全部换掉，过去形成的核验习惯仍可让主体先检查条件，再尝试合成。用本书的记号，三种延续可写为
 \[
-\text{Accessible Information}
-\not\equiv
-\text{Subject Memory}.
+ h=\mathrm{State},\qquad E=\mathrm{Trajectory},\qquad
+ \Theta=\mathrm{Generator}.
 \]
+这里 $h$ 包含当前活动的认知结构对象（CSO）及其绑定，$E$ 组织具有来源的经历，$\Theta$ 记录个体能够反复调用的生成规律。主体还继承第 $g$ 代、第 $f$ 族的公共认知内核 $\vartheta_f^{(g)}$。一个主体 $i$ 的广义结构记忆可以写成 $\overline\Theta_i^{(g)}=\vartheta_f^{(g)}\bowtie\Theta_i$。符号 $\bowtie$ 表示功能耦合。两者采用相容的线性层时，其中一部分可具体实现为基础模型与个体适配器的叠加。
 
-设两台机器人都能查阅同一份交通日志。一台每次都要检索旧记录，逐条比较后才决定先检查什么；另一台已经学会根据路口距离和速度估计决策时限。仅凭日志访问权限，无法区分这两种能力。可以暂时撤去日志，给两台机器人提供相同的新路况，再比较它们检查候选路线的顺序。
+\subsection{沿一次工作版本读出整体计算架构}
 
-即便第二台机器人保留了原来的检查顺序，也还要排除公共模型先验或预设程序的影响。要把差异归因于个体学习，需要比较同一主体学习前后的表现，并控制外部输入、可用工具与初始工作状态。这样的比较把“能否重现某次经历”和“经历是否改变了生成过程”分开了。
+图~\ref{fig:sm66-architecture} 中，先从上方的现实反馈沿实线进入工作空间。模态编码器完成信号到语义的转换，接入端核对主体、时间与来源，再发布输入版本。局部草稿可以反复解释同一个输入锚点。只有接入端能更换锚点。输出区保存待表达的高维语义，各模态解码器形成具体候选，通过相应的提交检查后才交给身体运行时。
+
+同一份已发布的工作状态有两种内部用途。下一轮循环需要知道当前推演还缺什么，工作侧的事件凝结器则要判断哪些变化一旦消失，将妨碍将来的恢复或学习。一个在局部区被反驳且从未写入公共区的假设，仍可能为第二种用途提供最有价值的反例。因而凝结器可以观察整个工作语义流，实际交给情景侧的却只有经过选择的事件粒子。
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[font=\small,
+ w/.style={draw=statementrule,fill=statementbg,rounded corners=2.2pt,align=center,
+    minimum height=1.03cm,minimum width=3.77cm,inner sep=3pt},
+ e/.style={w,fill=cyanink!7!bookpaper,draw=cyanink},
+ c/.style={w,fill=formulabg,draw=formularule},
+ line66/.style={semithick,draw=cyanink,shorten <=2pt,shorten >=2pt,-{Stealth[length=2mm]}},
+ feed66/.style={line66,dashed,draw=warmgold},
+ tag/.style={fill=bookpaper,font=\scriptsize,inner sep=1.5pt,text=bodyink},
+ band/.style={draw=statementrule!60,rounded corners=4pt},
+ title66/.style={font=\small\bfseries,text=deepblue,fill=bookpaper,inner xsep=5pt,inner ysep=1.5pt}]
+ \draw[band] (.49,-1.57) rectangle (14.96,-3.99);
+ \draw[band] (.49,-7.18) rectangle (14.96,-9.72);
+ \draw[band,draw=formularule!80] (.49,-10.46) rectangle (14.96,-12.93);
+ \node[title66] at (7.72,-1.57) {工作记忆 $h$ \quad 高频循环};
+ \node[title66] at (7.72,-7.18) {情景记忆 $\mathcal E$ \quad 有限历史};
+ \node[title66] at (11.90,-10.46) {结构记忆 $\Theta$ \quad 跨经历检验};
+ \node[w] (enc) at (2.75,0) {多模态编码\\[-1pt]\scriptsize 语义准入与版本核对};
+ \node[w] (body) at (7.72,0) {现实与身体运行时\\[-1pt]\scriptsize 观测、作用和回执};
+ \node[w] (dec) at (12.7,0) {多模态解码\\[-1pt]\scriptsize 候选检验与实际提交};
+ \node[w] (in) at (2.75,-2.79){输入区 $I_k$\\[-1pt]\scriptsize 现实锚点与召回视图};
+ \node[w] (dr) at (7.72,-2.79){FWLT 草稿区 $D_{F,k}$\\[-1pt]\scriptsize 局部循环与公共竞争};
+ \node[w] (out) at (12.7,-2.79){输出区 $O_k$\\[-1pt]\scriptsize 各模态语义候选};
+ \node[e] (spc) at (2.75,-5.52) {控制输入\\[-1pt]\scriptsize SPC、AHC、目标与预算};
+ \node[c] (mod) at (7.72,-5.52) {TCE 中的 JEPA 调制\\[-1pt]\scriptsize Base、$\Theta^{[v]}$ 与逐轮增量};
+ \node[e] (cond) at (12.7,-5.52) {工作侧事件凝结器\\[-1pt]\scriptsize 跟踪 CSO 与来源绑定};
+ \node[e] (rec) at (2.75,-8.45) {条件恢复\\[-1pt]\scriptsize 部分线索与有限索引};
+ \node[e] (ep) at (7.72,-8.45) {情景粒子群\\[-1pt]\scriptsize 新生、续接、整理与蒸发};
+ \node[e] (rain) at (12.7,-8.45) {已到达的事件雨\\[-1pt]\scriptsize 去重、核验与关联};
+ \node[c] (pub) at (2.75,-11.68){个体结构 $\Theta^{[v+1]}$\\[-1pt]\scriptsize 通过检验后发布};
+ \node[c] (learn) at (7.72,-11.68){沉降候选\\[-1pt]\scriptsize 独立来源、反例与旧能力};
+ \node[c] (credit) at (12.7,-11.68){凝结决策的收益\\[-1pt]\scriptsize 恢复、迁移与资源代价};
+ \draw[line66] (body)--(enc);
+ \draw[line66] (dec)--(body);
+ \draw[line66] (enc)--(in);
+ \draw[line66] (in)--(dr);
+ \draw[line66] (dr)--(out);
+ \draw[line66] (out)--(dec);
+ \draw[line66] (2.75,-3.99)--node[tag,right]{状态摘要}(spc);
+ \draw[line66] (spc)--(mod);
+ \draw[feed66] (mod)--node[tag,right]{$W_{m,k},T_k$}(dr);
+ \draw[line66] (12.7,-3.99)--node[tag,right]{全区语义流}(cond);
+ \draw[line66] (cond)--node[tag,right]{限额发射与传输}(rain);
+ \draw[line66] (rain)--(ep);
+ \draw[line66] (ep)--(rec);
+ \draw[line66,rounded corners=3pt] (rec.west)--(.03,-8.45)
+   --node[pos=.5,tag,rotate=90]{恢复结果进入后续版本}(.03,-2.79)--(in.west);
+ \draw[line66] (ep)--(learn);
+ \draw[line66] (learn.west)--(pub.east);
+ \draw[feed66] (pub)--node[tag,left]{检索条件}(rec);
+ \draw[feed66,rounded corners=2pt,preaction={draw=bookpaper,line width=3pt,solid,-}]
+   (4.635,-11.36)--(5.26,-11.36)--(5.26,-6.52)--(6.68,-6.52)--(6.68,-6.035);
+ \node[tag] at (6.28,-6.76){新版本};
+ \draw[feed66] (learn)--(credit);
+ \draw[feed66,rounded corners=3pt] (credit.east)--(15.43,-11.68)
+  --node[tag,rotate=90,pos=.5]{延迟评价修正选择}(15.43,-5.52)--(cond.east);
+ \node[font=\scriptsize,text=deepblue] at (3.82,-3.67){控制和凝结读取同一发布版本};
+ \node[font=\scriptsize,text=deepblue] at (11.8,-9.37){身份与细节分别维护};
+ \node[font=\scriptsize,text=warmgold] at (7.72,-12.57){新版本在下一次读取时参与工作计算和情景组织};
+\end{tikzpicture}
+\caption{基于 FWLT 的三相记忆整体计算架构。实线表示语义、证据及候选的传递，虚线表示调制与学习反馈。图中 $\Theta^{[v]}$ 是本轮读取的已发布版本，底部更新成功后，后续轮次才换用新版本。凝结收益还读取带有原事件标识的恢复检验记录。}
+\label{fig:sm66-architecture}
+\end{figure}
+
+沿图的左侧返回，部分线索唤起一次有出处的经历。沿图的下方返回，经独立证据验证的规律改变下一次计算的生成条件。前一条路径要回答“当时依据什么”，后一条路径要回答“换一组对象还应怎样判断”。如果两条路径同时开放，仅看一次答对，很难分辨究竟是哪一种能力在起作用。
+
+\subsection{分别撤去历史与个体增量}
+
+\thinknote{撤去日志，哪种改变还能留在判断中？}%
+仍须区分主体可以访问的信息和已经进入主体的记忆。沿用本书的边界约定，
+\[
+ \text{Accessible Information}\not\equiv\text{Subject Memory}.
+\]
+例如，两台系统都能查阅同一份交通日志。一台每次根据旧记录比较路线，另一台已经学会按距离和速度估计决策时限。撤去日志，输入新的路况，就能检验哪一种检查顺序仍然出现。若要进一步归因于个体学习，还须在同一公共内核上控制可用工具和初始工作状态，比较学习前后的个体版本，排除预设程序及公共模型先验。
+
 
 因此，结构记忆与情景记忆之间
 存在一种重要的本体区别：
@@ -1222,18 +1253,11 @@ u_{i,k}
 
 设有效结构激活算子为
 \begin{equation}
-\mathcal A_{\Theta_i,k}
-=
-\Pi_{\Theta}
-\left(
-\Theta_i,
-h_{i,k},
-G_{i,k},
-u_{i,k}
+\mathcal A_{\Theta_i,k}=\Pi_{\Theta}\!\left(\Theta_i,h_{i,k},G_{i,k},u^-_{i,k}
 \right).
 \end{equation}
 
-则必须满足相应认知资源约束：
+其中 $u^-_{i,k}$ 为本轮产生新调制以前已经可用的控制条件。激活还须满足相应的认知资源约束。
 \begin{equation}
 \begin{aligned}
 I_{\mathrm{eff}}
@@ -1399,6 +1423,95 @@ FWLT 仍然需要根据当前现实输入进行活动结构演化，
 
 
 % =====================================================================
+\subsection{从广义生成条件到本轮有效参数}
+
+第~\ref{chap:fwlt-diffusion-topology} 章把改变注意方向的动态低秩增量放在循环内部。现在再放入经过长期学习的个体增量。
+固定主体与公共内核的版本，在一次工作循环内锁定可读的结构版本 $v=v(k)$。沿用式~\eqref{eq:wdt-stage} 的计算阶段 $m$，将 $\mathcal A_{\Theta,k}$ 投影为该阶段的个体激活系数 $s^\Theta_{m,k}$。为避免同轮循环依赖，先根据上一个已发布工作版本、当前可见输入、目标 $G_k$ 和已有控制状态选出可激活的结构，再根据这一选择产生本轮调制。
+\begin{align}
+ z^J_k&=J_\psi\bigl(s_{\mathrm{SPC},k},a_k,G_k,\mathcal S_F(H_k)\bigr),\notag\\
+ (d_{1,k},\ldots,d_{M,k},T_k)
+ &=g_\psi\bigl(z^J_k,\mathcal A_{\Theta,k},\mathbf r_k\bigr),\qquad T_k>0 .
+ \label{eq:sm66-controller}
+\end{align}
+自我感知压缩器（SPC）报告工作空间的状态，内稳态与情感协处理器（AHC）提供 $a_k$。认知动力学控制器（TCE）在目标和资源约束下整合这些条件。
+其中的联合嵌入预测架构（JEPA）学习给定调制以后短程表征怎样改变，联合训练的生成头给出 $d_{m,k}$ 和选择温度 $T_k$。AHC 的输出经 TCE 才能影响草稿。预测多走几步是否值得，仍要按局部认知收益核算。
+
+设本段一处投影将 $x\in\mathbb R^q$ 映到 $\mathbb R^p$。先算公共投影 $W_m^0x$，再在同一输出坐标中叠加个体与当轮两组低秩方向。对 $\nu\in\{\Theta,J\}$，取 $A_m^\nu\in\mathbb R^{r_\nu\times q}$，$B_m^\nu\in\mathbb R^{p\times r_\nu}$。个体因子取自已发布的 $\Theta^{[v]}$。若这两项都读取同一个 $x$，则由 $s\odot(Ax)=\operatorname{diag}(s)Ax$ 得
+\begin{align}
+ y_{m,k}
+ &= W_m^0x+B_m^\Theta\bigl(s^\Theta_{m,k}\odot A_m^\Theta x\bigr)
+             +B_m^J\bigl(d_{m,k}\odot A_m^J x\bigr)\notag\\
+ &=\underbrace{\left(W_m^0+
+       B_m^\Theta\operatorname{diag}(s^\Theta_{m,k})A_m^\Theta+
+       B_m^J\operatorname{diag}(d_{m,k})A_m^J\right)}_{W_{m,k}^{\rm eff}}x .
+ \label{eq:sm66-weights}
+\end{align}
+因此，在这个参数化实现中，
+\begin{equation}
+ \boxed{W_{m,k}^{\rm eff}=
+ W_m^{\rm base}+\Delta W_{\Theta,m,k}^{[v]}+\Delta W_{J,m,k}.}
+ \label{eq:sm66-three}
+\end{equation}
+这里 $W_m^{\rm base}=W_m^0$。两个增量的像空间分别包含在 $B_m^\Theta$ 和 $B_m^J$ 的列空间中，其和的秩至多为 $\min(p,q,r_\Theta+r_J)$。顺次完成两次窄投影，每个位置增加的乘加量为 $O((p+q)(r_\Theta+r_J))$，还需另计激活与控制器的代价。串联适配器会产生交叉项，规则、超图和技能也可能改变允许的运算，因此广义的 $\bowtie$ 仍有必要保留。
+
+\begin{table}[htbp]
+\centering\small
+\caption{一次线性变换中的三种作用及其更新权限}
+\label{tab:sm66-writers}
+\begin{tabularx}{.98\linewidth}{@{}lXX@{}}
+\toprule
+来源 & 当前循环可以改变什么 & 跨任务保留什么\\
+\midrule
+公共内核 $\vartheta_f^{(g)}$ & 输入和选用的计算阶段 & 世界结构编码与一般任务解码能力，个体学习期间冻结\\
+个体结构 $\Theta^{[v]}$ & 选中的结构及其激活量 $s^\Theta_{m,k}$ & 通过独立检验的因子、适用条件、技能与证据引用\\
+当轮调制 $u_k$ & 低秩系数 $d_{m,k}$、温度 $T_k$ 与合法路由 & 控制器保留已学规律，下一轮按现状重新生成控制值\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+这个分解给出一种可以检验的归因办法。若两组低秩方向有交集，将交集中的一项从个体增量移至临时增量，二者的和仍可相同。仅靠一张有效权重快照无法判定某种能力是否已经学会。检验时应恢复相同的输入与工作起点，分别换回旧的个体版本、重放旧调制、关闭历史召回。比较个体版本的直接作用时固定调制，比较完整作用时允许 TCE 重新作出选择。两项结果的差异包含控制路径的响应。
+
+\subsection{三项参数怎样改变同一条证据的传播}
+
+设 $W^Q,W^K$ 为式~\eqref{eq:sm66-three} 给出的两处有效投影，局部查询位置 $a$ 的键值来源只含本区、绑定输入与上一版公共区。
+对两个均有权读取的来源 $b,c$，令 $q_a=W^Qx_a$，$k_j=W^Kx_j$。将两项归一化注意力相除，公共分母消去，得到
+\begin{equation}
+ \log\frac{\alpha_{ab}}{\alpha_{ac}}
+ =\frac{x_a^\top(W^Q)^\top W^K(x_b-x_c)}{\sqrt{d_h}\,T_k}.
+ \label{eq:sm66-odds}
+\end{equation}
+代入三项分解后，分子中同时含有个体查询与动态键、动态查询与个体键的乘积。即使投影本身线性相加，对认知方向的影响也会互相依赖。固定投影时，降低正温度会放大已有的对数优势。要把一条落后的反证改为首选，还需改变投影、输入或许可的候选集合。
+
+记 $H_k=(I_k,D_{F,k},O_k)$，$D_{F,k}=[D_{1,k};\ldots;D_{N,k};P_k]$，$P_k$ 表示本轮公共快照。
+将局部变换按阶段复合，约定第 $k$ 轮在末端发布 $k+1$ 版。局部权重由式~\eqref{eq:sm66-weights} 生成，记该轮全部有效权重为 $W_k$，则
+\begin{align}
+ (D_{i,k+1},q_{i,k},o_{i,k})
+ &=F^{\rm loc}_{i,W_k}\bigl(D_{i,k},R_{i,k}I_k,P_k;T_k\bigr),\notag\\
+ P_{k+1}&=\operatorname{Commit}\bigl(P_k,\operatorname{Select}(\{q_{i,k}\}_i)\bigr),\notag\\
+ O_{k+1}&=\operatorname{Readout}\bigl(O_k,\{o_{i,k}\}_i\bigr).
+ \label{eq:sm66-work}
+\end{align}
+这里 $q_{i,k}$ 是公共写入提议，$o_{i,k}$ 是模态输出候选。$R_{i,k}$ 只选择绑定的输入行。两种候选和局部留存分别接受裁决。即使没有公共写入，也没有任何输出获准提交，$D_{i,k+1}$ 仍可改变，工作侧仍可凝结一条反证。
+
+设 $R^E_{\le k+1}$ 为截至下一次输入交接已经到达且尚未消费的恢复结果，$X^{\rm env}_{k+1}$ 为接入端已取得的外部观测。把恢复和外部观测分别标记来源后按限额装入
+\begin{equation}
+ I_{k+1}=\operatorname{Pack}\bigl(I_k,\operatorname{Enc}(X^{\rm env}_{k+1}),
+                    R^E_{\le k+1};B_I\bigr).
+ \label{eq:sm66-pack}
+\end{equation}
+$B_I$ 是本轮准入额度。过期锚点由接入端撤销，推测性补全不能覆盖现实观测。前面抽象方程中的 $\widehat E$ 在这里通过 $R^E$ 进入输入区，同一历史内容只装入一次。草稿中的任何提议都无权改写已经发布的 $I_k$。
+
+一轮以上的变化由拓扑与算子共同决定。记可写部分为 $Y_k=(D_{F,k},O_k)$，固定准入、路由与选择分支，在可微邻域内对 $Y_{k+1}=F_k(Y_k;W_k,u_k)$ 求全导数。将已计入 $W_k$ 的系数从显式控制量中拿掉，余下的温度等记为 $\tilde u_k$。于是
+\begin{equation}
+ J_k=\partial_YF_k+\partial_WF_k\,\frac{\mathrm dW_k}{\mathrm dY_k}
+                 +\partial_{\tilde u}F_k\,\frac{\mathrm d\tilde u_k}{\mathrm dY_k},
+ \qquad
+ \frac{\mathrm dY_{k+h}}{\mathrm dY_k}=J_{k+h-1}\cdots J_k .
+ \label{eq:sm66-propagation}
+\end{equation}
+乘积式要求固定未来外部输入并将其余有记忆的回路冻结或并入状态。第一项对应给定调制下的传播，后两项给出控制反馈。若反证恰好使一项公共写入获准，选择分支已经改变，就要按第~\ref{chap:fwlt-diffusion-topology} 章的方法重放两条轨迹。这个区分决定了以后应把一次改变归给局部证据、结构版本，还是当轮控制。
+
+
 \section{从经历轨迹到生成器：结构形成的基本动力学}
 
 情景记忆理论已经建立了从经历轨迹、
@@ -1518,6 +1631,61 @@ $h\rightarrow\Theta$ 的受约束直接转换关系一致。
 
 
 % =====================================================================
+\subsection{从若干独立经历推导一次个体参数更新}
+
+考虑式~\eqref{eq:sm66-weights} 中的一组个体方向。先固定公共内核、方向矩阵和适用条件，令 $\theta\in\mathbb R^r$ 表示 $\Theta$ 中可以修改的系数块，$s^\Theta_{m,k}=a_{m,k}\odot\theta$，其中 $a_{m,k}$ 是本次选择的激活掩码。若读出沿向量 $w$ 计算分数，固定当前输入和临时调制，则
+\begin{align}
+ w^\top y_{m,k}
+ &= b_k + w^\top B_m^\Theta
+       \operatorname{diag}(a_{m,k}\odot A_m^\Theta x)\,\theta
+   = b_k+f_k^\top\theta ,\notag\\
+ f_k&=((B_m^\Theta)^\top w)\odot a_{m,k}\odot (A_m^\Theta x),\qquad
+ b_k=w^\top(W_m^0+\Delta W_{J,m,k})x .
+ \label{eq:sm66-feature}
+\end{align}
+这一等式给出了把情景证据接入个体适配器的具体位置。在核对某次关系合成时，$f_k$ 只能由作出判断以前已知的条件计算，事后才到达的回执只能充当检验目标。若输入表示、路由或激活掩码也随 $\theta$ 改变，这里得到的便是冻结其余计算后的局部模型。候选仍须回到完整闭环接受检验。
+
+把同一原始作用的重传、转述与多次召回归入同一来源组。设有 $S$ 个独立组，第 $s$ 组中实际交付且可以核验的记录为 $\mathcal J_s$，每组最多使用 $b$ 个名额。令 $y_j\in\{-1,+1\}$ 表示条件核验结果，$v_j\geq0$ 表示证据权重，$\lambda\geq0$。在原版本 $\theta_0$ 附近取代价
+\begin{equation}
+ L(\theta)=\frac{1}{bS}\sum_{s=1}^S\sum_{j\in\mathcal J_s}
+ v_j\log\bigl(1+\exp(-y_j(b_j+f_j^\top\theta))\bigr)
+ +\frac{\lambda}{2}\|\theta-\theta_0\|^2 .
+ \label{eq:sm66-fit}
+\end{equation}
+这里 $b_j$ 是已知的基线分数，$b$ 是每组额度。固定分母使一次漏发不能通过缩小分母自动放大其余记录。令 $p_j=\sigma(-y_j(b_j+f_j^\top\theta))$。对分数求导得到 $-y_jp_j$，再对系数求导，
+\begin{align}
+ \nabla L(\theta)&=-\frac1{bS}\sum_{s,j}v_j y_jp_j f_j+\lambda(\theta-\theta_0),\notag\\
+ \nabla^2 L(\theta)&=\frac1{bS}\sum_{s,j}v_jp_j(1-p_j) f_j f_j^\top+\lambda I_r .
+ \label{eq:sm66-grad}
+\end{align}
+因为 $p_j(1-p_j)\leq1/4$，在特征和权重固定时，梯度的一个 Lipschitz 上界为
+$L_*=\lambda+(4bS)^{-1}\sum_{s,j}v_j\|f_j\|^2$。
+写 $g=\nabla L(\theta_0)$，沿线段 $\theta_0-tg$ 积分，将二阶余项用 $L_*$ 界住，得到
+\begin{equation}
+ L(\theta_0-\eta g)-L(\theta_0)
+ \leq-\eta\|g\|^2+\tfrac12L_*\eta^2\|g\|^2 .
+ \label{eq:sm66-descent}
+\end{equation}
+在 $L_*>0$、$g\ne0$ 时，$0<\eta<2/L_*$ 保证这个局部训练目标下降。若所有特征均为零且没有正则项，$L_*=0$，没有更新方向。即使目标下降，未参与学习的条件上仍可能出现更大的误差。这正是将候选的生成与发布分成两步的理由。
+
+\subsection{上一章的八维结构在这里处于什么位置}
+
+在第~\ref{chap:liquid-episode-generation} 章的专门实验中，取 $r=8$，$S=12$，$b=2$，$\theta_0=0$，$b_j=0$，$v_j=1$，$f_j=\widetilde x_j$，$y_j=\widetilde y_j$。
+于是初始时 $p_j=1/2$，令 $\eta=6$，由式~\eqref{eq:sm66-grad} 直接得到
+\begin{equation}
+ \theta'=-6\nabla L(0)=\frac{3}{2S}
+   \sum_{s=1}^{S}\sum_{j\in\mathcal J_s}\widetilde y_j\widetilde x_j .
+ \label{eq:sm66-special}
+\end{equation}
+这与式~\eqref{eq:r65-struct} 的更新一致。步长 $6$ 是原试验的设置，不能据此推定其他特征尺度也满足式~\eqref{eq:sm66-descent} 的充分条件。上一章在留存检验中另取每个世界的 $128$ 个条件，按平均逻辑损失小于 $0.60$ 的规则，五十个候选中有三十八个获准采用。这个结果检验了合成任务中的沉降与准入。把同一推导接入分阶段 FWLT 的适配器，是这里提出的实现方案，完整联合模型仍须另作实验。
+
+\begin{thought}
+若待学的唯一特征是“中间条件相容”，把相容编码为 $+1$，不相容编码为 $-1$。在两份独立经历中，合成结果恰好分别获准和被否决。以 $S=2$、$b=1$、$v_j=1$、$\eta=1$ 和零初值、零基线计算，两个乘积 $y_j f_j$ 均为 $1$，所以新系数是 $1/2$。若第二份反证在工作侧被漏掉，新系数只有 $1/4$。把第一份经历重复召回十次不能补足另一份独立证据。
+\end{thought}
+
+这个算例还揭示了模型选择本身的限制。若初始候选只允许常数项，两次结果对梯度的贡献恰好抵消。保存条件差异有助于发现新规律，还要求个体结构具有表达这个差异的位置。下面讨论的局部可塑性决定这些位置何时开放，以及旧的结构依赖能否承受这次改变。
+
+
 \section{晶态结构不是静态结构：稳定性与局部可塑性}
 
 此前三相记忆信息相态理论
@@ -1577,7 +1745,14 @@ u_j^L
 $d_j(t)$ 表示结构失效证据或持续冲突信号，
 $\varepsilon_j$ 表示与该结构相关的功能残差。
 
-该形式只是一种低维候选调节模型。
+为使稳定度的取值范围与方程一致，假定系数及支持、失效信号非负。将一个核验间隔内的两项速率固定为 $a=\alpha_j v_j$、$b=\beta_j d_j$。解 $\dot\omega_j=a-(a+b)\omega_j$，当 $a+b>0$ 时有
+\[
+ \omega_j(t+\Delta)=e^{-(a+b)\Delta}\omega_j(t)
+       +(1-e^{-(a+b)\Delta})\frac{a}{a+b}.
+\]
+右边是两个单位区间内数值的凸组合。若 $a=b=0$，稳定度保持原值。对可塑性方程也需要边界条件，例如局部 Lipschitz 向量场在 $\eta_j=0$ 时非负，在 $\eta_j=1$ 时非正。采用离散大步长时可以将更新投影回允许区间。这样，旧结构即使在潜伏期跨过多个工作周期，恢复时仍有定义明确的稳定度和可塑性。
+
+该形式是一种低维候选调节模型。
 在实际实现中，
 结构稳定度可以由验证统计、
 置信区间、版本状态或其他治理信息表示。
@@ -3739,6 +3914,25 @@ class SharedPrivateLinear(nn.Module):
 
 
 % =====================================================================
+把前面的静态适配器扩展到式~\eqref{eq:sm66-weights} 时，可以在同一基础层上登记两对窄投影。以下是批量输入 $x$ 的前向过程。约定最后一维为特征，其余维度可表示批次和槽位。$s$ 与 $d$ 的最后一维分别为两组秩，在同一批次内共享的系数需要保留长度为一的槽位维，以便逐位置广播。
+
+\begin{verbatim}
+def fwlt_projection(x, base, private, control, s, d):
+    y = base(x)
+    if private is not None:
+        A, B = private
+        y = y + B(A(x) * s)
+    if control is not None:
+        A, B = control
+        y = y + B(A(x) * d)
+    return y
+\end{verbatim}
+
+每对窄投影都取无偏置的线性层。控制器从本轮可见状态计算 $d$，个体版本给出 $s$ 的长期分量及其可用掩码。取得参数引用时锁定版本，在本轮结束后释放。把个体分支置空可跳过其乘法，若只令系数为零，仍会执行两次投影。按样本混合启用时，只有先按活动集合分组，才可能节省相应的实际乘法。
+
+这里还要区分前向计算和学习权限。生成 $d$ 并不写回 $A^J,B^J$ 或 $\Theta$。对结构候选拟合式~\eqref{eq:sm66-fit} 时，控制分支可重放采样时的系数，候选副本只开放指定的个体坐标。检验时再让控制器重新运行，以免把某一次临时调制的作用永久写入个体结构。
+
+
 \section{结构学习的离散事务与运行态隔离}
 
 持续主体的认知演化
@@ -4219,48 +4413,11 @@ P_{\mathrm{fail}}.
 % 本节同时作为第二编三相记忆理论的整体性总结。
 % =====================================================================
 
-\section{三相记忆的统一数学对象与动力学全景}
+\section{基于 FWLT 的三相记忆统一动力学}
 \label{sec:three-phase-memory-unified-panorama}
 
-至此，本书已经分别从工作记忆、情景记忆与结构记忆
-三个不同的动力学层次出发，
-建立了持续智能主体的记忆组织理论。
+前面分别考察了结构的形成、发布与检验。现在将新的结构版本放回第~\ref{chap:fwlt-diffusion-topology} 章的工作循环，追踪一项证据怎样先改变当下判断，又在原草稿消失以后分别通过历史恢复和规律应用参与新的求解。图~\ref{fig:sm66-architecture} 给出了计算通路。要确定它们何时真正发生作用，还需说明每一路的状态、读写时刻与资源限制。
 
-最初提出三相记忆模型时，
-我们仅仅将其表示为三个具有不同功能的状态变量：
-\[
-\mathcal M=(h,E,\Theta).
-\]
-
-其基本思想是：
-\[
-h=\mathrm{State},
-\qquad
-E=\mathrm{Trajectory},
-\qquad
-\Theta=\mathrm{Generator}.
-\]
-
-然而，随着有限认知界面理论、
-液态情景记忆理论、
-异构认知结构理论、
-自指学习调度原理、
-FWLT 持续认知动力学以及本章结构记忆动力学的发展，
-这三个状态变量已经不再只是抽象的功能占位符。
-它们分别获得了自身的数学对象、
-内部组织方式、演化规律、
-主导有限性以及跨相态的结构迁移机制。
-因此，现在可以从整体上重新审视三相记忆：
-
-\begin{statementbox}
-三相记忆不是三个不同保存时长的存储系统，
-而是认知结构在有限资源持续主体中，
-以当前活动、历史持续与长期生成三种主要动力学方式
-存在并相互转换的统一系统。
-\end{statementbox}
-
-
-% =====================================================================
 \subsection{三个记忆相的数学本体}
 
 工作记忆的微观活动机制，
@@ -4718,165 +4875,126 @@ FWLT 为其提供有限工作空间中的持续演化机制；
 
 
 % =====================================================================
-\subsection{三个记忆相的主导动力学}
+\subsection{工作侧的两项计算共享哪一份状态}
 
-虽然三个记忆相共同属于主体记忆系统，
-但它们并不遵循完全相同的内部演化规律。
-工作记忆主要研究活动认知结构
-如何在有限工作空间中持续形成、传播、竞争、
-重组并产生必要的功能输出。
-对于 FWLT 的离散实现，
-其基本动力学可以表示为
+要把图~\ref{fig:sm66-architecture} 变成可运行的系统，需要沿证据到达的次序写出各相可以读取的量。
+以 $k$ 标记工作版本，$n$ 标记情景侧处理批次，$v$ 标记已经生效的个体结构版本。一次处理可能没有新的降雨，也可能吸收前几轮积压的多项变化。因而 $k,n,v$ 可以在同一个物理时刻取不同的值。
+
+工作侧把 $H_k=\mathcal R_F(h_k)$ 投入式~\eqref{eq:sm66-work} 的循环变换，得到下一版可写状态。与此同时，凝结器观察同一已发布版本中各区的语义、变化依据及其他工作载体上的任务绑定。
+令 $s_k^C$ 包含各个凝结核的跟踪状态、最近可比较的投影、未交接证据与可用额度，$y_{\le k}^{\rm obs}$ 表示截至本轮已到达的现实反馈。两种计算可并列写为
+\begin{align}
+ Y_{k+1}
+ &=F_{\Gamma_W,W_k}^{\rm loop}(Y_k,I_k;\tilde u_k,\xi_{F,k}),\notag\\
+ (s_{k+1}^C,\mathcal P_k)
+ &=\mathcal C_\phi(s_k^C,h_k,G_k,u_k,y_{\le k}^{\rm obs},\Delta t_k).
+ \label{eq:sm66-double}
+\end{align}
+$\Gamma_W$ 是工作扩散拓扑，$\xi_{F,k}$ 是内部扰动。若本轮首先发布了 $Y_{k+1}$，新的变化从凝结器下一次读到这个版本时算起。需要更细的时间分辨率时，可对每一计算阶段另发观察版本，按式~\eqref{eq:lep-stage-observation} 比较同一阶段同一对象。属于一次证据的多次传播共享来源标识。外部表达、公共区接纳和发射事件可以有完全不同的次数。
+
+第~\ref{chap:liquid-episode-generation} 章的雨滴 $p_j$ 带有变化前后的状态、受影响的关系、来源与时间。凝结核的对象绑定决定降雨位置，选取的结构范围和编码精度决定粒度，等待时间与提议率控制频率。实际强度由可交接的字节流量限制。
+设每轮成功交给通道的总字节数为 $b_k$，空闲期间额度以速率 $\rho$ 补充，桶容量为 $B_{\max}$。由式~\eqref{eq:cond-bucket}，
+\[
+ b_k=B_k^--B_k^+\leq B_{k-1}^+-B_k^++\rho\Delta t_k .
+\]
+对连续 $K$ 轮求和，内部余额相消，故
 \begin{equation}
-H_{k+1}
-=
-\mathcal F_{\vartheta}
-\left(
-H_k,
-I_{\mathrm{env},k},
-\widehat E_k,
-\mathcal A_{\Theta,k},
-u_k
-\right).
+ \sum_{k=1}^{K} b_k
+ \le B_0^+-B_K^++\rho(t_K-t_0)
+ \le B_{\max}+\rho(t_K-t_0).
+ \label{eq:sm66-throughput}
 \end{equation}
+提高循环频率不会提高这条带宽上界。若把同一凭据传送两遍，带宽消耗计算两次，接收侧的独立证据仍只增加一次。
 
-在适当的连续时间近似成立时，
-可以进一步表示为
+\subsection{从发射集合到情景粒子的演化}
+
+把工作侧交出的粒子集合记作 $\mathcal P_k$，令 $\tau_j^{\rm arr}$ 为一份记录实际抵达的时刻。接收侧在 $(t^E_{n-1},t^E_n]$ 内取得的可用材料为
 \begin{equation}
-\dot H
-=
-\mathcal M_u
-\left[
-F_{\overline{\Theta}}
-\left(
-H,\widehat E,I_{\mathrm{env}}
-\right)
-\right].
+ \mathcal P_n^{\rm arr}
+   =\operatorname{VerifyDedup}\!
+     \left(\left\{p_j:t^E_{n-1}<\tau_j^{\rm arr}\le t^E_n\right\};\mathcal I^{\rm seen}_{n-1}\right).
+ \label{eq:sm66-arrival}
 \end{equation}
+$\mathcal I^{\rm seen}_{n-1}$ 是接收侧已经确认的来源与版本索引。过期、缺失、相互冲突的材料另行标记。去重只在来源可查的范围内成立。若去重记录已经退出，无法核实的新材料不能自动获得独立证据资格。反馈所指的作用可以很早发生，主体能够使用这一反馈的时间却从本次到达开始。
 
-其中 $\widehat E$ 表示经过有限选择的历史认知材料，
-$\mathcal A_\Theta$ 表示个体生成结构的有效激活，
-$\mathcal M_u$ 表示认知控制面对基础动力学的调制。
-这一动力学的普遍目标不是全局状态收敛，
-而是在现实变化下维持有效认知组织，
-并在受到扰动之后形成必要的相态转换与功能恢复。
+令 $V_{j,n}$ 为收到的第 $j$ 项的语义投影，$a_{ij,n}\in[0,1]$ 为它对情景 $i$ 的关联强度。同一证据可支持多条相交的历史。对非空的关联集合，取
+\[
+ o_{i,n}=\frac{\sum_j a_{ij,n} V_{j,n}}{\sum_j a_{ij,n}},
+ \qquad \eta_{i,n}=\operatorname{Message}_i(\mathcal G_{E,n-1},\Theta^{[v]}).
+\]
+这里的均值仅用于循环计算，原始端点、作用方向和来源标识另行绑定。分母为零时跳过本次证据更新。对预算内的活动粒子，先按实际间隔把潜伏状态推进到 $\xi^-_{i,n}$，再以共享参数 $\theta_E$ 和粒子自己的状态计算
+\begin{align}
+ \widetilde\xi_{i,n}&=F_{\theta_E}(\xi^-_{i,n},o_{i,n},\eta_{i,n},c_i,\Delta t_{i,n}),\notag\\
+ \xi^+_{i,n}&=(1-g_{i,n})\odot\xi^-_{i,n}+g_{i,n}\odot\widetilde\xi_{i,n}.
+ \label{eq:sm66-private}
+\end{align}
+这里 $c_i$ 表示情景条件，$g_{i,n}$ 为门控向量。粒子的历史身份、当前语义位置 $z_i$ 与循环状态 $\xi_i$ 分别保存。新生提议针对尚未得到解释的关系，是否获准取决于证据和可用容量。整理过程可以在更慢的时钟上合并、分裂、重新编制索引或降低存储精度。即使整批为空，旧粒子的年龄仍要推进，主体仍可提出召回。
 
-情景记忆的主导动力学则不同。
-情景记忆需要使已经退出当前活动的认知结构
-继续保持一定程度的历史身份，
-同时允许历史结构随新的经历不断发生重组。
-其基本动力学可以抽象表示为
+\subsection{沉降以后，哪些成分可以加速蒸发}
+
+设情景中的一项可压缩成分在新结构上的规范化解释损失为 $\varepsilon_i^\Theta\ge0$，经验证的可替代比例为 $\chi_i^\Theta\in[0,1]$。只有新结构已经发布且符合这项经历的适用条件时，才使用它估计可替代程度。
+为看清沉降对历史留存的边际影响，暂取式~\eqref{eq:lep-mass} 的单分量模型，令 $b_i^m=\alpha_R R_i+\beta_U U_i$，则
 \begin{equation}
-\begin{aligned}
-\dot\mu_E
-={}&
-\mathcal S_{\mathrm{new}}
-+
-\mathcal R_{\mathrm{reinforce}}
--
-\mathcal D_{\mathrm{evap}}
-+
-\mathcal C_{\mathrm{condense}}
-+
-\mathcal F_{\mathrm{fragment}},
-\\[4pt]
-\mathcal G_E(t_k^+)
-={}&
-\mathcal J_{E,k}
-\left(
-\mathcal G_E(t_k^-),
-e_k,u_k^E
-\right).
-\end{aligned}
+ \dot m_i=b_i^m-\lambda_i m_i,\qquad
+ \lambda_i=\lambda_{0,i}+\alpha_\Theta\chi_i^\Theta\exp(-\varepsilon_i^\Theta).
+ \label{eq:sm66-mass}
 \end{equation}
-
-这里的各项分别表示新经历写入、
-情景强化、蒸发、凝聚与碎裂
-对情景质量分布产生的变化作用。
-关系结构则可以通过相应离散事件完成重组。
-
-具体动力学形式与守恒条件
-沿用此前液态情景记忆理论的定义，
-此处只保留其统一的功能分解。
-情景记忆所追求的不是无限保留全部历史，
-而是在有限历史承载能力下，
-维持具有未来认知价值的经历结构。
-
-结构记忆的主导动力学
-则是长期生成条件的形成、维持与受治理修改。
-对于第一代 AgentOS 的固定公共内核假设，
+此处强化 $R_i$ 只计算经核验的使用，保留价值 $U_i$ 和系数均非负。对一个没有结构跳变的区间，设
+$\Lambda_i(s,t)=\int_s^t\lambda_i(r)\,\mathrm dr$。乘以积分因子再积分，
 \begin{equation}
-\dot\vartheta_f^{(g)}=0.
+ m_i(t)=e^{-\Lambda_i(t_0,t)}m_i(t_0)
+      +\int_{t_0}^t e^{-\Lambda_i(s,t)} b_i^m(s)\,\mathrm ds .
+ \label{eq:sm66-exact}
 \end{equation}
+第一项表示旧质量剩余多少，第二项表示历次有效强化在此刻还剩多少。两项都非负。若两组计算的初值和强化函数相同，且第一组在整个区间的蒸发率逐点较大，式中各指数因子便逐点较小，故第一组的末端质量不会较大。这一比较要求固定强化过程。若更好的结构引发了更多有效调用，实际留存顺序仍可能反转。
 
-而个体结构记忆可以根据经历证据、
-学习信用及可塑性控制发生变化：
+同一情景中有待交接的承诺时，先分离身份依据与可替代细节。对保护部分取 $\chi_i^\Theta=0$，并另设不得提前退出或降精度的规则。仅仅令 $\chi_i^\Theta=0$ 仍会留下基础蒸发率。上一章的留存实验将 $m_i$ 与细节质量 $D_i$ 分开，正好可以只把结构替代引起的附加衰减施加给 $D_i$。一种内容若已经通过附加蒸发降权，就不应再按同一沉降量重复扣减。
+
+另设普通留存进程 $x_i(t)=\int_{t_i^0}^t v_i(s)\,\mathrm ds$。在 $v_i\ge v_{\min}>0$ 且达到 $L$ 时退出的策略下，普通留存时间至多为 $L/v_{\min}$。这条界独立于质量是否因反复强化而维持高位。潜伏、分裂或重建索引均须继承相应证据的年龄。对未决任务另以有预算的最小凭据维持交接，保护额度不足时应在接受新责任前报告限制。
+
+\subsection{从单粒子方程得到液态历史的整体变化}
+
+对任一有界可微检验函数 $\varphi$，由 $\mu_E=\sum_i m_i\delta_{z_i}$ 得到 $\langle\mu_E,\varphi\rangle=\sum_i m_i\varphi(z_i)$。
+在一个粒子集合固定、$m_i,z_i$ 可微的区间内，逐项应用乘积法则，
 \begin{equation}
-\dot\Theta_i
-=
-F_\Theta
-\left(
-\Theta_i,
-\widehat E_i,
-h_i,
-\mathbf c_i^L,
-u_i^L
-\right),
+ \frac{\mathrm d}{\mathrm dt}\langle\mu_E,\varphi\rangle
+ =\sum_i (b_i^m-\lambda_i m_i)\varphi(z_i)
+    +\sum_i m_i\nabla\varphi(z_i)^\top\dot z_i .
+ \label{eq:sm66-weak}
 \end{equation}
-
-或者通过离散结构更新事件
+在出现新生、退出、离散吸收、合并或碎裂的时刻 $t_j$，单独加入
+$\Delta_j(\varphi)=\langle\mu_E(t_j^+)-\mu_E(t_j^-),\varphi\rangle$。关系图 $\mathcal G_E$ 同时更新来源引用和历史身份。若编码空间是离散的，位置变化也纳入跳变项。取 $\varphi\equiv1$，空间移动项消失，任一时间窗内的总质量变化恰好等于
 \begin{equation}
-\Theta_i(t_k^+)
-=
-\mathcal J_{\Theta,k}
-\left(
-\Theta_i(t_k^-),
-e_k^\Theta,
-u_k^L
-\right)
+ M_E(t)-M_E(t_0)=
+ \int_{t_0}^{t}\sum_{i\in\mathcal I_s^E}(b_i^m-\lambda_i m_i)\,\mathrm ds
+ +\sum_{t_0<t_j\le t}\Delta_j(1).
+ \label{eq:sm66-total}
 \end{equation}
+这里 $\mathcal I_s^E$ 包括活动及潜伏的全部在存粒子，$M_E=\sum_i m_i$ 表示总质量。若一次重排只把一份质量按比例拆成两份，其 $\Delta_j(1)=0$。两个后继共享来源时，不能借此重复增加独立支持数。将实际到达的支持记入跳变后，同一份支持不再计入连续强化。由此可将本式与早先液态情景记忆的流入、强化、蒸发、凝聚和碎裂诸项逐一对应。
 
-实现相应的生成结构修改。
-因此，即使公共参数记忆保持不变，
-主体的广义结构记忆仍然可以通过个体学习
-获得持续变化：
+总质量、可占用字节和可以恢复的历史长度需要分别计量。若每个普通粒子的实际存储量至少为 $s_{\min}>0$，普通区总容量为 $C_E$，其数量满足 $N_E\le\lfloor C_E/s_{\min}\rfloor$。若计算预算只允许激活其中一部分，余下粒子按真实经过时间补算衰减。提高某项的质量不能突破存储上限，减少运算也不能停止时间。
+
+\subsection{恢复一次经历与应用一条规律}
+
+给定查询 $Q$，先按来源、时间和条件从已发布版本取出有限候选集 $S$，再按式~\eqref{eq:lep-recover} 生成两项结果。$\widehat\Gamma$ 说明哪些历史关系有证据，$\widehat h_{\rm next}$ 提议当前可以从哪里继续。设 $A$ 表示在预算内找到正确来源，$F$ 表示正确恢复待查关系。需要来源核验的恢复成功概率为
 \begin{equation}
-\overline{\Theta}_i(t)
-=
-\vartheta_f^{(g)}
-\bowtie
-\Theta_i(t).
+ \Pr(A\cap F\mid Q)=\Pr(A\mid Q)\Pr(F\mid A,Q).
+ \label{eq:sm66-recall}
 \end{equation}
+第一因子为零时按联合事件直接记零。它说明一个强大的恢复器不能补救完全不可达的来源。即使当前结构正确补出了关系，也要标为结构推断，不能将推断送回沉降过程充当一次新的现实标签。
+经确认的结果和补全的候选各带来源标志，作为 $R^E$ 进入式~\eqref{eq:sm66-pack} 的下一次可用交接。
 
-上述三种动力学分别体现了认知结构的
-三种主要持续化方式：
-
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-\begin{aligned}
-h
-&:\quad
-\text{Active Cognitive Dynamics},
-\\[5pt]
-E
-&:\quad
-\text{Liquid Historical Dynamics},
-\\[5pt]
-\overline{\Theta}
-&:\quad
-\text{Persistent Generative Dynamics}.
-\end{aligned}
-\)}
-\end{statementbox}
-
-工作记忆使结构持续参与当前活动；
-情景记忆使结构跨越当前活动而保持历史身份；
-结构记忆使结构超越具体历史实例，
-成为能够反复参与未来认知的生成条件。
+沿另一条路径，多个独立来源由式~\eqref{eq:sm66-fit} 或相应的离散结构算子产生候选 $\Theta'$。令 $A_v$ 表示版本匹配、权限、资源与独立验证全部通过。结构侧在发布时执行
+\begin{equation}
+ (\Theta^+,v^+)=
+ \begin{cases}
+  (\Theta',v+1), & A_v=1,\\
+  (\Theta^{[v]},v), & A_v=0 .
+ \end{cases}
+ \label{eq:sm66-deploy}
+\end{equation}
+候选完成以后若基础版本已变，须按新版本复核。一次提交可以在后续工作版本中改变 $\Delta W_\Theta$，也可以改变情景侧的索引选择、适用条件和可压缩程度。它无权改变原来的事实记录。当前活动 $h$ 因而可以同时受到历史恢复和生成规律的影响，同时保有区分二者的依据。
 
 
-% =====================================================================
 \subsection{三种动力学对应的三种主导有限性}
 
 此前三相记忆的三重有限性原理已经指出，
@@ -4993,20 +5111,7 @@ $\vartheta\bowtie\Theta$
 % =====================================================================
 \subsection{三相之间的结构迁移与时间连续性}
 
-三个记忆相不能被理解为
-三个完全独立的认知状态容器。
-对于持续主体而言，
-它们之间不断发生认知结构的跨时间迁移。
-
-设当前工作记忆中的认知结构为 $c_h$。
-工作侧从它与其他结构的共同演化中凝结局部变化。记当时已经可知的现实反馈为 $\mathcal F_t$，则
-\begin{equation}
- (s_{t+1},\mathcal P_t)=\mathcal C_\phi(s_t,h_t,\mathcal F_t),\qquad
- E_{t^+}=\mathcal A_E(E_{t^-},\mathcal P_t^{\rm arr},\Theta).
-\end{equation}
-这里 $\mathcal P_t$ 是工作侧发射的事件粒子，$\mathcal P_t^{\rm arr}$ 是情景侧实际收到并通过核验的集合。
-二者经传输联系。合称这条通路为 $\mathcal T_{h\rightarrow E}$。一条历史 $e_j$ 可以由多次到达的证据共同支持。
-若遗漏一项反例恰好使两条规律无法区分，结构学习还要沿这些来源把检验结果送回相应的选择过程。
+从操作对象看，同一个 CSO 在三相中具有不同的延续条件。现在将式~\eqref{eq:sm66-double} 的凝结、式~\eqref{eq:sm66-arrival} 的核验和式~\eqref{eq:sm66-private} 的吸收合在一起，记作 $\mathcal T_{h\rightarrow E}$。同一次经历可以跨越多个到达批次。一项反证的原始时间、被接收的时间与改变判断的时间应当分别可查。
 
 当若干情景经过证据整理、
 结构抽象与学习验证之后，
@@ -5307,129 +5412,132 @@ h
 
 
 % =====================================================================
-\subsection{三相记忆的统一混合动力学}
+\subsection{用三个更新时钟闭合一次认知过程}
 
-基于上述认识，
-可以将三相记忆统一描述为一个
-开放、受控制、具有多时间尺度的混合动力系统。
-设完整记忆状态为
+同一份 $(h,\mathcal E,\Theta)$ 快照可能对应两种不同的未来。在第一种情形中，一份否决依据已经发出，等待接收。在第二种情形中，发射尚未发生。即使接下来没有任何外部输入，第一种情形的情景侧仍可能在下一刻吸收该证据。仅给出三个功能状态，不能唯一决定一次异步计算的后继。
+
+因此把尚能影响未来的内部量一并记入运行状态。令 $q_M$ 表示离散模式，$Z_M=(h,E,\Theta,q_M)$。将 $E$ 的实现展开为测度、关系图及按标识保存的粒子记录，再补入凝结器状态 $s^C$、有限交接队列 $\mathcal Q$、控制与学习运行状态 $Z_{\rm aux}$、资源余额 $\mathbf r$、计时及版本信息 $\nu$，得
 \begin{equation}
-Z_M(t)
-=
-\left(
-h(t),E(t),\Theta(t),q_M(t)
-\right),
+ X=(Z_M,s^C,\mathcal Q,Z_{\rm aux},\mathbf r,\nu).
+ \label{eq:sm66-extended}
 \end{equation}
+$Z_{\rm aux}$ 包括尚在验证的结构副本和未结清的学习记录。$\nu$ 包括各区最后更新时间、输入版本和所读结构版本。若有外部未返回的作用，记录其标识，现实结果作为未来输入。$H=\mathcal R_F(h)$ 和 $\mu_E$ 可以由对应记录产生，存储和运算均只核算一次。这些运行量使三相交接可以继续执行，无须引入第四个记忆相。
 
-其中 $q_M(t)$ 表示当前记忆组织与更新的离散模式。
-对于给定公共认知内核 $\vartheta$，
-定义广义生成条件
+把所有发布时间、队列到达时刻、整理和学习触发点合并成递增序列 $t_0,t_1,\ldots$。在 $t_j$ 处，先把既有状态按实际间隔推进到左极限，再处理同一时刻的事件。为使重放有确定的含义，取以下一种调度约定。
+
+\begin{table}[htbp]
+\centering\small
+\caption{同一时刻的读写次序。没有触发的步骤取恒等映射。}
+\label{tab:sm66-order}
+\begin{tabularx}{.99\linewidth}{@{}lXX@{}}
+\toprule
+次序 & 此刻允许读取 & 此刻允许发布或排队\\
+\midrule
+接入与冻结 & 本时刻以前生成、已经到达的材料，以及新观测 & 输入锚点、到达集合与旧版本引用\\
+工作与凝结 & 同一工作版本、已发布结构和已知反馈 & 下一工作版本、待解码候选、发射记录\\
+情景处理 & 已冻结的到达集合、查询和历史版本 & 粒子与索引新版本、待交接的恢复结果\\
+整理与学习 & 可用的历史版本、独立检验及学习额度 & 候选、验证报告和符合条件的新结构版本\\
+交接与计费 & 本次实际提交项、排队结果与占用量 & 事件标识、资源余额、下一次最早可见时刻\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+例如同一时刻既触发凝结又触发吸收，接收侧只使用冻结时已到达的集合。新生成的消息最早在下一次接入时变得可见。若需要同一物理时刻内部的多次交接，可以用有序的子步代替上述约定，仍要保证每次读取均有先前的发布依据。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.92cm,y=1.1cm,font=\small,
+ time66/.style={draw=statementrule!65,semithick},
+ dot66/.style={circle,inner sep=1.7pt,fill=cyanink},
+ link66/.style={-{Stealth[length=1.7mm]},draw=warmgold,semithick,shorten >=2.6pt,shorten <=2.6pt},
+ tag66/.style={font=\scriptsize,fill=bookpaper,inner sep=1.3pt}]
+ \foreach \r/\labelt in {0/工作版本,1/交接通道,2/情景粒子,3/个体结构}{
+   \draw[time66](-.28,-\r)--(6.35,-\r);
+   \node[left,deepblue] at (-.32,-\r){\labelt};
+ }
+ \foreach \i in {0,...,6}{
+   \draw[statementrule!35,densely dotted](\i,.22)--(\i,-3.2);
+   \node[above,font=\scriptsize] at (\i,.39){$t_{\i}$};
+ }
+ \foreach \i in {0,...,6}{\node[dot66] at (\i,0){};}
+ \foreach \i/\j in {1/1,2/1,2/2,3/2,4/1,4/2,5/3,6/3}{\node[dot66] at (\i,-\j){};}
+ \draw[link66] (0,0)--(1,-1);
+ \draw[link66] (1,-1)--(2,-1);
+ \draw[link66] (2,-1)--(2,-2);
+ \draw[link66] (2,-2)--(3,-2);
+ \draw[link66] (3,-2)--(4,-1);
+ \draw[link66] (4,-1)--(4,0);
+ \draw[link66] (4,-2)--(5,-3);
+ \draw[link66] (5,-3)--(6,0);
+ \node[tag66,above] at (0,.05){反证};
+ \node[tag66,below] at (1,-1.06){发射};
+ \node[tag66,above right] at (2,-1){到达};
+ \node[tag66,below] at (2,-2.07){续接};
+ \node[tag66,below] at (3,-2.07){查询};
+ \node[tag66,above] at (4,.05){恢复可见};
+ \node[tag66,below] at (4,-2.08){独立检验};
+ \node[tag66,below] at (5,-3.08){发布新版本};
+ \node[tag66,above] at (6,.05){新参数生效};
+ \node[tag66,above] at (2.0,-3){先前已发布的 $\Theta^{[v]}$};
+\end{tikzpicture}
+\caption{同一项反证返回工作记忆的两条路径。图中各列按先后次序排列，间隔可以不同。沉降侧还使用其他独立经历。工作侧在 $t_4$ 已可恢复这项反证，直至 $t_6$ 才第一次使用新结构。}
+\label{fig:sm66-clocks}
+\end{figure}
+
+记区间推进为 $\Phi_{\Delta_j}$，其中 $\Delta_j=t_j-t_{j-1}$。将表~\ref{tab:sm66-order} 中的五步分别记为 $J_{\rm in},J_{WC},J_E,J_\Theta,J_{\rm out}$。给定本次触发集合、现实输入与随机数 $\zeta_j$，一次完整更新就是
 \begin{equation}
-\overline{\Theta}(t)
-=
-\mathcal C_{\mathrm{gen}}
-\left(
-\vartheta,\Theta(t)
-\right).
+ X_j^+=
+ \bigl(J_{\rm out}\circ J_\Theta\circ J_E\circ J_{WC}\circ J_{\rm in}\bigr)_j
+ \bigl(\Phi_{\Delta_j}(X_{j-1}^+),\zeta_j\bigr).
+ \label{eq:sm66-compose}
 \end{equation}
+下标 $j$ 表示各映射取本时刻适用的参数和触发条件。工作与凝结两个分支共同读取冻结快照，向不同的暂存区写入。对不满足提交条件的结果，由相应步骤保留旧版或发布明确的失败状态。每个映射均有定义、同分冲突有确定裁决、任意有限时间窗内事件数有限时，从 $X_0^+$ 开始逐次复合，就得到该时间窗内唯一的运行轨迹。这是给定调度与随机数的可重放性，未要求两种任意异步调度得到相同结果。
 
-在具有适当连续表示的状态区域内，
-三个记忆相可以通过统一动力学表达：
-\begin{equation}
-\boxed{
-\begin{aligned}
-\dot h
-&=
-F_h
-\left(
-h,\widehat E,\mathcal A_{\overline{\Theta}},
-u,x_{\mathrm{obs}}
-\right),
-\\[5pt]
-\dot E
-&=
-F_E
-\left(
-E,\bar{\mathcal R},\mathcal A_{\overline{\Theta}},
-u^M
-\right),
-\\[5pt]
-\dot\Theta
-&=
-F_\Theta
-\left(
-\Theta,\widehat E,h,
-\mathbf c^L,u^L
-\right),
-\\[5pt]
-\overline{\Theta}
-&=
-\vartheta\bowtie\Theta,
-\\[5pt]
-\dot\vartheta
-&=
-0.
-\end{aligned}
-}
-\label{eq:three-phase-memory-unified-dynamics}
-\end{equation}
+\begin{bookproposition}
+在上述交接约定下，若初始状态和截至 $t_j$ 的已到达输入、触发次序、随机数及可读版本相同，两次运行在 $t_j$ 发布的判断相同。后来获得的反馈可以改变此后的解释，不会成为先前判断的已知前提。
+\end{bookproposition}
+\begin{proof}
+初始时两份扩展状态相同。若 $X_{j-1}^+$ 相同，两次区间推进得到同一左极限。接入只消费此前生成并已到达的记录，因此两次冻结的输入、队列和版本相同。依次应用式~\eqref{eq:sm66-compose} 的其余四步，每一步都读到相同的父状态，生成相同的结果。由归纳知结论对每个发布时间成立。若将后来的回执按原作用的发生时间补入旧快照，接入步骤的假设就已破坏。
+\end{proof}
 
-这里：
-$x_{\mathrm{obs}}$ 表示经过现实接口获得的观测；
-$\mathcal F_{\mathrm{env}}$ 表示实际行为结果及现实反馈；
-$u$ 表示认知控制；
-$u^L$ 表示结构学习控制；
-$\mathbf c^L$ 表示自指学习调度所产生的结构信用。
+\subsection{离散循环怎样得到连续的三相方程}
 
-各相之间的实际信息访问
-需要经过有限选择、激活与绑定过程。
-因此，方程中的 $\widehat E$
-及 $\mathcal A_{\overline{\Theta}}$
-不意味着全部情景记忆或者全部长期生成结构
-都直接进入工作记忆。
-对于事件形成、情景重组、
-结构提交、技能注册与其他离散过程，
-则采用相应事件更新：
-\begin{equation}
-Z_M(t_k^+)
-=
-\mathcal J_{M,e_k}
-\left(
-Z_M(t_k^-),
-e_k,u_k^L
-\right).
-\end{equation}
-
-公共参数记忆的代际更新
-可以进一步表示为相对独立的版本变化过程：
-\begin{equation}
-\vartheta_f^{(g+1)}
-=
-\mathcal L_{\mathrm{gen}}
-\left(
-\vartheta_f^{(g)},
-\mathcal D_f^{(g)}
-\right).
-\end{equation}
-
-由此形成两个不同但可以发生耦合的演化尺度：
+结构提交和身份转换必须保留跳变。其余区间若有连续近似，可以从式~\eqref{eq:sm66-compose} 推出前文使用的微分形式。先在固定模式 $q_M$ 的一段上，只看连续坐标 $z$。设一个时长为 $\delta$ 的小步内，参与的各个更新在同一紧区域上一致满足
 \[
-\text{Individual Memory Dynamics}
+ T_{a,\delta}(z)=z+\delta f_a(z)+r_{a,\delta}(z),\qquad
+ \sup_z\|r_{a,\delta}(z)\|\le C_a\delta^2 ,
 \]
-
-与
+其中 $f_a$ 有界且局部 Lipschitz，本步更新项数有统一上界，物理时间只累计一次。两个更新复合时，
 \[
-\text{Cross-generational Kernel Evolution}.
+ T_{2,\delta}(T_{1,\delta}(z))
+ =z+\delta f_1(z)+\delta f_2(z+\delta f_1(z)+O(\delta^2))+O(\delta^2)
+ =z+\delta(f_1+f_2)(z)+O(\delta^2).
 \]
+依次复合，各项的一阶增量相加。若某个过程每隔若干小步才更新一次，应在共同时间窗内先累加其实际增量，再除以窗长，取相应的有效速率。若 $f=\sum_a f_a$ 在所考察区域的 Lipschitz 常数为 $L_f$，将合成一步与 $\dot z=f(z)$ 的精确一步比较，误差满足
+\[
+ e_{r+1}\le(1+L_f\delta)e_r+C\delta^2 .
+\]
+从相同初值出发，几何级数求和得到 $e_r\le C\delta(\exp(L_fT)-1)/L_f$，其中 $r\delta\le T$。$L_f=0$ 时取 $CT\delta$。因此在不跨越跳变、更新满足上述小步条件的固定区间上，连续近似有一阶全局误差界。硬路由切换、有限幅度的整轮变换和离散粒子新生均不自动满足这些条件。
 
-前者研究具体主体如何通过生命周期学习形成个体能力；
-后者研究公共认知生成内核如何跨越主体与代际发生演化。
-这两个尺度具有不同的资源归属、
-知识权限与评价条件，
-不能被简化为同一次模型参数更新。
+将连续分量按作用对象分组，就得到式~\eqref{eq:sm-unified-three-phase-dynamics} 的细化形式。个体 $i$ 和代际上标暂略，$\overline\Theta=\mathcal C_{\rm gen}(\vartheta,\Theta)=\vartheta\bowtie\Theta$，公共内核在本代内固定。
+\begin{equation}
+ \boxed{\begin{aligned}
+ \dot h &= F_h(h,\widehat E,\mathcal A_{\overline\Theta},u,x_{\rm obs}),\\
+ \dot E &= F_E(E,\bar{\mathcal R},\mathcal A_{\overline\Theta},u^M),\\
+ \dot\Theta &= F_\Theta(\Theta,\widehat E,h,\mathbf c^L,u^L),\\
+ \dot\vartheta &= 0,\qquad \overline\Theta=\vartheta\bowtie\Theta .
+ \end{aligned}}
+ \label{eq:three-phase-memory-unified-dynamics}
+\end{equation}
+这里 $\dot E$ 只代表可连续演化的部分，测度坐标按式~\eqref{eq:sm66-weak} 理解。$\bar{\mathcal R}$ 是接收侧的局部到达统计，$\widehat E$ 是经查询与条件恢复得到的有限材料。$x_{\rm obs}$ 是可见观测，$u,u^M,u^L$ 分别调节认知、记忆组织与结构学习，$\mathbf c^L$ 分配学习信用。辅助状态通过各接口提供条件。只在事务中提交的结构，在两次提交间取 $\dot\Theta=0$，对应跳变写作
+\[
+ Z_M(t_j^+)=\mathcal J_{M,e_j}(Z_M(t_j^-),e_j,u_j^L).
+\]
+事件 $e_j$ 包含按扩展状态确定的更新材料。公共内核的代际变更则由
+$\vartheta_f^{(g+1)}=\mathcal L_{\rm gen}(\vartheta_f^{(g)},\mathcal D_f^{(g)})$
+另行处理。个体结构的版本增加不会自动产生一次代际更新。
 
 
-% =====================================================================
 \subsection{三相记忆与智能频谱的统一}
 
 第一编已经将本书所研究的狭义智能
@@ -5585,7 +5693,69 @@ $C_k^L$ 表示未在运行成本中重复计入的
 
 
 % =====================================================================
-\subsection{三相记忆作为持续主体的认知结构循环}
+\subsection{把后来的恢复与沉降收益还给早先的凝结选择}
+
+图~\ref{fig:sm66-clocks} 中 $t_1$ 的发射选择，到 $t_4$ 才有第一次恢复检验。是否值得把那条反证保存得更精细，还要看它能否在其他来源上帮助新结构辨认例外。两项收益可以分别到达。一滴雨只要有一条用途成立，就可能值得占用带宽。
+
+先固定相同的后续观测与评价窗口，比较保留某项证据的分支 $a$ 和在同一预算下采用另一选择的分支 $a'$。设 $U_R$ 为有依据的恢复收益，$U_C$ 取式~\eqref{eq:cond-struct} 中的独立验证收益，$C$ 为通信、计算与占用代价的加权和。把各自的延迟折扣并入收益后，
+\begin{equation}
+ \Delta J=(U_R^a-U_R^{a'})+\beta_C(U_C^a-U_C^{a'})-(C^a-C^{a'}).
+ \label{eq:sm66-credit}
+\end{equation}
+若两个分支会改变真实行动并带来不同的后续观测，固定观测的重放只说明给定记录上的效果。要比较行动的总体后果，应在可控制的交互环境中分别推进两个分支。未取得的结果不能自动算作失败。两次检验若使用同一项现实收益，合并结算时只登记一次。
+
+对可微的权重选择，可以把这种归因写到参数上。令 $a_j(\phi)>0$ 为凝结器赋予第 $j$ 项的连续强度，$Z=\sum_j a_j$，$v_j=a_j/Z$。对一次未发布的试更新，固定初值 $\theta_0$，写
+\[
+ \theta'=\theta_0-\eta\sum_j v_j g_j,\qquad
+ g_j=\nabla_\theta\ell_j(\theta_0),\qquad \bar g=\sum_j v_jg_j .
+\]
+这里把总尺度吸收入 $\eta$，以便单独检验预算内的相对分配。先冻结编码及各项梯度，令 $\alpha_j=\log a_j$。由商法则，
+\[
+ \frac{\partial v_j}{\partial\alpha_i}=v_j(\mathbf1_{\{i=j\}}-v_i),\qquad
+ \frac{\partial\theta'}{\partial\alpha_i}=-\eta v_i(g_i-\bar g).
+\]
+对留出损失 $L_{\rm val}$ 继续求导，便得到
+\begin{equation}
+ -\frac{\partial L_{\rm val}(\theta')}{\partial\alpha_i}
+   =\eta v_i\nabla L_{\rm val}(\theta')^\top(g_i-\bar g).
+ \label{eq:sm66-centered}
+\end{equation}
+与式~\eqref{eq:cond-meta} 中各权重可独立增加的情形相比，这里多出了被挤占证据的平均贡献。对 $i$ 求和，右端为零。这给出直接的实现检验，所有对数强度受到相同平移时，归一化分配必须不变。
+
+若编码也依赖 $\phi$，记 $g_V=\nabla L_{\rm val}(\theta')$，并假定留出损失只通过 $\theta'$ 依赖 $\phi$。在这个局部试验中，以 $J_\phi=U_R-\beta_C L_{\rm val}(\theta')-C$ 为目标，有
+\begin{align}
+ \nabla_\phi J_\phi={}&\nabla_\phi U_R-\nabla_\phi C\notag\\
+ &+\beta_C\eta\sum_i v_i
+ \left[\bigl(g_V^\top(g_i-\bar g)\bigr)\nabla_\phi\alpha_i
+             +(\partial_\phi g_i)^\top g_V\right].
+ \label{eq:sm66-joint}
+\end{align}
+第一行衡量当初的编码能否支持以后恢复，以及付出多少资源。第二行分别衡量选择哪个来源和怎样编码这个来源。若留出输入也经正在更新的编码器生成，还须补上验证目标对 $\phi$ 的直接偏导。上述梯度只作用于试更新，不能穿过已经完成的离散提交来改写历史。
+
+对硬发射、停止或粒子生灭，在固定状态 $s$ 下令可选动作的实际采样分布为 $\pi_\phi(a\mid s)$。若该步固定后续策略和条件收益 $Q(s,a)$，对有限和 $\sum_a\pi_\phi Q$ 求导，利用 $\sum_a\nabla_\phi\pi_\phi=0$，得
+\[
+ \nabla_\phi\mathbb E[Q\mid s]
+ =\mathbb E[(Q(s,a)-V(s))\nabla_\phi\log\pi_\phi(a\mid s)\mid s].
+\]
+这里 $V(s)$ 与当前抽取的动作无关，分布在固定可行支持上可微。实际用式~\eqref{eq:sm66-credit} 的配对结果估计相对优势。迟到的收益绑定原决策版本，强制交接的凭据不参与随机舍弃。若同一选择同时采用连续近似和离散估计，两者的信用需要分开，避免重复更新。
+
+\subsection{沿一条反证复算整个闭环}
+
+重新考察开篇的 $R_{13}$。假定新到的条件显示 $R_{12}$ 与 $R_{23}$ 不能在本次合成。局部区保存反证，公共区撤回合成结果。凝结器记录原依据、触发撤回的条件和受影响的关系。接收侧将它续接到原情景。若只有公共结论，后来的查询只能恢复“没有合成”，无法辨别缺少证据、条件冲突或本次计算尚未完成。
+
+设在给定时限内，找到正确来源的概率为 $0.8$，给定已找到来源时恢复正确条件的概率为 $0.75$。由式~\eqref{eq:sm66-recall}，有据恢复率为 $0.60$。
+另取两份相互独立的来源，沿用前文标量算例，合格更新使个体系数从 $0$ 变成 $0.5$。在未参与更新且 $yf=1$ 的新条件上，保持零基线，逻辑损失下降
+\[
+ \log 2-\log(1+\exp(-0.5))\simeq0.2191 .
+\]
+设本次旧能力检验不退化、其余发布条件均满足。新版本在下一轮被激活后，对 $f=-1$ 的不相容情形，合成的对数优势由 $0$ 降到 $-0.5$，在二项选择下概率由 $0.5$ 降为 $1/(1+\exp(0.5))\simeq0.378$。这次变化在关闭历史召回后仍可出现。它并不能回答上一次撤销究竟发生在哪一天。
+
+若对已通过替代检验的细节取初值 $1$，无额外强化，基础蒸发率为每单位时间 $0.1$，附加速率为 $0.2$，两个时间单位以后，式~\eqref{eq:sm66-exact} 给出 $e^{-0.6}\simeq0.549$。未增加附加速率时为 $e^{-0.2}\simeq0.819$。需要追溯的撤销凭据仍由保护规则单独维护。这组数值用于核算接口，未参与上一章的模型训练和效果统计。
+
+由此取得两项可以分开检验的预测。撤去召回若只影响历史追溯，则新的条件检查已能由其他通路支持。进一步把个体版本换回学习前的版本，并重放同样的临时调制，若检查优势随之消失，才有依据把这一部分变化归到个体结构。对不同结构版本重复同一查询时，还应另测历史检索是否改变，因为结构也参与了情景组织。
+
+
+\subsection{三相记忆与认知控制的分工}
 
 从更加整体的角度看，
 三相记忆描述的实际上是
@@ -5714,59 +5884,9 @@ AgentOS 控制面提供的是主体对自身动力学的组织机制。
 必须在物理上完全分离，
 也不意味着需要重复计算工作记忆的状态与资源。
 
-至此，三相记忆不再只是
-关于记忆类型的功能分类理论。
-它已经发展为一个包含独立数学对象、
-异构信息几何、多时间尺度内部动力学、
-有限资源约束、跨相结构迁移、
-公共知识继承与个体持续学习的
-统一认知结构动力学理论。
-这构成第二编关于固定核心功能拓扑条件下
-持续智能主体形成机制的核心理论基础。
+现在再看那条改变合成判断的反证。把它留在草稿区，可能占去另一条推演的槽位。把它凝结为事件粒子，要使用交接带宽与有限的历史容量。把检查条件变为长期规则，又要支付学习、核验、维护及每次激活的成本。哪一种安排值得采用，取决于这项关系将在多长时间内、以怎样的形式继续发挥作用。
 
 % =====================================================================
-% End of Section
-% 三相记忆的统一数学对象与动力学全景
-% =====================================================================
-
-
-% =====================================================================
-
-% =====================================================================
-% AgentOS 原理论
-% File: chapters/ch_principle_048g.tex
-%
-% 最终总结性 Section：
-% 有限性驱动的认知选择与适应原理：
-% 从三相记忆到持续智能
-%
-% Finitude-Driven Cognitive Selection and Adaptation Principle
-% (FCSA)
-%
-% 插入位置：
-% \section{三相记忆的统一数学对象与动力学全景}
-% 之后，作为本章及第二编原理论的最后一个 Section。
-%
-% 建议替换原有：
-% \section{本章结论：结构记忆是历史成为未来的方式}
-%
-% 理论承接：
-% 1. 第一编：广义智能与狭义适应性智能
-% 2. 三相记忆的最小模型与信息相态
-% 3. 有限认知界面的三重约束原理
-% 4. 三相记忆的三重有限性与选择性进化原理
-% 5. 液态情景记忆动力学
-% 6. 自指学习调度原理
-% 7. FWLT 与有限资源认知最优化原理（BCRO）
-% 8. 工作记忆相态自适应与恢复原理（CPAR）
-% 9. 广义结构记忆的公共--私有生成结构
-%
-% 本节目的：
-% 将此前关于记忆有限性、认知动力学、结构学习、
-% 资源治理及持续适应的理论统一为一个基本原理，
-% 并作为第二编向第三编具身工程理论过渡的理论桥梁。
-% =====================================================================
-
 
 \section{有限性驱动的认知选择与适应原理：从三相记忆到持续智能}
 \label{sec:finitude-driven-cognitive-selection-adaptation}
@@ -5776,22 +5896,9 @@ AgentOS 控制面提供的是主体对自身动力学的组织机制。
 \subsection{重新认识有限性：从认知约束到智能形成的选择压力}
 
 \thinknote{若容量翻倍，选择压力会消失吗？}%
-通过此前关于工作记忆、情景记忆与结构记忆的讨论，
-本书已经分别建立了三种具有不同数学对象、
-不同时间尺度与不同功能职责的记忆动力学。上一节里我们我们也讨论了一些三相记忆里的各种有限性，这一节里我们继续深入研究这种有限性的意义；
-工作记忆通过 FWLT 有限工作空间中的持续状态演化，
-承担当前认知结构的形成、传播、竞争、
-重组及必要功能输出。
+假定工作槽位翻倍，主体也许能够让两个互相冲突的假设共存更久。若公共写入带宽不变，例外仍可能赶不上决策。若同时增大写入带宽，新的压力又会出现在情景整合与结构核验上。三个记忆相可以相互分担成本，也会把压力传给下一次交接。
 
-情景记忆通过具有历史身份的液态结构动力学，
-承担经历的保留、关联、强化、凝聚、
-碎裂、重构与蒸发。
-广义结构记忆则通过公共参数记忆与个体生成结构的耦合，
-使代际继承与个体学习共同成为未来认知的长期生成条件。
-然而，如果仅仅从功能分工的角度理解三相记忆，
-我们仍然没有回答一个更加基础的问题：
-
-\textbf{为什么一个持续智能主体需要形成这样的记忆动力学组织？}
+因此，解释三相记忆的分工还要回答一组有关选择的问题。
 
 为什么主体必须选择当前认知对象，
 而不能同时认知所有可获得的结构？
@@ -6635,7 +6742,7 @@ E
 % =====================================================================
 
 
-\subsection{认知结构的时间有效性匹配与逐级筛选}
+\section{认知结构的时间有效性匹配与逐级筛选}
 \label{sec:fcsa-temporal-validity-hierarchical-selection}
 
 此前本书已经从认知结构的功能性质出发，
@@ -6706,7 +6813,7 @@ E=\mathrm{Trajectory},
 
 
 % =====================================================================
-\subsubsection{时间是三相记忆的共同组织坐标}
+\subsection{时间是三相记忆的共同组织坐标}
 
 现实环境中的不同信息
 具有不同的变化速度、持续时间与功能有效期。
@@ -6796,7 +6903,7 @@ T_\vartheta.
 
 
 % =====================================================================
-\subsubsection{信息年龄、功能有效期与结构特征时间}
+\subsection{信息年龄、功能有效期与结构特征时间}
 
 为了严格建立时间有效性匹配原理，
 首先需要区分四个容易混淆的时间概念。
@@ -7008,7 +7115,7 @@ $T_p$
 
 
 % =====================================================================
-\subsubsection{信息有效半衰期：三相记忆的时间匹配度量}
+\subsection{信息有效半衰期：三相记忆的时间匹配度量}
 \label{sec:tvhs-ivhl}
 
 上一小节的 $T_{\mathrm{valid}}$ 是给定绝对阈值下的功能有效窗口，
@@ -7091,7 +7198,7 @@ H_{c,q}\ge\max\left\{
 真正的逐级筛选不是延长原始材料的保存期限，而是在有限性中寻找对未来仍然有效的认知结构。
 \end{statementbox}
 
-\subsubsection{从信号过滤到认知结构过滤}
+\subsection{从信号过滤到认知结构过滤}
 
 第一编关于多频智能频谱的讨论已经指出，
 持续智能过程并非运行在单一时间频率上。
@@ -7220,7 +7327,7 @@ Semantic and Functional Structural Filtering.
 % =====================================================================
 
 
-\subsubsection{以 CSO 为统一操作对象的多尺度结构过滤}
+\section{以 CSO 为统一操作对象的多尺度结构过滤}
 \label{sec:tvhs-cso-multiscale-structural-filtering}
 
 前面借助传统信号过滤理论，
@@ -7295,7 +7402,7 @@ CSO 所描述的是能够具有对象身份、
 % 一、三相记忆是 CSO 的三种主要时间存在形式
 % =====================================================================
 
-\paragraph{三相记忆是 CSO 的三种主要时间存在形式。}
+\subsection{三相记忆是 CSO 的三种主要时间存在形式}
 
 设具体主体 $A$ 的认知结构对象空间为
 \[
@@ -7438,7 +7545,7 @@ E
 % 二、CSO 的时域治理切面
 % =====================================================================
 
-\paragraph{CSO 的时间有效性及其治理切面。}
+\subsection{CSO 的时间有效性及其治理切面}
 
 为了使 CSO 能够作为多尺度记忆过滤的操作对象，
 需要对其时间性质建立明确的功能描述。
@@ -7548,7 +7655,7 @@ CSO 的年龄进行机械排序。
 % 三、CSO 过滤的基本结构操作
 % =====================================================================
 
-\paragraph{CSO 多尺度过滤的基本操作原语。}
+\subsection{CSO 多尺度过滤的基本操作原语}
 
 传统信号过滤主要作用于
 可以进行数值运算的信号表示。
@@ -7772,7 +7879,7 @@ CSO 基本结构操作在三相记忆中的不同功能表现。
 % 四、三相记忆是逐级 CSO 筛选与合并系统
 % =====================================================================
 
-\paragraph{三相记忆作为逐级 CSO 筛选与合并系统。}
+\subsection{三相记忆作为逐级 CSO 筛选与合并系统}
 
 设主体从现实环境中获得的
 候选认知结构材料为
@@ -7838,23 +7945,14 @@ c_*^h.
 \mathcal W_j=[a_j,b_j].
 \]
 
-在该窗口内，
-工作记忆形成了相应的活动认知轨迹。
-经过情景材料选择，
+$\mathcal W_j$ 限定本次研究的观察范围，各经历可以交叠或跨窗延续。工作侧从窗口中的活动 CSO 和已经可知的现实反馈 $\mathcal F_j$ 提取变化，产生带来源的粒子。设 $\mathcal N_j$ 是本次查询允许访问的到达批次，$\mathcal B_j^{\rm src}$ 是与待查关系匹配的来源条件，则
 \begin{equation}
-\mathcal U_j^E
-=
-\mathcal S_E
-\left(
-\mathcal C_h\big|_{\mathcal W_j},
-\mathcal F_j;
-T_E,\kappa_j,u_j^E
-\right).
+ \mathcal U_j^E=\mathcal S_E\left(
+ \bigcup_{n\in\mathcal N_j}\mathcal P_n^{\rm arr},
+ \mathcal B_j^{\rm src};T_E,\kappa_j,u_j^E\right).
 \end{equation}
+式~\eqref{eq:sm66-double} 给出从 $\mathcal C_h|_{\mathcal W_j}$ 和反馈凝结出事件的工作侧计算，式~\eqref{eq:sm66-arrival} 给出实际可用的到达材料。一个粒子可支持多项关系，一项关系也可以由多个不相邻批次的粒子共同支持。
 
-其中 $\mathcal F_j$
-表示与这一经历相关的现实观测、
-行动结果及其他必要历史证据。
 随后，通过历史身份绑定与结构合并，
 \begin{equation}
 \boxed{
@@ -8350,7 +8448,7 @@ CSO 的逐级过滤、合并、沉淀与生成反馈。
 % 五、不同记忆相中的三种 CSO 合并
 % =====================================================================
 
-\paragraph{三种记忆相中的 CSO 合并具有不同的功能性质。}
+\subsection{三种记忆相中的 CSO 合并具有不同的功能性质}
 
 尽管三个记忆相均可以使用 CSO 合并操作，
 但不同记忆相中的合并
@@ -8681,7 +8779,7 @@ c_*^\Theta.
 % 六、CSO 的低频结构提取
 % =====================================================================
 
-\paragraph{低频结构提取是 CSO 稳定关系的发现与重构。}
+\subsection{低频结构提取是 CSO 稳定关系的发现与重构}
 
 为了将 CSO 多尺度过滤
 与此前信号过滤理论联系起来，
@@ -9001,8 +9099,7 @@ $\lambda$ 表示结构解释能力
 % 七、合并不是简单的交集或并集
 % =====================================================================
 
-\paragraph{CSO 合并既不是简单的关系并集，
-也不是机械的共同结构交集。}
+\subsection{关系并集与交集的局限}
 
 从多个 CSO 中提取共同结构时，
 一种直观方法是寻找它们的关系交集。
@@ -9128,7 +9225,7 @@ a\land \neg K(x)\Rightarrow d.
 % 八、目标时间尺度决定 CSO 合并的准入资格
 % =====================================================================
 
-\paragraph{CSO 合并结果必须满足目标记忆相的时间有效性。}
+\subsection{CSO 合并结果必须满足目标记忆相的时间有效性}
 
 此前本书已经指出，
 不同记忆相具有不同的目标时间尺度。
@@ -9283,7 +9380,7 @@ T_h<T_E<T_\Theta.
 % 九、CSO 的时间压缩与生成能力
 % =====================================================================
 
-\paragraph{MFSC 的半衰期提升判据。}
+\subsection{MFSC 的半衰期提升判据}
 沿用式\eqref{eq:tvhs-ivhl-role}及\eqref{eq:tvhs-ivhl-gate}，对候选结构
 $\widehat c_q=\mathfrak F_q^{\rm CSO}(\mathcal U)$，将式\eqref{eq:cso-mfsc-temporal-admission}中的时间门控具体化为
 \[
@@ -9303,7 +9400,7 @@ A_q^{\rm time}(\widehat c_q,t)=G_q^{\rm IVHL}(\widehat c_q,t)\,A_q^{\rm other}(\
 真正有意义的半衰期提升来自经验证的稳定关系提取、条件分离、冗余组织或新的生成规律。
 故 MFSC 必须同时考察结构充分性、历史证据、预测有效性及长期净收益。
 
-\paragraph{逐级筛选是面向未来功能的 CSO 时间压缩。}
+\subsection{逐级筛选是面向未来功能的 CSO 时间压缩}
 
 有限资源主体不能完整保存
 其全部认知活动及历史经历。
@@ -9439,7 +9536,7 @@ U_{\mathrm{future}}(c)
 % 十、CSO 的跨尺度演化实例
 % =====================================================================
 
-\paragraph{实例：从短期状态 CSO 到长期关系 CSO。}
+\subsection{实例：从短期状态 CSO 到长期关系 CSO}
 
 为了更加直观地理解上述过程，
 考虑一个具有长期人物交互能力的 AgentOS。
@@ -9684,7 +9781,7 @@ A.
 % 十一、低频结构对高频结构的生成与组织
 % =====================================================================
 
-\paragraph{长期 CSO 是未来高频 CSO 的生成条件。}
+\subsection{长期 CSO 是未来高频 CSO 的生成条件}
 
 如果三相记忆只是从大量短期结构中
 提取少量长期结构，
@@ -10040,7 +10137,7 @@ CSO 的跨频率学习与反向生成闭环。
 % 十二、CSO 过滤的整体资源意义
 % =====================================================================
 
-\paragraph{有限性是 CSO 逐级筛选与合并的选择压力。}
+\subsection{有限性是 CSO 逐级筛选与合并的选择压力}
 
 现在可以将 CSO 多尺度过滤机制
 重新放回此前建立的 FCSA 原理之中。
@@ -10125,7 +10222,7 @@ CSO 组织、生成与应用能力。
 % 十三、CSO 多尺度过滤的统一动力学表达
 % =====================================================================
 
-\paragraph{CSO 多尺度过滤的统一动力学表达。}
+\subsection{CSO 多尺度过滤的统一动力学表达}
 
 基于上述分析，
 可以从 CSO 组织动力学角度
@@ -10286,8 +10383,7 @@ CSO 的跨时间尺度演化
 % 十四、学习作为 CSO 的组织方式与承载位置变化
 % =====================================================================
 
-\paragraph{学习是 CSO 的持续结构演化，
-而不只是信息积累。}
+\subsection{学习如何改变 CSO 的组织}
 
 通过 CSO 多尺度过滤理论，
 还可以进一步解释第一编中
@@ -10364,7 +10460,7 @@ h\longrightarrow E\longrightarrow\Theta
 % 十五、统一理论命题
 % =====================================================================
 
-\paragraph{CSO 多尺度过滤与结构凝聚原理。}
+\subsection{CSO 多尺度过滤与结构凝聚原理}
 
 基于上述讨论，
 可以将此前的时间有效性匹配与逐级筛选原理
@@ -10582,7 +10678,7 @@ $\widehat c_*$，
 % 十七、与全书主要理论的统一关系
 % =====================================================================
 
-\paragraph{CSO 多尺度过滤与 AgentOS 整体理论的统一。}
+\subsection{CSO 多尺度过滤与 AgentOS 整体理论的统一}
 
 通过上述讨论，
 本书此前建立的多个理论对象
@@ -10887,7 +10983,11 @@ CSO 是认知结构的操作本体；
 % =====================================================================
 
 % =====================================================================
-\subsubsection{认知结构频率的操作性定义}
+\section{从认知活动的频率到生成规律的有效期}
+\label{sec:sm66-temporal}
+一份证据在草稿区的传播可以只有两轮，恢复同一证据的需求却可能持续很久。以秒计的传播延迟、以调用次数计的使用频率与以现实条件计的规律有效期，各自回答不同的问题。先确定观测量，再讨论哪些跨尺度关系能够从数据中提取。
+
+\subsection{认知结构频率的操作性定义}
 
 为了使低频认知结构这一概念
 具有更加明确的理论意义，
@@ -10984,7 +11084,7 @@ f_c^{\mathrm{eff}}
 
 
 % =====================================================================
-\subsubsection{三相记忆作为逐级低频结构提取系统}
+\subsection{三相记忆作为逐级低频结构提取系统}
 
 从上述定义出发，
 三相记忆可以被理解为具有多个时间尺度的
@@ -11018,33 +11118,15 @@ h(t)
 选择具有当前及近期功能意义的活动结构，
 并通过 FWLT 持续认知动力学完成相应加工。
 
-当部分工作记忆活动形成具有历史身份的经历时，
-可以通过情景沉淀算子
+当一项变化值得跨越当前工作窗口时，前文的三步交接可以合记为
 \begin{equation}
-e_j
-=
-\mathfrak F_{h\rightarrow E}
-\left[
-h\big|_{\mathcal W_j},
-\mathcal F_j;
-\kappa_j,u_j^L
-\right]
-\label{eq:tvhs-episodic-structural-filter}
+ \mathfrak F_{h\rightarrow E}
+   = \mathfrak A_E\circ\mathfrak D\circ\mathfrak C_\phi,\qquad
+ e_j=\operatorname{Read}_j\!\left(\mathfrak A_E
+  (E^- ,\{\mathcal P_n^{\rm arr}\}_{n\in\mathcal N_j};\kappa_j,u_j^L)\right).
+ \label{eq:tvhs-episodic-structural-filter}
 \end{equation}
-
-提取能够跨越当前认知窗口而继续存在的历史结构。
-其中：
-$\mathcal W_j$ 表示相应经历形成的时间窗口；
-$\mathcal F_j$ 表示现实反馈；
-$\kappa_j$ 表示经历的功能条件；
-$u_j^L$ 表示相关保留与学习控制。
-这一过程可以去除大量只在当前认知过程中
-具有局部作用的临时结构，
-同时保留具有历史解释、
-经验复用及主体连续性价值的关系。
-因此，情景沉淀可以被理解为
-从高频活动认知轨迹中
-提取具有中期持续性的历史结构。
+这里 $\mathfrak C_\phi$ 对 $h|_{\mathcal W_j}$ 与当时可知的反馈 $\mathcal F_j$ 连续追踪并凝结，$\mathfrak D$ 表示有限传输、到达核验与去重，$\mathfrak A_E$ 表示在既有历史上生成和续接。复合记号省略了各步各自保留的状态，$\kappa_j$ 指定功能条件，$u_j^L$ 约束保留与学习。只有在历史身份已经成立时才可读出 $e_j$。这样，时间窗口限定的是允许观察的范围，哪些变化共同构成一段经历仍由关系及来源决定。
 
 进一步地，
 主体可以从多个已经形成的情景结构中
@@ -11390,7 +11472,7 @@ E
 
 
 % =====================================================================
-\subsubsection{线性多尺度过滤模型的数学参照}
+\subsection{线性多尺度过滤模型的数学参照}
 
 为了更加清晰地说明三相记忆的
 逐级低频结构提取性质，
@@ -11700,7 +11782,7 @@ E=z_E,\qquad
 
 
 % =====================================================================
-\subsubsection{低频结构信息不等于低频数值成分}
+\subsection{低频结构信息不等于低频数值成分}
 
 上述线性过滤模型虽然能够解释
 为什么较长时间尺度的状态
@@ -11998,7 +12080,7 @@ of rapidly changing observations.
 
 
 % =====================================================================
-\subsubsection{高频事件如何改变低频结构}
+\subsection{高频事件如何改变低频结构}
 
 在建立低频结构提取概念之后，
 还必须避免一种重要误解：
@@ -12261,7 +12343,7 @@ F_\Theta
 
 
 % =====================================================================
-\subsubsection{沉淀与固化是认知结构的逐级时间压缩}
+\subsection{沉淀与固化是认知结构的逐级时间压缩}
 
 从信息保留角度观察，
 三个记忆相之间存在明显的选择性。
@@ -12635,7 +12717,7 @@ h,\qquad E,\qquad\Theta,
 
 
 % =====================================================================
-\subsubsection{面向不同未来时间尺度的认知价值评价}
+\subsection{面向不同未来时间尺度的认知价值评价}
 
 三相记忆的逐级筛选
 不能仅仅根据某项认知结构的过去重要性进行。
@@ -12963,7 +13045,7 @@ c\text{ remains functionally applicable}
 
 
 % =====================================================================
-\subsubsection{时间有效性匹配与记忆相准入条件}
+\subsection{时间有效性匹配与记忆相准入条件}
 
 上述多时间尺度价值评价
 为认知结构的跨相转换提供了更加明确的准入标准。
@@ -13079,7 +13161,7 @@ J_q(\widehat c_q,t)
 
 
 % =====================================================================
-\subsubsection{时间有效性失配及其治理}
+\subsection{时间有效性失配及其治理}
 
 记忆相位与认知结构时间有效性之间的失配，
 是有限资源主体可能面临的重要认知问题。
@@ -13235,7 +13317,7 @@ c_\Theta&=\Pi_\Theta(\iota_c;\kappa_\Theta).
 
 
 % =====================================================================
-\subsubsection{不同记忆相的生命周期治理机制}
+\subsection{不同记忆相的生命周期治理机制}
 
 在传统数据系统中，
 信息的生命周期管理
@@ -13381,7 +13463,7 @@ c_\Theta&=\Pi_\Theta(\iota_c;\kappa_\Theta).
 
 
 % =====================================================================
-\subsubsection{从信息瓶颈理解逐级时间尺度压缩}
+\subsection{从信息瓶颈理解逐级时间尺度压缩}
 
 除了信号过滤理论之外，
 三相记忆的逐级筛选
@@ -13507,7 +13589,7 @@ M_p\in\mathcal K_p^{\mathrm{adm}}.
 
 
 % =====================================================================
-\subsubsection{低频生成结构对高频认知的反向塑造}
+\subsection{低频生成结构对高频认知的反向塑造}
 
 此前关于多频智能频谱的讨论已经指出，
 不同频率的认知过程
@@ -13838,7 +13920,7 @@ Low-frequency structures organize high-frequency cognition.
 
 
 % =====================================================================
-\subsubsection{有限性推动低频结构提取的必要性}
+\subsection{有限性推动低频结构提取的必要性}
 
 现在可以进一步回答：
 为什么有限资源主体
@@ -13916,7 +13998,7 @@ Low-frequency structures organize high-frequency cognition.
 
 
 % =====================================================================
-\subsubsection{逐级筛选应当由可学习的控制机制实现}
+\subsection{逐级筛选应当由可学习的控制机制实现}
 
 时间有效性匹配并不是一个
 能够仅通过静态参数配置完成的过程。
@@ -14023,7 +14105,7 @@ g_{\Phi_T}^L
 
 
 % =====================================================================
-\subsubsection{时间有效性匹配与逐级筛选原理}
+\subsection{时间有效性匹配与逐级筛选原理}
 
 基于上述讨论，
 本书现在可以进一步提出：
@@ -14107,7 +14189,7 @@ Temporal Validity Matching and Hierarchical Selection Principle
 
 
 % =====================================================================
-\subsubsection{时间有效性匹配原理的条件性命题}
+\subsection{时间有效性匹配原理的条件性命题}
 
 为了明确上述原理的理论适用范围，
 可以建立以下条件性命题。
@@ -14215,7 +14297,7 @@ $\widehat\sigma$ 便可以继续参与新的状态生成。
 
 
 % =====================================================================
-\subsubsection{时间结构过滤与有限资源认知最优化}
+\subsection{时间结构过滤与有限资源认知最优化}
 
 通过上述时间有效性匹配机制，
 三相记忆的逐级过滤过程
@@ -14324,7 +14406,7 @@ L_\Theta(\Theta)
 
 
 % =====================================================================
-\subsubsection{与多频智能频谱及三元耦合动力学的统一}
+\subsection{与多频智能频谱及三元耦合动力学的统一}
 
 上述时间结构过滤机制
 与第一编的多频闭环智能频谱理论
@@ -14433,7 +14515,7 @@ AgentOS 控制面则根据主体目标、
 
 
 % =====================================================================
-\subsubsection{本节小结：从高频经历到低频智慧}
+\subsection{从高频经历到可复用的生成结构}
 
 通过上述分析，
 三相记忆可以获得一种更加统一的时间结构解释。
@@ -14585,7 +14667,11 @@ AgentOS 控制面则根据主体目标、
 % =====================================================================
 
 % =====================================================================
-\subsection{有限性如何产生选择压力：一个形式化解释}
+\section{跨时间的认知成本与适应性检验}
+\label{sec:sm66-cost}
+把一项功能从历史恢复转为结构生成，改变了以后每次求解的成本，也同时占用了今天的学习预算。用同一时间窗比较不同安排，才能区分资源消耗的转移与真正的节约。
+
+\subsection{有限性如何产生选择压力}
 
 为了避免将有限性与智能增长之间的关系
 停留在概念性描述层面，
@@ -16565,7 +16651,7 @@ CPAR 的认知恢复评价以及
 
 \label{sec:structural-memory-final-conclusion}
 
-通道重新开放后，“此刻不能通行”可能已经失效，“当时收到封路通知”仍可作为历史证据，而“先估计剩余决策时间”还可以用于其他路口。三者源自同一次观测，却要分别检验当前适用性、历史可追溯性与跨情境生成能力。三相记忆据此承担不同的时间组织职责：
+回到开篇的两项检验。对 $C_1,C_3$ 的查询需要追溯原先哪一个条件失效，换一组对象后能否主动检查条件，则须检验新情境下的生成能力。同样，通道重新开放后，“此刻不能通行”可能已经失效，“当时收到封路通知”仍可作为历史证据，而“先估计剩余决策时间”还可以用于其他路口。三者源自同一次观测，却要分别检验当前适用性、历史可追溯性与跨情境生成能力。
 
 \begin{equation}
 \boxed{
@@ -16593,7 +16679,7 @@ E
 
 公共参数记忆提供代际继承的生成条件，个体结构记忆承载主体在生命周期中学到的规律。两者共同影响后续认知，更新权限、载体和时间尺度却各有区别。
 
-在同一评价协议下，信息有效半衰期较长，只说明相对有效性较晚降至初值的一半。若初始可靠性过低，结构可能从一开始就无法通过准入。实际选择时，FCSA 描述有限资源带来的选择压力，MFSC 从经历中提取候选关系，TVHS 检验候选关系能否在目标窗口内持续发挥作用。通过时间检验后，仍须决定由什么载体承担这项功能，这正是下一章 BSCO 要处理的放置问题。
+在同一评价协议下，信息有效半衰期较长，只说明相对有效性较晚降至初值的一半。若初始可靠性过低，结构可能从一开始就无法通过准入。实际选择时，FCSA 描述有限资源带来的选择压力，MFSC 从经历中提取候选关系，TVHS 检验候选关系能否在目标窗口内持续发挥作用。通过时间检验后，仍须决定怎样学习这项功能、怎样验证其作用，再决定由什么载体承担它。
 
 三个记忆相分别受到不同的主导有限性约束：
 \begin{equation}
@@ -16700,20 +16786,13 @@ CSO 多尺度过滤与结构凝聚原理（MFSC）
 
 \end{statementbox}
 
-下一章将从这一问题出发，
-把第一编的 CSO 本体、
-智能频谱及结构迁移理论，
-与第二编的有限认知界面、三相记忆、
-FWLT、认知控制、自指学习及 BCRO
-统一为有限时空中的认知结构组织与演化原理。
+回答这个问题，需要先把学习的对象和可执行的修改联系起来。以 $R_{13}$ 的撤回为例，调低这项关系在当轮的注意权重、给历史补入一项反证、把条件检查内化为可调用的运算，分别改变了工作状态、经历绑定与生成规律。它们使用的证据可以同源，学习目标、修改权限和验证方法却各有不同。
 
-三相记忆将在这一更一般的理论中，
-被理解为 CSO 在时间维度上的主要组织机制。
+下一章从这些差异出发，讨论统一认知结构学习原理（UCSL）。监督、强化、模仿及自监督等方法怎样共同作用于有类型、有来源、有功能约束的 CSO，是将本章的跨相演化落实为学习算法的下一步。在此基础上，第二编最后再讨论认知结构在有限时空中的组织、承载与迁移。
 
 % =====================================================================
 % End of Chapter 048g
-% 结构记忆动力学：
-% 从公共认知内核到个体生成结构的持续演化
+% 结构记忆与基于 FWLT 的三相记忆统一动力学
 %
 % Continue with Chapter 048h:
 % AgentOS 的统一原理：
