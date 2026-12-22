@@ -406,7 +406,7 @@ $\boldsymbol\tau$ 指定各条路径读写的相位和延迟，$\mathbf b$ 为�
 两者的差还包含路径之间的相互作用。若只看某一头的注意力权重，这些差别都无法分辨。
 
 % ---------------------------------------------------------------------
-\section{短路径为什么仍会形成瓶颈}
+\section{传播路径怎样影响效率与判断}
 
 若一项判断必须综合四份相互独立的证据，知道其中任何一份都能在两轮内到达，仍然无法回答四份证据何时才能全部到达。
 前面的路径论证只问一项影响能否抵达。现在还要问，在同样的时间里，接收方能分辨多少种不同的情况。
@@ -503,6 +503,74 @@ $\boldsymbol\tau$ 指定各条路径读写的相位和延迟，$\mathbf b$ 为�
 这个分界来自给定的并行传递、公共写入和读取规则。公共区还占用了额外存储，全区读取也会发生实际的数据搬运。
 若规定一个全系统共享的发送上限，或允许公共区一次写入四个字节，分界将随之改变。
 上述计算只比较所规定通信模型中的轮数。实际模型需要把额外存储、每轮耗时和训练成本一起纳入选择。
+
+\subsection{同一张知识地图上的不同路网}
+
+以上只计算了送达时间。在城市中，道路把车辆引向不同的路口。两股车流是否相遇，在哪里汇合，哪一股需要等待，取决于路网、信号和当时的占用情况。
+若每一个路口还负责比较、筛选和改写收到的内容，送达次序便会参与计算本身。此时改变道路的组织，即使各处的加工规则保持不变，也可能改变最后的判断。
+
+沿用城市与地图的比喻，现实是主体所要认识的城市，语言模型的基础参数保存着从许多观测中学到的地图以及一般的读图经验。
+在这张地图上研究某个问题时，主体内部还有一套路网。草稿区的拓扑规定一项证据可以经由哪些位置参与计算，流动的车辆对应一次次被传递的语义内容。
+知识地图描述主体已有的知识联系，计算路网规定本次求解能够怎样调用和组合这些联系。地图上相近的两项知识，在实际计算中可能隔着几次交接。
+
+有了这层区分，也就能说明导航的作用。SPC 观察到某些局部推演正在重复，或两项结论长期冲突，TCE 可以依据目标和当前资源，利用 JEPA 学到的短程规律调整有效参数与选择温度。
+这相当于在已有道路上改变通行的优先次序。若道路本身没有连通，单靠改变优先次序无法让一项证据提前到达。
+反过来，即使道路完全相同，两次求解采用不同的通行策略，也可以形成不同的实际信息流。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+ endpt/.style={draw=statementrule,fill=statementbg,rounded corners=2pt,minimum height=6.8mm,minimum width=14mm,inner sep=3pt},
+ relay/.style={draw=statementrule,fill=bookpaper,rounded corners=2pt,minimum height=6.2mm,inner sep=3pt},
+ road/.style={-{Stealth[length=1.8mm]},semithick,shorten <=2pt,shorten >=2pt}]
+ \foreach \dx/\ord/\first/\last in {0/1/支持先到/0.2,8/2/反证先到/0.7}{
+  \begin{scope}[shift={(\dx,0)}]
+   \node[deepblue] at (2.55,1.68){\first};
+   \node[endpt] (plus) at (0,.88) {支持};
+   \node[endpt] (minus) at (0,-.88) {反证};
+   \node[endpt,fill=formulabg,draw=formularule,minimum height=10mm] (judge) at (5.12,0) {判断};
+   \ifnum\ord=1
+    \node[relay] (mid) at (2.5,-.88) {中转};
+    \draw[road,cyanink] (plus.east)--node[above,sloped,font=\scriptsize]{第 1 轮} (judge.155);
+    \draw[road,warmgold] (minus.east)--node[below,font=\scriptsize]{第 1 轮} (mid.west);
+    \draw[road,warmgold] (mid.east)--node[below,sloped,font=\scriptsize]{第 2 轮} (judge.205);
+   \else
+    \node[relay] (mid) at (2.5,.88) {中转};
+    \draw[road,cyanink] (plus.east)--node[above,font=\scriptsize]{第 1 轮} (mid.west);
+    \draw[road,cyanink] (mid.east)--node[above,sloped,font=\scriptsize]{第 2 轮} (judge.155);
+    \draw[road,warmgold] (minus.east)--node[below,sloped,font=\scriptsize]{第 1 轮} (judge.205);
+   \fi
+   \node at (2.55,-1.73){两轮后的判断值 $x_2=\last$};
+  \end{scope}
+ }
+\end{tikzpicture}
+\caption{路程改变了证据的加工次序。两侧各有三条有向边，中转均原样转发。左侧支持直达，右侧反证直达。判断区使用相同的有界更新规则。}
+\label{fig:wdt-roads}
+\end{figure}
+
+以图~\ref{fig:wdt-roads} 为例。设对一项假设的局部支持强度为 $x\in[0,1]$，初始值为 $0.6$。
+两条同时发出的消息分别给出增量 $+0.7$ 和 $-0.8$。每条边耗时一轮，中转区只转发，判断区收到增量 $e$ 后执行
+\[
+ f_e(x)=\min\{1,\max\{0,x+e\}\}.
+\]
+支持先到，状态先饱和到 $1$，再降到 $0.2$。反证先到，状态先降到 $0$，再升到 $0.7$。于是
+\begin{equation}
+ f_{-0.8}\bigl(f_{+0.7}(0.6)\bigr)=0.2,\qquad
+ f_{+0.7}\bigl(f_{-0.8}(0.6)\bigr)=0.7 .
+\label{eq:wdt-order}
+\end{equation}
+若第二轮结束时只保留支持强度至少为 $0.6$ 的候选，左侧撤销假设，右侧保留假设。
+两边收到的证据完全相同，完成时间、转发次数和局部规则也相同。行为差异来自路程造成的先后次序与局部饱和共同作用。
+这里的支持强度是一个有界工作变量，不具有后验概率的含义。
+
+若改为累积两项增量，等两项都到达后只截断一次，两边就同样得到 $0.5$。
+这个对照揭示了结构影响行为的条件。若局部操作可交换、消息全部到齐且只在汇合后读出，交换两条路径可能只改变等待时间。
+逐次筛选、有限槽位的覆盖、不可撤回的提交以及中途到期的评价窗口，都会使传播次序有机会改变最后的选择。
+需要次序无关的判断，可以专门保留证据汇合的位置和等待条件。需要抢在期限以前作出响应的判断，则要为关键证据保留短路径。
+
+由此，评价一个 Agent 的路网需要同时看加工方式和加工效率。前者可以用同一批证据在不同到达次序下引起的判断变化来检验。
+后者要在相同的正确性和风险要求下，比较完成判断实际占用的时间、计算量与通信量。
+把所有道路都加宽，或一味增加单位时间通过的车辆，都不能单独回答有限资源下哪一种结构更值得采用。
 
 % ---------------------------------------------------------------------
 \section{把扩散结构作为可选择的超参数}
