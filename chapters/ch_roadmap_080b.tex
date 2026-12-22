@@ -3,7 +3,7 @@
 \begin{chapterlead}
 前章讨论了三相记忆在连续物理动力介质中的具体实现：从单体动力介质到多通路情景绑定体系，我们看到 \(h\leftrightarrow E\leftrightarrow\Theta\) 首先是一种动力学结构，而不是存储设备的分类；任何能够同时维持快状态、中期轨迹与慢结构，并允许三者之间稳定发生双向转换的介质，原则上都可以承载它。本章是这一姊妹篇的软件版，回答一个更急迫的工程问题：在专用物理介质尚不存在的条件下，能否利用现有 GPU 在软件中模拟同一动力结构？我们的回答是可以，但前提是严格区分执行介质与认知动力学（Execution Substrate \(\neq\) Cognitive Dynamics）：GPU 仍然执行矩阵乘法与离散数值积分，被模拟的对象却不再是逐层前向传播，而是一个具有内部状态、显式几何结构、多时间尺度记忆与情景绑定机制的连续认知动力系统。
 
-本章的论证分四个层次推进。首先给出软件几何系统的最小状态定义 \(\mathcal{X}(t)=(X_{\mathrm{str}},X_{\mathrm{sem}},\Phi,Z)\)，把当前认知状态 \(h(t)\) 直接定义为当前时刻仍然参与动力演化的完整状态集合，而不是一个独立的数组。其次说明：若把对象语义、空间位置与关系结构全部压缩进单一向量，系统虽然能够学习联合表示，却会失去将相对稳定的对象身份与不断变化的现实位置自由重组的能力，因此必须维持 What Space \(\mathcal{W}\) 与 Where Space \(\mathcal{S}\) 两个可以相互耦合但保持结构独立的状态空间。进而指出双通路仍然不足以形成情景记忆：我们引入 Soft-HGU，以 Where--When 为 Key、以 What 为 Value，把对象、位置、时间、动作与关系统一绑定为 Episode，并依次回答事件边界如何构造、哪些经历应当写入 \(E\)、\(E\) 如何流变、情景召回为何不是普通向量搜索，以及召回的情景如何重新进入当前认知。然后沿 \(E\to\Theta\) 与 \(\Theta\to E\)、\(\Theta\to h\) 的方向，说明经历如何沉降为长期结构、新的结构如何重新解释过去并约束未来状态，以及为什么从 \(h\) 直接写入 \(\Theta\) 必须受到保护。
+本章的论证分四个层次推进。首先给出软件几何系统的最小状态定义 \(\mathcal{X}(t)=(X_{\mathrm{str}},X_{\mathrm{sem}},\Phi,Z)\)，把当前认知状态 \(h(t)\) 直接定义为当前时刻仍然参与动力演化的完整状态集合，而不是一个独立的数组。其次说明：若把对象语义、空间位置与关系结构全部压缩进单一向量，系统虽然能够学习联合表示，却会失去将相对稳定的对象身份与不断变化的现实位置自由重组的能力，因此必须维持 What Space \(\mathcal{W}\) 与 Where Space \(\mathcal{S}\) 两个可以相互耦合但保持结构独立的状态空间。进而指出双通路仍然不足以形成情景记忆：我们引入 Soft-HGU，以 Where--When 为 Key、以 What 为 Value，将工作侧凝结并交付的对象、位置、时间、动作与关系证据绑定为 Episode，并依次回答事件边界如何构造、哪些经历应当写入 \(E\)、\(E\) 如何流变、情景召回为何不是普通向量搜索，以及召回的情景如何重新进入当前认知。然后沿 \(E\to\Theta\) 与 \(\Theta\to E\)、\(\Theta\to h\) 的方向，说明经历如何沉降为长期结构、新的结构如何重新解释过去并约束未来状态，以及为什么从 \(h\) 直接写入 \(\Theta\) 必须受到保护。
 
 在此基础上，本章把认知温度、最小元认知控制器及其向 SPC--TCE 的扩展、情感与内稳态状态、Self 作为 Episode 选择而非 Episode 存储的组织方式，一并纳入软件三相记忆，澄清软件 HGU 不是向量数据库、GPU 分层存储不等同于记忆相态，并给出软件三相记忆的统一方程、软件与物理三相记忆的统一定义，以及软件实现与未来物理 HGU 之间的同构关系。最后，本章以双通路验证、Soft-HGU 验证、完整三相循环、接入完整 AgentOS 认知控制四个递进阶段收束，论证软件实现是比直接制造物理芯片更适合的第一验证阶段。由此，三相记忆理论第一次获得一个可以直接在现有计算设备上实验的工程载体；本章也构成第四编从路线构想走向可实施系统的关键环节，并为下一章讨论 AgentOS 开放标准体系准备了具体的实现基础。
 \end{chapterlead}
@@ -321,7 +321,7 @@ X_S(t),
 \)}
 \end{statementbox}
 
-这一层负责把当前分散存在于多个表示空间中的状态绑定成一个具有时间连续性的事件结构。
+各表示空间中的局部变化先由工作侧凝结为事件粒子。这一层读取已到达的粒子及历史邻域，把其中的关系绑定成可延续的经历。
 
 为了与未来可能的物理情景绑定单元区分，本章将这一软件组件定义为
 \begin{statementbox}
@@ -336,7 +336,14 @@ X_S(t),
 
 \section{Soft-HGU的最小形式：Where-Key与What-Value}
 
-Soft-HGU 的第一代实现可以非常简单。
+在 GPU 上，可把工作侧的模态专用编码、凝结与情景侧的吸收安排到不同的执行流。工作侧读取一致的高维语义版本。
+面向外部的解码器根据相应语义输出形成作用候选。面向历史的凝结器可以更早记录内部假设，另以带来源的粒子交付实际提交和后到的反馈。
+
+设一批收到 $J$ 个事件粒子，每项最多有 $r$ 个 $d$ 维槽。用一个 $J\times r\times d$ 张量保存连续载荷，
+用 $J\times r$ 掩码标明有效位置，另表保存整数身份、时间、证据类型、角色端点及其偏移。
+变长批次也可按前缀和打包。生产者写完不可变的交接缓冲后发布完成信号，消费者确认读取结束才复用该页。
+不能让情景索引长期引用下一轮将被覆盖的工作槽。接收端先核对版本与来源，再在历史邻域内生成候选。
+下式的 $X_{S,i},X_{W,i}$ 分别是与第 $i$ 段经历关联的空间证据和对象证据。
 
 定义每一个 Episode：
 \[
@@ -598,7 +605,7 @@ K\rightarrow V,
 \)}
 \end{statementbox}
 
-也就是说，只要给定 Episode 中足够一部分结构，系统就可以恢复剩余关系。
+给定部分结构，系统可以提出剩余关系的候选。若两个解释与已有证据同样相容，保留歧义或请求补充线索。
 
 \section{工作记忆h在软件双通路系统中的定义}
 
@@ -617,7 +624,7 @@ Z(t)
 }
 \]
 
-其中 $X_H^{\mathrm{active}}$ 表示当前被召回或正在形成的 Episode 状态。
+其中 $X_H^{\mathrm{active}}$ 表示已经获准返回工作区的有限情景表示。正在凝结的变化属于工作侧的临时状态，情景侧尚未发布的内部状态不经此项共享。
 
 因此软件系统中的工作记忆不是中央 KV Cache，而是
 \begin{statementbox}
@@ -716,74 +723,32 @@ E
 \end{statementbox}
 而不仅仅是对象检索数据库。
 
-\section{事件边界：什么时候开始形成一个Episode}
+\section{局部事件的边界与凝结}
 
-情景记忆不能每一个计算 step 都写一条记录，否则情景数量将无限增长，而且真正事件结构会被大量连续微小变化淹没。
-
-因此必须首先定义
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-\mathrm{EpisodeBoundary}.
-\)}
-\end{statementbox}
-
-设当前运行状态变化量为
+一个典型的局部变化可以表现为
 \[
-\delta_t
-=
-\|h(t)-h(t-\Delta t)\|.
+ \mathrm{StableState}_A\longrightarrow\mathrm{Transition}
+                    \longrightarrow\mathrm{StableState}_B .
 \]
-
-可以观察到，一个典型事件往往具有如下动力过程：
-\begin{statementbox}
-\centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-\mathrm{StableState}_A
-\rightarrow
-\mathrm{Transition}
-\rightarrow
-\mathrm{StableState}_B.
-\)}
-\end{statementbox}
-
-因此可以定义：
-
-当
+若只考虑单一活动，可用 $\delta_t=\|h(t)-h(t-\Delta t)\|$ 估计变化强度。若多条关系同时演化，先对齐身份，
+再把差分限制到第 $\ell$ 个核的局部支持。记该投影为 $P_{\ell,t}$，则
 \[
-\delta_t>\theta_{\mathrm{start}}
+ \delta_{\ell,t}=\|P_{\ell,t}h(t)-P_{\ell,t-\Delta t}h(t-\Delta t)\|.
 \]
-且状态持续偏离原吸引子时，开始记录事件；
+仅对可比较的坐标作差，新增、失效和缺测另记。$\delta_{\ell,t}>\theta_{\rm start}$ 且持续偏离原吸引子时，
+为该核增配观察资源。$\delta_{\ell,t}<\theta_{\rm end}$ 并保持足够时间后，释放高频观察资源。
+于是得到一个局部观察范围 $[t_\ell^{\rm start},t_\ell^{\rm end}]$。其间可以多次交出证据，也可以不产生任何粒子。
 
-当
+这一区间不能直接给出 Episode。设 $\mathcal P(t)$ 为情景侧在时刻 $t$ 核验过的到达集合，则
 \[
-\delta_t<\theta_{\mathrm{end}}
+ E_{t^+}=\mathcal A_E(E_{t^-},\mathcal P(t),\Theta).
 \]
-并保持一段时间以后，结束 Episode。
-
-这样得到：
-\[
-t_i^{start},
-\qquad
-t_i^{end}.
-\]
-
-完整 Episode 则由这一区间上的轨迹摘要形成：
-\[
-E_i
-=
-\mathcal{B}
-\left(
-h[t_i^{start}:t_i^{end}]
-\right).
-\]
-
-这里 $\mathcal{B}$ 表示情景绑定与压缩算子。
-因此 Episode 不是按照固定 token 长度切割，而是按照系统动力学自身的变化边界形成。
+对一次具体的绑定，$\mathcal B$ 从到达项与已有历史中选择相互支持的证据，形成或续接 $E_i$。
+相邻两次发射可以属于不同的经历，相隔很远的提交和反馈也能通过同一作用标识相联。
 
 \section{从动态弛豫信号构造事件边界}
 
-如果软件动力系统已经具有弛豫检测机制，则无需重新设计事件边界估计器。
+若已有弛豫检测机制，可以复用它提供局部观察信号。
 
 设局部认知应力为
 \[
@@ -810,7 +775,7 @@ X_{\mathrm{sem}}^{old}
 
 因此可以定义：
 \[
-\mathrm{EpisodeStart}
+\mathrm{ObserveStart}
 :
 \sigma_c
 \uparrow
@@ -818,7 +783,7 @@ X_{\mathrm{sem}}^{old}
 \sigma_c>\theta_h,
 \]
 \[
-\mathrm{EpisodeEnd}
+\mathrm{ObserveEnd}
 :
 \sigma_c
 \downarrow
@@ -830,13 +795,13 @@ X_{\mathrm{sem}}^{old}
 \[
 \theta_h>\theta_l
 \]
-形成迟滞区间，以避免状态在阈值附近反复开启和关闭 Episode。
+形成迟滞区间，以避免状态在阈值附近反复启停同一个局部观察过程。
 
-于是事件切分本身也成为一个动力学检测问题，而不是外部人工标注问题。
+迟滞减少阈值附近的抖动。低幅度的确认或撤回应按作用标识处理，仍然保有独立的交接机会。
 
-\section{为什么不是所有Episode都应该进入E}
+\section{已到达的事件粒子怎样取得历史身份}
 
-即使已经识别出事件边界，也不意味着所有 Episode 都值得长期保存。
+Soft-HGU 可以把一项到达证据关联到已有经历，或提出一个独立的新情景。两种处理消耗的存储及维护成本不同。
 
 三相记忆必须解决
 \[
@@ -844,7 +809,7 @@ h\rightarrow E
 \]
 的选择问题。
 
-定义情景写入得分
+以下只讨论普通候选的新生准入。对通过核验的候选，定义情景写入得分
 \[
 s_i^{write}
 =
@@ -883,7 +848,7 @@ s_i^{write}
 \[
 p_i^{write}>\theta_E
 \]
-时，Episode 才真正进入情景记忆集合。
+且有足够的维护额度，才建立新的情景粒子。没有取得独立身份的证据仍可补充已有关系。
 
 因此：
 \begin{statementbox}
@@ -903,7 +868,7 @@ p_i^{write}>\theta_E
 \[
 Z(t),
 \]
-则可以直接把它作为第一代情景写入控制的输入。
+则工作侧可在发射时将相关的调制摘要 $Z_i$ 随粒子一并交出。Soft-HGU 仅使用该摘要及随附的局部统计。
 
 定义：
 \[
@@ -931,7 +896,7 @@ H_i,
 N_i
 \right),
 \]
-其中 $H_i$ 可以表示当前内部路由、选择或竞争的熵。
+其中 $H_i$ 可以表示凝结时内部路由、选择或竞争的熵。若某项统计未传递，则按缺测处理。
 
 这一设计使系统不需要在第一版立即实现完整自我系统。它首先只需要学会：
 \begin{statementbox}
@@ -1639,9 +1604,9 @@ Soft-HGU 本身至少必须包含四种过程：
 \)}
 \end{statementbox}
 
-Bind 将当前分布式状态形成 Episode；
+Bind 在收到的事件粒子中核验来源，联系历史并形成或续接 Episode；
 Store 管理 Episode 生命周期；
-Complete 根据部分线索恢复完整关系；
+Complete 根据部分线索恢复有依据的关系，标记推断与缺测；
 Consolidate 将稳定跨情景结构逐步写入 $\Theta$。
 
 因此：
@@ -1739,19 +1704,13 @@ T
 \Sigma dW_t.
 \]
 
-情景形成：
+工作侧凝结与情景侧吸收分开执行
 \[
-E_i
-=
-\mathcal B
-\left(
-h[t_i^{start}:t_i^{end}]
-\right),
+ (s_{k+1},\mathcal P_k)=\mathcal C_\phi(s_k,h_k),\qquad
+ E_{t^+}=\mathcal A_E(E_{t^-},\mathcal P(t),\Theta).
 \]
-满足
-\[
-p_i^{write}>\theta_E.
-\]
+其中 $s_k$ 为凝结状态，$\mathcal P_k$ 为发射集合，$\mathcal P(t)$ 为实际到达并通过核验的集合。
+普通新生候选还须满足 $p_i^{write}>\theta_E$ 和容量限制。
 
 情景强度：
 \[
@@ -2222,7 +2181,7 @@ X_W(t),
 X_S(t).
 \]
 
-然后，通过 Soft-HGU 将
+然后，工作侧把以下要素的局部变化凝结成事件粒子
 \[
 \mathrm{What}
 +
@@ -2234,7 +2193,7 @@ X_S(t).
 +
 \mathrm{Relation}
 \]
-绑定成 Episode：
+由 Soft-HGU 在到达之后绑定成 Episode：
 \[
 E_i.
 \]

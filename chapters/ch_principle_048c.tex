@@ -588,15 +588,16 @@ h\rightarrow\mathrm{SPC}\rightarrow\mathrm{TCE}\rightarrow\mathrm{CCM}\rightarro
 
 一次局部信息进入 Agent，可以经历如下三相流转：
 \[
-L_{\mathrm{raw}}\ \longrightarrow\ h_L.
+L_{\mathrm{raw}}\ \xrightarrow{\ E_{\phi_m}\ }\ Z_m^{\mathrm{sem}}\ \xrightarrow{\ \mathrm{Admit}\ }\ h_L.
 \]
 如果被 Event Detector 判断具有认知意义，则
 \[
 h_L\rightarrow h_{LD}\rightarrow h_D.
 \]
-之后形成情景：
+这里的 $E_{\phi_m}$ 是模态 $m$ 的专用编码器。局部检测选择哪些信号值得在当前工作区中绑定。
+待工作区形成对象、关系及作用结果以后，还有一次面向未来的选择。事件凝结器从这些结构的共同演化中取得证据，情景侧据此组织历史
 \[
-(h_L,h_{LD},h_D)\rightarrow(E_L,E_{LD},E_D).
+(h_L,h_{LD},h_D)\xrightarrow{\mathcal C_\phi}\mathcal R\xrightarrow{\mathcal A_E}(E_L,E_{LD},E_D).
 \]
 经过多次类似经历：
 \[
@@ -752,8 +753,11 @@ Local Networks
 $L\rightarrow\mathrm{What/Where/When}$；第五步，Binder 将当前局部对象与已有语义节点绑定
 $L\leftrightarrow D$；第六步，绑定后的状态进入 $h(t)$；第七步，SPC 获取当前认知状态摘要；第八步，
 TCE 决定全局动力学模式；第九步，CCM 决定 $R_L,R_D,R_B$；第十步，全局语义系统产生新的目标或解释；
-第十一步，通过 Projection $D\rightarrow L$ 改变局部注意、查询和控制边界；第十二步，具有长期价值的
-状态进入 $E$；第十三步，重复稳定结构进一步形成 $\Theta$。这构成完整闭环。
+第十一步，通过 Projection $D\rightarrow L$ 改变局部注意、查询和控制边界；第十二步，工作侧将局部变化凝结为事件粒子，
+由 $E$ 吸收到达的证据；第十三步，重复而稳定的结构经检验进一步形成 $\Theta$。这构成完整闭环。
+
+第三步所辨认的感知变化可以引起多次内部修正。即使没有新的感知输入，第十二步也能保留一次反证或一次承诺的撤回。
+面向外界的表达另从工作记忆的语义输出区出发，经相应的模态解码器形成作用候选，提交以后才可能取得新的现实反馈。
 
 \section{写入机制与多时间尺度学习}
 

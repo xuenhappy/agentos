@@ -14,7 +14,7 @@
 
 前文讨论了有限工作记忆怎样借助时间展开、问题分解和外部载体求解复杂问题。现在，时间本身也进入了约束条件。探索认知边界时，我们关心增加计算投入还能解决哪些问题；研究有限资源适应时，我们关心主体在行动机会消失之前，能把已有的计算能力转化为多少实际收益。模型规模无法单独划分这两条研究路线。集中式模型可以向具身主体提供解法，主体在现场遇到的失败又能揭示新的研究问题。
 
-为研究行动与计算如何交错进行，本章提出有限工作空间循环 Transformer（Finite Workspace Loop Transformer，FWLT）。输入区、隐空间草稿区和多模态输出区共同构成一个有限工作空间。模型在循环中更新草稿和输出状态，草稿可以保留为隐表示。当某项判断通过必要的验证时，系统可以发出语言、动作或工具调用事件，随后继续更新其余状态。循环次数记录内部演化步数，输出序列长度记录已经发出的符号数，两者可以独立变化。
+为研究行动与计算如何交错进行，本章提出有限工作空间循环 Transformer（Finite Workspace Loop Transformer，FWLT）。模态专用编码器将异构信号转换为高维语义表示。输入区承接获得准入的表示，草稿区组织其中的对象与关系，输出区为各模态解码器准备可修改的候选。三个区域构成一个有限工作空间。模型在循环中更新草稿和输出状态，草稿可以保留为隐表示。当某项判断通过必要的验证时，系统可以发出语言、动作或工具调用事件，随后继续更新其余状态。循环次数记录内部演化步数，输出序列长度记录已经发出的符号数，两者可以独立变化。
 
 这种区分改变了任务的评价方法。我们从持续运行的轨迹中截取一个时间窗口，给定初始状态、输入过程、目标与资源边界，再考察哪些行动来得及完成。主体学会识别通道封闭的先兆后，即使硬件不变，也可能更早选定支路。任务的相对认知复杂度因此取决于主体已经形成的结构。
 
@@ -451,7 +451,7 @@ W_O&:\quad\text{多模态输出区}.
 H(s)
 =
 \left(
-I(s),D(s),O(s)
+I(s),D_F(s),O(s)
 \right).
 }
 \label{eq:fwlt-state}
@@ -522,7 +522,7 @@ FWLT 的基本结构如图 \ref{fig:fwlt-architecture} 所示。
 \centering
 \adjustbox{max width=.98\linewidth}{
 \begin{tikzpicture}[
-    >=Stealth,
+    >=Stealth,shorten >=1.3pt,shorten <=1.3pt,
     every node/.style={font=\small},
     region/.style={
         draw,
@@ -549,11 +549,11 @@ FWLT 的基本结构如图 \ref{fig:fwlt-architecture} 所示。
 
 \node[mod,minimum width=10.6cm] (input) at (0,5.2)
     {有限输入区 $I$\\
-    感知切面、目标、记忆引用、自状态、现实事件};
+    各模态语义、目标、自状态与记忆引用};
 
 \node[draft,minimum width=5.0cm,minimum height=2.0cm]
     (D) at (-2.8,3.1)
-    {隐空间草稿区 $D$\\[3pt]
+    {隐空间草稿区 $D_F$\\[3pt]
     关系、候选解释、预测、\\
     计划、约束与未稳定结构};
 
@@ -579,7 +579,7 @@ FWLT 的基本结构如图 \ref{fig:fwlt-architecture} 所示。
     SPC / AHC / TCE / CCM / Scheduler / Boundary};
 
 \node[fwlt output,minimum width=5.0cm] (commit) at (2.8,-0.8)
-    {事件触发与提交门控};
+    {模态解码与提交门控};
 
 \node[region,fill=orange!9,minimum width=5.0cm]
     (world) at (2.8,-2.25)
@@ -617,7 +617,7 @@ FWLT 的基本结构如图 \ref{fig:fwlt-architecture} 所示。
     |- (input.west);
 
 \node[rotate=90,orange!80!black]
-    at (-7.03,1.6) {现实反馈};
+    at (-7.03,1.6) {反馈编码};
 
 \draw[->,dashed,blue!65!black]
     (control.east)--++(0.85,0)
@@ -713,7 +713,7 @@ I(t_j^-),e_j,u(t_j)
 \right).
 \end{equation}
 
-其中 $e_j$ 表示在时刻 $t_j$ 获得准入资格的新事件。
+其中 $e_j$ 在本式中特指在时刻 $t_j$ 获得准入资格的事件表示，已经过相应模态的编码，须与情景侧具有历史身份的粒子区分。
 这意味着持续认知并不必须遵循先接收完整输入、再进行完整计算、最后产生完整输出的三个串行阶段。
 
 输入区可以持续变化，认知草稿可以根据新的输入进行局部调整，尚未提交的输出也可以因此发生改变。
@@ -739,6 +739,68 @@ I_{\mathrm{ref}}
 \end{statementbox}
 
 因此，输入区的形成过程本身就是认知资源最优化的一部分。
+
+\subsection{高维语义输入怎样形成}
+
+把输入区写成一个编码算子，容易略去两个不同的选择。首先，视觉、听觉、本体感觉及文字怎样获得适于认知计算的表示？
+其次，在这些表示中，哪些部分能够占用当前有限的槽位？若在回答第一个问题时就丢掉了关系的方向或对象的身份，
+第二次选择即使有充分的空间也难以补回它们。
+
+以语言模型为例，输入端把符号索引映射到嵌入向量，输出端根据隐状态给出词表上的候选分布。
+中间相同维数的向量可以分别承担读入、推演和表达准备。推广到多模态时，首先要保留各模态特有的信息几何。
+设第 $m$ 路在物理时刻 $t_{m,j}$ 收到的观测为 $x_{m,j}$，可以采用具有有限状态的专用编码器
+\begin{equation}
+ (Z^{\mathrm{loc}}_{m,j},s^{\mathrm{in}}_{m,j})
+ =E_{\phi_m}\bigl(x_{m,j},s^{\mathrm{in}}_{m,j-1},t_{m,j}-t_{m,j-1}\bigr),
+ \qquad
+ Z^{\mathrm{sem}}_{m,j}=P_m Z^{\mathrm{loc}}_{m,j}.
+ \label{eq:fwio-encode}
+\end{equation}
+$P_m$ 在这里表示一般的投影算子，可以包含重采样和位置编码。$Z^{\mathrm{sem}}_{m,j}\in\mathbb R^{n_{m,j}\times d}$ 给出一种便于批量交互的表示。
+行数可以不同，统一特征维数只解决运算接口，尚未建立语义同一性。
+
+\begin{table}[htbp]
+\centering\small
+\caption{模态编码所保留的局部结构与可以交换的语义}
+\label{tab:fwio-enc}
+\begin{tabularx}{.98\linewidth}{@{}lXX@{}}
+\toprule
+来源 & 专用编码的候选实现 & 进入认知计算的内容\\
+\midrule
+文字与符号 & 嵌入表与上下文编码网络 & 对象、指代、否定及约束范围\\
+图像与视频 & 卷积网络或时空注意力网络 & 局部形状、位置、遮挡与运动关系\\
+听觉与触觉 & 声学时序网络、接触场编码器 & 声源、节律、压力分布与接触变化\\
+身体及环境 & 姿态时序模型、SGC 图与 FCS 场编码器 & 可达关系、作用范围及影响强度\\
+情景召回与自我感知 & 条件恢复器、SPC 状态投影 & 过往绑定、当前状态及证据来源\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+对身体通路，Body Runtime 可以先在本地提取特征，KRA 对时间、坐标、可行能力和语义关系作适配，再由内核完成所需的表示投影。
+两侧可以分担式~\eqref{eq:fwio-encode} 的计算。以视觉位置为例，编码器可以给出邻接关系，
+这个位置相对于当前身体能否到达，还要结合尺度、时延与动作能力确定。情景召回和 SPC 回环已有自己的来源及语义类型，不必再经过传感器编码。
+AHC 的调制作用仍由 TCE 整合。身体的高频保护通路也不必等待这里的编码完成。
+
+在第 $k$ 轮读取 $t_{m,j}\leq t_k$ 且已经送达的有效表示。保留事件发生时间、到达时间、适用期限、来源与置信度，
+对缺测、迟到和矛盾分别作标记。绑定器依据跨模态的身份、空间关系和时间一致性形成候选 Agent-CSO。
+可以把前面的 $\operatorname{Enc}_I$ 具体化为
+\begin{equation}
+ I_k=\operatorname{Pack}\!\left(
+ \operatorname{Select}\bigl(\operatorname{Bind}(\{Z^{\mathrm{sem}}_{m,j},\mathcal B_{m,j}\}),G_k,u_k,\mathbf r_k\bigr)
+ \right).
+ \label{eq:fwio-pack}
+\end{equation}
+$\mathcal B_{m,j}$ 包括上述标记和通往局部表示的有效引用。式中省略了前文已经给出的慢变量与权限条件。
+粗筛可以在昂贵的编码之前执行。打包时将局部表示、全局语义、绑定与引用分别置于相应区域，仍须满足 $I_{\max}$。
+若两路所指是否相同尚无定论，就保留带置信度的关联候选。一个位置与两个不同名称之间的歧义不应因向量平均而消失。
+
+\begin{statementbox}
+工作记忆输入区承接经过编码、绑定和准入的高维语义状态。工作记忆输出区向各模态解码器提供可继续修改的高维语义状态。
+两侧通过对象身份与功能关系保持一致。各模态可以保留自身的局部结构、时钟和计算载体。
+\end{statementbox}
+
+输入区、草稿区和输出区可以使用同一块张量存储。在这种实现中，分区取决于谁可以写入、哪一版可以被读取、引用何时失效以及哪个接口有权提交。
+共享存储时必须保留这些差别。否则，草稿区中对一个观测的假设性修改，就可能在下一轮被当成新观测读回。
 
 
 % =====================================================================
@@ -874,6 +936,80 @@ Y^{\mathrm{commit}}
 \end{statementbox}
 
 这是本章对持续认知计算最基本的结构要求。
+
+\subsection{语义输出、专用解码与现实反馈}
+
+设草稿区中逐步形成了同一个认知结构 $C^\ast$。它可以同时支持语言说明、空间指示和工具调用。
+三种表达分别要保留谓词与论元、参照系与方向、对象标识与参数类型。若先把关系压成一句话，
+再从话语推回指向位置，原有参照系可能已经丢失。因而各模态可以从同一内部结构独立读出
+\begin{equation}
+ O_k^{(m)}=P_m^{\mathrm{out}}(C^\ast,H_k),\qquad
+ (\widehat Y_{m,j},\widehat s_{m,j})
+ =D_{\omega_m}(O_k^{(m)},s^{\mathrm{out}}_{m,j-1},\chi_{m,j}).
+ \label{eq:fwio-decode}
+\end{equation}
+其中 $\chi_{m,j}$ 是本次表达的条件，$\widehat Y_{m,j}$ 是候选内容，$\widehat s_{m,j}$ 是相应的解码状态候选。
+$O_k^{(m)}$ 本身仍在工作空间中演化。输入模态集合与输出模态集合可以不同，解码器也无须是输入映射的逆。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex,
+ n/.style={draw=cyanink,fill=statementbg,rounded corners=2pt,inner xsep=5pt,inner ysep=4pt},
+ a/.style={->,semithick,draw=cyanink,shorten >=2pt,shorten <=2pt}]
+ \node[n] (v) at (0,1.1) {视觉编码};
+ \node[n] (l) at (0,0) {语言嵌入};
+ \node[n] (e) at (0,-1.1) {召回投影};
+ \node[n,align=center] (i) at (3,0) {绑定与准入\\输入区 $I$};
+ \node[n,fill=formulabg,draw=warmgold] (d) at (5.8,0) {草稿 $D_F$};
+ \node[n] (o) at (8.55,0) {输出区 $O$};
+ \node[n] (s) at (11.55,1.1) {语音解码};
+ \node[n] (t) at (11.55,0) {文字投影};
+ \node[n] (u) at (11.55,-1.1) {动作解码};
+ \draw[a] (v.east)--([yshift=6pt]i.west);
+ \draw[a] (l)--(i);
+ \draw[a] (e.east)--([yshift=-6pt]i.west);
+ \draw[a] (i)--(d);
+ \draw[a,<->] (d)--(o);
+ \draw[a] ([yshift=3pt]o.east)--(s.west);
+ \draw[a] (o)--(t);
+ \draw[a] ([yshift=-3pt]o.east)--(u.west);
+ \node[draw=statementrule,densely dashed,rounded corners,fit=(i)(d)(o),inner sep=8pt] (h) {};
+ \node[above=2pt of h] {FWLT 高维语义工作空间};
+ \node[n,fill=formulabg,draw=warmgold] (p) at (5.8,-1.95) {事件凝结器};
+ \draw[a] (h.south -| p.north)--(p.north);
+ \node[anchor=west] (r) at (8,-1.95) {事件粒子流};
+ \draw[a] (p)--(r);
+\end{tikzpicture}
+\caption{工作空间的读写边界。左右列分别表示输入与输出的若干模态。下方的凝结器读取各区已发布的变化，即使没有对外表达也可以生成事件。}
+\label{fig:fwio-codecs}
+\end{figure}
+
+例如文字解码可先以词表矩阵产生
+$p(y\mid O^{\mathrm{text}})=\operatorname{softmax}(W_{\mathrm{vocab}}O^{\mathrm{text}}+b)$，
+语音解码可以在给定韵律约束下分块生成声学信号，图像解码可以使用保留空间布局的生成网络。工具解码器产生带类型和参数约束的调用候选。
+动作解码器输出目标、坐标系、时限及容许偏差，KRA 将它适配为当前身体能够解释的控制参考，BPCC 承担局部连续控制。
+关注范围的改变也可解码为视角或采样请求。各解码器只在自己的工作节律上推进，跨模态共同表达时应核对所指对象与语义版本。
+
+需要保留一条从候选到结果的证据链
+\begin{equation}
+ O_k^{(m)}\xrightarrow{D_{\omega_m}}\widehat Y_{m,j}
+ \xrightarrow{\Gamma_m=1}Y_{m,j}^{\mathrm{commit}}
+ \xrightarrow{\text{执行与观测}}Y_{m,j}^{\mathrm{obs}} .
+ \label{eq:fwio-commit}
+\end{equation}
+最后一项可能迟到、缺失或直接否定原有预期。检查候选失败时，丢弃暂存的解码状态，保留已经提交的前缀。
+对于流式输出，已提交的部分只能由新的表达加以修正。这样，修改一个尚未说出的词、已经发出一句话以及确认对方接收到它，具有三个不同的历史依据。
+
+\subsection{表达之外的两条读出通路}
+
+同一次内部更新还可能改变认知调制和情景记忆。SPC 读取工作状态摘要，既可回到输入区，也可送往 AHC 与 TCE。
+事件凝结器观察工作记忆中各区及其绑定的变化，将部分变化编码为供情景记忆吸收的事件粒子。
+例如，一项内部假设在提交以前被否定，外部解码器可以始终没有输出，否定所依据的反证却值得保留。
+反过来，连续多个语音块可能只表达一项语义决定。由此，外部表达次数、SPC 采样次数和事件粒子数之间都没有固定比例。
+
+这一划分还给出了联合学习时的诊断次序。先用有依据的对象和关系检验输入编码，再在固定语义输出上检验解码，
+最后对照提交和反馈。若输出语义正确而解码时交换了两个论元，应先校正相应模态的解码器。
+如果提交内容正确而未见执行回执，训练样本只能标为结果待查。下一章由此研究工作侧怎样保留这些差别，并将它们传给情景记忆。
 
 
 % =====================================================================
@@ -1389,7 +1525,7 @@ Dynamics of Topology.
 \end{equation}
 
 即应该产生什么表达，以及应该在什么时候产生表达。
-设第 $m$ 种输出模态的候选内容分布为
+将式~\eqref{eq:fwio-decode} 中第 $m$ 种解码器的状态与表达条件并入条件项，简记其候选内容分布为
 \begin{equation}
 p_m(y\mid H(t),G(t),u(t)).
 \end{equation}
@@ -1410,7 +1546,7 @@ R_m(H(t),O^{(m)}(t),u(t)).
 
 其中 $N_m$ 反映当前目标和现实交互是否需要产生该模态输出，$R_m$ 则反映当前认知结构是否已经具备相应表达的必要条件。
 
-定义模态提交门控
+记 $j$ 为时刻 $t$ 对模态 $m$ 正在检验的候选序号。没有候选时，该模态的门控取零。定义模态提交门控
 \begin{equation}
 \Gamma_m(t)
 \in\{0,1\}.
@@ -1426,20 +1562,18 @@ R_m(H(t),O^{(m)}(t),u(t)).
 N_m(t)\geq n_m^{\min},\\
 R_m(t)\geq r_m^{\min},\\
 O^{(m)}(t)\in\mathcal{O}^{(m)}_{\mathrm{adm}},\\
+\widehat Y_{m,j}\in\mathcal Y_{\mathrm{adm}}^{(m)}(t),\\
 \text{提交权限及现实条件成立}
 \end{array}
 \right].
 \end{equation}
 
-当门控成立时，系统可以从相应输出区产生表达事件：
+对当前版本预先解码得到的候选检查格式、语义约束与权限。通过检查的就是本次提交的内容，
 \begin{equation}
-Y_j
-\sim
-p_{m_j}
-\left(
-y\mid H(t_j^-),G(t_j),u(t_j)
-\right).
+ \Gamma_{m_j}(t_j)=1\quad\Longrightarrow\quad
+ Y^{(m_j)}(t_j)=Y_{m_j,j}^{\mathrm{commit}}=\widehat Y_{m_j,j}.
 \end{equation}
+若检查以后重新采样或替换参数，就必须重新验证该候选。
 
 当门控不成立时，
 \begin{equation}
@@ -7261,7 +7395,7 @@ F_a(a,H,\mathbf r,G),
 \\
 \dot E
 &=
-F_E(E,H,\mathcal Y,\mathcal F),
+F_E(E,\bar{\mathcal R},\Theta,u^M),
 \\
 \dot\Theta
 &=
@@ -7280,6 +7414,9 @@ F_{\Psi}(\Psi,E,\Theta,\mathbf c^L),
 F_{\Omega}(\Omega,\Psi,E,\Theta).
 \end{aligned}
 \end{equation}
+
+这里 $\bar{\mathcal R}$ 由工作状态 $H$ 及其余工作区、实际表达 $\mathcal Y$ 与已获反馈 $\mathcal F$ 经过凝结、传输后形成，
+表示一段时间内到达证据的统计，$u^M$ 为记忆治理量。宏观演化使用这一统计，具体交接则以实际到达时刻为准。
 
 对于一个足够短的认知时间窗口，可以把部分慢变量近似视为固定：
 \begin{equation}
@@ -10198,7 +10335,7 @@ Meta-Cognition Must Be Resource-Bounded Too.
 \end{tikzpicture}
 }
 \caption{FWLT 与 AgentOS 的有限资源认知学习闭环。
-快速认知过程产生必要输出，现实结果与资源成本进入情景记忆，
+快速认知过程产生必要输出，现实结果与资源成本经事件凝结和吸收进入情景记忆，
 自指学习调度进一步改变未来认知动力学的组织方式。}
 \label{fig:fwlt-bcro-learning-loop}
 \end{figure}
@@ -11571,7 +11708,7 @@ $\mathcal X_A,\mathscr D_A$
 \node[fill=white,inner sep=2pt,
     font=\scriptsize,fill=white,text=teal!70!black]
     at (-2.95,2.85)
-    {事件沉积与情景召回};
+    {事件凝结与情景召回};
 
 \node[fill=white,inner sep=2pt,
     font=\scriptsize,fill=white,text=teal!70!black]
@@ -11843,20 +11980,21 @@ h.
 \begin{aligned}
 \dot E
 &=
-F_E^{\mathrm{flow}}(E,h,u),
+F_E^{\mathrm{flow}}(E,\Theta,u^M),
 \\
 E(t_j^+)
 &=
 \mathcal J_E
 \left(
 E(t_j^-),
-e_j,
+p_j,
 u_j^M
 \right).
 \end{aligned}
 \end{equation}
 
-其中 $e_j$ 表示获得记忆准入资格的认知或现实经历事件，$u_j^M$ 表示相应记忆治理信号。
+其中 $p_j$ 是工作侧凝结后送达的事件粒子，$u_j^M$ 是相应的记忆治理信号。情景侧仅据已送达的内容与既有历史决定续接、新生或暂缓吸收。
+没有新粒子时仍可整理和蒸发。下文凡以 $h$ 简记对情景写入的影响，均指经过这一相变通路的作用。
 对于结构记忆，则可以采用
 \begin{equation}
 \begin{aligned}
@@ -19452,7 +19590,7 @@ AgentOS 的调制能力则使这一认知动力过程具有明确的资源适应
 \end{statementbox}
 
 认知是持续过程，表达是事件，学习改变未来认知，而适应性智能则是对有限认知资源的持续有效组织。
-一次认知活动结束以后，有限工作空间会重新分配给其他活动。要让其中形成的判断继续参与以后的求解，就要说明哪些结构变化能够被提取为具有历史身份的轨迹，以及这些轨迹在什么条件下仍然可以恢复。下一章从液态情景记忆的粒子表示出发研究这一问题。
+一次认知活动结束以后，有限工作空间会重新分配给其他活动。要让其中形成的判断继续参与以后的求解，就要说明哪些结构变化能够被提取为具有历史身份的轨迹，以及这些轨迹在什么条件下仍然可以恢复。下一章从工作侧事件凝结入手，研究液态历史的形成、条件恢复以及恢复成效如何反过来改变凝结策略。
 
 % =====================================================================
 % End of ch_principle_048f.tex

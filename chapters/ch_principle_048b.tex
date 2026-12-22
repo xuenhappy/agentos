@@ -9,7 +9,7 @@
 
 本章的推进分三步。第一步建立情景的最小数学对象：情景不是某一时刻的状态快照，而是有限时间区间上的
 有界轨迹，即 $\mathrm{Episode}=\mathrm{BoundedTrajectory}$；在此基础上加入上下文、关系图、时间区间、
-记忆强度与元数据，形成完整的情景表示，并讨论工作记忆 $h$ 如何经事件切分写入情景记忆。第二步在集合层面
+记忆强度与元数据，形成完整的情景表示，并讨论工作记忆 $h$ 中的变化如何凝结为事件粒子，进而被液态历史吸收。第二步在集合层面
 写出液态动力：以质量测度表示记忆强度，依次建立情景的蒸发与强化、情景之间的关系图、重复经历的凝聚、
 过度粗粒度情景的碎裂，以及对过去关系的重新解释与重构，最终给出液态情景记忆的连续动力方程。第三步把
 $E$ 放回三相记忆之中：沿 $\mathrm{Trajectory}\to\mathrm{OrganizedHistory}\to\mathrm{StableStatistics}
@@ -89,20 +89,18 @@ h(t)\in\mathcal{H},
 \]
 其中 $\mathcal{H}$ 为工作状态空间。
 
-一次情景不应仅仅表示某一时刻的状态
+若在理论上保留全部工作状态，可将单一活动在区间内的参考轨迹写成
 \[
-h(t_i),
+ \gamma^{\rm ref}_i=(h(s))_{s\in[t_i^-,t_i^+]} .
 \]
-而应对应一个有限时间区间上的状态轨迹
+一幅快照 $h(t_i)$ 无法区分到达同一终点的不同过程。实际保留的 $\gamma_i$ 还要受可用证据的限制。
+例如同一时刻有两条关系发生变化，稍后只有其中一条得到确认。用 $u_{ij}$ 表示属于第 $i$ 条历史的局部变化，
+$T_{ij}$ 表示它的时间支持，则
 \[
-\gamma_i
-=
-\left\{
-h(s)
-\mid
-s\in[t_i^{-},t_i^{+}]
-\right\}.
+ \gamma_i=\big((u_{ij},T_{ij})\big)_{j\in\mathcal J_i},
+ \qquad \bigcup_{j\in\mathcal J_i}T_{ij}\subseteq[t_i^-,t_i^+] .
 \]
+$\mathcal J_i$ 是参与该历史的证据索引。各条历史的支持可以相互交叠，也可以在区间内部出现空缺。
 
 因此情景首先是
 \begin{statementbox}
@@ -116,7 +114,7 @@ s\in[t_i^{-},t_i^{+}]
 
 这一定义强调：情景记忆真正保存的不只是“当时是什么状态”，而是“状态怎样从一个状态变化到另一个状态”。
 
-可以进一步定义
+在首尾状态均可观测、坐标已经对齐的特例中，可以进一步定义
 \[
 \Delta h_i
 =
@@ -187,100 +185,122 @@ r_i
 \)}
 \end{statementbox}
 
-\section{从工作记忆到情景记忆：事件切分}
+\section{从气态工作记忆到液态情景记忆}
 
-\subsection{为什么不能把每个工作状态都写入情景记忆}
+\subsection{一个尚未结束的事件怎样离开工作记忆}
 
-若每一个时刻的工作状态
-\[
-h(t)
-\]
-都直接成为一条情景记录，则在持续运行条件下，情景数量会近似随时间线性增长，甚至在高频系统中增长得更快。
+设某个关系在 $t_a$ 被提出，在 $t_b$ 据此提交一次作用，在更晚的 $t_c$ 才收到反馈。
+若等到 $t_c$ 再编码整段经历，主体就要在此之前维持作出判断的原有结构。若只保存 $t_b$ 的状态，
+就丢失了早先的依据，也无法知道后来到底发生了什么。有限工作记忆要求每个时刻都能交出已经形成的局部变化，即使其意义还要等待以后的证据才能确定。
 
-因此
-\[
-h\rightarrow E
-\]
-首先不是“写入”，而是“事件切分”。
+把正在活动的 $h(t)$ 比作气态，工作侧从其中辨认局部结构的连续变化，经过有限积累，产生可以独立传递的\textbf{事件粒子}。
+称这一过程为\textbf{事件凝结}。一轮可以没有粒子，也可以同时产生许多粒子。这些粒子构成降雨。
+液态情景记忆依据自己的历史关系和已经接收的粒子，续接、建立或重新解释情景轨迹。
+凝结状态随工作侧计算更新，排队中的雨滴有明确的容量和传输期限。两者都属于相变过程，无须为此增加一种长期记忆相。
 
-连续工作状态需要被分割为若干具有相对完整性的轨迹区间：
-\[
-h(t)
-\longrightarrow
-\gamma_1,\gamma_2,\ldots,\gamma_n.
-\]
+\begin{equation}
+ \boxed{h_{\leq t}\xrightarrow{\;\mathcal C_\phi\;}\mathcal R
+       \xrightarrow[\mathcal E_{t^-},\Theta]{\;\mathcal A_E\;}
+       \mathcal E_{t^+}.}
+ \label{eq:rain-cross}
+\end{equation}
+$\mathcal C_\phi$ 只利用当时可见的信息及其有限内部状态。$\mathcal A_E$ 是情景侧的吸收算子。
+按照这个接口，情景侧没有直接读出 $h(t)$ 的通路。目标查询、容量反馈和召回都有各自的方向与用途，不能借此把整条工作轨迹送入历史。
 
-\subsection{事件边界函数}
-
-可以定义事件边界强度
-\[
-b(t)
-=
-\alpha
-\|\dot h(t)\|
-+
-\beta N(t)
-+
-\gamma \varepsilon(t)
-+
-\delta R(t),
-\]
-其中：
-
-\begin{itemize}
-    \item $\|\dot h(t)\|$ 表示当前状态变化速度；
-    \item $N(t)$ 表示新颖性；
-    \item $\varepsilon(t)$ 表示预测残差；
-    \item $R(t)$ 表示当前任务或认知相关性。
-\end{itemize}
-
-当
-\[
-b(t)>\theta_b
-\]
-时，可以将该时刻附近视为潜在事件边界。
-
-于是连续状态流
-\[
-h(t)
-\]
-被转换为
-\[
-\boxed{
-h(t)
-\rightarrow
-\{\gamma_i\}.
-}
-\]
-
-随后利用情景绑定算子
-\[
-\mathcal{B}
-\]
-将轨迹压缩成情景对象：
-\[
-\boxed{
-e_i
-=
-\mathcal{B}(\gamma_i,c_i,r_i).
-}
-\]
-
-因此
-\[
-h\rightarrow E
-\]
-可以更加严格地表示为
-\begin{statementbox}
+\begin{figure}[htbp]
 \centering
-\adjustbox{max width=.96\linewidth}{\(\displaystyle
-\mathrm{ContinuousState}
-\rightarrow
-\mathrm{EventSegmentation}
-\rightarrow
-\mathrm{EpisodeFormation}.
-\)}
-\end{statementbox}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex]
+ \foreach \x/\t in {0/a,3/b,6/c,9/d}{
+  \draw[densely dashed,statementrule!50] (\x,-.3)--(\x,3.35);
+  \node[above] at (\x,3.38) {$t_{\t}$}; }
+ \node[left] at (-.55,2.86) {工作侧};
+ \node[left] at (-.55,1.57) {事件粒子};
+ \node[left] at (-.55,.24) {情景侧};
+ \draw[thick,cyanink] (-.35,2.85) .. controls (1,3.7) and (1.55,2.17) .. (3,2.93)
+ .. controls (4.6,3.7) and (4.7,2.15) .. (6,2.85) .. controls (7.8,3.5) and (8.2,2.2) .. (9.5,2.86);
+ \foreach \x/\p in {0/1,3/2,6/3}{
+  \draw[->,cyanink,semithick] (\x,2.68)--(\x,1.88);
+  \node[circle,draw=cyanink,fill=statementbg,inner sep=2pt] at (\x,1.57) {$p_{\p}$};}
+ \node[anchor=west,font=\footnotesize] at (.35,1.57) {提出关系};
+ \node[anchor=west,font=\footnotesize] at (3.35,1.57) {提交作用};
+ \node[anchor=west,font=\footnotesize] at (6.35,1.57) {收到反馈};
+ \draw[->,warmgold,thick] (0,1.26)--(.5,.72);
+ \draw[->,warmgold,thick] (3,1.26)--(3.5,.72);
+ \draw[->,warmgold,thick] (6,1.26)--(6.5,.72);
+ \draw[->,warmgold,thick] (3.18,1.3)--(4.6,-.01);
+ \draw[cyanink,very thick,->] (.48,.63)--(9.6,.63) node[right] {$e_1$};
+ \draw[cyanink,very thick,->] (1.8,-.11)--(9.6,-.11) node[right] {$e_2$};
+ \foreach \x/\y in {.5/.63,3.5/.63,6.5/.63,4.6/-.11}\fill[cyanink] (\x,\y) circle (2pt);
+ \node[font=\footnotesize,anchor=east] at (9.46,1.39) {无新到达};
+\end{tikzpicture}
+\caption{从局部变化到历史轨迹。一次提交 $p_2$ 可以同时关联任务进度和作用核验两条历史。两条引用仍有同一证据来源。到 $t_d$ 没有新粒子抵达，历史仍在演化。}
+\label{fig:rain-phases}
+\end{figure}
+
+\subsection{事件粒子及其可传递的内容}
+
+沿用式~\eqref{eq:rain-cross}，一种事件粒子可写为
+\begin{equation}
+ p_j=(z_j^-,\Delta z_j,z_j^+,\mathcal B_j,\tau_j^p,\chi_j,w_j,q_j^p).
+ \label{eq:rain-packet}
+\end{equation}
+前三项分别描述变化前、变化过程与变化后的局部语义。它们可以联合压缩，$\Delta z_j$ 也可以是关系的增加、失效或方向改变。
+$\mathcal B_j$ 记载相关 CSO 身份、作用标识和有序端点，$\tau_j^p$ 给出局部支持时间，$\chi_j$ 保留触发条件、目标及必要调制摘要。
+$w_j$ 是发送侧的初始重要程度，$q_j^p$ 包含来源、版本、置信度及观测、推断、预测等类型。缺少前态或结果时保留缺测标志。
+由模型补全的内容继承推断标记。$w_j$ 还不能直接当作情景质量 $m_i$，后者属于已有历史的一次具体演化。
+
+\begin{table}[htbp]
+\centering\small
+\caption{三个对象的身份和保留条件}
+\begin{tabularx}{.98\linewidth}{@{}lXX@{}}
+\toprule
+对象 & 身份依据 & 退出或变化的条件\\
+\midrule
+局部凝结核 & 工作侧当前跟踪的对象与关系 & 发出粒子后消耗部分积累，失去支持时释放\\
+事件粒子 $p_j$ & 可去重的来源、序号和局部变化 & 送达后由情景侧吸收、暂存或舍弃\\
+情景粒子 $e_i$ & 跨事件的历史身份及内部关系 $r_i$ & 有限留存期间可续接、潜伏、重构或蒸发\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+这里还有一个语言上容易混淆的地方。工作侧的凝结使局部变化成为可传递的证据。液态记忆中的凝聚则在已有历史之间提取共同轨迹。
+前者可以发生在第一次经历中，后者需要已有情景的相互联系。一个没有获得后续支持的雨滴可以消散，多个相距很远的雨滴也可能共同形成一段经历。
+
+\subsection{边界强度与降雨时刻}
+
+状态变化速度、新颖性、预测残差和任务相关性可以给出一个初步估计
+\[
+ b(t)=\alpha\|\dot h(t)\|+\beta N(t)+\gamma\varepsilon(t)+\delta R(t).
+\]
+在离散实现中，变化速度按身份对齐后估计。$b(t)>\theta_b$ 提示增加局部采样或分配发现槽。
+设两条关系交替变化，一条在 $t_b$ 刚刚形成，另一条还在等待反馈。用同一个边界截断两条关系会同时损伤它们的连续性。
+因此，每一个凝结核都要依据自身的证据决定是否发出粒子。对唯一、已获授权且必须留痕的提交记录，还应允许跳过积累直接发出最小凭据。
+
+令 $\mathcal P_k$ 为一次发射的有限集合。记 $t_j^{\rm arr}$ 为粒子 $p_j$ 实际到达情景侧的时刻，定义到达测度
+\begin{equation}
+ \mathcal R(dt,dp)=\sum_{j:\,\mathrm{arrived}}
+        \delta_{t_j^{\rm arr}}(dt)\,\delta_{p_j}(dp).
+ \label{eq:rain-arrivals}
+\end{equation}
+发生、发射和到达可以处在不同时间。迟到的证据允许修正对过去的解释，但在恢复当时可知的内容时必须按实际可用时间过滤。
+
+\subsection{情景侧的自主吸收}
+
+以同一到达时刻为一批，先核验来源，剔除重传。记余下的集合为 $\mathcal P(t)$，则
+\begin{equation}
+\begin{aligned}
+ \dot{\mathcal E}_t&=F_E^{\rm flow}(\mathcal E_t,\Theta,u_t^M),
+                  &&\mathcal P(t)=\varnothing,\\
+ \mathcal E_{t^+}&=\mathcal A_E(\mathcal E_{t^-},\mathcal P(t),\Theta,u_t^M),
+                  &&\mathcal P(t)\ne\varnothing .
+\end{aligned}
+\label{eq:rain-jumps}
+\end{equation}
+第一行只对连续坐标成立，图的离散重组另按事件处理。两行都不要求在接收侧重新读取原有工作状态。
+若一项反馈带有早先作用的标识，已有的未决关系便可以续接。若只有语义相似性，先保留关联假设。
+若新关系超出了原有历史的解释范围，可以为它建立新的情景身份。以 $\mathcal J_i$ 表示最终保留下来的来源集合，
+轨迹 $\gamma_i$ 由其中的局部变化及其时间关系构成。绑定算子 $\mathcal B$ 根据这些证据和历史生成或修正 $\gamma_i,c_i,r_i$，
+另由历史维护过程更新 $\tau_i,m_i,q_i$。同一组到达粒子在两份不同的历史中可以得到不同的绑定。
 
 \section{情景记忆测度：液态记忆的质量表示}
 
@@ -720,7 +740,7 @@ E_i
 v_E\mu_E
 \right)
 =
-S_h
+S_{\mathcal R}
 +
 \mathcal{C}[\mu_E]
 -
@@ -735,12 +755,22 @@ S_h
 其中：
 
 \begin{itemize}
-    \item $S_h$ 表示由工作记忆进入情景记忆的新情景源；
+    \item $S_{\mathcal R}$ 表示到达粒子经吸收后引起的测度增量率；
     \item $\mathcal{C}$ 表示情景凝聚；
     \item $\mathcal{F}$ 表示情景碎裂；
     \item $\mathcal{D}$ 表示蒸发和衰减；
     \item $\mathcal{K}_{E\rightarrow\Theta}$ 表示向结构记忆沉降。
 \end{itemize}
+
+这里的源项可由式~\eqref{eq:rain-jumps} 直接求得。设 $\mu(\mathcal E)$ 取出状态中的质量测度，记
+\[
+ S_{\mathcal R}(dt,dz)=
+ \sum_{t:\mathcal P(t)\ne\varnothing}
+ \delta_t(dt)\,[\mu(\mathcal E_{t^+})-\mu(\mathcal E_{t^-})](dz).
+\]
+上式只计吸收引起的跳变。粒子被拒收可以给出零增量，旧情景移位则在原位置和新位置各有一项异号增量。
+连续方程按弱形式理解，或者在观测区间取平均速率。显式执行跳变的实现须从连续推进中去掉同一项。
+下文的关系更新也沿用这一约定。
 
 同时，情景关系图满足
 \[
@@ -750,7 +780,7 @@ S_h
 \mathcal{R}_E
 \left(
 \mathcal{G}_E,
-h,
+\mathcal R,
 \Theta
 \right),
 }
@@ -801,11 +831,11 @@ h_t,u_t,c_t
 \]
 其中 $u_t$ 表示当前行动或外部作用，$c_t$ 表示上下文。
 
-因此每个 Episode 中的状态转移：
+只在事件证据足以确定前态、作用与后态时，才从 Episode 构造训练样本
 \[
-(h_t,u_t,h_{t+1})
+(h_t,u_t,h_{t+1}).
 \]
-天然构成结构记忆的训练数据。
+这里的 $h_t$ 和 $h_{t+1}$ 指由证据支持的局部状态投影。未观测维度应从监督项中遮去。只见一次作用的提交，不能假定下一条到达的证据就是它的结果。
 
 \subsection{基本结构学习目标}
 
@@ -1103,7 +1133,7 @@ u,
 +
 \nabla_z\cdot(v_E\mu_E)
 =
-S_h
+S_{\mathcal R}
 +
 \mathcal C[\mu_E]
 -
@@ -1123,7 +1153,7 @@ S_h
 \mathcal R_E
 \left(
 \mathcal G_E,
-h,
+\mathcal R,
 \Theta
 \right).
 }
@@ -1206,7 +1236,7 @@ Episode:
     consolidation_score
 \end{verbatim}
 
-如果需要保存更完整轨迹，则可以额外保存：
+若保留分步信息，以下各行由已吸收的事件粒子展开。另存来源、端点、时间和缺测掩码，只有相邻状态之间各有一个已知作用时才采用下面的紧凑形状。
 
 \begin{verbatim}
 states  : [T, H]
@@ -1221,7 +1251,7 @@ E=\mathrm{Trajectory},
 \]
 需要将变长轨迹映射为固定维度 Episode 表示。
 
-例如可以使用 GRU：
+以 GRU 为例，\texttt{h\_dim} 为局部事件表示的维数。以下调用按实际长度分组，同组各序列非空且等长，故可直接取首尾两项。
 
 \begin{verbatim}
 class TrajectoryEncoder(nn.Module):
@@ -1338,44 +1368,40 @@ E
 }
 \]
 
-\section{h 到 E 的工程写入}
+\section{事件粒子的交接与情景写入}
 
-一旦一段轨迹完成事件切分，就可以通过 Trajectory Encoder 生成
-\[
-z_i.
-\]
+同一个作用的提交和反馈可能分两轮到达。工作侧在提交时产生含有作用标识的粒子，在收到反馈时沿用该标识，另给本次观测分配来源序号。
+重传则保留原序号。情景侧先按来源去重，再按作用关系寻找历史，因而能够分别处理重复、延续和修正。
 
-写入时通常应执行
-\[
-\operatorname{detach}(z_i),
-\]
-使该情景脱离当前反向传播图。
-
-原因是，一旦经历进入情景记忆，它已经从“当前计算状态”转化为“历史状态”，不应永久保留整个在线计算图。
-
-工程形式可以写为：
+以下给出一次交接的接口。工作侧只提交拥有独立存储的有限载荷。情景侧在同一次事务中完成去重和历史更新，
+使得故障重试不会增加证据权重。摘要相异的同号记录进入冲突队列，不能相互覆盖。
 
 \begin{verbatim}
 @torch.no_grad()
-def write_episode(
-    memory,
-    z,
-    start,
-    end,
-    confidence,
-    importance,
-    pred_error
-):
-    ...
+def offer(state, frame, condenser, channel):
+    with channel.reserve() as batch:
+        next_state, rain = condenser.step(state, frame, batch.credit)
+        for p in rain:
+            batch.stage(p.header, p.code.detach().clone())
+        batch.publish()
+    return next_state
+
+@torch.no_grad()
+def absorb(memory, packet, encoder):
+    with memory.transaction() as tx:
+        status = tx.claim(packet.source, packet.digest)
+        if status != "new":
+            return tx.record_status(packet, status)
+        for link in tx.bind(packet):
+            x = tx.local_sequence(link, packet)
+            z = encoder(x).detach()
+            tx.update(link, z, packet.header)
 \end{verbatim}
 
-这一设计也符合
-\[
-\boxed{
-h\rightarrow E
-}
-\]
-本身就是一次动力学相变，而不是简单延长当前计算图。
+这里约定通道先预留额度，同批载荷一次发布。若发布失败，保留原状态及待重试的来源序号，退回未用额度。接收侧按来源和会话维护有限的去重窗口，
+窗口外的过期重传须重新核验。一次绑定可以产生若干引用，它们共享同一来源。
+$\operatorname{detach}(z_i)$ 切断当前计算图，另行保存的有限训练样本仍能用于更新编码器。
+若没有可接纳的历史，接收侧可以暂存或舍弃，并返回处理结果。
 
 \section{基于向量相似度的初级召回}
 
@@ -1636,7 +1662,7 @@ E_k^{(2)},
 
 \section{结构记忆网络的 PyTorch 实现}
 
-结构记忆 $\Theta$ 可以首先实现为普通预测神经网络。
+结构记忆 $\Theta$ 可以首先实现为普通预测神经网络。沿用前述局部状态投影，并令 $a_t$ 表示已经核验的作用。
 
 例如：
 \[
@@ -1816,7 +1842,7 @@ E
 第一版工程系统可以周期性执行以下维护过程：
 
 \begin{enumerate}
-    \item 新 Episode 写入；
+    \item 事件粒子吸收与情景更新；
     \item 情景质量衰减；
     \item 被召回情景强化；
     \item 相似情景候选搜索；
@@ -1861,7 +1887,11 @@ E
 \begin{verbatim}
 ThreePhaseMemorySystem
 |
-|-- EventSegmenter
+|-- EventCondenser
+|
+|-- RainChannel
+|
+|-- EpisodeBinder
 |
 |-- TrajectoryEncoder
 |
@@ -1888,9 +1918,9 @@ ThreePhaseMemorySystem
 \[
 h
 \xrightarrow{
-\mathrm{EventSegmenter}
+\mathrm{Condense}
 }
-\gamma,
+\mathcal R \xrightarrow{\mathrm{Bind}}\gamma,
 \]
 \[
 \gamma
@@ -1927,7 +1957,7 @@ E'
 
 \begin{itemize}
     \item Trajectory Encoder；
-    \item Event Boundary Scorer；
+    \item Event Condenser 的跟踪、积累与价值估计；
     \item Recall Projection；
     \item Structural Memory $\Theta$。
 \end{itemize}
@@ -2026,7 +2056,7 @@ Cold Episode：
 \adjustbox{max width=.96\linewidth}{\(\displaystyle
 h
 \rightarrow
-\mathrm{EventDetection}
+\mathcal C_\phi\rightarrow\mathcal R\rightarrow\mathcal A_E
 \rightarrow
 E
 \rightarrow
@@ -2215,9 +2245,9 @@ E(t)
 \boxed{
 h
 \xrightarrow{
-\mathrm{EventFormation}
+\mathcal C_\phi
 }
-E
+\mathcal R \xrightarrow{\mathcal A_E} E
 \xrightarrow{
 \mathrm{LiquidDynamics}
 }
