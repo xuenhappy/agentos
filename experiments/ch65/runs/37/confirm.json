@@ -1,0 +1,48 @@
+{
+  "normal": {
+    "before_emitted": 18.283854166666668,
+    "before_any": 1.0,
+    "before_f1": 0.9574403986334801,
+    "before_win": 0.9831392094492912,
+    "before_exact": 0.9568142369389534,
+    "after_emitted": 17.997395833333336,
+    "after_any": 1.0,
+    "after_f1": 0.9620899334549904,
+    "after_win": 0.9873388335108757,
+    "after_exact": 0.9542100802063942,
+    "wait_fraction": 0.027572482632675286
+  },
+  "drift": {
+    "before_emitted": 17.0859375,
+    "before_any": 1.0,
+    "before_f1": 0.7003877088427544,
+    "before_win": 0.9377008825540543,
+    "before_exact": 0.857421875,
+    "after_emitted": 16.28515625,
+    "after_any": 1.0,
+    "after_f1": 0.7122513949871063,
+    "after_win": 0.9360438510775566,
+    "after_exact": 0.825086809694767,
+    "wait_fraction": 0.6553642312200803
+  },
+  "noise": {
+    "before_emitted": 19.8828125,
+    "before_any": 1.0,
+    "before_f1": 0.7971296980977058,
+    "before_win": 0.8916039615869522,
+    "before_exact": 0.872178815305233,
+    "after_emitted": 18.07421875,
+    "after_any": 1.0,
+    "after_f1": 0.8223675936460495,
+    "after_win": 0.9164446592330933,
+    "after_exact": 0.857638880610466,
+    "wait_fraction": 0.05030172272821329
+  },
+  "silent": {
+    "before_emitted": 1.6901041666666665,
+    "before_any": 0.8125000149011612,
+    "after_emitted": 0.234375,
+    "after_any": 0.21093749720603228,
+    "wait_fraction": 0.056793794440853265
+  }
+}

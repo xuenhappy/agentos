@@ -96,6 +96,8 @@ The appendices cover notation and terminology, timescale and feedback-loop speci
 - **Learning and memory implementation**: see [episode generation and conditional recovery](chapters/ch_principle_048fa.tex) in Part II and the chapters on [physical geometric implementation](chapters/ch_roadmap_080a.tex) and [GPU-based software geometric implementation](chapters/ch_roadmap_080b.tex) in Part IV.
 - **Control and long-term operation**: focus on Parts VI–VIII alongside the appendices on stability, cultivation stages, psychological diagnosis, and data logging.
 
+[Chapter 65 experiments](experiments/ch65/) include PyTorch training and evaluation code, checkpoints for five seeds, and results for event condensation, partial-cue recall and structural learning on synthetic streams.
+
 ## Repository layout
 
 ```text
@@ -103,6 +105,7 @@ The appendices cover notation and terminology, timescale and feedback-loop speci
 ├── main.tex              # Book entry point, fonts, layout, and cover configuration
 ├── includes.tex          # Part introductions and main-text compilation order
 ├── chapters/             # 144 sources, 143 included (142 chapters and one unnumbered overview)
+├── experiments/ch65/     # PyTorch experiments, checkpoints and evaluation data for Chapter 65
 ├── CSO.lean              # Lean 4 formalization of basic CSO structures
 ├── formal/IVHL.lean      # Discrete thresholds and full-window admission for information validity half-life
 ├── preface.tex           # Preface and overview of the theory

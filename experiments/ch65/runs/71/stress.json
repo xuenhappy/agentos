@@ -1,0 +1,9 @@
+{
+  "reordered_f1": 0.9394440199491552,
+  "reordered_all3": 0.8895399272441864,
+  "silent_clean": 0.003906250116415322,
+  "silent_pulses": 1.3515625298023224,
+  "silent_prob": 0.7460937425494194,
+  "single_f1": 0.9501205831766129,
+  "absent_role_fires": 0.0
+}
