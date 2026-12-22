@@ -303,6 +303,16 @@ $$
 \input{chapters/ch_principle_048}
 \input{chapters/ch_principle_048a}
 \input{chapters/ch_principle_048f}
+% Lettered supplement. Retain Chapter 65 and its experiment identifiers.
+\begingroup
+\edef\FWDTnumber{\arabic{chapter}A}
+\renewcommand{\thechapter}{\FWDTnumber}
+\renewcommand{\xchaptertitle}{第\FWDTnumber 章}
+\renewcommand{\theHchapter}{fwlt.\FWDTnumber}
+\input{chapters/ch_principle_048f_topology}
+\clearpage
+\addtocounter{chapter}{-1}
+\endgroup
 \input{chapters/ch_principle_048fa}
 \input{chapters/ch_principle_048g}
 \input{chapters/ch_principle_048ga}
