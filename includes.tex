@@ -339,14 +339,24 @@ BodyRuntime
 \)}
 \end{statementbox}
 
-这里的 Body 不只指人形机器人。浏览器、屏幕、文件系统、Shell、网络接口、车辆和机器人都可以成为 Agent 的身体，只要它们构成一个稳定的：
+这里的 Body 不只指人形机器人或一个具有物理外壳的设备。浏览器、屏幕、文件系统、Shell、网络接口、车辆、机器人、车间、整座工厂乃至跨地域的异构设备网络，都可以在有限的感知、行动、权限、资源和反馈边界内成为 Agent 的身体，只要它们构成一个稳定的：
 
 \begin{statementbox}
 ControlledAndSensedCarrierOfAgency
 \end{statementbox}
 
 Body Scale 由此被重新定义。它不是身体大小，而是同一智能内核在更换身体后能够迁移多少感知、感觉、预测和控制结构。一个真正通用的 Agent 不应该每换一个身体就重新从零学习世界，而应尽可能保留已有语义，仅重新学习新的身体 grounding。
-为了实现这一点，Body Runtime 需要建立统一的现实接口。
+在共同的 Body 本体定义之下，工程上需要进一步区分两类主要的身体运行组织：
+
+\begin{statementbox}
+\textbf{紧凑式 Body Runtime（小脑型）：}以紧耦合局部动力学为主要对象，由 BPCC 承担短时预测、高速闭环、残差估计和在线适配。
+
+\textbf{分布式 Body Runtime（肠脑型）：}以有限边界内的异构自治节点网络为主要对象，由分布式状态处理、异步任务交接、局部资源协调及逐级异常升级维持身体的持续运行。节点内部仍可按需使用 BPCC。
+\end{statementbox}
+
+本编主要建立第一类 Body Runtime 的 BPCC 原理和工程机制；在 BPCC 多尺度自主控制之后，将以工厂具身智能为特殊例子探索第二类组织。两类 Body Runtime 均与 Agent Kernel 形成感知--行动因果闭环，但不应把分布式身体的整体协调等同于一个放大的 BPCC。这里的“小脑型”和“肠脑型”是功能结构类比，不是生物解剖结构的一一映射。
+
+为使 Kernel 能够跨这两类身体迁移认知，Body Runtime 需要建立统一的现实接口。
 
 SGC：
 
@@ -384,7 +394,7 @@ HowRealityIsAffectingMe
 \end{statementbox}
 
 两者共同构成 Kernel 对现实的统一语义接口。
-而身体内部大量高频控制不应该上传给 h。于是产生 BPCC：
+紧凑式身体内部大量高频控制不应该上传给 $h$。于是引入小脑型 BPCC：
 
 \begin{statementbox}
 \centering
@@ -409,7 +419,7 @@ LowerLevelOptimizesInsideIt
 \)}
 \end{statementbox}
 
-正常变化在局部闭合，异常残差才逐级向上升级：
+分布式肠脑型 Body Runtime 则在相邻自治节点与协调层之间组织局部过程。两类身体共同遵循跨尺度原则：正常变化在局部闭合，影响高层参考的异常残差才逐级向上升级：
 
 \begin{statementbox}
 \centering

@@ -1,0 +1,354 @@
+\section{特殊例子：工厂具身智能与肠脑式分布式 Body}
+\label{sec:bpcca-factory-distributed-body}
+
+一台机械臂能够在给定工艺窗口内完成抓取、定位和装配，一辆 AGV 能够在授权区域内运送工件，一条自动化产线能够依靠既有控制系统持续运行。如果把这些设备连同传感器、物流缓冲、质量检测、能源保障以及彼此之间的信息网络看成一个整体，那么它们是否可以共同成为同一个 Agent Kernel 的身体？这个问题不是为了给每台设备再安装一套通用认知系统，也不是把整座工厂变成一个大型 BPCC，而是为了检验 Body 是否真正摆脱了特定物理形态的限制，并理解不同身体形态为什么需要不同的内部处理组织。
+
+\subsection{Body 的一般性：有限的信息组织边界而非单一物理外壳}
+
+前文关于 Body Scale、Functional Body Interface 和 BPCC 的讨论并不要求身体集中在一个连续的机械外壳中。无人飞行器、机器狗和汽车通常具有相对紧凑的物理形态，其内部数十乃至数百个功能单元已通过总线、控制器和感知系统被组织为一个整体。车间不过是把这种组织扩展到更大的空间范围：机械臂未必直接连接在同一机械结构上，移动平台未必与加工设备共享电源，但只要它们在一定权限、时域和资源边界内共同形成可观测、可调节的现实闭环，就可以由统一的 Body Runtime 向同一个认知主体提供身体能力。沿高速通信网络连接多个地点，也可以形成一个物理上非连续、功能上有组织的 Body。
+
+\begin{statementbox}
+\textbf{Body 的有限组织边界原则。}从 AgentOS 的功能视角看，Body 首先是一种具有有限信息组织边界的具身功能组织，而不必是一件特定的物理设备。其边界由可感知的状态、可调用的行动、权限与资源、耦合关系、反馈时域以及安全责任共同确定。具有共同功能方向并形成闭环的紧凑设备、车间、工厂乃至跨地域异构设备网络，都可以在相应尺度上构成 Body。地理相邻既非充分条件，也非必要条件。
+\end{statementbox}
+
+图~\ref{fig:bpcca-body-scale-factory} 已在本编开端说明，紧凑、场所级和跨地域 Body 服从相同的功能边界定义，但组织内部的处理方式不必一致。
+
+为使这一表述可以工程检验，记某一时段的身体组织为
+\[
+ \mathfrak B(t)=(V,L,\mathcal X,\mathcal A,\mathcal P,\mathcal T,\mathcal S)_t.
+\]
+其中 $V$ 为纳入当前组织的功能节点集合，$L$ 为其信息与协作关系，$\mathcal X$ 和 $\mathcal A$ 分别为可观测的状态域与可调用的能力域，$\mathcal P$ 表示权限和资源约束，$\mathcal T$ 描述反馈期限及通信可用条件，$\mathcal S$ 表示安全约束。该记号是本例的功能描述，并非新设一个内核机制。身体边界并不需要永久固定，但其变化应当可识别、可授权、可回滚；一台尚未接入、尚未取得可验证控制权限的机器，只是环境中的对象或外部服务，而不是当前身体的执行器。
+
+从这个定义也可以看出，Body 与群体 Agent 不是同一个概念。多个机械臂可以都是同一主体的身体节点，局部 BPCC 不因此成为拥有独立身份与三相记忆的 Agent；如果若干工厂已经各自拥有持续的认知内核、独立目标和权限，则它们之间更适合通过协作协议形成上层组织，而不能因联网就被视为一个 Kernel 的无条件执行器。两种组织形态可以嵌套，但应当在每一层明确主体和身体的责任边界。
+
+\subsection{从小脑式 BPCC 到肠脑式分布式处理}
+
+BPCC 之所以被称为身体预测控制“小脑”，是因为它面向局部连续动力学，在短预测窗口内形成快速反馈、误差修正和控制稳定性。对机器狗、汽车或飞行器来说，姿态、速度、动力分配与执行器之间通常需要紧密耦合；Agent Kernel 交付目标与预测包络，BPCC 则在当前身体的局部模型与安全域中计算动作。相对于 Kernel，这是一种短时、强耦合的身体自治。
+
+工厂的整体运行却不是同一种动力学。一个加工单元可以在其他产线等待时继续运行，AGV 可以根据授权和局部交通状态调整路径，不同工位在不同节拍下处理工件。工厂并不需要一个以统一高频时钟预测所有设备关节、车辆和工艺状态的控制核心。它需要一种遍布身体的\textbf{肠脑式分布式处理组织}：在局部节点中保持状态机、确定性控制和过程判断；在相邻功能单元之间异步交付资源、任务与事件；在跨单元范围内解决资源占用、依赖、异常传播与局部恢复。本文以这一名称描述分布式 Body Runtime 的工程组织形式，而非在 AgentOS 内核中增设一个认知器官。
+
+\begin{statementbox}
+\textbf{小脑式与肠脑式身体处理的区别。}BPCC 主要对应紧凑身体或局部设备的短时预测控制小脑；工厂整体更接近肠脑式处理网络，其基本单位是具有相对自治能力的功能节点及其异步协调关系。大脑式 Kernel 在两种结构中都承担较慢的认知、任务参考与必要的异常决策。肠脑式组织可以包含多个局部 BPCC，但它不等于这些 BPCC 的简单集合，更不应被称为一个跨全厂的 BPCC。
+\end{statementbox}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+ br/.style={draw=deepblue,fill=deepblue,text=white,rounded corners=1mm,minimum width=5.85cm,minimum height=.72cm,align=center},
+ rt/.style={draw=statementrule,fill=statementbg,rounded corners=1mm,align=center},
+ direct/.style={thick,<->,cyanink}]
+\node[font=\bfseries,deepblue] at (3.53,5.10) {小脑--大脑：紧凑 Body};
+\node[font=\bfseries,deepblue] at (11.08,5.10) {肠脑--大脑：分布式 Body};
+\node[br] (kl) at (3.53,4.35) {Agent Kernel：目标与认知};
+\node[br] (kr) at (11.08,4.35) {Agent Kernel：目标与认知};
+\draw[draw=statementrule,dashed,rounded corners=2mm] (.15,.18) rectangle (6.90,3.57);
+\draw[draw=statementrule,dashed,rounded corners=2mm] (7.70,.18) rectangle (14.45,3.57);
+\node[rt,text width=4.50cm,minimum height=.85cm] (c) at (3.53,2.89) {BPCC：短时预测与反馈};
+\draw[direct] (kl.south)--(c.north);
+\foreach \x/\nm/\idx in {1.55/感知/1,3.53/执行/2,5.50/保护/3}{
+ \node[rt,minimum width=1.65cm,minimum height=.75cm] (x\idx) at (\x,1.53) {\nm};
+ \draw[direct] (\x,2.39)--(x\idx.north);
+}
+\draw[cyanink,thick] (1.55,2.39)--(5.50,2.39);
+\node[font=\footnotesize,text=deepblue] at (3.53,.60) {强耦合、快速反馈与统一局部模型};
+\node[rt,text width=5.75cm,minimum height=.75cm] (bus) at (11.08,3.0) {分布式任务与事件接口};
+\draw[direct] (kr.south)--(bus.north);
+\foreach \x/\nm in {8.98/节点 A,11.08/节点 B,13.18/节点 C}{
+ \node[rt,minimum width=1.62cm,minimum height=1.08cm,align=center] at (\x,1.79) {\nm\\局部自治};
+ \draw[direct] (\x,2.59)--(\x,2.35);
+}
+\draw[direct] (9.81,1.79)--(10.25,1.79);
+\draw[direct] (11.91,1.79)--(12.35,1.79);
+\node[font=\footnotesize,text=deepblue,align=center] at (11.08,.61) {异步协调、局部闭环与残差逐级升级};
+\end{tikzpicture}
+\caption{两种 Body 内部处理组织的功能对照。小脑式 BPCC 主要承担高频局部预测控制；肠脑式组织由多个自治节点及其分布式处理关系组成。节点内部可以按需要使用 BPCC，也可以采用传统过程控制。两者共享 Kernel 的认知接口，但内部拓扑和时间尺度不同。}
+\label{fig:bpcca-cerebellar-enteric}
+\end{figure}
+
+在一座传统自动化工厂中，大量身体能力其实已经存在。机械臂、机床、输送带、仓储设备与移动平台是执行侧；光电传感器、机器视觉、温度和振动监测是感知侧；工业网络与边缘控制器维持局部的信息闭环。PLC、伺服驱动、运动控制、工艺控制与 AGV 导航已经承担了大量确定性动作。它们可以成为 BPCC 的底层执行基础；其中具有短时预测、反馈纠偏、局部残差估计及可行性判断的功能组织，才对应本书所说的 BPCC。不能把每一块 PLC 或每一个 PID 环简单等同于一个完整 BPCC。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+ flow/.style={->,thick,cyanink}, ret/.style={->,thick,warmgold},
+ local/.style={draw=statementrule,fill=statementbg,rounded corners=1mm,text width=4.20cm,minimum height=1.02cm,align=center},
+ cell/.style={draw=statementrule,fill=white,rounded corners=1mm,minimum width=4.35cm,minimum height=2.16cm}]
+\node[draw=deepblue,fill=deepblue,text=white,rounded corners=2mm,text width=13.5cm,minimum height=1.26cm,align=center] (k) at (7.35,8.20) {\large\bfseries 工厂级 Agent Kernel\\[-1pt]\small 全局认知、任务组织、异常决策、三相记忆与持续适应};
+\node[draw=statementrule,fill=statementbg,rounded corners=1mm,text width=10.0cm,minimum height=.88cm,align=center] (kra) at (7.35,6.75) {KRA / FBI：语义、控制参考、能力与时域适配};
+\draw[flow] ([xshift=-2.2cm]k.south)--([xshift=-2.2cm]kra.north) node[midway,left,font=\footnotesize] {目标与约束};
+\draw[ret] ([xshift=2.2cm]kra.north)--([xshift=2.2cm]k.south) node[midway,right,font=\footnotesize] {结果与异常};
+\draw[draw=statementrule,dashed,rounded corners=2mm,fill=statementbg!30] (0.02,.14) rectangle (14.68,5.95);
+\node[font=\bfseries,deepblue] at (7.35,1.50) {肠脑式 Body Runtime：分布式自治、资源协调与事件处理};
+\node[local] (p) at (2.52,4.73) {生产自治节点\\工艺与局部 BPCC};
+\node[local] (l) at (7.35,4.73) {物流自治节点\\路径、缓冲与局部 BPCC};
+\node[local] (q) at (12.18,4.73) {质检与运维节点\\测量、诊断与过程调节};
+\draw[<->,cyanink,thick] (kra.south)--(l.north);
+\draw[cyanink,thick] (2.52,6.12)--(12.18,6.12);
+\draw[<->,cyanink,thick] (2.52,6.12)--(p.north);
+\draw[<->,cyanink,thick] (12.18,6.12)--(q.north);
+\draw[<->,statementrule,thick] (p.east)--(l.west);
+\draw[<->,statementrule,thick] (l.east)--(q.west);
+\foreach \x in {2.52,7.35,12.18}{\node[cell] at (\x,2.87) {};\draw[flow] (\x,4.18)--(\x,3.98);}
+% Industrial robot pictogram
+\begin{scope}[shift={(2.52,3.13)},scale=.80]
+\filldraw[fill=statementrule!40,draw=deepblue] (-1.22,-.63) rectangle (.47,-.43);
+\draw[cyanink,line width=7pt,line cap=round] (-.69,-.42)--(-.54,.18)--(.12,.61)--(.66,.28);
+\foreach \x/\y in {-.69/-.42,-.54/.18,.12/.61,.66/.28}{\filldraw[draw=deepblue,fill=warmgold!40] (\x,\y) circle (.13);}
+\draw[deepblue,line width=1.5pt] (.66,.28)--(.89,.28)--(.89,-.06) (.76,-.06)--(1.02,-.06);
+\end{scope}
+% Logistics vehicle
+\begin{scope}[shift={(7.35,3.12)},scale=.80]
+\filldraw[draw=deepblue,fill=statementbg,rounded corners=2pt] (-1.12,-.37) rectangle (1.12,.16);
+\filldraw[draw=warmgold,fill=warmgold!22] (-.70,.16) rectangle (.70,.55);
+\foreach \x in {-.76,.76}{\fill[deepblue] (\x,-.40) circle (.18);}
+\draw[cyanink,thick,dashed] (-1.36,-.67)--(1.36,-.67);
+\end{scope}
+% Conveyor inspection
+\begin{scope}[shift={(12.18,3.13)},scale=.78]
+\filldraw[fill=statementrule!25,draw=deepblue] (-1.20,-.40) rectangle (1.20,-.15);
+\foreach \x in {-1,-.50,0,.50,1}{\draw[statementrule] (\x,-.40)--(\x,-.15);}
+\filldraw[fill=warmgold!25,draw=warmgold] (-.22,-.15) rectangle (.35,.10);
+\draw[deepblue,thick] (-.85,-.15)--(-.85,.70)--(.12,.70);
+\filldraw[fill=cyanink!24,draw=cyanink] (.05,.55) rectangle (.35,.83);
+\draw[cyanink,dashed] (.20,.55)--(-.28,.13) (.20,.55)--(.55,.13);
+\end{scope}
+\node at (2.52,2.07) {机械臂、机床};
+\node at (7.35,2.07) {AGV、仓储};
+\node at (12.18,2.07) {输送、视觉、监测};
+\node[draw=warmgold,fill=formulabg,text=warmgold,rounded corners=1mm,text width=13.5cm,minimum height=.83cm,align=center] at (7.35,.80) {独立实时控制与 Safety：伺服、PLC、安全联锁、急停及故障隔离};
+\end{tikzpicture}
+\caption{工厂级肠脑式 Body Runtime。不同设备通过既有控制系统执行局部任务；KRA 与 FBI 连接认知意图和身体能力，而底部实时安全机制始终保留独立因果权限。图中三个自治节点仅为示意，不要求一一对应于物理设备；横向连接表示分布式协调，而非统一高频控制回路。}
+\label{fig:bpcca-factory-architecture}
+\end{figure}
+
+工厂已有的 MES、WMS、SCADA 等系统并不需要被重写成 AgentOS，它们可以继续承担生产管理、仓储事务、监控与数据采集等职责，并作为 Body 状态接口或专业工具接入。Agent Kernel 认识的是具有工艺语义、适用条件、资源需求和结果约束的能力，而不是设备型号与底层指令的任意组合。工单、产品批次、工位、料箱、工艺路径和设备之间的依赖关系可以形成公共 SGC 的语义结构；剩余产能、能耗、缓冲区压力、健康状态与任务紧迫度则可以按与主体的功能作用组织为 FCS。两者都应经过认知孔径和权限筛选，而不是把完整厂内数据库等同于工作记忆 $h$。
+
+\subsection{控制下沉：肠脑式自治与工厂认知时域}
+
+肠脑式处理网络的边界由各节点的控制域、通信和协调关系共同确定。节点在自身允许的运行域中闭合过程，跨节点的工件交接通过可追溯的任务与状态消息完成；共享资源由具有明确所有权或仲裁责任的局部服务管理，而不是所有节点都任意修改一份全局状态。消息处理应支持版本、幂等、确认和失效隔离，迟到的反馈不应改变已撤销的授权。对于超出多个节点联合处理能力的异常，才逐级请求 Kernel 重新组织目标与资源。
+
+可用一个异步状态网络来表达此类 Body。设 $L$ 上的有向边既可以表示局部事件传递，也可以表示经过授权的协作关系；节点 $i$ 在其本地事件时刻 $t_i^k$ 接收当前有效的任务参考 $r_i$、来自邻接节点的消息集合 $M_i^k$ 及现实反馈 $w_i^k$。其抽象更新关系可以写作
+\[
+ x_i^{k+1}=f_i(x_i^k,r_i,M_i^k,w_i^k),
+ \qquad m_{i\to j}^{k}=g_{ij}(x_i^k,r_i).
+\]
+不同节点的 $k$ 不具有统一的物理时钟意义。局部更新可以由高频控制周期触发，也可以由工件到达、任务完成、设备状态切换、交接确认等离散事件触发；跨节点的 $m_{i\to j}^k$ 需要具有明确的因果来源和有效条件。Kernel 获取的是与当前目标相关的结构化投影，而不必持续读取所有 $x_i^k$。这与单一 BPCC 的连续短时预测窗口形成了区别。
+
+在本例中，肠脑式 Body Runtime 至少可以从以下四类工程技术探索其实现，而不预先规定它必须采用某种具体的分布式框架：
+\begin{enumerate}
+ \item \textbf{局部自治节点。}以状态机、局部控制器、过程规则及必要的 BPCC 承载设备状态、任务执行、恢复策略和能力边界；每个节点拥有清晰的局部责任。
+ \item \textbf{分布式事件路由。}以异步消息、明确的事件类型、关联标识和确认机制连接邻近节点，把就地可处理的扰动限制在其影响域内，仅在剩余问题涉及更大范围时向上升级。
+ \item \textbf{共享资源及任务交接。}以明确的资源所有者、授权期限、资源占用与交接事务控制并行执行；通过已验证的协调策略处理冲突、等待、超时及局部重排，不假定所有节点在每一时刻都拥有全局一致视图。
+ \item \textbf{故障隔离与状态再同步。}将局部故障限制在受影响的控制域，按权限执行已有恢复过程；网络恢复后校验授权、真实状态和任务版本，再恢复协作。硬实时保护始终独立于异步协调。
+\end{enumerate}
+这种处理网络可以由厂内消息总线、事件驱动工作流、边缘服务和专用工业控制系统共同承载。它不要求每个节点运行大模型，也不要求把所有实时控制任务交给同一个分布式消息系统。相反，其价值正是使各局部处理在适合自身的时间尺度与权限边界内开展，并把跨域协调从连续运动控制中分离出来。
+
+例如，Kernel 下达“在指定工艺窗口完成一批工件的装配并送达质检工位”的任务。任务参考包含可使用的能力、允许的产品工艺版本、时间期限、质量条件、资源配额及终止条件。KRA 将其校准为能够由肠脑式 Body Runtime 接受的参考；分布式处理节点负责队列、资源与任务交接，设备级 BPCC 或既有控制器负责具体的关节轨迹、抓取微调、局部路径与避障。上层不需要以关节伺服周期重新判断订单方向。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex]
+\node[anchor=west,font=\bfseries,deepblue] at (0,4.37) {控制范围与典型时间尺度};
+\draw[->,deepblue,thick] (5.05,.28)--(14.68,.28) node[above left,font=\footnotesize] {时间尺度（由快至慢示意）};
+\foreach \x/\lab in {5.30/微秒,7.05/毫秒,9.05/秒,11.05/分钟,13.18/小时至天}{
+ \draw[statementrule!65,dashed] (\x,.40)--(\x,4.08);
+ \draw[deepblue] (\x,.20)--(\x,.35);
+ \node[below,font=\footnotesize] at (\x,.19) {\lab};
+}
+\foreach \y/\a/\b/\nm/\desc/\co in {3.55/10.25/14.55/工厂 Kernel/目标、排程与重规划/deepblue,2.65/8.35/11.85/肠脑式协调/资源交接与单元分配/statementrule,1.75/6.70/9.85/设备级 BPCC/局部预测、反馈与纠偏/cyanink,.85/5.25/7.86/实时控制/伺服、联锁与快速保护/warmgold}{
+ \node[anchor=west,font=\bfseries,text=deepblue] at (0,\y+.16) {\nm};
+ \node[anchor=west,font=\footnotesize] at (0,\y-.19) {\desc};
+ \fill[\co!78,rounded corners=2pt] (\a,\y-.23) rectangle (\b,\y+.23);
+}
+\end{tikzpicture}
+\caption{工厂的多尺度控制。横向条带只是可能覆盖的工作尺度，彼此可重叠；实际周期、预测窗口 $H_B$、自治时长 $T_B$ 与上层时域 $H_K$ 必须针对设备、通信、任务和安全条件分别验证。}
+\label{fig:bpcca-factory-scales}
+\end{figure}
+
+设第 $i$ 个局部闭环的正常可行域为 $\mathcal D_i(t)$，沿用本章关于 $\mathcal E_H$ 与 $\mathcal E_S$ 的约定。工厂整体的正常执行域还受到共享资源与跨单元交接约束在联合状态空间中所定义的集合 $\mathcal C_F(t)$ 的限制：
+\[
+ \mathcal D_F(t)=\left(\prod_{i\in V}\mathcal D_i(t)\right)\cap\mathcal C_F(t).
+\]
+各局部可行并不意味着整体可行。例如两个 AGV 都可以到达同一缓冲区，却未必能同时占用同一个交接位。肠脑式处理网络需要在适当层级显式管理这种资源冲突、工艺先后关系和交接条件，而不能让全局认知承担它们的每一次实时仲裁。只有在共享约束继续有效的范围内，才可以把多段局部闭环与事务交接组合成一段工厂级高层自治。这是前述时间抽象原理在不同处理组织中的推广，并不是把工厂整体定义为 BPCC。局部自治所节约的认知带宽仍应按式~\eqref{eq:bpcca-ledger} 核算；并发单位增多时，重复告警、状态摘要以及跨单元协调的成本也必须计入。所谓认知时域扩展并不是设备数量本身产生的结果，而是任务被组织成可预测、可接续的技能过程之后的收益。
+
+\subsection{正常动力学留在局部：以任务和异常作为认知接口}
+
+工业系统最值得保留的特性是大量控制过程已经确定且经过验证。一个产线控制单元在正确的工艺参数下完成第十次装配，与完成第九次装配并没有必然的认知差异。若每次正常动作都成为一次高层推理，Agent Kernel 就会退化成一个极其昂贵且时延不确定的控制器。恰当的分工是：任务的创建、授权、变更与取消，以及超出当前局部闭环或影响整体目标的异常，才需要高层重新组织认知。正常完成、心跳和进度可通过低成本结构化状态汇报，不必唤起显式推理。低频目标优化、退化预警或订单变更，也可以成为主动认知事件，而不是高频轮询微观过程。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+ box/.style={draw=statementrule,fill=statementbg,rounded corners=1mm,align=center,text width=5.15cm,minimum height=.95cm},
+ good/.style={draw=cyanink,fill=statementbg,rounded corners=1mm,align=center,text width=4.05cm,minimum height=1.0cm},
+ warn/.style={draw=warmgold,fill=formulabg,rounded corners=1mm,align=center,text width=4.05cm,minimum height=1.0cm}]
+\node[box] (a) at (7.30,6.65) {\textbf{Kernel：下发或修订任务}\\控制参考、约束及有效期};
+\node[box] (b) at (7.30,5.15) {\textbf{肠脑式自治网络执行}\\局部控制、交接、残差判断};
+\draw[->,cyanink,thick] (a)--(b);
+\node[draw=statementrule,fill=statementbg!45,diamond,aspect=2.2,inner sep=1.5pt,align=center] (d) at (7.30,3.75) {仍在授权\\可行域内？};
+\draw[->,cyanink,thick] (b)--(d);
+\node[good] (g) at (2.48,2.28) {正常或可局部恢复\\继续执行、按需状态汇报};
+\node[warn] (e) at (12.12,2.28) {超出自治或任务约束\\异常摘要、请求介入};
+\draw[->,cyanink,thick] (d.west)-|(g.north) node[pos=.25,above] {是};
+\draw[->,warmgold,thick] (d.east)-|(e.north) node[pos=.25,above] {否};
+\node[good] (f) at (2.48,.73) {如约完成\\记录结果、等待后续任务};
+\node[warn] (h) at (12.12,.73) {Kernel 评估全局影响\\重规划、重新授权或终止};
+\node[draw=warmgold,fill=formulabg,rounded corners=1mm,align=center,text width=3.3cm,minimum height=1.13cm] (s) at (7.30,2.05) {\bfseries 实时 Safety\\\footnotesize 必要时先采取保护\\不等待 Kernel};
+\draw[->,cyanink,thick] (g)--(f);
+\draw[->,warmgold,thick] (e)--(h);
+\draw[->,warmgold,thick,dashed] (d.south)--(s.north);
+\draw[->,cyanink,thick] (g.west)--(.05,2.28)--(.05,5.15)--(b.west) node[pos=.65,above,font=\footnotesize] {局部反馈};
+\draw[->,warmgold,thick] (h.east)--(14.63,.73)--(14.63,6.65)--(a.east);
+\end{tikzpicture}
+\caption{工厂 Body 的任务—执行—异常闭环。正常执行及可恢复残差留在设备或肠脑式处理网络；先按局部权限逐级协调，一旦整体参考失效才向 Kernel 请求新的决策。保护动作与异常上报可以并行，安全路径不经过普通认知队列。}
+\label{fig:bpcca-factory-event-flow}
+\end{figure}
+
+需要升级的不是所有物理偏差，而是已经或即将改变任务参考成立条件的偏差。一个机械臂的微小轨迹误差即使能够被局部消除，但若它使产品质量不再满足验收条件，也可能需要把该批次的状态和异常事实向上升级。相反，一次较大的瞬时扰动若在允许的反馈时间与质量边界内得到可靠补偿，可以局部结束。对邻近能力边界的情形，仍应采用式~\eqref{eq:bpcca-lead} 的保守时间判断，把跨单元或跨地域通信、上报排队、重新授权和执行生效的延迟一并纳入 $\ell$。如果剩余安全裕度不足，先由实时 Safety 进入已验证的安全行为，再向上报告；高层优化或语言指令不得覆盖安全硬约束。
+
+\subsection{工厂的三相记忆：从真实生产经历到可复用结构}
+
+这里尤其需要区分客观状态与认知记忆。工件当前位置、夹具是否占用、输送带是否运行、PLC 的过程变量以及设备的高频观测属于 Body Runtime 的事实状态或可追溯记录，而不是 $h$ 的全部内容。工作记忆只接纳与当前工单、异常、资源冲突及候选未来相关的 CSO。在生产全过程中，工厂仍可通过既有工业系统完整或按规定采样地保存原始数据；认知孔径限制的是显式认知承载，并不是取消必要的工业可追溯性。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+ card/.style={draw=statementrule,fill=statementbg,rounded corners=1mm,text width=4.05cm,align=center,minimum height=2.00cm},
+ band/.style={draw=statementrule,fill=white,rounded corners=1mm,text width=13.7cm,align=center,minimum height=.90cm}]
+\node[band] (b) at (7.30,.65) {\bfseries Body 客观状态与过程记录\\\footnotesize 工件、设备、工艺、质量、传感数据与执行回执};
+\node[band,fill=formulabg,draw=warmgold] (f) at (7.30,2.10) {\bfseries 认知孔径与时间有效性筛选\\\footnotesize 目标相关性、异常影响、证据来源与适用范围};
+\node[card] (h) at (2.45,4.25) {\textbf{工作记忆 $h$}\\[2pt] 当前订单与异常\\行动候选、资源冲突\\有限认知界面};
+\node[card] (e) at (7.30,4.25) {\textbf{情景记忆 $E$}\\[2pt] 故障上下文与轨迹\\处理措施及验证结果\\时间有效的经历};
+\node[card] (t) at (12.15,4.25) {\textbf{结构记忆 $\Theta$}\\[2pt] 工艺关系与技能 CSO\\因果条件和适用范围\\经验证的可复用经验};
+\draw[->,cyanink,thick] (b)--(f);
+\foreach \x/\n in {2.45/h,7.30/e}{\draw[->,cyanink,thick] (\x,2.57)--(\n.south);}
+\draw[->,cyanink,thick] (h.east)--(e.west);
+\draw[->,cyanink,thick] (e.east)--(t.west);
+\draw[->,warmgold,thick] (t.north)--(12.15,5.65)--(2.45,5.65)--(h.north) node[pos=.5,above] {结构知识与历史经验召回};
+\node[anchor=west,font=\footnotesize,text=cyanink] at (.15,3.03) {认知准入};
+\end{tikzpicture}
+\caption{工厂的三相记忆与现实状态分离。由现实证据经过筛选、情景重组和结构验证形成知识，认知记忆中的假设不能替代真实执行回执；进入结构记忆不是对一次故障记录的无条件固化。}
+\label{fig:bpcca-factory-memory}
+\end{figure}
+
+例如，一次机械臂故障先作为情景结构保存：所处理的产品批次、工艺版本、载荷、设备实测状态、异常及恢复过程。经过多次重复验证，可能形成“在某类工艺条件下，某个设备能力退化将引起下游缓冲压力”的结构关系。该关系将来可以在尚未停机时作为预测依据，帮助 Kernel 提前组织新的任务路径。若这种处理逐渐稳定，应通过受控技能编译和工艺审批，把可验证的能力向局部运行时沉降。记忆学习与设备控制规则的发布是不同事务；即便模型从经验中提出了新的工艺方案，也不能自动修改已有安全逻辑或跳过生产验证。
+
+\subsection{肠脑式技能沉降：将工艺 CSO 与流程 CSO 身体化}
+\label{sec:bpcca-enteric-skill}
+
+小脑式 BPCC 的一个重要价值是把高频发生的 CSO 由显式认知转化为身体技能。第一次学习走路或骑自行车时，主体可能需要把平衡、重心、动作先后与误差修正纳入显式认知；反复验证之后，这些关系部分沉降为身体预测模型、局部策略和反馈机制。成熟主体调用“走到门口”或“骑到某处”等技能，而不是每次重新规划所有关节的动作。这里的高频不仅意味着局部控制更新很快，也意味着同一认知结构被反复使用。
+
+同样的机制也存在于肠脑式 Body Runtime，只是技能身体化的对象不再主要是单个身体的连续运动过程，而是高频复现的\textbf{生产工艺 CSO 与流程 CSO}。例如，Kernel 在一批新产品的试生产中，多次组织来料检查、工装选择、AGV 交接、加工、装配、质量确认与异常分流。经多次真实执行与验证之后，可以从这些情景中抽取工位能力条件、工序前后依赖、质量判据、允许的返工分支、缓冲资源和异常升级规则，并在结构记忆中形成可复用的工艺或流程 CSO。工艺 CSO 主要描述一个过程满足相应质量和设备能力要求的条件及操作知识；流程 CSO 主要描述多个过程之间的依赖、状态转换、任务交接与资源协调关系。两者可以相互嵌套，共同构成一项可调用的生产技能。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+ common/.style={draw=statementrule,fill=statementbg,rounded corners=1mm,align=center,text width=12.5cm,minimum height=.84cm},
+ item/.style={draw=statementrule,fill=statementbg!55,rounded corners=1mm,align=center,text width=6.08cm,minimum height=1.00cm},
+ flow/.style={->,cyanink,thick}]
+\node[common] (h) at (7.3,7.05) {\textbf{显式认知 $h$：新任务理解、方案生成与反复求解}};
+\node[common] (e) at (7.3,5.81) {\textbf{情景记忆 $E$：真实执行、结果反馈与重复经验}};
+\node[common] (t) at (7.3,4.57) {\textbf{结构记忆 $\Theta$：稳定、可复用的高频 CSO}};
+\draw[flow] (h)--(e);
+\draw[flow] (e)--(t);
+\node[item] (lc) at (3.65,3.10) {运动技能 CSO\\平衡、步态、轨迹、反馈关系};
+\node[item] (rc) at (10.95,3.10) {工艺 / 流程 CSO\\工序、依赖、交接、资源与分支};
+\draw[flow] (t.south)--(7.30,3.82)-|(lc.north);
+\draw[flow] (7.30,3.82)-|(rc.north);
+\node[item,fill=cyanink!19] (lb) at (3.65,1.57) {\textbf{小脑型技能身体化}\\编译为局部预测控制技能};
+\node[item,fill=cyanink!19] (rb) at (10.95,1.57) {\textbf{肠脑型技能身体化}\\编译为分布式工艺与工作流};
+\draw[flow] (lc)--(lb);
+\draw[flow] (rc)--(rb);
+\node[font=\footnotesize,align=center,deepblue] at (3.65,.36) {例如：自主行走、骑行与抓取};
+\node[font=\footnotesize,align=center,deepblue] at (10.95,.36) {例如：批量生产、检验与授权返工};
+\end{tikzpicture}
+\caption{技能沉降的两种身体化实现。高频复现的显式 CSO 经过经历积累和结构验证后，可以编译为小脑式局部控制技能，也可以编译为肠脑式分布式工艺与流程技能。这里的高频指结构的复用频率，不要求生产流程具有毫秒级控制周期。}
+\label{fig:bpcca-enteric-skill}
+\end{figure}
+
+技能沉降的完成不是让 Kernel 简单地把一份工艺说明文档发送给工厂，而是把经验证的结构变成身体运行时能够自主实施的过程。例如，一个生产流程 CSO 可以具有如下示意性的可编译结构：
+\[
+ C_{\mathrm{proc}}
+ = (I, O, D, R, Q, B, F).
+\]
+其中 $I$ 与 $O$ 分别是入口和出口条件，$D$ 为过程依赖与状态转换，$R$ 为资源、权限和工位能力要求，$Q$ 为质量与工艺约束，$B$ 为已经验证并授权的局部分支，$F$ 为失败判定、隔离与升级条件。该表示是技能结构的示例，而不是要求所有生产工艺采用完全相同的数据格式。将其通过工艺编译、接口适配、验证审批与版本化发布，沉降到相应的局部工艺执行节点、任务协调节点和分布式工作流之中。其技能入口对 Kernel 保持稳定的能力语义，内部则借助工厂已有的控制系统、消息与任务机制执行。底层机械臂和 AGV 的小脑式技能还可以被这一肠脑式流程反复调用。
+
+部署后，Kernel 只需以批次、目标、质量标准、期限和授权约束等语义参数调用整个生产技能；肠脑式网络自主安排正常工序与合法的局部恢复路径。只要输入和运行状态处于已验证的适用范围，正常执行不再反复占用显式认知 $h$。工艺条件改变、能力失效、出现未覆盖的异常或质量预测失去可靠性时，运行时保留实际状态，停止超出授权的部分并请求更高层重新认知。因此，认知结构的下沉并非不可逆：新的异常可以重新激活原有流程 CSO，Kernel 根据经验修订结构，经过验证与授权后再发布新的身体技能版本。
+
+\begin{statementbox}
+\textbf{分布式身体的技能沉降原则。}小脑型 BPCC 将高频动作 CSO 身体化为局部预测控制技能；肠脑型分布式 Body Runtime 将高频工艺 CSO 与流程 CSO 身体化为可执行、可监测、可重新认知的分布式过程。二者具有相同的 $h\rightarrow E\rightarrow\Theta\rightarrow\mathrm{BodySkill}$ 结构迁移机制，但承载位置、执行粒度、协调关系与时间尺度不同。高层的学习结果只有转化为经过验证的身体能力，才真正减少持续认知的重复占用。
+\end{statementbox}
+
+这使工厂具身智能的长期演化不仅表现为一次异常发生后的自动重排，也表现为越来越多成熟工艺与流程沉降到整个身体组织，使工厂在固定的认知资源下能够让更多正常生产过程自主闭合。后续第~\ref{chap:skill-compilation}~章将从技能编译和认知沉降的通用原理进一步解释这类 Agent-CSO 的承载迁移。工业部署仍须遵守既有工艺质量、生产变更审批与安全责任，不得将高频复用等同于自动取得执行授权。
+
+\subsection{装配工位故障：一段具体的工厂具身过程}
+
+设某批已完成加工的工件原本通过 AGV 运往装配工位 A，完成装配后进入质检。工位 A 的局部控制发现无法在原定约束内完成任务，立即转入既定安全状态，同时上报未完成工件、当前所在工艺阶段、隔离状态与能力失效范围。上层首先确认现实反馈，而不是依据旧计划推断工件已经到达装配出口。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+ n/.style={draw=statementrule,fill=statementbg,rounded corners=1mm,text width=2.68cm,minimum height=.97cm,align=center},
+ line/.style={->,thick,cyanink}, alt/.style={->,thick,warmgold,dashed}]
+\node[anchor=west,font=\bfseries,deepblue] at (.05,5.06) {正常执行：任务路径已授权};
+\node[n] (p) at (1.65,4.10) {加工工位\\工件就绪};
+\node[n] (a) at (5.45,4.10) {装配 A\\正常};
+\node[n] (q) at (9.25,4.10) {质量检查\\验收条件};
+\node[n] (w) at (13.05,4.10) {成品缓冲\\后续任务};
+\draw[line] (p)--(a) node[midway,above,font=\footnotesize] {AGV};
+\draw[line] (a)--(q);
+\draw[line] (q)--(w);
+\draw[statementrule!75,dashed] (.05,3.37)--(14.60,3.37);
+\node[anchor=west,font=\bfseries,deepblue] at (.05,3.04) {异常重规划：A 不可用，启用经验证的替代能力};
+\node[n] (p2) at (1.65,1.98) {加工工位\\确认待交接};
+\node[n,draw=warmgold,fill=formulabg] (a2) at (5.45,1.98) {装配 A\\隔离、不可用};
+\node[n] (q2) at (9.25,1.98) {质量检查\\原验收条件};
+\node[n] (w2) at (13.05,1.98) {成品缓冲\\更新交接计划};
+\node[n,fill=cyanink!18] (b) at (5.45,.56) {装配 B\\校验兼容与权限};
+\draw[statementrule!75,dashed] (p2)--(a2);
+\draw[statementrule!75,dashed] (a2)--(q2);
+\draw[alt] (p2.south)--(1.65,.56)--(b.west) node[midway,above,font=\footnotesize] {重新调度};
+\draw[alt] (b.east)--(9.25,.56)--(q2.south);
+\node[above,font=\footnotesize,warmgold] at (8.03,.56) {新工艺路径};
+\draw[line] (q2)--(w2);
+\end{tikzpicture}
+\caption{装配单元异常引起的任务拓扑调整。图中并非修改机械臂安全控制，而是在可用能力、兼容工艺、质量和授权条件经验证后，重新组织工件的任务路径；若替代工位不满足条件，则应维持停滞或进入其他获准方案。}
+\label{fig:bpcca-factory-reroute}
+\end{figure}
+
+如果原授权已经包括经过验证的备选路径，肠脑式处理网络可以无需唤起 Kernel 而在授权域内切换。以下讨论原参考不允许直接切换的情形：如果另一装配工位 B 具备经过验证的同等工艺能力，且有适当的夹具、程序版本、产能、材料追溯和人员授权，Kernel 可以提出切换后续任务的候选方案。它需要判断原有订单的期限与优先级，AGV 和缓冲区的共享占用，B 上已有任务的交接影响，以及重新排程的整体代价。确定方案后，通过 KRA、MES 或 Body Runtime 的既有任务接口，重新下达带约束的物流与加工任务。肠脑式处理网络协调新的工件与资源交接，各设备仍由既有控制器或设备内局部 BPCC 完成严格的执行过程；原工位的复位与复产由既有安全和运维授权决定。若 B 不可用，Kernel 不应为了保持产量而构造不具备工艺保证的路径。
+
+这次经历展示了工厂级适应性智能的意义：它不是为每一个关节创造新的运动能力，而是能够在已有能力网络之上重新组织生产关系，使同一个生产目标在局部资源失效之后仍可能存在其他可行实现。依照 HSF\_HD 的状态网络演化观点，可将工厂视作一组有限资源约束下的异构节点与关系。增加设备节点、丰富各节点可验证的能力、改善网络耦合和工艺路径，可能扩大任务相关状态的可达范围；但也可能增加协调代价。因此不能仅以设备总数或网络复杂度作为智能水平的指标。工厂的真实收益应由任务成功率、质量、资源消耗、故障恢复时间、协调成本和认知负载在同等约束下共同检验。
+
+\subsection{从单一工厂走向跨地域分布式身体}
+
+如果一个有限网络组织可以作为 Body，那么物理空间的边界便不必等于功能边界。一座工厂具有厂区内的工业网络和工艺联系；多个相距很远的地点也可以在高速互联网或专用网络上连接异构执行设备，形成更广泛的分布式身体。例如，地点 A 完成加工，地点 B 承担装配，地点 C 执行质量检测或其他具有物理反馈的远程操作。如果物流交付、外部服务权限、网络时延与可用性被明确纳入身体能力描述，某个持续 Kernel 就可以在相应的较慢任务尺度组织这些能力。它不需要，也不能要求跨越广域网络的所有设备共享一个毫秒级反馈回路。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+ site/.style={draw=statementrule,fill=statementbg!55,rounded corners=2mm},
+ sub/.style={draw=statementrule,fill=white,rounded corners=1mm,text width=3.70cm,align=center,minimum height=.65cm}]
+\node[draw=deepblue,fill=deepblue,text=white,rounded corners=1mm,minimum height=.90cm,text width=10.0cm,align=center] (k) at (7.35,5.87) {\bfseries 统一认知与任务权限边界：Agent Kernel};
+\node[draw=cyanink,fill=statementbg,rounded corners=1mm,text width=12.2cm,minimum height=.85cm,align=center] (n) at (7.35,4.59) {肠脑式分布式处理：广域通信、任务协调与事件回执};
+\draw[<->,cyanink,thick] (k)--(n);
+\foreach \x/\name/\body in {2.45/地点 A/加工与检测设备,7.35/地点 B/仓储与运输设备,12.25/地点 C/远程专用设备}{
+ \draw[site] (\x-2.30,.20) rectangle (\x+2.30,3.79);
+ \node[font=\bfseries,deepblue] at (\x,3.52) {\name};
+ \node[sub,fill=statementbg] at (\x,2.68) {边缘自治节点\\按需配置 BPCC};
+ \node[sub] at (\x,1.68) {\body};
+ \node[sub,draw=warmgold,fill=formulabg,text=warmgold] at (\x,.65) {独立实时 Safety};
+ \draw[<->,cyanink,thick] (\x,2.33)--(\x,2.03);
+ \draw[<->,warmgold,thick] (\x,1.33)--(\x,1.00);
+ \draw[<->,cyanink,thick] (\x,3.80)--(\x,4.14);
+}
+\node[font=\footnotesize,align=center,deepblue] at (7.35,-.19) {网络失效时：每个地点按有效授权和已验证的局部保护策略继续、保持或安全停止};
+\end{tikzpicture}
+\caption{跨地域异构 Body 的尺度分离。肠脑式分布式处理网络在相应任务时域协调各地点的自治节点；严格实时控制、局部 BPCC 和硬安全闭环保留于边缘。能够联网不意味着设备已纳入同一 Body，也不意味着网络具备可证明的最坏时延。}
+\label{fig:bpcca-factory-distributed-network}
+\end{figure}
+
+在这个结构中，网络的高带宽不能替代最坏反馈时延的保证。地点之间的消息可能延迟、重复、乱序或丢失，因此任务授权应有有效期限与版本，完成结果需要可校验的回执，通信中断时不得凭过期状态执行新的不可逆操作。对需要较快跨地点同步的任务，若通信条件达不到所需时域，应当缩小任务控制边界或将相关闭环迁移到可满足时限的局部节点。只有通信关系、权限和反馈条件满足要求的那部分设备能力，才属于该时段有效的 Body。对于分别由独立 Agent 管理的工厂，跨工厂协作可在更高尺度上形成群体或生态智能，而不是抹消个体的控制责任。
+
+\begin{statementbox}
+\textbf{工厂级具身智能的基本原则：}身体可以是空间紧凑的，也可以是分布式异构的；其统一性来自有界的功能组织和持续的现实反馈。确定性控制与实时安全留在设备或局部 BPCC，肠脑式网络承担分布式执行与协调，Kernel 组织全局认知与异常决策。高层通过任务与异常耦合身体，通过三相记忆沉淀经验，在可验证的约束下扩大任务相关状态的可达性并降低不必要的协调成本。既有工业自动化是复杂 Body 的基础，而不是重写的对象。
+\end{statementbox}

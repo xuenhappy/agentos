@@ -17,7 +17,7 @@ BodyRuntime
 \end{statementbox}
 其中，Agent Kernel 维持长期认知连续性、记忆、自我、目标与跨尺度决策；Body Runtime 则承担智能体与具体物理世界或数字世界之间的实时耦合。两者并非简单的“软件与硬件”关系，而是两个不同时间尺度、不同状态空间和不同职责域之间的动力学嵌合。
 
-由此，Body 不再被限定为机器人机械身体。任何能够稳定地承载感知、行动、状态反馈并构成 Agent 与某一现实环境之间持续因果边界的系统，都可以成为 Agent 的 Body。机器人、汽车、浏览器、桌面操作系统、Shell、文件系统乃至由多个数字服务构成的操作环境，都可以在这一统一定义下成为不同形式的身体。
+由此，Body 不再被限定为机器人机械身体。任何能够稳定地承载感知、行动、状态反馈并构成 Agent 与某一现实环境之间持续因果边界的系统，都可以成为 Agent 的 Body。机器人、汽车、浏览器、桌面操作系统、Shell、文件系统乃至由多个数字服务构成的操作环境，都可以在这一统一定义下成为不同形式的身体。身体的统一性也不要求物理上的紧凑和连通：一个车间、一座工厂，乃至通过网络连接的跨地域异构设备，只要形成有限的功能与信息组织边界，就可能构成同一主体的分布式 Body。
 
 本章只建立这一跃迁所需的基础本体、边界和动力学关系。后续有关 Body Scale、统一身体接口、SGC、FCS、BPCC 与 Kernel--Body 适配机制的具体设计，将建立在本章给出的完整 Agent 定义之上。
 \end{chapterlead}
@@ -190,10 +190,80 @@ ControlledAndSensedCarrierOfAgency.
 \end{statementbox}
 即：
 \begin{statementbox}
-身体是主体能够持续感知、持续控制，并借此对某一现实环境施加因果影响的承载结构。
+身体是主体能够持续感知、持续控制，并借此对某一现实环境施加因果影响的、具有有限功能与信息组织边界的承载结构。
 \end{statementbox}
 
 这个定义包含三个不可缺少的条件。第一是 \emph{sensed}，即 Agent 必须能够获得关于 Body 及其环境的状态反馈；第二是 \emph{controlled}，即 Agent 的内部决策能够通过该结构影响现实；第三是 \emph{persistent carrier of agency}，即这种感知与控制关系在时间上足够稳定，使主体可以建立连续的“我能够通过什么方式影响世界”的结构模型。
+
+这里的“有限”并不要求所有身体节点具有同一个外壳，或者在空间上相邻。它要求在给定时段内，主体所拥有的感知范围、可调用行动、资源、权限、信息耦合及反馈责任能够被区分于外部世界。紧凑的飞行器、机器狗、汽车是身体的空间集中形态；车间和工厂是身体的场所化分布形态；在高速互联网或专用网络上连接、位于多个地点的异构设备则可能形成空间离散的身体。多个物理部件乃至多个地理场所，可以共同构成一个功能 Body，也可以按照各自权限分别成为多个 Body。决定其归属的是具有持续因果效力的信息组织边界，而不是几何上的连通性。
+
+\begin{statementbox}
+\textbf{Body 的有限组织边界原则。}任何满足功能本体定义的、有界信息组织均可成为某一主体的 Body。界定身体的是可观测状态、可作用能力、授权范围、资源和反馈时域，而不是物理材料、设备数量、空间集中程度或特定外形。信息上的连接本身并不足以形成身体，必须同时具有可验证的感知--行动闭环。
+\end{statementbox}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+ region/.style={draw=statementrule,rounded corners=2mm,fill=statementbg!65},
+ tile/.style={draw=statementrule,rounded corners=1mm,fill=white,inner sep=3pt,align=center,font=\small},
+ wire/.style={draw=cyanink,thick,<->}]
+% Compact body: three example forms, not three constituent parts.
+\draw[region] (0,0) rectangle (4.70,4.9);
+\node[font=\bfseries,deepblue] at (2.35,4.53) {紧凑 Body};
+\node[anchor=north,align=center,font=\footnotesize] at (2.35,4.20) {小脑式局部预测控制};
+% rotorcraft
+\begin{scope}[shift={(1.05,3.13)},scale=.67]
+ \draw[cyanink,line width=2pt] (-.65,.18)--(.65,-.18) (-.65,-.18)--(.65,.18);
+ \foreach \x/\y in {-.65/.18,.65/-.18,-.65/-.18,.65/.18}{\draw[statementrule,fill=white] (\x,\y) ellipse (.22 and .10);}
+ \filldraw[fill=warmgold!40,draw=warmgold] (0,0) ellipse (.30 and .20);
+\end{scope}
+\node[anchor=west] at (1.90,3.13) {飞行器};
+% quadruped
+\begin{scope}[shift={(1.05,2.30)},scale=.72]
+ \filldraw[draw=cyanink,fill=cyanink!25,rounded corners=1pt] (-.55,-.15) rectangle (.56,.22);
+ \draw[line width=1.6pt,cyanink] (-.42,-.11)--(-.62,-.40)--(-.52,-.60) (-.10,-.11)--(-.25,-.36)--(-.13,-.60) (.22,-.11)--(.44,-.37)--(.30,-.60) (.52,-.11)--(.68,-.37)--(.58,-.60);
+\end{scope}
+\node[anchor=west] at (1.90,2.25) {机器狗};
+% vehicle
+\begin{scope}[shift={(1.05,1.44)},scale=.72]
+ \filldraw[draw=cyanink,fill=cyanink!25,rounded corners=2pt] (-.78,-.21)--(-.78,.12)--(-.42,.18)--(-.17,.52)--(.38,.52)--(.68,.16)--(.82,.10)--(.82,-.21)--cycle;
+ \foreach \x in {-.48,.48}{\filldraw[fill=deepblue,draw=deepblue] (\x,-.24) circle (.17);}
+\end{scope}
+\node[anchor=west] at (1.90,1.44) {汽车};
+\node[tile,text width=3.55cm] at (2.35,.48) {紧耦合 BPCC};
+% Factory
+\draw[region] (5.00,0) rectangle (9.70,4.9);
+\node[font=\bfseries,deepblue] at (7.35,4.53) {场所级 Body};
+\node[font=\footnotesize] at (7.35,4.05) {肠脑式分布式处理};
+\foreach \x/\y/\n in {6.12/3.20/加工,8.58/3.20/装配,6.12/2.15/物流,8.58/2.15/质检}{
+ \node[tile,minimum width=1.72cm] at (\x,\y) {\n};
+}
+\draw[wire] (7.00,3.20)--(7.70,3.20);
+\draw[wire] (6.12,2.93)--(6.12,2.42);
+\draw[wire] (8.58,2.93)--(8.58,2.42);
+\draw[wire] (7.00,2.15)--(7.70,2.15);
+\node[tile,text width=3.55cm] at (7.35,.48) {站点自治与相邻协作};
+% Remote distributed body
+\draw[region] (10,0) rectangle (14.70,4.9);
+\node[font=\bfseries,deepblue] at (12.35,4.53) {跨地域 Body};
+\node[font=\footnotesize] at (12.35,4.05) {跨地域肠脑式处理};
+\node[tile,minimum width=1.6cm] (a) at (11.18,3.13) {地点 A};
+\node[tile,minimum width=1.6cm] (b) at (13.52,3.13) {地点 B};
+\node[tile,minimum width=1.6cm] (c) at (12.35,1.72) {地点 C};
+\node[diamond,draw=cyanink,fill=white,inner sep=1pt,font=\footnotesize] (net) at (12.35,2.65) {网};
+\draw[wire] (a.south east)--(net.west);
+\draw[wire] (b.south west)--(net.east);
+\draw[wire] (net.south)--(c.north);
+\node[tile,text width=3.55cm] at (12.35,.48) {广域通信与分布式自治};
+\node[below,align=center,text=cyanink] at (7.35,-.25) {Body 的有限组织边界是共同的，内部处理组织却可以不同};
+\end{tikzpicture}
+\caption{Body 的空间形态推广。左侧是三种可独立构成紧凑 Body 的示例，中间是厂内异构功能单元，右侧是在有限通信与授权条件下形成的分布式设备组织。三者并不组成一个更大的同一 Body。}
+\label{fig:bpcca-body-scale-factory}
+\end{figure}
+
+这一判断也为工程篇提出了两种不同的身体内部处理组织。紧凑型机器人通常具有较强的物理动力学耦合，其局部姿态、轨迹和接触控制适合由 BPCC 承担。本书将这种短时预测、快速闭环与高层目标相分离的组织比喻为“小脑--大脑”关系。而车间、工厂与跨地域异构设备的整体动力学通常表现为多个相对独立的局部过程、异步事务与跨单元协调。它们与 Kernel 的关系更接近“肠脑--大脑”：多个具有自治权限的局部处理节点在分布式信息组织中进行感知、调节、交接和异常升级，Kernel 负责较慢的整体目标、认知与异常决策。局部机械臂或 AGV 内部仍然可以具有小脑式 BPCC，但工厂级肠脑式 Body Runtime 不能被简化为一个放大的 BPCC。
+
+这里的“小脑”和“肠脑”是两类功能组织的工程类比，并不意味着复制生物脑的解剖结构或声称紧凑身体只能有一种内部组织。两种处理形式可以在不同尺度嵌套；选择的依据是动力学耦合、控制时限和自治责任。高速网络可以扩大身体的空间范围，却不能取消通信时延、分布式自治和安全隔离的约束。有关工厂与跨地域异构身体的具体工程闭环，将在第~\ref{sec:bpcca-factory-distributed-body}~节中展开。
 
 我们可以将其形式化。设某一候选 Body 的内部状态为
 \[
