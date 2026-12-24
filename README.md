@@ -72,13 +72,13 @@ See [information phases of three-phase memory](chapters/ch_principle_024.tex), [
 
 ## Book structure
 
-The book is organized as an introduction, Parts I–VIII, and a final part. The current `includes.tex` incorporates **143 main-text chapters** (including Chapter 64A), with **25 appendices** in addition. Numbers and letter suffixes in filenames organize the sources; the PDF table of contents determines the actual chapter order.
+The book is organized as an introduction, Parts I–VIII, and a final part. The current `includes.tex` incorporates **144 main-text chapters** (including Chapter 64A), with **25 appendices** in addition. Numbers and letter suffixes in filenames organize the sources; the PDF table of contents determines the actual chapter order.
 
 | Part | Chapters | Main topics |
 | --- | ---: | --- |
 | Introduction | 1 | Why intelligence dynamics is needed |
 | Part I: Epistemology | 22 | Spatiotemporal scales of intelligence, intelligence phases, CSO, Agent-CSO, migration, and functional topology |
-| Part II: Principles | 46 | Persistent agents with fixed topology, three-phase memory, self-related slow variables, cognitive control, and learning scheduling |
+| Part II: Principles | 47 | Persistent agents with fixed topology, three-phase memory, self-related slow variables, cognitive control, and learning scheduling |
 | Part III: Engineering Design | 28 | Digital and physical bodies, SGC/FCS, collective embodied coordination, BPCC, KRA, and Reality Authority |
 | Part IV: Engineering Roadmap | 15 | Staged development, physical geometric implementations of three-phase memory, and GPU-based software validation |
 | Part V: Three Derived Engineering Disciplines | 1 | Relationships among control, cultivation, and psychological engineering |
@@ -98,6 +98,8 @@ The appendices cover notation and terminology, timescale and feedback-loop speci
 
 [Chapter 64A](chapters/ch_principle_048f_topology.tex) compares autoregressive information flow with a recurrent FWLT workspace and examines how communication budgets affect the choice of topology.
 
+[The cognitive landscape model](chapters/ch_principle_048g_landscape.tex) compares the reduced multiscale dynamics of the geographic system and AgentOS: atmospheric modulation, rainfall and episode recovery, erosion and structural learning, and generational reconstruction. Its six vector illustrations are in [images/cognitive_landscape](images/cognitive_landscape).
+
 [Chapter 65 experiments](experiments/ch65/) include PyTorch training and evaluation code, checkpoints for five seeds, and results for event condensation, partial-cue recall and structural learning on synthetic streams.
 
 ## Repository layout
@@ -106,7 +108,7 @@ The appendices cover notation and terminology, timescale and feedback-loop speci
 .
 ├── main.tex              # Book entry point, fonts, layout, and cover configuration
 ├── includes.tex          # Part introductions and main-text compilation order
-├── chapters/             # 145 sources, 144 included (143 chapters and one unnumbered overview)
+├── chapters/             # 146 sources, 145 included (144 chapters and one unnumbered overview)
 ├── experiments/ch65/     # PyTorch experiments, checkpoints and evaluation data for Chapter 65
 ├── CSO.lean              # Lean 4 formalization of basic CSO structures
 ├── formal/IVHL.lean      # Discrete thresholds and full-window admission for information validity half-life
@@ -171,3 +173,4 @@ When rebuilding is necessary, a full build runs XeLaTeX twice to generate the ta
 The book proposes structural hypotheses, mathematical frameworks, interface principles, and engineering criteria. It does not provide ready-to-use product code or claim to have solved artificial consciousness. Cybernetics, information theory, fast–slow systems, continual learning, embodied cognition, and model predictive control provide theoretical foundations. The proposed frameworks—including CSO, three-phase memory, SPC/AHC/TCE, SGC/FCS, and BPCC/KRA—still require long-term, reproducible experiments that allow for failure. Physical metaphors such as “phases,” “spectra,” and “landscapes” should be distinguished from established physical laws.
 
 Discussions of terminology consistency, mathematical definitions, falsifiable experiments, interface design, and typesetting are welcome in [Issues](https://github.com/xuenhappy/agentos/issues). Please include the PDF version and chapter title or source path so that the relevant passage can be located.
+

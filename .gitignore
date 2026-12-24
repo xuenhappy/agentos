@@ -1,6 +1,8 @@
 # Build outputs
 /build/
 *.pdf
+# Print-ready vector figures are source assets, not book build outputs.
+!images/cognitive_landscape/*.pdf
 
 # LaTeX intermediate files
 *.aux
@@ -51,3 +53,4 @@ Desktop.ini
 .env
 .env.*
 !.env.example
+
