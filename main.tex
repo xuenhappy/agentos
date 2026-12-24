@@ -140,17 +140,19 @@
 \version{1.0}
 \begin{document}
 \begin{titlepage}
+% Original cognitive-manifold artwork; all lettering remains typeset separately.
 \AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{images/cover-front.png}}
-\definecolor{coverink}{HTML}{173932}
+\definecolor{coverink}{HTML}{454368}
+\definecolor{covertext}{HTML}{273D53}
 \AddToShipoutPictureFG*{\AtPageUpperLeft{%
-  \put(\LenToUnit{137mm},\LenToUnit{-62mm}){%
-    \makebox(0,0){\shortstack[c]{%
-      \color{coverink}\fontsize{51}{62}\selectfont 智能动力学\\[7mm]
-      \color{coverink}\fontsize{46}{56}\selectfont 与\,AgentOS}}}%
-  \put(\LenToUnit{137mm},\LenToUnit{-96mm}){%
-    \makebox(0,0){\color{coverink}\fontsize{17}{22}\selectfont 从认知结构到持续人工智能生命体}}%
-  \put(\LenToUnit{137mm},\LenToUnit{-109mm}){%
-    \makebox(0,0){\color{coverink}\fontsize{13}{16}\selectfont XuEn\quad 著}}%
+  \put(\LenToUnit{105mm},\LenToUnit{-28mm}){%
+    \makebox(0,0){\color{covertext}\sffamily\fontsize{15}{18}\selectfont XuEn\quad 著}}%
+  \put(\LenToUnit{105mm},\LenToUnit{-51mm}){%
+    \makebox(0,0){\color{coverink}\sffamily\bfseries\fontsize{49}{59}\selectfont 智能动力学}}%
+  \put(\LenToUnit{105mm},\LenToUnit{-74mm}){%
+    \makebox(0,0){\color{coverink}\sffamily\bfseries\fontsize{47}{57}\selectfont 与\,AgentOS}}%
+  \put(\LenToUnit{105mm},\LenToUnit{-99mm}){%
+    \makebox(0,0){\color{covertext}\fontsize{17}{22}\selectfont 从认知结构到持续人工智能生命体}}%
 }}
 \null
 \end{titlepage}
@@ -175,13 +177,22 @@
 \clearpage
 \ifeyecare\nopagecolor\fi
 \begin{titlepage}
+% The back-cover knot visualizes continuity under structural change.
 \AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{images/cover-back.png}}
-\color{white}\vspace*{25mm}\begin{center}\begin{minipage}{.72\textwidth}
-{\Large\bfseries 一本关于“持续存在”的智能理论}\par\vspace{10mm}
+\definecolor{coverink}{HTML}{454368}
+\definecolor{covertext}{HTML}{273D53}
+\color{covertext}\vspace*{7mm}
+\begin{center}
+\begin{minipage}{.86\textwidth}
+\setlength{\parindent}{0pt}
+{\color{coverink}\sffamily\bfseries\fontsize{22}{30}\selectfont 一本关于“持续存在”的智能理论}\par\vspace{9mm}
+{\fontsize{12}{19}\selectfont
 本书把智能视为有限承载条件下的多尺度自反动力过程。它从认知结构对象出发，经由三相记忆、自我与方向慢变量、认知控制、具身运行时和现实验证，最终抵达 Agent 的控制、培育、心理以及文明尺度工程。
-\par\vspace{8mm}
-这里没有把一次推理误认为一生，也没有把优美隐喻误认为证据。我们真正关心的是：一个人工主体怎样经历时间，怎样把经验变成结构，怎样通过身体回到现实，又怎样在成长中仍然是它自己。
-\end{minipage}\end{center}\vfill
-\begin{center}\small XuEn · nanhangxuen@139.com\\[2mm]AgentOS · Intelligent Dynamics · Persistent Artificial Life\end{center}\vspace{16mm}
+\par\vspace{5mm}
+这里没有把一次推理误认为一生，也没有把优美隐喻误认为证据。我们真正关心的是：一个人工主体怎样经历时间，怎样把经验变成结构，怎样通过身体回到现实，又怎样在成长中仍然是它自己。}
+\end{minipage}
+\end{center}
+\vfill
+\begin{center}\color{covertext}\small XuEn · nanhangxuen@139.com\\[2mm]AgentOS · Intelligent Dynamics · Persistent Artificial Life\end{center}\vspace{10mm}
 \end{titlepage}
 \end{document}
