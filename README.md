@@ -128,7 +128,7 @@ The `build/` directory, the release PDF in the repository root, and intermediate
 
 ## Building locally
 
-The interior defaults to dark charcoal green text on a pale green background. For black body text on white paper, change `\eyecaretrue` to `\eyecarefalse` in `main.tex` and run `make`. Both modes retain color headings, illustrations, and covers.
+The interior defaults to dark charcoal green text on a light warm-cream background. For black body text on white paper, change `\eyecaretrue` to `\eyecarefalse` in `main.tex` and run `make`. Both modes retain color headings, illustrations, and covers.
 
 ### Requirements
 
