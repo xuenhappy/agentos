@@ -171,6 +171,312 @@ AgentOS 的三相记忆与这一地理系统存在不止于形象比喻的动力
 
 因此，结构记忆本身也可以采用低秩 Adapter，与动态 LoRA 在形式上相似；真正的区别在于时间尺度、解锁条件、训练目标和提交权限，而不是矩阵名称。撤去当轮调制后仍可复用的改进，才可能归于已学习的个体结构。不可因某一有效权重快照带来好结果就断定地貌已经改变。
 
+\section{结构保持型 LoRA：TCE 动力与认知地貌的严格分离}
+\label{sec:cl-structure-preserving-lora}
+
+前一节的低秩分解给出了气压作用方向的经济表示，也给出了临时参数与长期参数之间的写入权限边界。但这里还有一个更严格的问题：若山川之间本来没有通路，是否能保证无论即时气压多强，状态都不从这一侧直接传播到另一侧？如果一次调制使工作状态改变，而改变后的工作状态又参与下一轮关联矩阵的生成，是否会出现气压经过多轮反馈而改变地貌的现象？
+
+仅仅冻结公共基座与个体结构增量，并不能回答这两个问题。为此，本节将式~\eqref{eq:cl-three-weights} 的低秩动力项进一步落实为关联核上的乘性调制，称为\textbf{结构保持型 LoRA}（Structure-Preserving LoRA，SP-LoRA）。这是本书提出的一种 FWLT 参数化方案，不是普通 LoRA 已有的数学性质。这里的地貌仍由公共内核 $\vartheta_f^{(g)}$ 与已发布的个体结构 $\Theta^{[v]}$ 提供生成条件，但必须进一步明确它们在有限工作空间内所诱导的具体关联结构；不能把动态激活本身与已发布的地貌混作一个变量。
+
+\subsection{普通低秩叠加为什么不足以冻结地貌}
+
+设某个注意力头的结构查询与键为 $Q_s,K_s^{\rm key}$，采用行向量排列。若沿用前章式~\eqref{eq:sm66-three}，将即时低秩增量分别作用于查询和键，则有效分数包含
+\begin{align}
+ S^{\rm eff}
+ &=\frac{(Q_s+\Delta Q_J)(K_s^{\rm key}+\Delta K_J)^\top}{\sqrt{d_h}}\notag\\
+ &=S_s+\frac{\Delta Q_J(K_s^{\rm key})^\top
+      +Q_s\Delta K_J^\top+\Delta Q_J\Delta K_J^\top}{\sqrt{d_h}},
+ \qquad S_s=\frac{Q_s(K_s^{\rm key})^\top}{\sqrt{d_h}}.
+ \label{eq:cl-sp-additive}
+\end{align}
+后三项改变了有效关联分数。即使低秩增量只有一个方向，也可以在某些位置产生很大的分数；全连接 Softmax 中很小的非零权重并不是一条不存在的边。将禁止位置只表示为一个很大的有限负偏置，同样不能保证它不可逾越。一个足够大的正扰动可以抵消这个偏置。
+
+还有一个更隐蔽的前向耦合。若地貌分数由当前可写工作状态 $X_k$ 产生，即 $S_{s,k}=f_s(X_k;\theta_s)$，而 $X_{k+1}=F(X_k;u_k)$，那么即使冻结 $\theta_s$，甚至停止反向梯度，也不能推出 $S_{s,k+1}$ 与 $u_k$ 独立。气压已经通过工作状态进入下一次地貌计算。对要求严格分离的工作过程，需要同时消除这种前向反馈，并非只在训练时禁止修改基础参数。
+
+\subsection{神经地貌的支持集、关联先验与结构载体}
+
+沿用第~\ref{chap:fwlt-diffusion-topology} 章的工作扩散拓扑 $\Gamma$，取一次结构阶段的编号为 $\nu$，在其中允许执行若干轮 Loop-Transformer。令 $X_k\in\mathbb R^{n\times d}$ 是工作空间 $H_k=(I_k,D_{F,k},O_k)$ 中参与这组 Block 的神经状态张量，$n$ 由 FWLT 的有限容量约束给定；令 $Z_\nu$ 是与动态状态分离的结构载体。它可以是独立的神经张量，也可以是同一工作空间中受写保护的结构通道，并不要求引入符号图数据库。
+
+由已发布的生成结构、功能拓扑和独立结构输入计算阶段地貌
+\begin{equation}
+ \mathcal G_\nu=
+ \mathcal S\bigl(\vartheta_f^{(g)},\Theta^{[v]},\Gamma,Z_\nu\bigr)
+ =\bigl(Z_\nu,\{M_\nu^{m,a},L_\nu^{m,a}\}_{m,a},\Omega_\nu,\mathscr R_\nu\bigr).
+ \label{eq:cl-sp-terrain}
+\end{equation}
+$m$ 为计算阶段或 Block，$a$ 为注意力头；$\Omega_\nu$ 和 $\mathscr R_\nu$ 分别是可选的状态可行域与许可转移关系，后面讨论它们的作用。地貌版本还必须绑定槽位身份、位置坐标、读写区域及结构相关缓存，防止借槽位重排绕过权限。
+
+对任意一头，暂时省略 $m,a,\nu$，定义
+\begin{align}
+ M_{ij}&\in\{0,1\},\qquad \mathcal E_i=\{j:M_{ij}=1\},\quad
+                  |\mathcal E_i|\geq 1,\notag\\
+ K_{s,ij}&=M_{ij}\exp(L_{ij}),\qquad
+ P^0_{ij}=\frac{K_{s,ij}}{\sum_cK_{s,ic}}.
+ \label{eq:cl-sp-kernel}
+\end{align}
+矩阵按行读来源、按列看去向：$M_{ij}=1$ 表示槽位 $i$ 允许读取槽位 $j$。$M$ 是地貌的硬连通条件，$L$ 是许可关联的基础对数强度，$P^0$ 是行归一化后的地貌先验。$K_s$ 在这里是非负关联核，不要求对称、正定，也不要求它导出的阻力满足数学度量的全部公理。允许位置的 $L_{ij}$ 必须有限；无有效来源的槽位应显式停用，或者使用合法自环，不能对全禁止的一行做普通 Softmax。
+
+硬支持可由神经结构学习器产生，并在结构发布时按容量实施硬阈值、稀疏选择或结构掩码；还要与输入绑定、读写权、合法公共区、因果区及填充区的限制取交集。学习阶段可以探索不同候选边，正式演化阶段却必须使用已经确定的二值支持。仅有连续软门而没有严格零值的稠密注意力，不能表达这里的绝对不可通达性。
+
+\subsection{低秩气压作用于关联核，而温度只作用于气压}
+
+沿用前章式~\eqref{eq:sm66-controller} 中 JEPA 与 TCE 生成头的接口。SPC 报告工作状态，AHC 提供内稳态调制，TCE 生成当前阶段的低秩系数 $d_{m,k}$ 和选择温度 $T_k$。变化发生在这一接口的下游，而不是重定义 SPC、AHC 或 JEPA。
+
+设 $\bar X_k=\operatorname{RMSNorm}(X_k)$，对某个计算阶段和头，设置两个独立的窄投影 $A^J_q,A^J_{\rm key}\in\mathbb R^{d\times r_J}$。令
+\begin{align}
+ U_k&=\bar X_k A^J_q,\qquad R_k=\bar X_k A^J_{\rm key},\notag\\
+ D_k^J&=\frac{U_k\operatorname{diag}(d_{m,k})R_k^\top}{\sqrt{r_J}},
+ \qquad \operatorname{rank}(D_k^J)\leq r_J .
+ \label{eq:cl-sp-pressure}
+\end{align}
+低秩因子是 TCE 动力分支的可学习参数，动态系数仍由联合训练的生成头给出。在运行阶段固定窄投影因子，由系数改变有效压力场的方向和增益。采用行级系数时，可逐行调节 $U_k$ 的低秩坐标，再与 $R_k^\top$ 相乘。这里的 $R_k$ 是压力键的窄投影，不是注意力的值向量。更换已有动态 LoRA 模块时，也可以通过独立分支计算有效分数与无即时调制分数的差值作为 $D_k^J$；但不得将该差值回写入结构分数。式~\eqref{eq:cl-sp-pressure} 给出了直接保证分数扰动低秩的实现，经过非线性 QK 归一化的传统投影差一般不再保证同一秩上界。
+
+对所有有限动力值及正温度定义气压核 $K_{p,k}=\exp(D_k^J/T_k)$，指数逐元素计算。最终注意力为
+\begin{equation}
+ \boxed{P_k=\operatorname{RowNorm}
+       \bigl(K_s\circ\exp(D_k^J/T_k)\bigr).}
+ \label{eq:cl-sp-attention}
+\end{equation}
+这里 $\circ$ 表示普通逐元素乘法，以区别扩散拓扑章所用的布尔路径乘法 $\odot$。允许温度为正标量、逐头量或逐行量；逐行时式中的除法沿该行广播。稳定实现只在允许集合内做归一化：
+\begin{equation}
+ P_{ij,k}=
+ \begin{cases}
+ \displaystyle\frac{\exp(L_{ij}+D^J_{ij,k}/T_{i,k})}
+ {\sum_{c\in\mathcal E_i}\exp(L_{ic}+D^J_{ic,k}/T_{i,k})},
+ &j\in\mathcal E_i,\\[2mm]
+ 0,&j\notin\mathcal E_i.
+ \end{cases}
+ \label{eq:cl-sp-masked}
+\end{equation}
+因此乘性调制在关联核空间表现为乘法，在对数分数空间表现为加法；它不是直接对原始结构权重进行加性修改。若实际路由还受当轮公共带宽和读写裁决限制，可以进一步剔除暂时不可用的允许边，但绝不能开放禁止边。保证每个实际活动行非空。
+
+对于同一行的两个许可来源 $j,c$，有
+\begin{equation}
+ \log\frac{P_{ij,k}}{P_{ic,k}}=
+ \underbrace{\log\frac{K_{s,ij}}{K_{s,ic}}}_{\text{地貌}}
+ +\underbrace{\frac{D^J_{ij,k}-D^J_{ic,k}}{T_{i,k}}}_{\text{气压}}.
+ \label{eq:cl-sp-odds}
+\end{equation}
+这严格区别于将 $(L+D^J)$ 整体除以温度。后者同时改变基础关联与动力的选择强度；在这里，温度仅改变动力响应。无动力时 $P_k=P^0$；固定有限动力而令 $T\to+\infty$，注意力恢复地貌先验；令 $T\to0^+$，概率集中于许可集合内最大动力分数的来源，并在并列最大者间按基础先验比例分配。一个弱但合法的关联可以成为优势关联，禁止关联则永不因此被打开。
+
+\begin{statementbox}
+\textbf{单步结构保持命题。} 对给定的有限地貌分数、非空的许可行、有限动力和正有限温度，式~\eqref{eq:cl-sp-masked} 必满足
+$\operatorname{supp}(P_k)=\operatorname{supp}(K_s)=\operatorname{supp}(M)$。
+若进一步实施合法的暂时关闭或预算裁决，支持集只可能缩小，不能扩大。
+\end{statementbox}
+
+证明直接来自乘性核：禁止位置的结构核为零，允许位置的结构核和动力核都是严格正数，归一化分母有限且正。故禁止位置恒为零。这个结论没有给动力设置有限幅度上限作为成立前提，只要求参与某次演化的分数有限；在零温或无穷动力的极限中也不能产生禁止边。有限精度实现可能使某些极小的允许概率下溢为零，故工程上应检查禁止位置的精确零值，而非声称浮点下所有允许概率恒正。
+
+还可将同一机制解释为在有限许可域上的选择优化：
+\begin{equation}
+ P_{i,k}=\underset{p\in\Delta(\mathcal E_i)}{\arg\max}
+ \left\{\langle p,D^J_{i,k}\rangle
+          -T_{i,k}D_{\rm KL}(p\|P_i^0)\right\}.
+ \label{eq:cl-sp-variational}
+\end{equation}
+$\Delta(\mathcal E_i)$ 是支撑在许可集合上的概率单纯形。由于 $T>0$ 且先验在许可集合中为正，这一严格凹优化有唯一解，即式~\eqref{eq:cl-sp-masked}。从另一个角度看，若给先验为零的位置分配正概率，则相对熵为无穷，任何有限动力收益都不能抵消它。这里优化的是当轮注意选择，而非要求 FWLT 整个开放认知过程趋于一个固定点。
+
+\subsection{多轮演化的前向隔离与结构阶段}
+
+令结构阶段 $\nu$ 的内循环范围为 $b_\nu\leq k<b_{\nu+1}$。在该阶段中把神经地貌作为只读版本，整个工作演化写为
+\begin{equation}
+ \begin{aligned}
+ \mathcal G_{\nu,k+1}&=\mathcal G_{\nu,k}=\mathcal G_\nu,\\
+ (d_{m,k},T_k)&=\operatorname{TCE}(X_k,c_k;\theta_p),\\
+ X_{k+1}&=\mathcal F_{\mathcal G_\nu}(X_k,P_k;\theta_b).
+ \end{aligned}
+ \label{eq:cl-sp-loop}
+\end{equation}
+$c_k$ 代表被授权的控制条件，$\theta_b$ 是基础状态更新参数。TCE 可以根据 $X_k$ 持续重新选择动力，也可更新其自己的暂态控制状态，却不能写入地貌版本。结构查询与键可以预先缓存，也可以从独立且固定的 $Z_\nu$ 确定性重算；不应在下一轮从已经受到压力影响的 $X_{k+1}$ 重新生成所谓固定地貌。若某个个体结构激活系数影响基础地貌分数，则在严格阶段内同样锁定该系数。公共快照的内容仍可沿合法写入边更新；它属于动态内容，不能反向隐式改写地貌缓存。
+
+记 $\pi_p$ 与 $\widetilde\pi_p$ 是从同一阶段起点出发的任意两种动力干预序列。在相同的结构输入、结构随机性和阶段安排下，
+\begin{equation}
+ \boxed{\mathcal G_{\nu,k}[\pi_p]
+      =\mathcal G_{\nu,k}[\widetilde\pi_p]=\mathcal G_\nu.}
+ \label{eq:cl-sp-counterfactual}
+\end{equation}
+对于其中的可微结构量，相应地有
+\[
+ \frac{\mathrm d K_{s,k}}{\mathrm d\theta_{p,j}}=0,\quad
+ \frac{\mathrm d K_{s,k}}{\mathrm dT_j}=0,\qquad b_\nu\leq j\leq k<b_{\nu+1}.
+\]
+这是完整前向系统的总依赖约束，不是仅把神经张量停止反向求导的局部偏导数约束。对二值支持和槽位身份应用反事实相等性，而非导数。式~\eqref{eq:cl-sp-loop} 对初值成立且每轮保持 $\mathcal G_\nu$，归纳即得式~\eqref{eq:cl-sp-counterfactual}。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{根据控制要求选择地貌隔离的强度}
+ \label{tab:cl-sp-isolation}
+ \begin{tabularx}{.98\linewidth}{@{}lXX@{}}
+ \toprule
+ 模式 & 在多轮中保持的对象 & 相应的理论承诺\\
+ \midrule
+ 拓扑保持 & 硬支持 $M$ & 不能创造连接；基础关联强度仍可能随内容改变\\
+ 阶段地貌保持 & $M,L,Z_\nu$、坐标与权限 & 同一阶段中基础关联核与压力严格分离；推荐用于受控 FWLT 演化\\
+ 独立结构流 & 结构状态及更新调度独立于压力输入 & 相同外生输入下，跨阶段的结构轨迹也不随压力干预改变\\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+本书已经确立跨相交接和结构学习的反馈链，因此默认采用阶段地貌保持，而不把整个生命周期的可塑性冻结。地貌的阶段性变更保持前文式~\eqref{eq:cl-structure-update} 的验证与提交原则，具体可写为
+\begin{equation}
+ \mathcal G_{\nu+1}=
+ \mathcal H_s\bigl(\mathcal G_\nu,I^s_\nu,\mathcal C_\nu(E,H)\,;\theta_s\bigr).
+ \label{eq:cl-sp-publish}
+\end{equation}
+$I^s_\nu$ 是独立结构输入，$\mathcal C_\nu$ 是经过授权的结构学习证据。若证据取自受到 TCE 影响的经历，则下一阶段的地貌可能间接改变；这正是降雨经过水文和侵蚀改变地貌的慢反馈，而非快压力直接写入地貌。所以不能将这种受控适应称为跨阶段的完全因果独立。
+
+若应用要求所有阶段均不受压力干预影响，则结构更新及其触发时序均不得读取压力依赖的证据或状态。固定外生输入、结构随机种子和初始结构，归纳即可得到整个结构轨迹不变；若压力引起的实际行动改变了未来外部观测，则该结论必须在固定外生观测的比较中理解。任何新地貌版本都须重新验证支持、容量和许可状态，并由独立迁移算子处理槽位重排或压缩；更新必须原子发布，不能在一个 Block 计算中半途替换结构。
+
+\subsection{从注意力的零支持到整个工作过程的可达性}
+
+一次注意力选择的零值并不自动证明多轮状态不可达。路径可能经另一个头、公共区、递归缓存或全局控制器间接连通。需要将合法的全部因果连接统一加入扩散拓扑。
+
+令 $B_k$ 是按实际执行顺序给出的单个 Block 或局部提交步骤的布尔依赖上界。在只有多头 Attention 与逐槽位更新的情形，
+\[
+ B_k=\mathrm{Id}\vee\bigvee_a M^{m,a}_\nu .
+\]
+若有合法的输入绑定、公共写入、卷积、路由裁决、控制器或跨轮状态缓存，则把这些路径也计入 $B_k$；对含内部状态的控制器，应扩展传播节点集合。布尔乘法采用前文约定 $(A\odot B)_{ij}=\bigvee_c(A_{ic}\wedge B_{cj})$。
+
+\begin{statementbox}
+\textbf{多轮信息可达性命题。} 在固定外生控制条件和结构版本下，若每一步的实际状态更新只依赖 $B_k$ 所许可的输入，则 $s$ 步复合的依赖上界为
+$C_{s:0}=B_{s-1}\odot\cdots\odot B_0$。
+如果 $C_{s:0,ij}=0$，修改初始槽位 $j$ 不会影响第 $s$ 步槽位 $i$ 的结果；在可微点其对应偏导为零。
+\end{statementbox}
+
+证明为简单的依赖集合归纳：第 $s+1$ 步的某项输出只能读取其许可前驱，前驱在前 $s$ 步所能依赖的对象取并集即为上述布尔乘积。若各步共享 $B$，任意有限轮的潜在连通性由 $\bigvee_{s\geq0}B^{\odot s}$ 表示。没有直接连接并不等于没有可达路径；只有闭包中仍为零的方向，才是在该结构下永远不能通过的路径。非零路径也不保证实际信号产生有效影响，后续非线性和抵消可能使实际依赖弱于此上界。
+
+证明的前提不能省略。RMSNorm 必须逐槽位计算，FFN、残差和输出投影必须逐槽位运算，跨槽位旁路必须另行记录。如果全局 SPC/TCE 从禁止区域读取内容并生成所有区域共用的温度或动态系数，那么虽然注意力掩码仍不变，禁止区域却可能通过控制器影响目标区域。这时应将控制器的数据流显式纳入许可拓扑；如果要求两个分区连控制影响也不可互通，应限制为局部或授权控制输入，或将共同控制固定为外生量。公共区的提议竞争和写入选取同样可能形成真实因果关系，不能忽略。
+
+还应区别\textbf{信息可达性}与\textbf{认知状态可达性}。即使跨槽位连接受到严格约束，局部 FFN 仍可能生成结构语义上不许可的状态。若需要对后者作出更强保证，应独立定义可操作的可行域 $\Omega_\nu$ 和许可转移关系 $\mathscr R_\nu\subseteq\Omega_\nu\times\Omega_\nu$。令 $\widetilde X_{k+1}=\mathcal B_{\mathcal G_\nu}(X_k,P_k)$ 是普通 Block 的候选输出，设置许可算子
+\begin{equation}
+ \boxed{X_{k+1}=\mathcal A_{\mathcal G_\nu}(X_k,\widetilde X_{k+1}),\qquad
+   (X,\mathcal A_{\mathcal G_\nu}(X,Y))\in\mathscr R_\nu
+   \ \text{对任意 }X\in\Omega_\nu,Y.}
+ \label{eq:cl-sp-state}
+\end{equation}
+只要 $X_{b_\nu}\in\Omega_\nu$，归纳即得每一步都在许可域中，且
+\[
+ X_{b_\nu+s}\in\operatorname{Reach}_{\mathscr R_\nu}^{=s}(X_{b_\nu}),
+\]
+右侧为沿许可关系恰好 $s$ 步的可达集合。对于线性局部可行子空间，许可算子可采用固定正交投影
+$X_{i,k+1}=Z_i+\Pi_i(\widetilde X_{i,k+1}-Z_i)$，
+其中 $\Pi_i^2=\Pi_i=\Pi_i^\top$。对更复杂的有向转移、非连通流形或受保护状态，则必须验证整条转移关系，仅将终点投影进可行域可能跳入另一连通分量。如果投影使用多槽位数据，也需加入依赖拓扑。未给出可行域和许可算子的具体实现时，本节只承诺前述信息路径保持，不主张任意隐藏语义状态均具有可证明的绝对边界。
+
+\subsection{将现代语言模型的一层 Block 改造为乘性动力结构}
+
+这一方案仍然可以保持全神经网络实现。这里选择 Qwen3.6-27B 类型的门控全注意力层作为现代参考结构。公开模型卡给出了分组查询注意力，其全注意力层采用 $24$ 个 query 头、$4$ 个 key/value 头、每头 $256$ 维及部分旋转位置编码。\footnote{Qwen 官方模型卡：\href{https://huggingface.co/Qwen/Qwen3.6-27B}{Qwen3.6-27B}。混合层布局和模型家族说明见 \href{https://huggingface.co/docs/transformers/main/en/model_doc/qwen3_5}{Transformers 的 Qwen3.5/3.6 文档}。本节为结构设计参照，未直接装载或复用其模型参数。} 取其中一个 Gated Full Attention Block，保留归一化、GQA、RoPE、输出门控、残差和 SwiGLU；只重构 Attention 权重生成部分，并增加独立结构快照。
+
+设第 $a$ 个 query 头对应的 key/value 分组为 $g(a)$。阶段开始时，从独立载体 $\bar Z_\nu=\operatorname{RMSNorm}_s(Z_\nu)$ 生成结构查询与键：
+\begin{align}
+ Q_s^a&=\operatorname{RoPE}(\operatorname{QNorm}(\bar Z_\nu W_{Qs}^a)),\notag\\
+ K_s^{{\rm key},g(a)}&=\operatorname{RoPE}(\operatorname{KNorm}
+                              (\bar Z_\nu W_{Ks}^{g(a)})),\notag\\
+ L_\nu^{m,a}&=\frac{Q_s^a(K_s^{{\rm key},g(a)})^\top}{\sqrt{d_h}}
+                         +B_s^{m,a}.
+ \label{eq:cl-sp-block-structure}
+\end{align}
+$B_s^{m,a}$ 是可选的已发布结构偏置，位置坐标、QK 归一化参数及 RoPE 参数在该阶段锁定。结构 Q/K 可用公共基座和经验证的个体参数初始化，但在阶段地貌保持模式中不读取当轮可写状态。若原模型存在自回归因果掩码、滑窗或其他读写边界，必须纳入结构掩码，FWLT 草稿区若授权双向传播可显式另设区域关系。
+
+每轮以 $\bar X_k=\operatorname{RMSNorm}(X_k)$ 形成第 $a$ 头的压力查询和分组压力键：
+\begin{align}
+ U_k^a&=\bar X_k A_{q}^{J,a},\qquad
+ R_k^{g(a)}=\bar X_k A_{\rm key}^{J,g(a)},\notag\\
+ D_k^{J,m,a}&=
+        \frac{U_k^a\operatorname{diag}(d_{m,a,k})(R_k^{g(a)})^\top}{\sqrt{r_J}},\notag\\
+ P_k^{m,a}&=\operatorname{MaskedSoftmax}
+      (L_\nu^{m,a}+D_k^{J,m,a}/T_k^{m,a},M_\nu^{m,a}).
+ \label{eq:cl-sp-block-pressure}
+\end{align}
+TCE 生成头可以为各阶段或头分配动态系数，温度也可由逐槽位控制头在给定区间内产生。对于已有的单阶段系数 $d_{m,k}$ 与 $T_k$，可共享给多个头；共享控制的因果权限仍须满足前一节证明条件。
+
+\begin{figure}[!htb]
+ \centering
+ \begin{tikzpicture}[
+  font=\small,>=Latex,
+  nodebox/.style={draw=statementrule,rounded corners=2mm,
+       fill=statementbg,align=center,inner sep=2.5mm,text width=5.25cm},
+  pressurebox/.style={nodebox,draw=formularule,fill=formulabg},
+  middlebox/.style={nodebox,text width=11.1cm},
+  arrow/.style={->,line width=.7pt,draw=cyanink}]
+  \node[nodebox] (s0) at (-3.15,0) {结构通道：只读载体 $Z_\nu$\\公共基座与已发布个体结构};
+  \node[pressurebox] (x0) at (3.15,0) {动态通道：工作状态 $X_k$\\TCE 低秩系数与温度};
+  \node[nodebox] (s1) at (-3.15,-1.55) {结构 Q/K、QK-Norm、RoPE\\阶段快照 $L_\nu,M_\nu$};
+  \node[pressurebox] (x1) at (3.15,-1.55) {逐槽位 RMSNorm、低秩投影\\压力分数 $D_k^J/T_k$};
+  \node[middlebox] (att) at (0,-3.10) {结构保持型注意力\\
+      $P_k=\operatorname{MaskedSoftmax}(L_\nu+D_k^J/T_k,M_\nu)$};
+  \node[middlebox] (val) at (0,-4.42) {GQA 值聚合、逐槽位输出门控与输出投影};
+  \node[middlebox] (ff) at (0,-5.54) {残差、RMSNorm、SwiGLU FFN、残差};
+  \node[middlebox] (next) at (0,-6.82) {可选的结构许可状态更新\\$X_{k+1}=\mathcal A_{\mathcal G_\nu}(X_k,\widetilde X_{k+1})$};
+  \draw[arrow] (s0)--(s1);
+  \draw[arrow,draw=warmgold] (x0)--(x1);
+  \draw[arrow] (s1.south) -- ++(0,-.27) -| ([xshift=-3.15cm]att.north);
+  \draw[arrow,draw=warmgold] (x1.south) -- ++(0,-.27) -| ([xshift=3.15cm]att.north);
+  \draw[arrow] (att)--(val);
+  \draw[arrow] (val)--(ff);
+  \draw[arrow] (ff)--(next);
+  \draw[->,draw=warmgold,densely dashed,line width=.6pt]
+       (x0.east) -- ++(.38,0) |- (val.east);
+ \end{tikzpicture}
+ \caption{FWLT 的结构保持型 Gated Attention Block。左侧结构关联在整个阶段中只读，右侧压力随工作状态和控制信号变化；两者仅在许可 Attention 中组合。虚线表示当前动态状态为原有值分支和输出门控提供内容。结构阶段更新不是此 Block 的写入通道。}
+ \label{fig:cl-sp-block}
+\end{figure}
+
+值分支仍读取当前动态状态而非结构快照：
+\begin{align}
+ V_k^{g(a)}&=\bar X_k W_V^{g(a)},\qquad O_k^a=P_k^{m,a}V_k^{g(a)},\notag\\
+ G_k^a&=\sigma(\bar X_k W_G^a),\qquad
+ Y_k=X_k+\operatorname{Concat}_a(G_k^a\circ O_k^a)W_O,\notag\\
+ F_k&=\operatorname{RMSNorm}(Y_k),\notag\\
+ \widetilde X_{k+1}
+ &=Y_k+[\operatorname{SiLU}(F_kW_{\rm gate})
+                         \circ(F_kW_{\rm up})]W_{\rm down}.
+ \label{eq:cl-sp-block-output}
+\end{align}
+输出门 $G_k^a$ 是现代 Block 原有的逐槽位通道门，与 TCE 的乘性压力核不是同一个对象。若还需语义状态可达性约束，在 Block 输出处实施式~\eqref{eq:cl-sp-state}；若子层中间状态也必须具有可行性，则相应子层也须实施许可映射。未经许可的直接跨槽位操作不得隐藏在这些更新中。
+
+计算时不必显式物化整个动力核。可在每头拼接以下查询和键（此式省略分组标记）：
+\begin{equation}
+ Q_{\star,i}=\left[\frac{Q_{s,i}}{\sqrt{d_h}},
+      \frac{U_{k,i}\operatorname{diag}(d_{m,k})}{T_{i,k}\sqrt{r_J}}\right],
+ \qquad K_{\star,j}=[K_{s,j}^{\rm key},R_{k,j}].
+ \label{eq:cl-sp-concat}
+\end{equation}
+其内积恰为结构分数的无偏置部分加上动力分数 $D^J_{ij,k}/T_{i,k}$，再增加独立结构偏置并应用硬掩码。拼接后不得进行统一 QK 归一化或按 $d_h+r_J$ 再次缩放，否则压力分支的大小会反向改变结构项。融合实现应设置已缩放的内积系数为一，并验证硬掩码。每层动力窄投影参数量约为 $d\,r_J(H_q+H_{kv})$，不含 TCE 生成头及温度控制器。以该现代参考 Block 的 $d=5120,H_q=24,H_{kv}=4$，试取 $r_J=8$，则额外窄投影参数约为 $1.15\times10^6$；这是计算示例，不是经实验确定的最佳秩。稠密分数计算仍为每头 $O(n^2(d_h+r_J))$，只有支持稀疏结构的内核才能按有效连边数减少计算。
+
+还须指出，参考模型是全注意力与 Gated DeltaNet 的混合网络。以上只改造一个全注意力 Block，不能直接将同一 Softmax 公式套用到线性注意力的递归状态；未经约束的递归缓存、卷积或其他层仍会形成跨地貌旁路。FWLT 的首个严格结构保持实验可以全部采用这里的 full-attention Block，再独立研究兼容结构许可的高效线性注意力更新。用已有预训练权重初始化结构分支也需要适配训练，不能把这一改造说成原模型可零成本替换的等价实现。
+
+\subsection{训练写权限、有限资源与可反驳的检验}
+
+定义参数空间为 $\mathcal P_s\times\mathcal P_p\times\mathcal P_b$，分别属于地貌形成、TCE 动力与基础状态更新。动力学习阶段只更新 $\theta_p$：
+\begin{align}
+ \theta_p^+&=\theta_p-\eta_p\nabla_{\theta_p}\mathcal L_{\rm dyn},
+ &\theta_s^+&=\theta_s,\quad\theta_b^+=\theta_b,\\
+ \mathcal L_{\rm dyn}
+ &=\mathcal L_{\rm task}+\beta C_{\rm compute}
+    +\gamma\sum_k\|D_k^J/T_k\|_F^2
+    +\xi\sum_{k,i}D_{\rm KL}(P_{i,k}\|P_i^0).\notag
+\end{align}
+后两项是可选的稳定和资源经济性约束，不是硬许可的替代品。结构训练由独立学习及验证流程处理，发布后方可成为可用的地貌。若联合训练共享参数或允许动力损失直接更新结构净值，就必须重新审查隔离条件；参数的低秩或者向量空间正交本身不能证明此处的前向独立性。
+
+结合 FWLT 的容量与时间限制，完整运行约束归纳为以下各项：
+\begin{enumerate}
+ \item \textbf{支持约束：} $M$ 为精确二值许可；$L$ 在许可位置有限；活动行有合法来源；暂时路由只能在许可集合内选择。
+ \item \textbf{动力约束：} 关联核上的动力因子严格为正，温度只作用于动力项，逐行归一化；禁止位置不参加归一化。设置实际 $0<T_{\min}\leq T\leq T_{\max}<\infty$ 并按允许响应限制低秩系数的幅度。
+ \item \textbf{前向独立性：} 同一阶段锁定结构载体、掩码、基础分数、槽位身份、结构坐标与缓存；TCE 的参数、状态和动态工作内容不能隐式写入这些对象。
+ \item \textbf{参数与治理：} 独立参数组和优化器的写权限，阶段内固定基础状态更新参数；地貌的新版本须经独立学习、预算、合法性验证和原子提交。要求跨阶段绝对隔离时，结构证据和调度也须与压力干预独立。
+ \item \textbf{路径约束：} 在所有头、层、公共提交、控制器、共享缓存和许可校正中审计真实因果连接；需要语义可达性结论时额外验证 $\Omega_\nu,\mathscr R_\nu$ 与许可算子。
+ \item \textbf{数值约束：} 采用掩码下的稳定对数归一化，将禁止位置直接置零或置真实负无穷而非有限负罚分；对非有限分数明确失败或回退，不能继续发布异常状态。
+ \item \textbf{有限资源：} $n_\nu\leq n_{\max}$、$\sum_{m,a}\operatorname{nnz}(M_\nu^{m,a})\leq E_{\max}$、$r_J\leq r_{\max}$，循环受本次物理时间和迭代资源预算约束。动力层无权自行扩容、创建槽位或开放新通道。结构缓存与生成也计入实际资源消耗。
+\end{enumerate}
+
+取一个简单的四来源许可行 $P^0=(0.5,0.3,0,0.2)$，令 $D^J=(0,2,100,-1)$ 且 $T=1$。第三个来源虽然获得了最大的动力，最终概率仍为零。其余三个约为 $0.179,0.794,0.026$（舍入）。将第三项继续增大毫无作用，改变合法项之间的相对压力则能改变选择。进一步构造两个原本不连通的工作分区，固定外生输入，对其中一个分区的初值施加干预，多轮演化后另一分区的结果应保持不变；然后由独立结构提交加入一条许可连接，才有可能发生新的传播。
+
+针对本设计的小型 NumPy 参考 Block 已作数值核验：六槽位、两分区、四 query 头及两 KV 头，采用随机初始化的 float64 参数。零压力恢复基础先验、对禁止边施加 $10^{12}$ 分数仍保持零值、改变温度及 LoRA 幅度后概率归一化、64 轮隔离分区反事实干预、改变 LoRA 后结构快照摘要不变，以及独立结构发布才开放新连接，这些检查均通过。这只是初步的机制验证，未完成预训练权重迁移、真实任务优化、混合网络的其它层约束或 GPU 性能测量。若将压力强度提升后发现禁止路径被打开、未授权的结构版本发生改变、控制旁路产生跨分区影响，或候选状态越过实际定义的许可域，便分别反证支持保持、前向隔离、路径保持或状态许可约束。它们不能用任务成功率掩盖。
+
+\begin{statementbox}
+在这一严格结构保持的 FWLT 模式中，气压决定已有认知结构如何被使用，地貌决定可用的关联、路径和边界。增强 TCE 的动力并不等于扩展认知结构的可达范围；后者必须通过有权限的结构组织与学习机制实现。两者并非在生命周期中毫无联系，但在每个固定结构的认知演化阶段中必须具有不同的状态变量、参数作用域和写入权限。
+\end{statementbox}
+
 \section{水文循环：从降雨到情景历史，再回到工作空间}
 
 \subsection{降雨不是把整片天空复制下来}
