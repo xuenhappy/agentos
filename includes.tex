@@ -313,6 +313,16 @@ $$
 \clearpage
 \addtocounter{chapter}{-1}
 \endgroup
+% A concrete ring workspace and its blackboard. Keep later chapter numbers stable.
+\begingroup
+\edef\FWRBnumber{\arabic{chapter}B}
+\renewcommand{\thechapter}{\FWRBnumber}
+\renewcommand{\xchaptertitle}{第\FWRBnumber 章}
+\renewcommand{\theHchapter}{fwlt.\FWRBnumber}
+\input{chapters/ch_principle_048f_workspace}
+\clearpage
+\addtocounter{chapter}{-1}
+\endgroup
 \input{chapters/ch_principle_048fa}
 \input{chapters/ch_principle_048g}
 \input{chapters/ch_principle_048g_landscape}
