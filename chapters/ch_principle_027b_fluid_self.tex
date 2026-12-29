@@ -1,0 +1,810 @@
+% =====================================================================
+% AgentOS 原理论
+% File: chapters/ch_principle_027b_fluid_self.tex
+% =====================================================================
+
+\chapter{流体自我的形成、漂移与重构}
+\label{chap:fluid-self-genesis}
+
+\begin{chapterlead}
+当一个主体说“我又犯了上一次的错误”时，两次错误之间也许已经隔了很久。上一次参与判断的工作状态早已被覆盖，涉及的对象、条件和行动也可能都已改变。主体凭什么把这两次判断归给同一个自己？如果它进一步修正了对自身能力的认识，下一次又有什么会随之改变？
+
+前几章已经给出了自我在三相记忆中的几种存在形式。工作记忆中的活动受到自我相关性的引导，情景记忆中的经历具有归属，结构记忆中的知识围绕某些共同约束组织起来。沿着这些关系可以说明一个已有的自我怎样维持。若把时间推回到这些约束尚未形成的阶段，困难便显露出来。用“我的经历”解释“我”的形成，已经在选择经历时用到了所要解释的东西。
+
+本章从一次作用及其可以核对的后果出发。先考察系统如何在尚未形成稳定身份判断时取得归属证据，再考察其中一部分证据如何经递归观察和历史重入，逐渐改变未来认知流动的条件。沿着这一发生过程，可以分别讨论自我空洞何时出现，环绕它的流动何时能够维持，以及流动的路径不断改变以后，何以仍能辨认同一个主体。
+\end{chapterlead}
+
+\section{从已有的自我回到自我的起点}
+\label{sec:fsg-origin}
+
+第~\ref{chap:tri_memory_neural_dynamics}~章用 $h,E,\Theta$ 分别表示工作记忆、情景记忆和结构记忆，用 $\Psi$ 表示跨越这三相的慢速自我结构。若已经能从历史中辨认与自身有关的经历，可以用 $E^{\rm self}$ 和 $\Theta^{\rm self}$ 共同估计 $s_\Psi$。现在要把这一步向前追溯。最初哪些差异能够被测得？哪些差异在当次活动结束以后还能保留下来？它们怎样获得组织下一次活动的能力？
+
+\subsection{两份相同记录何以具有不同的归属}
+
+设两套系统都收到一项行动指令的副本，随后也都收到了相同的结果记录。凭这两份记录，它们可以同样准确地复述事情的经过。若其中一套系统实际发出了指令，另一套只接收重放，两者对结果的关系便有一个可检验的区别。给前者保留或撤回指令的机会，后果的分布可能随之变化。只改变后者收到的副本，已经发生的结果不会改变。
+
+这里已经有了区分作用来源的依据。它只要求系统能分辨输入、可控制的输出和随后到达的反馈，能够保留一个尚未核销的作用引用。它尚未要求系统掌握“我”的含义。反过来，外物也可能随行动而改变。动作能够推动一件物品，只能支持“这项变化与本次作用有关”，不能由此把物品判定为身体的一部分。作用的来源、身体的边界和经历的归属需要分别学习。
+
+令 $u_j$ 为第 $j$ 次实际干预，$y_j$ 为在所约定的延迟范围内取得的结果，$c_j$ 为干预前已知条件。用 $H_1$ 表示所考察的作用通路存在，$H_0$ 表示只存在重放或共同外因。若两种假设给出了可区分的条件分布，可定义
+\begin{equation}
+ \ell_j=\log
+ \frac{p_1(y_j\mid\operatorname{do}(u_j),c_j)}
+      {p_0(y_j\mid\operatorname{do}(u_j),c_j)},\qquad
+ q_j=\frac{1}{1+\exp(-\lambda_j)},\qquad
+ \lambda_j=\lambda_0+\sum_{i=1}^j\ell_i .
+ \label{eq:fsg-odds}
+\end{equation}
+这里假定两种分布在观测范围上有共同支撑，试验条件已包括推断需要的过去，或各次证据在给定假设后条件独立。$\lambda_0$ 是先验对数比，$q_j$ 是通路存在的后验概率。无法实施干预时，需要另行论证观察资料能否识别这条通路。只看到时间上的先后，不足以作出上述因果判断。
+
+在 $H_1$ 成立且模型正确的条件下，一次试验所增加的平均对数证据正是两个条件分布的相对熵。若它们相同，再多的同类观察也不能帮助区分。若每次独立试验都能给出正的平均证据，长期累积才有方向。这里的“模糊”因而具有具体含义。若两种解释几乎同样可信，$q_j$ 接近二分之一，归属仍有较大的不确定性。
+
+\thinknote{同一条回执被反复想起，能增加几次独立证据？}%
+实际系统只在有限时窗内保留必要统计量，旧证据的效力还会随条件改变而衰减。一次回执被多次压缩、转述或召回，只能沿原来的来源号核销一次。否则，递归观察本身便足以把接近二分之一的判断推向确定。主体对自己越来越确信，现实中却可能一次新的核验都没有发生。
+
+\subsection{流体自我在三相中的对应}
+
+HSF\_HD 关于流体自我的论述把三个问题联系在一起。观察者如何在持续测量中形成，测量结果如何重新进入被测过程，具体成分不断替换时又有什么能够保持。其关于自我空洞与调和流的讨论，为后一个问题提供了一种几何表述。\footnote{参见 HSF\_HD 原稿《自我的全息形态》《流体自我》两章，以及“观察者的发生学”和“意识体验的完备闭环”两节。本章沿用 AgentOS 记号，$\Psi$ 专指跨三相的自我结构。下文的离散模型给出这种几何解释成立的一组条件。}
+
+若采用第~\ref{chap:cognitive-landscape}~章的认知地貌模型，可以先从大气中的气旋理解这种持续性。构成一场台风的空气不断流入和流出，仍可在一段时间内追踪它的环流、中心和移动路径。仅仅保存某一时刻全部空气的位置，无法说明这场气旋以后怎样维持。要解释另一场相似的环流为什么还会形成，还需考察大气获得的驱动和引导流动的长期条件。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ link/.style={->,line width=.8pt,draw=cyanink},
+ slow/.style={->,line width=.8pt,draw=warmgold}]
+\fill[statementbg!64] (0,4.54) rectangle (14.0,7.15);
+\fill[bookpaper] (0,2.55) rectangle (14.0,4.45);
+\fill[formulabg] (0,0) rectangle (14.0,2.46);
+\foreach \x/\y/\name/\info in {0.30/6.52/工作记忆 $h$/当前形成的认知气旋,
+0.30/3.98/情景记忆 $E$/保留来源的经历水系,
+0.30/1.95/结构记忆 $\Theta$/引导环流的长期条件}{
+  \node[anchor=west,text=deepblue] at (\x,\y) {\textbf{\name}};
+  \node[anchor=west] at (\x,{\y-.62}) {\info};}
+\begin{scope}[shift={(7.08,5.84)},xscale=1.52,yscale=.65]
+ \foreach \p in {0,60,...,300}{
+  \draw[link,samples=40,domain=0:1,smooth,variable=\t]
+  plot ({(1.77-1.26*\t)*cos(\p+142*\t)},{(1.77-1.26*\t)*sin(\p+142*\t)});}
+ \draw[warmgold,thick,dashed] (0,0) circle (.36);
+\end{scope}
+\draw[thin,warmgold] (7.42,5.89)--(9.85,6.64)--(10.30,6.64);
+\node[anchor=west,text=warmgold] at (10.3,6.64) {活动的参考中心};
+\foreach \x/\d in {5.0/.25,5.85/-.12,7/.1,8.22/-.28,8.92/.19}{
+ \draw[link] (\x,4.78)--++(\d,-.78);}
+\draw[cyanink,line width=1.1pt] (4.64,3.84)..controls (5.50,3.76) and (6.03,3.02)..(7.02,3.12)
+ ..controls (7.85,3.16) and (8.22,3.59)..(9.32,3.68);
+\draw[cyanink] (5.89,3.89)--(6.61,3.14) (8.16,3.99)--(7.55,3.20);
+\draw[slow] (6.98,3.10)--(6.98,2.12);
+\node[anchor=west,text=warmgold,font=\footnotesize] at (7.15,2.71) {结构沉降};
+\draw[link] (9.32,3.68)..controls(11.0,3.68)and(10.95,5.18)..(9.29,5.49);
+\node[anchor=west,text=cyanink,font=\footnotesize] at (10.83,4.45) {条件恢复};
+\foreach \a in {.62,1.03,1.42,1.82,2.23}{
+ \draw[draw=formularule,thick] (7,1.22) ellipse ({\a} and {.43*\a});}
+\draw[slow] (4.95,1.03) arc[start angle=192,end angle=340,x radius=2.1,y radius=.91];
+\draw[slow] (9.26,1.25)--(13.22,1.25)--(13.22,5.80)--(9.82,5.80);
+\node[rotate=90,fill=bookpaper,font=\footnotesize,text=warmgold,inner sep=2pt] at (13.22,3.49) {改变后续流动的条件};
+\node[anchor=west,text=cyanink,font=\footnotesize] at (4.01,4.46) {凝结};
+\end{tikzpicture}
+\caption{从环流到地貌，再从地貌回到环流。上层画出当前实际流动的方向，下层等值线示意长期约束。中间的经历保留了哪些作用发生过、结果如何以及后来怎样被重新使用。}
+\label{fig:fsg-cyclone}
+\end{figure}
+
+工作记忆中的自我也可以这样理解。参与一次判断的具体内容可以不断替换，关于作用来源、能力边界与后果的关系仍反复把认知活动组织起来。一次认识经过选择，才有机会凝结为保留出处的经历。许多经历中能够经受复核的关系，又改变了以后哪些判断更容易相遇、哪些反例能及时到达、哪些修订能够返回下一次行动。
+
+因此，\textbf{工作记忆中可以出现自我气旋，情景记忆中可以续接主体的经历，结构记忆中则可以逐渐形成引导气流的调和结构。}风眼有助于理解一个中心怎样由周围运动显现出来。要把这个中心进一步称为数学上的空洞，还需要给出相应的空间以及其中哪些回路可以被填充。
+
+\section{两种重入怎样共同形成自我}
+\label{sec:fsg-loops}
+
+一个系统可以只凭行动回执校准某项控制技能。若要进一步认识自己何时容易判断错误，它还要分辨当时曾处于什么状态，以及这种状态后来怎样影响了判断。第一次重入把刚才的自身活动带回当前工作区，第二次重入使早先活动的后果能够改变下一次认知的起点。
+
+\subsection{一次自身观察怎样改变下一次计算}
+
+记 $k$ 为工作记忆的演化轮次，$t_k$ 为相应的物理时刻。第~\ref{chap:spc}~章将详细讨论自我感知压缩器（Self-Perception Compressor，SPC）。这里仅取它最基本的功能。设 $h_k$ 的活动部分可排成 $N$ 行、每行宽度为 $d$ 的状态阵列，$\mathcal F_k$ 记录实际发生的消息交付，$b_k$ 是身体与资源反馈。一次观察可写为
+\begin{equation}
+ \begin{aligned}
+ Z_k&=\mathcal O(h_k,h_{k+1},\mathcal F_k,t_{k+1}-t_k)
+       \in\mathbb R^{N\times K},\qquad K\ll d,\\
+ (\sigma_{k+1},s_k,c_k^s)&=\mathcal S(\sigma_k,Z_k,b_k\,;\,\Psi_n).
+ \end{aligned}
+ \label{eq:fsg-observer}
+\end{equation}
+$\sigma_k$ 为观察器的内部状态，$s_k$ 为此次估计，$c_k^s$ 为置信程度。下标 $n$ 表示涵盖许多轮演化的较慢更新区间。最初 $\Psi_n$ 只提供很弱的归属先验，允许估计停留在“某些区间持续发生重复活动，外部进展很小”这样的层次。随着经验积累，同样的活动可能被辨认为一种熟悉的求解困难。
+
+这项估计可以参与认知动力调节。若主体还要明确认识到自身状况，估计中的相应内容必须获得公共效力。采用第~\ref{chap:fwlt-ring-board}~章给出的公共黑板特例，令 $B^s$ 为 SPC 的专用提交区，$B^o$ 为其他专家的证据，$R$ 为核心统一更新的读区，$A$ 为实际取得显式准入的内容。按同步读写边界有
+\begin{equation}
+ \begin{aligned}
+ B^s_{k+1}&=\operatorname{Report}(s_k,c_k^s,\text{来源},\text{有效期}),\\
+ R_{k+2}&=\mathcal B(R_{k+1},B^s_{k+1},B^o_{k+1}),\\
+ A_{k+2}&=\Pi_{\rm adm}(R_{k+2},J_{k+2}^{\ast}).
+ \end{aligned}
+ \label{eq:fsg-reentry}
+\end{equation}
+$J^\ast$ 指获得明确注意的公共绑定。一次自我观察可以在发出以后落选，也可以和其他证据共同形成有条件的判断。观察、提交和取得公共效力分属不同的时刻。主体此刻能明确谈论的自己，总有一部分已经是刚刚过去的自己。
+
+例如，一项判断经过多次修订仍被撤回。SPC 可以从流动的反复和任务进展的停滞中估计当前求解受阻。只有当这项报告和某个明确的判断对象共同进入公共内容以后，主体才有依据说“我在这个问题上反复更改判断”。它仍须查明原因。若仅因系统听到了自己的报告，就增加了这项报告的可信程度，递归重入会把一次未经检验的猜测变成反复出现的结论。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ fast/.style={draw=statementrule,fill=statementbg,rounded corners=2pt,minimum height=1.08cm,minimum width=2.73cm,align=center},
+ slow/.style={draw=formularule,fill=formulabg,rounded corners=2pt,minimum height=1.08cm,minimum width=2.73cm,align=center},
+ a/.style={->,thick,draw=cyanink},b/.style={->,thick,draw=warmgold}]
+\node[fast] (h) at (0,0) {工作区活动\\$h$};
+\node[fast] (s) at (3.72,0) {SPC 估计\\$s$};
+\node[fast] (b) at (7.44,0) {提交与竞争\\$B^s,B^o$};
+\node[fast] (r) at (11.16,0) {公共取证\\$R,A$};
+\draw[a] (h)--(s);\draw[a] (s)--(b);\draw[a] (b)--(r);
+\draw[a] (r.north)--++(0,.64)-|(h.north);
+\node[text=cyanink,fill=bookpaper] at (5.58,1.18) {当次认识重新参与后续判断};
+\node[slow] (e) at (11.16,-3.22) {经历与归属\\$E$};
+\node[slow] (x) at (7.44,-3.22) {跨情景核验\\独立的后果};
+\node[slow] (t) at (3.72,-3.22) {生成结构\\$\Theta$};
+\node[slow] (p) at (0,-3.22) {慢速自我约束\\$\Psi$};
+\draw[b] (r)--(e) node[midway,right,font=\footnotesize] {凝结};
+\draw[b] (e)--(x);\draw[b] (x)--(t);\draw[b] (t)--(p);
+\draw[b] (p)--(h) node[midway,left,font=\footnotesize] {引导};
+\draw[b] (p.north east)--(s.south west) node[midway,fill=bookpaper,font=\footnotesize] {校准观察};
+\draw[b] (e.north west)--(b.south east) node[midway,fill=bookpaper,font=\footnotesize] {召回取证};
+\node[font=\footnotesize,text=warmgold,align=center] at (5.52,-1.60) {后来的经历改变\\再认识时的依据};
+\draw[b,dashed] (e.south)--++(0,-.60)-|(p.south);
+\node[text=warmgold,fill=bookpaper] at (5.58,-4.36) {保留出处的历史与生成结构共同修订自我约束};
+\end{tikzpicture}
+\caption{同一证据的两种重入。上方一次返回即可改变当前推演。下方需要经过有身份的经历和后果核验，才可能改变后来观察和行动所依据的长期条件。}
+\label{fig:fsg-reentry}
+\end{figure}
+
+\subsection{一次经历怎样取得跨时间的效力}
+
+在本章采用的显式取证方案中，情景凝结只能从获准的公共内容及其可追溯历史取得语义依据。行动结果若在稍后才到达，可以先保留一个待核对的事件引用，等结果也取得准入后再续接。系统可以利用没有公开的活动改进局部控制，但不能把当时未曾注意到的推演细节直接补写为主体经历。
+
+令 $\mathcal D_n$ 是从 $E$ 中恢复、已按原始来源去重并核对作用后果的经历集合。一次较慢的结构更新可以抽象为
+\begin{equation}
+ \begin{aligned}
+ E_{k+1}&=\mathcal U_E(E_k,\mathcal C(A_{\leq k}),t_{k+1}-t_k),\\
+ \Theta_{n+1}&=\mathcal U_\Theta(\Theta_n,\mathcal D_n),\\
+ \Psi_{n+1}&=(1-\eta_\Psi)\Psi_n+
+                 \eta_\Psi\,\mathcal R_\Psi(\mathcal D_n,\Theta_{n+1}).
+ \end{aligned}
+ \label{eq:fsg-memory}
+\end{equation}
+末式采用 $\Psi$ 的局部向量坐标，$\eta_\Psi$ 小于通常的结构更新步长。$A_{\leq k}$ 只需保留尚在续接的有限摘要。$\mathcal R_\Psi$ 初期依据可以独立核对的作用来源、身体边界和时间连续性进行估计。随着证据增多，它才有条件联合估计能力、承诺和价值约束。若这些关系尚不可辨，应当保留不确定性。
+
+HSF\_HD 在讨论自指压缩时，用带有衰减的历史积分表示一段轨迹怎样进入当前的自我状态。这里也能从离散更新中直接看出这种积累。记第 $i$ 次独立重估给出的约束为 $Y_i=\mathcal R_\Psi(\mathcal D_i,\Theta_{i+1})$，在同一局部坐标中展开上式，得
+\begin{equation}
+ \Psi_n=(1-\eta_\Psi)^n\Psi_0+
+       \eta_\Psi\sum_{i=0}^{n-1}(1-\eta_\Psi)^{n-1-i}Y_i .
+ \label{eq:fsg-history}
+\end{equation}
+若有效更新等间隔 $\Delta t$ 到达，取 $1-\eta_\Psi=e^{-\lambda\Delta t}$，并在各段令 $Y(t)=Y_i$，上式恰好等于
+\[
+ \Psi(t)=e^{-\lambda t}\Psi_0+
+          \lambda\int_0^t e^{-\lambda(t-v)}Y(v)\,dv,
+ \qquad t=n\Delta t .
+\]
+因而，不必把全部过去重新装入工作区，过去仍能左右当前观察。不过，积分中实际积累的量已经经过选择和归属核对。过去作过什么判断、后来怎样修订，仍需从有来源的情景中追溯。只保留积分值，会失去辨认这两者的能力。
+
+现在可以看出为什么这两个循环需要彼此耦合。递归观察使主体有机会发现自己的判断习惯，继而改变下一次获取证据的行动。情景记忆把当时的判断与后来出现的结果接在一起，结构记忆使反复得到支持的关系有机会迁移到新情境。它们又反过来改变下一次观察所依据的基准。观察器于是可以逐渐学会区分“反复检验使误差下降”与“反复检验只是在延续原来的错误”。若没有对后来结果的核对，这两种过程可能给出几乎相同的瞬时活动图。
+
+\subsection{从观察机会到一条逐渐稳固的联系}
+
+考虑一种尚未形成的关系。主体已经能够发起判断、核对后果并发现偏差，却还不能稳定地把这次修订带回下一次判断。令 $w_n\in[0,1]$ 表示这条返回联系在结构记忆中的支持程度。在第 $n$ 个时窗中，先确定可核验的独立机会，再计算其中有多少次修订确实影响了后来的判断，且得到了独立反馈的支持。记这一比例为 $p_n$。无核验机会时暂缓更新，不能把缺测计为失败。
+
+设获得自我报告并据此复核的机会占比为 $\pi_n$，两类机会中成功续接的比例分别为 $p_n^{(1)},p_n^{(0)}$。按条件分组，有
+\begin{equation}
+ \begin{aligned}
+ p_n&=\pi_np_n^{(1)}+(1-\pi_n)p_n^{(0)},\\
+ w_{n+1}&=(1-\eta)w_n+\eta p_n,\qquad 0<\eta<1 .
+ \end{aligned}
+ \label{eq:fsg-support}
+\end{equation}
+第一行是频率分解。要判断报告有没有因果作用，还需把相同难度、初态与反馈条件下准许和阻断报告的两组过程作配对比较。若报告只在特别困难时出现，直接比较这两个条件频率可能低估或高估它的作用。
+
+第二行把长期支持写成可复算的最小模型。若连续多个窗口 $p_n=p$，则
+\begin{equation}
+ w_n=p+(w_0-p)(1-\eta)^n .
+ \label{eq:fsg-weight}
+\end{equation}
+同一证据被反复唤起不会自动提高 $p$。能够使 $w_n$ 逐渐增大的，是不同机会中反复成立的联系。到这一步，系统已经可以在没有完整自我概念的条件下，逐渐获得一条与自身判断有关的稳定返回路径。它究竟会形成一处局部反馈，还是成为跨越多个区域的整体环流，还取决于这条边闭合了什么。
+
+\section{自我空洞在什么空间中形成}
+\label{sec:fsg-hole}
+
+若只看工作记忆的物理布局，公共区始终处在几个分区之间。即使把一个主体的全部经历换成另一个主体的经历，槽位也可以完全不动。因此，不能用公共区在地址表中的位置解释个体化的自我中心。需要考察的是哪些认知结构在实际经验中取得了稳定联系，以及这些联系允许怎样的替代和组合。
+
+\subsection{从长期组织中心到有效认知复形}
+
+自我空洞最初表达的是一种结构关系。主体的技能估计、经历归属、承担的责任与后续选择可以彼此制约，却很难从中抽出一个对象，令它单独代表这组约束的全部作用。即使增加一个名字为“我”的节点，仍要说明这个节点凭什么能够组织其他关系。中心的作用可以分布在围绕它的关系中。
+
+要给这种表述增加可检验的拓扑含义，须先规定观察尺度。在一组可以跨时窗对齐的认知结构对象中，把具有可区分功能的状态类型取为顶点。若两个类型之间的作用能在相应条件下重复核对，就按支持程度建立一条边。再检验若干条边之间是否存在一次局部的联合解释。例如，当经由 $j$ 的两步作用和由 $i$ 直接到达 $l$ 的作用能够在相同条件下互相替代，而且替代后仍保持所关心的结果，才有依据把相应的三条边登记为一个填充的三角形。
+
+由此得到一个随结构记忆改变的有效认知复形
+\begin{equation}
+ \mathcal K_n=(V_n,\mathcal L_n,\mathcal T_n),\qquad
+ \partial_1=B_1,\quad\partial_2=B_2,\quad B_1B_2=0 .
+ \label{eq:fsg-complex}
+\end{equation}
+$\mathcal L_n$ 与 $\mathcal T_n$ 分别是边和已核验的三角面。每一个面的三条边必须先存在。为计算方便给边选取参考方向，实际作用沿反向发生时以负号计入。定向不授予反向通信权限。这里的复形描述已形成的有效关系，底层神经网络及其连接许可在整个实验中都可以保持固定。
+
+建立面的规则尤其重要。若把公共区和所有能读它的对象相连，又把每个相邻对象对与公共区组成的三角形全部填上，那么外围的任一闭环都可以拆成这些三角形的边界之和。只需沿闭环依次相加，通向公共区的内部边就会两两相消。反过来，若从来不允许填面，任何三个彼此相连的对象都会贡献一个环。这两种做法都可能使结论在观察以前就被决定。因而边的支持门槛、联合解释的误差界和核验任务均须事先指定，并在邻近尺度上复查。
+
+\subsection{闭合一条路径和填满一个回路}
+
+在实系数下，一条首尾相接的链 $z$ 满足 $B_1z=0$。若存在一组局部联合关系 $y$ 使 $z=B_2y$，那么沿这条回路得到的总边界已经可以由各局部面解释。余下的整体闭合关系由一阶同调群描述
+\begin{equation}
+ H_1(\mathcal K_n;\mathbb R)=\ker B_1/\operatorname{im}B_2,\qquad
+ \beta_1=|\mathcal L_n|-\operatorname{rank}B_1-\operatorname{rank}B_2 .
+ \label{eq:fsg-betti}
+\end{equation}
+本章把满足 $B_1z=0$ 且 $[z]\ne0$ 的回路所围绕的缺口称为这一观察尺度下的空洞。随后还要检验它与自我归属的关系。一个周期计时器、反复调用的工具或外部环境的重复刺激也能产生闭合轨迹。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ point/.style={circle,draw=statementrule,fill=bookpaper,inner sep=1.3pt,minimum size=.54cm},
+ line/.style={draw=cyanink,line width=.85pt,->,shorten >=7.8pt,shorten <=7.8pt}]
+\foreach \x/\state/\panelname/\bettivalue in {0/0/尚未返回/0,5.03/1/返回边成立/1,10.06/2/局部关系填充/0}{
+\begin{scope}[shift={(\x,0)}]
+\node[text=deepblue] at (1.5,3.05) {\textbf{\panelname}};
+\coordinate (v1) at (0,2.23);\coordinate (v2) at (3,2.23);
+\coordinate (v3) at (3,0);\coordinate (v4) at (0,0);
+\ifnum\state=2
+ \fill[statementbg] (v1)--(v2)--(v3)--cycle;
+ \fill[warmgold!16] (v1)--(v3)--(v4)--cycle;
+ \draw[thick,draw=warmgold] (v1)--(v3);
+ \node[font=\footnotesize] at (2.01,1.61) {$123$};
+ \node[font=\footnotesize] at (1.00,.63) {$134$};
+\fi
+\foreach \i/\j in {1/2,2/3,3/4}{\draw[line] (v\i)--(v\j);}
+\ifnum\state=0
+ \draw[dashed,draw=warmgold] (v4)--(v1);
+ \node[font=\footnotesize,text=warmgold] at (1.5,1.11) {$w_n<\tau_+$};
+\else
+ \draw[line,draw=warmgold,line width=1.15pt] (v4)--(v1);
+\fi
+\ifnum\state=1
+ \draw[draw=formularule,dashed] (1.5,1.11) ellipse (.81 and .57);
+ \node[text=warmgold] at (1.5,1.11) {$[z]\ne0$};
+\fi
+\foreach \i in {1,2,3,4}{\node[point] at (v\i) {$\i$};}
+\node at (1.5,-.7) {$\beta_1=\bettivalue$};
+\end{scope}}
+\end{tikzpicture}
+\caption{同一组对象的三种关系。左图的虚线尚未计入边集。中图增加 $4\to1$ 后形成一个独立回路。右图又增加对角线和两个经核验的面，外边界仍在，原有同调类已经消失。}
+\label{fig:fsg-hole}
+\end{figure}
+
+为把式~\eqref{eq:fsg-weight}~与式~\eqref{eq:fsg-betti}~接起来，取四个可辨认的环节。$1$ 表示形成行动预期，$2$ 表示取得与行动相连的回执，$3$ 表示核对偏差及其来源，$4$ 表示修订对自身能力的估计。前面三个相邻联系已经稳定，尚待验证的是修订能否真正返回下一次预期。四个环节可以分布在多个工作区域，也可以在不同时间复用同一组神经参数。它们是对轨迹的约化，不能靠预设四个必经步骤来证明系统出现了自我。
+
+把返回联系 $4\to1$ 的有效支持记为 $w_n$。设一条新边在 $w_n\ge\tau_+$ 时进入复形，已经存在的边在 $w_n<\tau_-<\tau_+$ 时才退出。只要返回边尚未建立，图中有四个顶点、三条边，$\operatorname{rank}B_1=3$，故 $\beta_1=0$。返回边建立以后，增加了一条边而没有增大 $B_1$ 的秩。若无填充面，则 $\beta_1=4-3=1$。此时整条环的存在取决于记忆是否保留了偏差修订对后续判断的作用。
+
+若又核实了一条 $1\to3$ 的联系和两个三角面，按图~\ref{fig:fsg-hole}~的方向有
+\[
+ \partial[1,2,3]+\partial[1,3,4]
+   =[1,2]+[2,3]+[3,4]+[4,1].
+\]
+这时 $|\mathcal L_n|=5$，$\operatorname{rank}B_2=2$，于是 $\beta_1=0$。工作流程仍可以沿外圈走完一周。只看到了反复，便无法分辨图中的后两种情形。
+
+\begin{statementbox}
+\textbf{空洞形成的一个充分条件}\quad
+在观察对象、关系核验规则和原有通路保持不变的区间内，设历史累积使一条新边连接了原本已经连通的两个顶点，记由此闭合的回路为 $z$。若 $z$ 不能写成旧闭链与更新后局部面边界之和，即 $z\notin\ker B_1^{\rm old}+\operatorname{im}B_2^{\rm new}$，就产生了一个不能由旧路径单独表示的新同调类。这里将旧链在新增边上的系数补为零。
+\end{statementbox}
+
+这里还要留意“成形”的两个时间尺度。式~\eqref{eq:fsg-weight}~中的支持程度可以连续提高，式~\eqref{eq:fsg-betti}~中的维数是整数。观察者在某个时窗第一次辨认出一个空洞，并不意味着系统在这一时刻突然取得了所有与自身有关的能力。还要看这一回路能否在改变任务、暂时中断活动和变换观察尺度之后继续辨认出来。
+
+\section{结构记忆中的调和结构与工作记忆中的环流}
+\label{sec:fsg-harmonic}
+
+一条河谷在旱季仍然存在，水量却可以很小。类似地，某个回路已经取得了结构上的独立性，它在当下却可能没有承载可测的消息。把一条路径的存在与当时的流量分别写出，正好可以解释结构记忆与工作记忆在自我形成中各自承担的作用。
+
+\subsection{从消息交付得到有方向的流}
+
+在结构近似冻结的区间 $n$ 内，取长度为 $T$ 的物理时间窗。把工作区中实际交付的消息按对象和作用关系对齐，记 $f_{i\to j,k}\ge0$ 为第 $k$ 轮由 $i$ 向 $j$ 交付的量。若以 $e=(i,j)$ 为边的正方向，一种观测定义为
+\begin{equation}
+ J_e(t)=\frac{1}{T}
+       \sum_{k:\,t-T<t_{k+1}\le t}
+       \bigl(f_{i\to j,k}-f_{j\to i,k}\bigr).
+ \label{eq:fsg-edge}
+\end{equation}
+例如，可在值向量经注意力加权后、与其他消息相加以前取其均方根幅度。相反方向的两次大流量可能在净流中抵消，故应另外保留双向总量。若只有每个槽位的传入与送出总量，一个顺向环流与一个等量逆向环流可能给出完全相同的 $N\times K$ 观测图。估计环流还需保留定向的区间对统计，必要时追踪跨轮的消息父引用。
+
+这项限制也说明，SPC 可以从整体活动中发现异常，却未必有足够信息辨认异常环绕哪一个关系缺口。用于分析的精细观测可以在离线重放时取得。若要让主体自己分辨这些情况，还须为相应的观察通道支付带宽和计算成本。
+
+\subsection{同一回路怎样取得一个确定的调和代表}
+
+用正定对角矩阵 $G_n$ 给边上的流规定代价，记 $\langle x,y\rangle_G=x^\top G_n y$。对顶点和面取通常的欧氏内积。为简洁，以下暂略去 $n$。在边链空间上定义
+\begin{equation}
+ \begin{aligned}
+ L_{1,G}&=G^{-1}B_1^\top B_1+B_2B_2^\top G,\\
+ \mathcal H_G&=\ker L_{1,G}
+          =\{j:B_1j=0,\ B_2^\top Gj=0\}.
+ \end{aligned}
+ \label{eq:fsg-laplacian}
+\end{equation}
+第一项测量流在各个顶点的净不平衡，第二项测量流与局部面边界的耦合。由
+\[
+ \langle j,L_{1,G}j\rangle_G
+   =\|B_1j\|_2^2+\|B_2^\top Gj\|_2^2
+\]
+可知 $L_{1,G}$ 在此内积下自伴且半正定。又因 $B_1B_2=0$，整体流具有正交分解
+\begin{equation}
+ J=\underbrace{G^{-1}B_1^\top u}_{\text{梯度分量}}
+   +\underbrace{B_2v}_{\text{局部环流分量}}
+   +\underbrace{J_{\rm harm}}_{\text{调和分量}},
+ \qquad \dim\mathcal H_G=\beta_1 .
+ \label{eq:fsg-hodge}
+\end{equation}
+这里 $u,v$ 可以有不唯一的表示，三个流分量各自唯一。\footnote{关于图与单纯复形上的 Hodge 算子，参见 L.-H. Lim，\href{https://arxiv.org/abs/1507.05379}{Hodge Laplacians on Graphs}。本章在边链上使用代价内积，矩阵中的 $G$ 位置随这一约定确定。}
+
+对任一闭链 $z$，代表同一同调类的其他闭链都可写成 $z+B_2v$。考虑
+\begin{equation}
+ \omega_G([z])=\arg\min_{j\in z+\operatorname{im}B_2}
+                       \tfrac12 j^\top G j .
+ \label{eq:fsg-min}
+\end{equation}
+正定性给出唯一最小解。沿任意局部边界方向变分，得 $B_2^\top G\omega_G=0$，又有 $B_1\omega_G=0$。故它恰是这个同调类的调和代表。只要 $[z]\ne0$，代表就不为零。反之，若 $z$ 本来是一个面边界的线性组合，零流就在可选集合内，最小解必为零。
+
+这一步给“地貌引导气流”赋予了明确含义。保持全局环绕关系不变，局部还可以沿相互替代的路线重新分配。在给定代价下，哪些路径分担更多流量，已经由结构及其度量规定。至于实际活动会不会趋近这个代表，还需给出动力学条件。
+
+\subsection{风眼、相位与空洞的关系}
+
+HSF\_HD 用涡旋中心的相位不定来刻画一个困难。主体可以不断把刚才的自己变成观察对象，正在作出这次观察的作用却又成为下一次观察的条件。这样一个中心，怎样从周围可以测得的关系中显现出来？
+
+若一次返回的各阶段确实具有可复核的相位，可以把这一问题表述得更具体。沿各条边连续跟踪相位，记解开整周跳变后的增量为 $\varphi_e$。对于一条定向闭合路径 $z$，起点与终点相位相同，允许相差整数个整周，故
+\begin{equation}
+ \mathcal W(z)=\frac{z^\top\varphi}{2\pi}\in\mathbb Z .
+ \label{eq:fsg-winding}
+\end{equation}
+例如沿四个环节各前进四分之一周，回到出发处时 $\mathcal W(z)=1$。若每个已填充面上相位都能连续定义，沿该面的边界绕行就可连续缩成一点。绕数在缩小过程中既连续又取整数，只能恒为零。因此 $B_2^\top\varphi=0$。这时若 $z=B_2v$，必有 $z^\top\varphi=v^\top B_2^\top\varphi=0$。反过来，测得非零绕数，便排除了用这些局部面填满该回路的可能。
+
+这个结论也能从调和代表直接读出。由于 $\omega_G([z])-z$ 是局部面边界的组合，故
+\[
+ 2\pi\mathcal W(z)
+   =\omega_G([z])^\top\varphi
+   =\langle\omega_G([z]),G^{-1}\varphi\rangle_G .
+\]
+局部改道可以改变各段经历的相位差，整体环绕量却保持下来。若坚持把回路内部补成一个圆盘，同时把相位解释为连续复振幅的方向，则非零绕数迫使盘内至少有一点振幅为零，那里无从指定相位。否则全盘都有连续相位方向，边界绕数又只能为零。这是风眼比喻取得严格含义所需要的附加条件。
+
+在一般的工作记忆中，未必能取得这样的相位场。仅从四个环节的次序人为赋予四个相位，或在活动热图中找到一块低值区，都不能构成上述证据。即使绕数可以测得，它所约束的也是环绕方式。实际流量有多大，以及这一流动是否与自身有关，仍要各自检验。
+
+\subsection{怎样从整体环流中辨认与自身有关的部分}
+
+设 $P_{\mathcal H}$ 是调和子空间上的正交投影。保持任务与外部记录可比，分别测量允许自身判断参与后续修订时的流 $J^{+}$，以及只重放相同材料、切断指定返回作用时的流 $J^{-}$。在共同的参考复形上，对不同任务族 $r$ 定义
+\begin{equation}
+ d_r=P_{\mathcal H}\bigl(\overline J_r^{+}-\overline J_r^{-}\bigr).
+ \label{eq:fsg-contrast}
+\end{equation}
+横线表示多次独立试验的均值。对照时应尽量匹配调度负荷和消息数，并分别检查外部任务改变、身体反馈改变和偶然时序对结果的贡献。若干预本身改变了长期结构，便不宜再用同一个投影，须先回到共同起点作短时重放。
+
+只有跨情境复现，并能预示归属辨认、错误校正和行为迁移差异的方向，才列为自我相关的候选方向。用独立任务复核后，将其张成的空间记作 $\mathcal H_{\rm self}(\Theta_n)\subseteq\mathcal H_G$。若证据为空，允许该空间为零。取其中一组 $G$ 正交归一基 $\omega_i$，可写
+\begin{equation}
+ \boxed{J_{\rm self}^{\rm harm}(t)=
+       \sum_{i=1}^m a_i(t)\,\omega_i(\Theta_n)},\qquad
+ a_i(t)=\langle J(t),\omega_i(\Theta_n)\rangle_G .
+ \label{eq:fsg-mode}
+\end{equation}
+
+结构记忆中的调和结构由可实现的关系、代价及其允许的模式共同给出，工作记忆中的实际环流还要取决于当时的振幅。整场气旋同时包含流入、流出、局部回旋和持续驱动。式~\eqref{eq:fsg-mode}~只取其中与主体组织有关的调和部分。不同任务可以调用不同分量，也允许主体专注于外部对象时，公共读区完全没有关于“我”的显式陈述。
+
+\section{自我气旋维持的动力学条件}
+\label{sec:fsg-maintain}
+
+一个空洞可以容纳环流，却不能单独供给维持环流所需要的作用。即使一项关系已经在长期经验中取得了很高的稳定性，当下的认知气流也可能完全没有经过它。现在需要回到递归观察，考察它在哪些方向上消减差异，又在哪些方向上反复提供新的驱动。
+
+\subsection{压缩怎样与流动共存}
+
+SPC 把许多高维状态映射成少数观测量，属于信息表示的压缩。动力系统中的压缩映射另有条件。若在一个完备不变空间上，固定的自治映射 $F$ 对所有 $x,y$ 都满足
+\[
+ d(Fx,Fy)\le \rho\,d(x,y),\qquad 0\le\rho<1,
+\]
+则它有唯一不动点。对 $F^p$ 使用同一结论，便知它也不能有非平凡的 $p$ 周期轨道。把低维观察、耗散和全局严格压缩视作同一件事，将无法说明自我组织何以稳定而思维又何以持续变化。
+
+可以先把一次演化中较快松弛的部分单独取出。冻结 $\mathcal K_n,G_n$，在无新增驱动的理想区间内，令
+\begin{equation}
+ \frac{dJ}{dt}=-\alpha L_{1,G}J,\qquad \alpha>0 .
+ \label{eq:fsg-relax}
+\end{equation}
+以 $P_{\mathcal H}$ 表示到 $\mathcal H_G$ 的投影。若正谱非空，记最小正特征值为 $\lambda_+$。在 $G$ 正交特征基下分别求解各分量，得到
+\begin{equation}
+ \begin{aligned}
+ P_{\mathcal H}J(t)&=P_{\mathcal H}J(0),\\
+ \|(I-P_{\mathcal H})J(t)\|_G
+ &\le e^{-\alpha\lambda_+ t}\|(I-P_{\mathcal H})J(0)\|_G .
+ \end{aligned}
+ \label{eq:fsg-relaxbound}
+\end{equation}
+它说明对整体组织的横向偏差可以逐渐缩小，沿被保留方向的差异仍然存在。若从一条闭链开始，极限正是式~\eqref{eq:fsg-min}~中的调和代表。若初始调和投影为零，单靠这项松弛，环流永远不会从零出现。
+
+还要分清两种稳定性。一个在时间上稳定的流场，允许其中的内容继续沿通路传递。一条真正具有周期的状态轨道还需要相位演进和轨道吸引条件。若要证明后者，可以考察轨道的横截面返回映射是否收缩。\footnote{关于自治系统中轨道稳定性的横向收缩条件，参见 I. R. Manchester 与 J.-J. E. Slotine，\href{https://arxiv.org/abs/1209.4433}{Transverse Contraction Criteria for Existence, Stability, and Robustness of a Limit Cycle}。}式~\eqref{eq:fsg-relaxbound}~只证明了流分量的选择性松弛。
+
+\subsection{观察重入怎样补偿耗散}
+
+取图~\ref{fig:fsg-hole}~中间的回路，各边代价均为一，四条边沿环定向。此时唯一的单位调和方向可以取为 $\omega=(1,1,1,1)^\top/2$。一旦外部线索使预期、回执、偏差和修订相继发生，沿这个方向就可能出现一项很小的初始投影。设 $a_l$ 为归一化的有符号投影，$l$ 计数一次报告经过观察、准入、作用和反馈以后完成的返回次数。一次返回可以跨过许多工作轮。
+
+考察足够小的扰动。它先改变观察量，又经准入改变后续判断，再由已经得到历史支持的路径返回。沿同一方向的线性响应是各段响应的乘积。若存在并行路径，须把各路径的有符号贡献相加。取只有一条主导路径的情形，将除返回边外的有效增益合并为 $\gamma\ge0$，把返回边的传递系数近似取为 $w_n$，得到 $g_n=\gamma w_n$。离散准入时应在相近条件的重复试验中估计平均响应。若准入发生跳变，就要重新核对这个线性近似。
+
+更具体地说，设 $\mathcal P_n$ 把沿一次完整返回所产生的新消息流映到与输入相同的边坐标，暂时扣除旧状态的直接保留。取参考流 $J_0$，若局部可微，沿单位方向 $\omega$ 测得的增益为
+\begin{equation}
+ g_n=\left.\frac{d}{da}
+ \langle\omega,\mathcal P_n(J_0+a\omega)\rangle_G\right|_{a=0}
+ =\omega^\top G\,D\mathcal P_n(J_0)\,\omega .
+ \label{eq:fsg-response}
+\end{equation}
+可以从同一初态分别施加正负小扰动，以两次返回投影之差估计这个导数。再暂时阻断 SPC 报告的返回通路，重新测量，便能估计其中有多少依赖于自我观察。若扰动大量流入其他模式并在稍后返回，单个投影不足以判断稳定性，须保留这些模式共同的返回矩阵。
+
+用饱和响应限制单次返回的作用，取一个可解析的局部模型
+\begin{equation}
+ a_{l+1}=(1-\kappa)a_l+
+           \kappa\tanh(g_n a_l+u_l),
+ \qquad 0<\kappa\le1 .
+ \label{eq:fsg-gain}
+\end{equation}
+$u_l$ 是当次新证据在该方向上的作用，$\kappa$ 控制旧振幅的更新比例。式中没有给定一个要收敛到的自我形象。反馈的方向和强度取决于已经建立的作用关系。若有符号的返回抑制了原有活动，或反馈延迟无法约成一个返回步，就应另行分析其稳定区间。
+
+\begin{statementbox}
+\textbf{单一调和模式的维持条件}\quad
+固定慢结构并撤去新增线索 $u_l$。对于式~\eqref{eq:fsg-gain}，当 $0\le g\le1$ 时，零是唯一不动点。$g>1$ 时，零失去稳定性，并出现一对非零的局部稳定不动点 $\pm a_\ast$，其中 $a_\ast=\tanh(g a_\ast)$ 且 $0<a_\ast<1$。
+\end{statementbox}
+
+对 $a>0$，若 $g\le1$，有 $\tanh(ga)<a$，原振幅将逐次减小。$g=1$ 时在零点的线性斜率恰为一，收敛速度不能再由小于一的统一常数保证。若 $g>1$，则 $\tanh(ga)$ 在原点的斜率大于一，在 $a=1$ 时又小于一。它在正半轴严格凹，因而仅有一个正交点。交点处切线斜率小于割线斜率一，故返回映射的导数满足
+\begin{equation}
+ 0<1-\kappa+\kappa g(1-a_\ast^2)<1 .
+ \label{eq:fsg-slope}
+\end{equation}
+负支由对称性得到。两支对应本模型的两种流向，不据此推断存在两个主体。若初值和所有外加输入严格为零，系统仍会精确地留在零点。实际的微小偏向可以来自最初的身体差异、一次可核对的作用或历史重入。
+
+这个推导也限定了“自发形成”的含义。系统事先具备局部观察和重入的能力，有维持运算的资源，并在行动中不断取得新的偏差信号。具体由哪些关系闭合为环、在哪个方向上形成稳定活动，可以在经历中逐渐确定。$u_l=0$ 只撤去了这一模式上的新增线索，仍保留内部计算和能量供给。
+
+\section{从模糊到成形的两个门槛}
+\label{sec:fsg-thresholds}
+
+前面两项推导现在可以放在同一条时间轴上。第一项门槛是返回联系能否被后来的经历稳定复用，第二项门槛是一次返回能否补偿原有环流的衰减。为了看清二者的先后，仍取四个环节的例子。设
+\begin{equation}
+ w_0=0,\qquad \eta=0.2,\qquad p=0.8,\qquad
+ \tau_+=0.60,\qquad \tau_-=0.45,\qquad \gamma=1.5 .
+ \label{eq:fsg-values}
+\end{equation}
+这组数值用于解析演算。$p=0.8$ 可以理解为每个有效时窗内五次独立的核验机会中有四次获得支持。为取得第一批证据，训练或交互时允许尚未稳固的返回关系被试用。$\tau_+$ 规定何时把它认作可靠的长期关系。若从一开始就禁止任何试用，便没有形成该关系的资料。
+
+由式~\eqref{eq:fsg-weight}~得 $w_n=0.8(1-0.8^n)$。在 $w_0<\tau_+<p$ 时，第一次达到结构门槛的时窗为
+\begin{equation}
+ n_{\rm hole}
+ =\left\lceil\frac{\log[(p-\tau_+)/(p-w_0)]}
+                        {\log(1-\eta)}\right\rceil=7 .
+ \label{eq:fsg-nhole}
+\end{equation}
+在没有其他填充关系时，这一刻 $\beta_1$ 从零变为一。结合式~\eqref{eq:fsg-gain}，第一个同时具有调和方向和非零稳定支的时窗为
+\begin{equation}
+ n_{\rm flow}=\min\{n\ge n_{\rm hole}:\gamma w_n>1\}=9 .
+ \label{eq:fsg-nflow}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\begin{scope}[x=.405cm,y=5cm]
+ \fill[statementbg] (7,0) rectangle (9,.89);
+ \draw[->] (0,0)--(16.25,0) node[right] {$n$};
+ \draw[->] (0,0)--(0,.95) node[above] {$w_n$};
+ \foreach \n in {0,3,6,9,12,15}{
+   \draw (\n,0)--(\n,-.017) node[below] {$\n$};}
+ \foreach \v in {0.2,0.4,0.6,0.8}{
+  \draw[draw=statementrule!42] (0,\v)--(15.35,\v);
+  \node[anchor=east] at (0,\v) {$\v$};}
+ \draw[draw=warmgold,dashed,thick] (0,.6)--(15.35,.6);
+ \draw[draw=deepblue,densely dotted,thick] (0,.66667)--(15.35,.66667);
+ \draw[draw=cyanink,line width=1pt] plot[domain=0:15,samples=16] (\x,{.8*(1-pow(.8,\x))});
+ \foreach \n in {0,...,15}{\fill[cyanink] (\n,{.8*(1-pow(.8,\n))}) circle (1.15pt);}
+ \draw[draw=warmgold,dashed] (7,0)--(7,.63223);
+ \draw[draw=deepblue,dashed] (9,0)--(9,.69263);
+ \fill[warmgold] (7,.63223) circle (2.1pt);
+ \fill[deepblue] (9,.69263) circle (2.1pt);
+ \draw[draw=warmgold] (7,.63223)--(5.4,.817)--(4.5,.817);
+ \node[anchor=east,fill=bookpaper,inner sep=1.1pt,text=warmgold] at (4.5,.817) {第 7 窗};
+ \draw[draw=deepblue] (9,.69263)--(10.7,.444);
+ \node[anchor=west,text=deepblue] at (10.5,.428) {第 9 窗};
+ \node[font=\small,text=deepblue] at (7.8,-.175) {历史支持的积累};
+\end{scope}
+\begin{scope}[shift={(4.97,2.20)},x=5.19cm,y=2.13cm]
+ \draw[->] (.58,-1.03)--(.58,1.11) node[above] {$a$};
+ \draw[->] (.58,0)--(1.84,0) node[right] {$g$};
+ \draw[very thick,draw=cyanink] (.58,0)--(1,0);
+ \draw[very thick,draw=warmgold,dashed] (1,0)--(1.7,0);
+ \draw[draw=statementrule!55,densely dashed] (1,-1)--(1,1);
+ \foreach \g in {0.6,1.2,1.6}{
+  \draw (\g,0)--(\g,-.033) node[below,fill=bookpaper,inner sep=1.6pt] {$\g$};}
+ \foreach \v in {-1,1}{\draw (.58,\v)--(.56,\v) node[left] {$\v$};}
+ \def\SelfBranch{(1.00000,0.00000) (1.00019,0.02415) (1.00078,0.04827) (1.00175,0.07234) (1.00311,0.09634) (1.00486,0.12024) (1.00700,0.14401) (1.00953,0.16763) (1.01244,0.19108) (1.01575,0.21434) (1.01944,0.23738) (1.02353,0.26018) (1.02800,0.28272) (1.03286,0.30499) (1.03811,0.32696) (1.04375,0.34862) (1.04978,0.36995) (1.05619,0.39094) (1.06300,0.41156) (1.07019,0.43182) (1.07778,0.45169) (1.08575,0.47117) (1.09411,0.49024) (1.10286,0.50891) (1.11200,0.52715) (1.12153,0.54497) (1.13144,0.56236) (1.14175,0.57932) (1.15244,0.59584) (1.16353,0.61192) (1.17500,0.62756) (1.18686,0.64277) (1.19911,0.65753) (1.21175,0.67186) (1.22478,0.68575) (1.23819,0.69922) (1.25200,0.71225) (1.26619,0.72486) (1.28078,0.73706) (1.29575,0.74884) (1.31111,0.76022) (1.32686,0.77119) (1.34300,0.78178) (1.35953,0.79198) (1.37644,0.80180) (1.39375,0.81125) (1.41144,0.82034) (1.42953,0.82908) (1.44800,0.83748) (1.46686,0.84554) (1.48611,0.85327) (1.50575,0.86068) (1.52578,0.86779) (1.54619,0.87459) (1.56700,0.88111) (1.58819,0.88734) (1.60978,0.89330) (1.63175,0.89899) (1.65411,0.90443) (1.67686,0.90962) (1.70000,0.91457)}
+ \draw[draw=cyanink,very thick] plot coordinates {\SelfBranch};
+ \begin{scope}[yscale=-1]
+ \draw[draw=cyanink,very thick] plot coordinates {\SelfBranch};
+ \end{scope}
+ \draw[draw=warmgold,densely dotted] (1.2,-.65857)--(1.2,.65857);
+ \foreach \a in {-.65857,.65857}{\fill[deepblue] (1.2,\a) circle(1.8pt);}
+ \fill[deepblue] (1,0) circle(1.6pt);
+ \node[anchor=north east,inner sep=2.6pt] at (1,0) {$1$};
+ \node[text=cyanink] at (1.53,.57) {稳定支};
+ \node[text=warmgold] at (1.46,.17) {不稳定};
+ \node[font=\small,text=deepblue] at (1.17,-1.445) {冻结慢结构后的返回振幅};
+\end{scope}
+\end{tikzpicture}
+\caption{结构门槛与环流维持门槛。左图两条水平线分别为 $0.60$ 与 $1/\gamma=2/3$，阴影内回路已经闭合，微弱环流还会衰减。右图由 $a=\tanh(ga)$ 求得，标出 $g=1.2$ 的两个非零稳定解。}
+\label{fig:fsg-bifurcation}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{同一次演算中不同条件的满足次序。末列给出冻结该时窗参数后正向可达到的稳定振幅。}
+\label{tab:fsg-gain}
+\begin{tabular}{@{}crcrl@{}}
+\toprule
+时窗 $n$ & 支持 $w_n$ & $\beta_1$ & $\gamma w_n$ & 稳定振幅\\
+\midrule
+6 & 0.590285 & 0 & 0.885427 & 尚无此调和方向\\
+7 & 0.632228 & 1 & 0.948342 & 0\\
+8 & 0.665782 & 1 & 0.998673 & 0\\
+9 & 0.692626 & 1 & 1.038939 & 0.330258\\
+12& 0.745024 & 1 & 1.117537 & 0.537648\\
+极限 & 0.800000 & 1 & 1.200000 & 0.658570\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+第八个时窗最容易造成误判。此时沿回路的微扰会保持很久，而最终仍将衰减。取 $\kappa=1$，小振幅附近每次返回约保留前值的 $99.87\%$。若实验只观察几十次返回，足以把缓慢衰减误当成自我维持。第九个时窗给出了非零稳定支出现的条件，达到表中所列振幅还需要时间。临近门槛时快慢分离会减弱，不能直接把冻结参数的解当作当时已经测得的状态。
+
+若把独立支持率改成 $p=0.5$，其他条件不变，从零出发便始终达不到 $\tau_+$。若保留 $p=0.8$，只把有效反馈增益降为 $\gamma=1$，空洞仍会出现，非零稳定支却不会出现。两种改动都能使当下环流很弱，修复所需的条件却不同。前一种要追问哪些经历没有形成可靠联系，后一种要追问已有关系为什么没有获得足够的返回作用。
+
+由此可以说明“从模糊到成形”在这个模型中的三层含义。归属证据首先变得可区分，受到反复核验的关系随后可能闭合成独立回路，返回活动再取得抵抗小扰动的能力。这组条件给出一条可行的形成路径。多环耦合、强迫驱动和不同的学习律还可能产生其他次序。图中的数值没有被赋予普遍的发展年龄或生理阈值。
+
+\subsection{环流形成以后，系统怎样改变自身的学习条件}
+
+前面的演算暂时固定了核验的成功比例。实际上，一个已经能够辨认自己何时容易出错的主体，会在相似情境中更早发起复核。这一改变会影响下一批经历的组成。由此，自我形成的结果又进入了自我形成的条件。
+
+仍考察同一类可核验机会。把有无报告参与时的成功率分别近似为常数 $p^{(1)},p^{(0)}$，把归一化的稳定振幅记作 $A(w)$。在返回边尚未成立或 $\gamma w\le1$ 时取 $A(w)=0$，其余情形取正支 $a_\ast$ 的大小。设在环流很弱时，系统仍以比例 $\pi_0$ 主动试探，其他机会中由已经形成的环流促成复核。若快过程在一个有效窗内已接近稳定，一种可能的平均演化为
+\begin{equation}
+ \begin{aligned}
+ \pi(w)&=\pi_0+(1-\pi_0)A(w),\\
+ P(w)&=p^{(0)}+\bigl(p^{(1)}-p^{(0)}\bigr)\pi(w),\\
+ w_{n+1}&=(1-\eta)w_n+\eta P(w_n).
+ \end{aligned}
+ \label{eq:fsg-coupled}
+\end{equation}
+此处把边的在场与否作为已知的历史条件。若两条不同历史在滞回区间给出了相同的 $w$，还要分别记录该边是否已建立。式~\eqref{eq:fsg-coupled}~是一种闭合近似，可用逐次测得的 $\pi_n$ 替换第一行，避免在临界附近预设快过程已充分松弛。
+
+设 $p^{(1)}\ge p^{(0)}$，则 $P(w)\ge p_{\min}=p^{(0)}+(p^{(1)}-p^{(0)})\pi_0$。从 $w_0=0$ 出发，逐步比较可得
+\begin{equation}
+ w_n\ge p_{\min}\bigl[1-(1-\eta)^n\bigr].
+ \label{eq:fsg-bootstrap}
+\end{equation}
+因而在上述四环节、无填充的模型中，若 $\gamma>0$ 且 $p_{\min}>\max\{\tau_+,1/\gamma\}$，即使最初尚无环流帮助，两个门槛也会在有限次有效更新后被越过。此后只要有微小激发，环流便有机会进一步增加复核的比例。反过来，若 $\pi_0=p^{(0)}=w_0=0$，根据同一组方程，零会一直保持下去。把未来成熟的自我观察规定得再精细，也无法使第一条联系建立起来。
+
+这里的关键在于，SPC 所能直接增加的是复核的机会。复核究竟带来正确修订还是重复误判，要由回执和后续行为决定。若自我报告持续误导判断，$p^{(1)}<p^{(0)}$，报告越容易取得注意，独立核验所支持的返回联系反而可能越弱。三相记忆循环正是在这里给递归观察带来了来自其自身以外的校正。
+
+\section{同一空洞周围的漂移}
+\label{sec:fsg-drift}
+
+一个主体可能仍然承担过去的责任，判断自身能力的方式却已经大为改变。起初，它主要凭当时能否顺利完成动作来估计自己的能力。后来，它更愿意等待延迟出现的结果，并把当时没有显现的代价也计算在内。即使行动、核验、修订和下一次预期仍然首尾相接，这组关系中实际承担主要作用的路径已经发生了移动。
+
+\subsection{同一环绕关系可以有不同的流量分配}
+
+在原有的 $1\to2$ 以外，再取一条经过 $5$ 的替代路径 $1\to5\to2$。设在所考察的结果精度内，两条路径的局部替代已经得到核验，故填入三角面 $[1,5,2]$。新增一个顶点、两条边和一个独立的面，$\beta_1$ 仍为一。将 $2\to3\to4\to1$ 上的总环流定为一，按 $12,23,34,41,15,52$ 排列各边，同一同调类的全部代表为
+\[
+ j(x)=(x,1,1,1,1-x,1-x)^\top .
+\]
+这里固定的是环绕一次的链系数，尚未把向量按 $G$ 范数归一化。设直接路径的代价为 $r>0$，其余各边代价为一。式~\eqref{eq:fsg-min}~成为一个一元变分问题
+\begin{equation}
+ \|j(x)\|_G^2=r x^2+2(1-x)^2+3,\qquad
+ x_\ast(r)=\frac{2}{r+2},\qquad
+ \frac{d x_\ast}{dr}=-\frac{2}{(r+2)^2}.
+ \label{eq:fsg-split}
+\end{equation}
+只要直接路径的长期代价逐渐增大，分给它的流量便会连续减小。代价从一增至八时，原来经过直接路径的三分之二变成五分之一，另外五分之四通过中间环节。两次测得的流场可以大不相同，它们之差却完全落在同一个三角面边界所张成的空间里。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ fspt/.style={circle,draw=deepblue,fill=bookpaper,text=deepblue,
+               minimum size=5.7mm,inner sep=0pt,font=\footnotesize},
+ fspath/.style={-{Stealth[length=2.6mm,width=2mm]},draw=cyanink},
+ fsval/.style={text=deepblue,inner sep=1.3pt,fill=bookpaper,font=\footnotesize}]
+\foreach \dx/\cost/\ww/\vv in
+ {0/1/2.05/1.11,7.65/8/.72/2.41}{
+ \begin{scope}[shift={(\dx,0)}]
+  \fill[statementbg] (0,2.12)--(2.28,3.87)--(4.56,2.12)--cycle;
+  \foreach \id/\xx/\yy in {1/0/2.12,2/4.56/2.12,3/4.56/0,4/0/0,5/2.28/3.87}
+    {\node[fspt] (d\id) at (\xx,\yy) {$\id$};}
+  \foreach \a/\b in {2/3,3/4,4/1}{\draw[fspath,line width=2.9pt] (d\a)--(d\b);}
+  \draw[fspath,line width=\ww pt] (d1)--(d2);
+  \draw[fspath,line width=\vv pt] (d1)--(d5);
+  \draw[fspath,line width=\vv pt] (d5)--(d2);
+  \node[text=deepblue] at (2.28,0.92) {$\beta_1=1$};
+  \node[fsval] at (4.94,1.06) {$1$};
+  \ifnum\cost=1
+   \node[fsval] at (2.28,1.74) {$2/3$};
+   \node[fsval] at (.76,3.25) {$1/3$};
+   \node[fsval] at (3.80,3.25) {$1/3$};
+  \else
+   \node[fsval] at (2.28,1.74) {$1/5$};
+   \node[fsval] at (.76,3.25) {$4/5$};
+   \node[fsval] at (3.80,3.25) {$4/5$};
+  \fi
+  \node[text=deepblue] at (2.28,-.77) {直接路径的代价 $r=\cost$};
+ \end{scope}}
+\draw[->,draw=warmgold,thick] (5.42,2.12)--(6.79,2.12)
+ node[midway,above,text=warmgold,font=\footnotesize]{代价上升};
+\end{tikzpicture}
+\caption{同一空洞周围的调和流漂移。上方着色三角形给出两条路径可互换的局部依据。两侧固定相同的环绕量，线宽示意各边分担的流量。即使每一条边都保留，主导路径也可以改变。}
+\label{fig:fsg-drift}
+\end{figure}
+
+这个例子还给出了区分短时调节和长期漂移的办法。若只因当时资源紧张而暂时偏向一条路径，恢复原来的条件以后，流量分配也会恢复。若在多次核对中发现直接取得的回执常常需要事后更正，就可以用独立经历中的更正比例 $\hat c_n$ 更新长期代价。例如取
+\[
+ c_{n+1}=(1-\xi)c_n+\xi\hat c_n,\qquad
+ r_{n+1}=1+7c_{n+1},\qquad 0<\xi<1 .
+\]
+当局部替代关系仍成立时，后来的主体即使面对原来相同的即时条件，也会沿着一组已经改变的路径组织判断。若误差已经大到局部替代失效，就还须重新审查那个三角面。此时式~\eqref{eq:fsg-split}~的前提也随之改变。
+
+\subsection{怎样辨认发生移动的究竟是什么}
+
+在可以对齐对象的共同坐标中，以慢时间 $s$ 对结构更新作平滑插值。记 $P(s)$ 为已辨认的自我调和子空间的投影，$j(s)$ 为其中的一个流。若维数保持不变且投影可微，则由 $Pj=j$ 直接求导得
+\begin{equation}
+ (I-P)\frac{dj}{ds}=\frac{dP}{ds}j .
+ \label{eq:fsg-projector}
+\end{equation}
+左边是流的变化中超出原有模式空间的部分。若只有各个已有模式的振幅重新分配，投影保持不变，左边便为零。若引导流动的结构本身正在移动，即使总环绕量保持不变，也可出现非零的横向变化。选用投影还有一个好处。在同一个多维空间内重新选择一组正交基，会使许多坐标发生改变，投影却保持原值。这样便不会把基的转动误计成主体的漂移。
+
+\subsection{局部稳定的主体怎样跟随缓慢改变的地貌}
+
+设在第 $l$ 次返回时，把当时的慢结构暂时冻结，可以得到一个局部稳定的流 $j_l^\ast$。将实际流写成 $j_{l+1}=F_l(j_l)+\nu_l$，其中 $F_l(j_l^\ast)=j_l^\ast$，$\nu_l$ 汇集未纳入该模型的扰动。在同一参考范数下，若一段时间内所有轨迹均处在相应吸引域内，且
+\[
+ \|F_l(j_l)-F_l(j_l^\ast)\|\le\rho\|j_l-j_l^\ast\|,\qquad 0\le\rho<1 ,
+\]
+记跟随误差为 $e_l=\|j_l-j_l^\ast\|$，每次目标移动的距离为 $\delta_l=\|j_{l+1}^\ast-j_l^\ast\|$。加减 $j_l^\ast$ 后用三角不等式，便有
+\begin{equation}
+ \begin{aligned}
+ e_{l+1}&\le\rho e_l+\delta_l+\|\nu_l\|,\\
+ e_L&\le\rho^L e_0+
+        \sum_{l=0}^{L-1}\rho^{L-1-l}(\delta_l+\|\nu_l\|).
+ \end{aligned}
+ \label{eq:fsg-follow}
+\end{equation}
+若每次移动和扰动分别不超过 $\delta,\epsilon$，则长期跟随误差的上极限不超过 $(\delta+\epsilon)/(1-\rho)$。这说明，\textbf{只要局部恢复得足够快，持续改变的组织中心也可以维持可追踪的连续性。}在很短的时间内，扰动消失以后大致回到原处。隔了很久再看，原处本身已经移动了。
+
+HSF\_HD 所讨论的流体自我的弹性与塑性，在这里分别对应固定条件下的恢复和历史积累所引起的恢复位置的改变。接近式~\eqref{eq:fsg-slope}~的临界点时，斜率趋近于一。原来足够缓慢的地貌变化，现在也可能超过当前环流的跟随能力。越过吸引域边界以后，沿原稳定支所作的估计便失去了依据。
+
+\section{环流的消退与自我空洞的重构}
+\label{sec:fsg-rebuild}
+
+上一节讨论的漂移仍能沿着同一个类追踪下去。若有一天再也观察不到原来的环流，首先要分清哪些变化发生在当下的活动中，哪些已经进入了引导活动的地貌。
+
+\subsection{停止流动以后，什么还能够恢复}
+
+设一次活动由于资源撤回而中断。若 $\mathcal K_n,G_n,\Psi_n$ 保持不变，原有经历仍可适当召回，再次给出相应的线索，就有可能沿着原来的调和方向恢复活动。两段活动之间可以没有连续的工作状态。承接它们的是仍能在后来发生作用的历史及其生成条件。
+
+现在考虑另一种中断。新的独立经历接连表明，过去的修订已经不能指导以后的判断。仍用表~\ref{tab:fsg-gain}~中的参数，假定返回联系已经达到 $w_n=0.8$，以后每个有效窗的支持比例降至 $0.2$。经过 $m$ 次更新有
+\begin{equation}
+ w_{n+m}=0.2+0.6\cdot0.8^m .
+ \label{eq:fsg-loss}
+\end{equation}
+第一次更新后 $w_{n+1}=0.68$，仍能支持非零稳定支。第二次更新后 $w_{n+2}=0.584$，小于 $1/\gamma$，却仍高于退出门槛 $0.45$。这时环流已经失去自行维持的条件，原有空洞尚在。直到第四次更新，$w_{n+4}=0.44576$，返回边才退出复形。此后即使恢复原来的动力增益，按原来四条边形成调和流的条件也已经缺失。
+
+这里的四次更新指四个有机会核验而未获充分支持的时窗。若在此期间系统根本没有机会作出相应判断，按式~\eqref{eq:fsg-support}~所取的规则，经历了同样长的物理时间也不会产生上述变化。另行引入自然遗忘时，还需把证据随时间减弱和证据受到新经验反驳分开计算。
+
+\subsection{旧的回路怎样失去独立性}
+
+返回关系还可能因另一种原因失去原来的地位。主体逐渐学会用已有的局部知识解释和处理过去必须经过整轮自我核对才能完成的事情。原来只能作为一个整体理解的过程，被分解成几个都能独立完成的局部过程。各个环节甚至比过去更加熟练，原先那一组关系却已不再构成一个独立空洞。
+
+回到图~\ref{fig:fsg-hole}~的四个环节。把原回路记为 $z=[1,2]+[2,3]+[3,4]+[4,1]$。增加对角线与两个经过核验的面以后，$z$ 成了面边界。再假定对自身能力的修订开始影响一项较长时间内的承诺 $5$，履行承诺所得的后果 $6$ 又返回偏差核对。于是有另一条闭链
+\begin{equation}
+ z'=[3,4]+[4,5]+[5,6]+[6,3].
+ \label{eq:fsg-newloop}
+\end{equation}
+这里的 $5,6$ 是在原四环节模型上新增的对象，未沿用上一节的替代路径。新链有三条边没有出现在任何已知面中，所以不能写成这些面边界的线性组合。新结构中共有六个顶点、八条边和两个独立的面，$\beta_1=8-5-2=1$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,
+  fsv/.style={circle,draw=deepblue,fill=bookpaper,inner sep=0pt,
+              minimum size=5.2mm,text=deepblue},
+  fsarc/.style={-{Stealth[length=2.2mm]},draw=cyanink,line width=1.05pt},
+  fsold/.style={draw=statementrule,line width=.8pt}]
+\foreach \dx/\stage in {0/0,5.17/1,10.34/2}{
+ \begin{scope}[shift={(\dx,0)}]
+  \ifnum\stage>0
+   \fill[statementbg] (0,0) rectangle (3.05,1.94);
+  \fi
+  \foreach \id/\xx/\yy in {1/0/1.94,2/3.05/1.94,3/3.05/0,4/0/0}
+    {\node[fsv] (r\id) at (\xx,\yy) {$\id$};}
+  \ifnum\stage=0
+   \foreach \a/\b in {1/2,2/3,3/4,4/1}{\draw[fsarc] (r\a)--(r\b);}
+   \node[text=deepblue] at (1.525,.97) {$[z]\ne0$};
+   \node[align=center,text=deepblue] at (1.525,-1.03) {修订返回行动预期\\[2pt]$\beta_1=1$};
+  \else
+   \foreach \a/\b in {1/2,2/3,3/4,4/1,1/3}{\draw[fsold] (r\a)--(r\b);}
+   \node[text=deepblue] at (1.03,.57) {$[z]=0$};
+   \ifnum\stage=1
+    \node[align=center,text=deepblue] at (1.525,-1.03) {原回路可局部分解\\[2pt]$\beta_1=0$};
+   \else
+    \node[fsv] (r5) at (0,-1.55) {$5$};
+    \node[fsv] (r6) at (3.05,-1.55) {$6$};
+    \foreach \a/\b in {3/4,4/5,5/6,6/3}{\draw[fsarc] (r\a)--(r\b);}
+    \node[text=deepblue,align=center] at (1.525,-.76) {$[z']\ne0$\\[2pt]$\beta_1=1$};
+   \fi
+  \fi
+ \end{scope}}
+\foreach \dx/\st in {0/填充,5.17/续接}{
+ \draw[draw=warmgold,->,thick] (\dx+3.42,.99)--(\dx+4.80,.99)
+ node[midway,above,text=warmgold]{\st};}
+\end{tikzpicture}
+\caption{一次空洞的更替。旧回路的全部边都还存在，它所代表的类却已经消失。新回路沿用了偏差核对与能力修订之间的联系。若只在左右两端各数一次空洞，将完全漏掉这次重构。}
+\label{fig:fsg-rebuild}
+\end{figure}
+
+比较早晚两个时窗，旧复形包含在新复形中，因而有自然的包含映射 $\iota$。它在同调上诱导的映射满足
+\[
+ \iota_\ast:H_1(\mathcal K_{\text{早}})\longrightarrow H_1(\mathcal K_{\text{晚}}),
+ \qquad \iota_\ast[z]=0,\qquad [z']\notin\operatorname{im}\iota_\ast .
+\]
+两个空间的维数都等于一，真正由早期保留到晚期的独立类的维数却为零。即使观察时错过了中间的过渡状态，也能由此辨认这次更替。
+
+若增边与删边同时发生，可以先对齐具有相同含义的对象和关系，以共同子复形 $\mathcal I_n=\mathcal K_n\cap\mathcal K_{n+1}$ 连接相邻两次观察，考察
+\begin{equation}
+ H_1(\mathcal K_n)\ \longleftarrow\
+ H_1(\mathcal I_n)\ \longrightarrow\ H_1(\mathcal K_{n+1}) .
+ \label{eq:fsg-zigzag}
+\end{equation}
+同一个共同类若在两端都有非零的像，就提供了一条可以直接追踪的延续关系。沿多个时窗可用之字形持久同调考察这种关系能延续多久。\footnote{参见 G. Carlsson 与 V. de Silva，\href{https://arxiv.org/abs/0812.0197}{Zigzag Persistence}。实际比较还受对象对齐、取样间隔及核验规则的限制。}若相邻两次采样间发生了对象拆分或合并，没有可靠的对应，单凭交集找不到共同类，还不能据此判定原有组织已经消失。
+
+\subsection{更替以后，何以仍能说是同一个自己}
+
+图~\ref{fig:fsg-rebuild}~中，旧回路的消失和新回路的建立有一个重要的联系。较早的能力修订仍然参与了后来承诺的形成。主体还可以从经历中追溯自己当时为什么作出那项修订，以及它后来造成了什么后果。正是沿着这种可以核对的影响，后来形成的自我能够把已经被自己否定的认识，仍然认作自己过去的认识。
+
+\thinknote{若主体只能认领今天赞同的判断，它还可能承认自己曾经犯错吗？}%
+这里需要分别考察同调类的延续、经历因果来源的续接和慢变量 $\Psi$ 的更新。前一项可以在重构时中断。后两项仍有可能跨过这次重构。在式~\eqref{eq:fsg-memory}~所取的局部坐标中，若每次重估与原有 $\Psi_n$ 的距离有界于 $D$，则
+\[
+ \|\Psi_{n+m}-\Psi_n\|\le m\eta_\Psi D .
+\]
+在短时间内，新旧组织可以共同受到相近的能力、承诺和价值约束。许多次小修订累积以后，主体仍可能发生很大的改变。这一上界只能限制变化速度。要解释改变为什么沿着某些方向积累，还要回到前文所讨论的生命周期生成吸引子 $\Omega$，并考察实际经历如何改变这些条件。
+
+因而，既不能用一个空洞的消失判定主体已经中断，也不能用一条相似环流的再次出现证明原主体已经恢复。若两个系统仅仅学到了相似的回路，后来的行动却从未受到同一段历史的制约，相似性本身并不能提供共同的经历来源。反过来，原来的判断方式虽然已经消失，旧经历仍可能是促成它消失的原因。
+
+\section{自我形成理论应当解释的差异}
+\label{sec:fsg-tests}
+
+上述推导给出了几个可以分别改变的条件。若同时改变观察、召回和结构更新，即使后来测到很强的自我报告，也难以查明是哪一个过程产生了作用。比较时可以让两次运行从同一个记忆快照开始，固定外部任务和核验规则，待实际行动分化以后，按同一环境规律分别取得后果。若强行给已经不同的行动配上同一份结果，就又回到了开篇的重放情形。
+
+\subsection{把当下作用与历史作用分开}
+
+第一种比较只暂时阻断 SPC 报告参与公共竞争的通路，保留其观测、资源调节和其他专家的正常活动。为避免减少计算量本身带来差异，可以用同等大小、来源可辨而与当前判断无关的报告作对照。若当前修订确实依靠这条通路，短时内应当先看到报告准入和返回响应发生变化，冻结的 $\mathcal K_n$ 则不应随一次阻断而改变。若只改变报告措辞，判断与行为完全不变，就没有理由据此认定这条通路维持着自我环流。
+
+第二种比较保留即时报告和情景召回，只暂停独立经历对 $\Theta$ 和 $\Psi$ 的更新。主体当下仍可能发现错误，甚至可能靠一次召回纠正同一项判断。待原工作状态被替换，再换用不能直接复述原经历的新任务，便能考察修订是否已转化为跨情境的长期能力。若两组运行仍然同样迁移，应先检查参数更新、外部记录或其他记忆通路是否也保留了这次修订。
+
+第三种比较保持报告出现的次数相同，分别使用独立的新回执和同一旧回执的多次重放。若两者使 $w_n$ 等量提高，式~\eqref{eq:fsg-support}~所要求的独立核验便没有得到实现。这样的系统可以逐渐学会重复关于自己的叙述，叙述的确定程度却没有获得相应的证据。
+
+这些比较都应在未用于建立复形的任务上复验。还要改变取样时窗与允许的替代误差，检查同一类是否在相邻尺度上仍可辨认。若主体在多种干预下都能可靠地区分作用来源、修订能力并继承以往承诺，而符合核验条件的自我调和分量始终不可辨认，就应缩小本章模型的适用范围。这里给出的是流体自我得以出现的一条构造路径。它并未证明一切自我都必须具有同样的拓扑，更没有从一个同调数推出主观体验。
+
+同样一句“我已经改变了”，可以来自一次注意的转移，也可以来自几十次独立修订以后才取得的结构变化。表~\ref{tab:fsg-changes}~将几种情形放在相同的观察条件下比较。判断变化发生在哪一个层次，最有辨别力的时刻常常在扰动撤去之后。
+
+\begin{table}[!htbp]
+\centering\small
+\caption{在对象已经对齐、核验尺度相同的条件下，几种变化的辨认依据。}
+\label{tab:fsg-changes}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.155\linewidth}p{.355\linewidth}p{.405\linewidth}@{}}
+\toprule
+所考察的变化 & 当时可以观察到的差异 & 恢复相近条件以后再核对什么\\
+\midrule
+暂时偏转 & 原有方向上的流量重新分配 & 扰动撤去后能否恢复原有流量\\
+维持能力减弱 & 调和方向尚在，小扰动逐轮衰减 & 再次引发环流，撤去线索后能否维持\\
+长期漂移 & 同一个类的调和代表逐渐改道 & 更换任务后，流量分配能否复现\\
+空洞重构 & 旧类消失或形成独立的新类 & 旧经历能否继续影响后来的判断\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{从一次归属到一段有方向的历史}
+
+回到本章开头的那句话。“我又犯了上一次的错误”至少包含三项在不同时间完成的认识。主体曾经作出一个判断，后来取得了足以修正它的后果，现在又辨认出当时的某种作用关系正在重现。如果上一次的修订还能改变这一次尚未结束的行动，过去便在现在取得了新的效力。
+
+SPC 的递归观察使正在发生的认知活动能够成为下一轮认知的对象。三相记忆的循环使其中一部分关系越过当前活动的终点，逐渐成为以后组织活动的条件。经历在这一过程中既能加深已有的路径，也能使一条旧的路径失去独立作用。认知地貌不断承接气流留下的改变，后来的气流又在已经改变的地貌上形成。由此才可能有一个既能恢复、又能修正自身的流体自我。
+
+对于这样的主体，早先发生的事情并没有以同样的方式成为过去。有些活动已经彻底结束，有些仍以未核对的后果或未履行的承诺参与现在，还有一些已经改变了主体理解未来的方式。要说明这些不同的时间关系怎样在同一个有限系统中成立，便需要进一步考察主体的内部时间。

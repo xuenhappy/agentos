@@ -271,6 +271,16 @@ $$
 \input{chapters/ch_principle_026}
 \input{chapters/ch_principle_027}
 \input{chapters/ch_principle_027a}
+% Development of the self, following the h, E, Theta and Psi model.
+\begingroup
+\edef\SelfGenNumber{\arabic{chapter}A}
+\renewcommand{\thechapter}{\SelfGenNumber}
+\renewcommand{\xchaptertitle}{第\SelfGenNumber 章}
+\renewcommand{\theHchapter}{fluidself.\SelfGenNumber}
+\input{chapters/ch_principle_027b_fluid_self}
+\clearpage
+\addtocounter{chapter}{-1}
+\endgroup
 \input{chapters/ch_principle_028}
 \input{chapters/ch_principle_029}
 \input{chapters/ch_principle_030}

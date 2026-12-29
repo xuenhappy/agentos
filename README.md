@@ -72,13 +72,13 @@ See [information phases of three-phase memory](chapters/ch_principle_024.tex), [
 
 ## Book structure
 
-The book is organized as an introduction, Parts I–VIII, and a final part. The current `includes.tex` incorporates **145 main-text chapters** (including Chapters 64A and 64B), with **25 appendices** in addition. Numbers and letter suffixes in filenames organize the sources; the PDF table of contents determines the actual chapter order.
+The book is organized as an introduction, Parts I–VIII, and a final part. The current `includes.tex` incorporates **146 main-text chapters** (including Chapters 32A, 64A and 64B), with **25 appendices** in addition. Numbers and letter suffixes in filenames organize the sources; the PDF table of contents determines the actual chapter order.
 
 | Part | Chapters | Main topics |
 | --- | ---: | --- |
 | Introduction | 1 | Why intelligence dynamics is needed |
 | Part I: Epistemology | 22 | Spatiotemporal scales of intelligence, intelligence phases, CSO, Agent-CSO, migration, and functional topology |
-| Part II: Principles | 48 | Persistent agents with fixed topology, three-phase memory, self-related slow variables, cognitive control, and learning scheduling |
+| Part II: Principles | 49 | Persistent agents with fixed topology, three-phase memory, self-related slow variables, cognitive control, and learning scheduling |
 | Part III: Engineering Design | 28 | Digital and physical bodies, SGC/FCS, collective embodied coordination, BPCC, KRA, and Reality Authority |
 | Part IV: Engineering Roadmap | 15 | Staged development, physical geometric implementations of three-phase memory, and GPU-based software validation |
 | Part V: Three Derived Engineering Disciplines | 1 | Relationships among control, cultivation, and psychological engineering |
@@ -96,6 +96,8 @@ The appendices cover notation and terminology, timescale and feedback-loop speci
 - **Learning and memory implementation**: see [episode generation and conditional recovery](chapters/ch_principle_048fa.tex) in Part II and the chapters on [physical geometric implementation](chapters/ch_roadmap_080a.tex) and [GPU-based software geometric implementation](chapters/ch_roadmap_080b.tex) in Part IV.
 - **Control and long-term operation**: focus on Parts VI–VIII alongside the appendices on stability, cultivation stages, psychological diagnosis, and data logging.
 
+[Chapter 32A](chapters/ch_principle_027b_fluid_self.tex) connects the fluid self in HSF_HD to the cognitive landscape model. It examines how recursive self-observation and three-phase memory give rise to persistent circulation, how its paths drift, and when the underlying topology changes.
+
 [Chapter 64A](chapters/ch_principle_048f_topology.tex) compares autoregressive information flow with a recurrent FWLT workspace and examines how communication budgets affect the choice of topology.
 
 [Chapter 64B](chapters/ch_principle_048f_workspace.tex) develops a particular implementation of working memory. It shows how a ring topology and a blackboard with separate read and write areas specialize FWLT, how SPC self-reports compete with other evidence, and what the agent can retain as an episode. The [reproducible simulation](experiments/ch64b/) includes [workspace](images/fwlt_board/workspace.png) and [blackboard](images/fwlt_board/blackboard.png) heatmaps with the underlying measurements.
@@ -110,7 +112,7 @@ The appendices cover notation and terminology, timescale and feedback-loop speci
 .
 ├── main.tex              # Book entry point, fonts, layout, and cover configuration
 ├── includes.tex          # Part introductions and main-text compilation order
-├── chapters/             # 147 ch_ sources, 146 directly included (145 chapters and one unnumbered overview)
+├── chapters/             # 148 ch_ sources, 147 directly included (146 chapters and one unnumbered overview)
 ├── experiments/ch64b/    # Workspace simulation, heatmaps and measurements for Chapter 64B
 ├── experiments/ch65/     # PyTorch experiments, checkpoints and evaluation data for Chapter 65
 ├── CSO.lean              # Lean 4 formalization of basic CSO structures
