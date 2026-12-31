@@ -1,0 +1,823 @@
+% 智能动力学与 AgentOS · 第二编
+% File: chapters/ch_principle_048fb.tex
+% Placed after ch_principle_048fa, before ch_principle_048g. See includes.tex.
+% Numerical results and protocols: experiments/ch65a/. All diagrams are native TikZ.
+\chapter{有限回放与跨情景规律的自主发现}
+\label{chap:bounded-episode-replay}
+
+\begin{chapterlead}
+一个机器人在门前停下来。它记得自己有时推开这扇门，有时拉开这扇门。它还能找回昨天那一次失败，准确地说出当时用了多大力气。现在让它从另一侧走近同一扇门。它究竟学会了什么？
+
+如果预先交给它一张表，要求它按所在侧、动作方向和开门结果分别计数，问题的大半已经由制表人解决。制表人知道哪几次经历可以比较，知道应当记录哪两个条件，还知道最后要解释哪一项变化。一个持续生活的主体通常得不到这样一张表。
+
+上一章追踪事件粒子如何形成、续接和恢复。本章从这些有限的历史出发，考察主体怎样提出一张尚不存在的统计表，怎样判断它是否值得继续占用空间，又怎样在原始情景逐渐退出以后，留下能够改变下一次判断的生成规律。
+\end{chapterlead}
+
+\section{在第一张统计表出现以前}
+\label{sec:br-question}
+
+\subsection{一扇门给出的四条经历}
+
+\thinknote{若每一列都没有用，能否删去所有列？}%
+考察一扇只能沿一个方向转动的平开门。门闩已解除，机器人在两侧各做两次尝试。把位置记为 $X_1$，甲侧为 $0$，乙侧为 $1$。把相对身体的动作记为 $X_2$，推为 $0$，拉为 $1$。令 $Y=1$ 表示门在规定时间内打开。
+
+\begin{table}[htbp]
+\centering\small
+\caption{同一扇门的四次尝试。最后一列由比较前四列以后提出。}
+\label{tab:br-door}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+经历 & 所在侧 $X_1$ & 动作 $X_2$ & 实际结果 $Y$ & 两个编码是否相同\\
+\midrule
+$e_1$ & 甲 & 推 & 打开 & 是\\
+$e_2$ & 甲 & 拉 & 未开 & 否\\
+$e_3$ & 乙 & 推 & 未开 & 否\\
+$e_4$ & 乙 & 拉 & 打开 & 是\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+若四种尝试等概率，知道位置或者知道动作，都只能把成功概率估为一半。把两者放在一起，成功和失败刚好分开。用以二为底的信息量衡量这一差别，
+\begin{equation}
+ I(Y;X_1)=I(Y;X_2)=0,\qquad I(Y;X_1,X_2)=1\ \text{比特}.
+ \label{eq:br-joint}
+\end{equation}
+前两项为零是因为每个单独条件下的结果分布都与边际分布相同。后一项等于 $H(Y)$，因为给定这两个条件以后，结果的条件熵为零。四条记录在这里用来构造一个分布，实际学习仍要检验新门、新位置和传感误差。
+
+这张表还隐藏着第二个困难。若把甲、乙的编码交换，最后一列就要取反。能向其他门迁移的知识须进一步辨认铰链、门框和主体的相对方向。一个在原门上完全正确的表，也可能只是一项局部技能。这个区别将决定新结构日后在哪里有权生效。
+
+\subsection{预先规定操作，允许学习对象后定}
+
+以 $h_k$ 表示工作状态，$\mathcal E_n=(\mu_n,\mathcal G_n)$ 表示第 $n$ 次整理以后可用的情景历史，$\Theta^{[v]}$ 表示已发布的第 $v$ 个个体生成结构版本。三个时钟分别跟随认知循环、历史交接和结构发布推进。公共内核在本章的一次实验期间保持固定。
+
+主体继承四种操作能力。它能对齐对象和关系的角色，辨认时间与来源，遮蔽一部分观测并提出预测，以及依据后来得到的结果比较两个预测。这些能力限定了可以提出的问题。门的哪一侧有用、哪个反馈值得预测、两个条件需要怎样组合，留给经历来决定。
+
+从数学上看，设一个可检验问题为 $q$，一组可以比较的历史为 $G$，候选关系为 $r$。一次探索的输出是三元组 $(q,G,r)$。三个分量可以轮流改变。由一次未按预期发生的变化出发，可以先有问题。由几条反复相伴的轨迹出发，也可以先有一组经历。比较以后若发现更值得解释的变化，下一轮允许重新选择问题。
+
+\begin{statementbox}
+发现规律首先要取得比较的机会。有限回放所做的第一项工作，是使原来相隔很远的两条经历，在同一个有限工作区中变得可以比较。此后才有理由为某个关系分配长期统计资源。
+\end{statementbox}
+
+\subsection{哪些启发来自人脑}
+
+时间序列学习实验提供了一个精确的起点。Schapiro 等让受试者观看由图上随机游走产生的刺激序列。在直接相邻的许可转移等概率时，海马体的表征仍呈现图中社区的聚集特征。某两个刺激即使外观不同，也可能有相似的前驱与后继。主体可以从它们在序列中所占的位置发现联系。
+
+另两类实验把问题推进到离线活动。Schechtman 等在人类睡眠中用声音提示某个物体，与它共享叙事情境、没有被直接提示的物体，其位置记忆也受到影响。Liu 等在清醒休息时观察到，受试者先前学过的抽象次序可以组织新物体的再激活顺序。后一个实验已给出了排序经验，因而不能单独证明回放足以发现任意未知次序。
+
+Chang 等在小鼠非快速眼动睡眠中还观察到，新旧空间记忆的回放偏向不同微状态。这为安排不同用途的回放时段提供了启发。由这些观察到下面的计算模型之间，仍有一步工程选择。本章采用局部传播、差异比较与独立检验，具体的计数器、抽样策略及发布阈值都是可替换的实现。文末列出这些实验和方法的出处。
+
+\section{一次回放允许看到什么}
+\label{sec:br-evidence}
+
+\subsection{从粒子截取有来源的片段}
+
+沿用液态情景记忆中的粒子 $e_i=(\gamma_i,c_i,r_i,\tau_i,m_i,q_i)$。轨迹 $\gamma_i$ 可能只保留了局部变化。上下文 $c_i$ 与关系 $r_i$ 给出解释这些变化的条件。$\tau_i$ 是事件区间，$m_i$ 是记忆质量，元数据 $q_i$ 中记录了身份、证据来源和版本。本章不把整条轨迹都装入工作区。对一次可辨识的作用 $u$，从授权范围内形成片段
+\begin{equation}
+ z_i=(s_i,u_i,t_i,t_i^{\rm arr},X_i,M_i,Y_i,\Omega_i).
+ \label{eq:br-fragment}
+\end{equation}
+$s_i$ 是原始取证单位的标识，可指向一次试验、一段任务或同一物理来源下需要成组处理的记录。$t_i$ 为判断截点，$t_i^{\rm arr}$ 为反馈可被主体使用的时刻。$X_i$ 包括截点以前的局部状态、已知条件与已选动作，$M_i$ 指出其中哪些量可见。$Y_i$ 收集实际到达的后续变化，$\Omega_i$ 标明反馈的对应关系、完整程度与编码版本。
+
+令 $\mathscr F_t$ 表示主体在时刻 $t$ 已经取得的信息。用于真实前向预测的特征须为 $\mathscr F_{t_i}$ 可测。门打开以后露出的房间、事故处理结束以后填写的归因，都不能用于预测先前能否开门。反馈在 $t_i^{\rm arr}$ 到达时才增加一次支持。反馈尚未到达、传感器缺测与明确失败具有不同的记录。
+
+一次开门尝试可能被视觉粒子、动作粒子和事后总结共同引用。对同一个问题，三条路径指向同一个原始结果时，按 $(s_i,u_i,q)$ 合并证据。一个任务内的多次相关测量可以提高观测精度，却未必增加独立试验数。训练、验证和测试要按可能共享原因的上层来源分组。仅凭不同的粒子编号不能推出统计独立性。
+
+\subsection{从变化中提出问题}
+
+把问题写作 $q=(J_q,\Delta_q,\psi_q,\mathcal A_q,\ell_q)$。$J_q$ 指定可见部分，$\Delta_q$ 确定观察时距，$\psi_q$ 从以后到达的真实变化中读出待解释量，$\mathcal A_q$ 是适用条件，$\ell_q$ 是约定的损失。由此得到
+\begin{equation}
+ x_i^q=\Pi_{J_q}(X_i,M_i),\qquad y_i^q=\psi_q(Y_i,\Delta_q).
+ \label{eq:br-query}
+\end{equation}
+若 $y_i^q$ 尚不可判定，就暂不计算损失。对于同时刻的遮蔽恢复，另从 $J_q$ 中移除目标及其等价副本，并把结果记为恢复能力。只有符合时间截点的预测检验才给出前向预测能力的证据。
+
+\begin{table}[htbp]
+\centering\small
+\caption{同一段经历可支持的不同问题。最后一列给出可核对的目标。}
+\label{tab:br-questions}
+\begin{tabularx}{\linewidth}{@{}p{.17\linewidth}XX@{}}
+\toprule
+生成操作 & 此刻允许读取的部分 & 以后拿什么核对\\
+\midrule
+截断轨迹 & 把手受力以前的对象关系和动作 & 给定时距内门的位移\\
+遮蔽局部关系 & 去掉一条关系及其重复编码后的子图 & 被遮蔽且有来源的端点与方向\\
+延长时距 & 同一动作开始时的条件 & 短时是否松动，较长时间内是否完成通行\\
+比较计算过程 & 求解前的条件与已发布结构版本 & 交互轮数、耗时和现实任务结果\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+以 JEPA 一类预测器为例，令 $f_v$ 读取未遮蔽部分，$\bar f_v$ 在一个评价窗口内固定，读出真实目标的表征。一个可用的探索信号为
+\[
+ d_i^q=\bigl\|f_v(x_i^q,q)-\bar f_v(y_i^q)\bigr\|^2.
+\]
+若表示退化为常量，这个量会虚假地变小。因此应检查目标表征的变异及其与外部结果的对应。跨问题比较时，须用各问题相对自身基线的改善，并约定相同价值单位。高误差可能来自随机噪声。只有在增加某个条件以后，未来误差能够反复降低，该条件才取得学习价值。
+
+\subsection{回放从何处开始}
+
+对有权读取的有限活动索引 $\mathcal I_n$，给每个条目保留非负的近期失配 $d_i$、未决目标价值 $u_i'$、距上次检查的时间 $a_i'$ 与历史使用次数 $b_i'$。各项按本类任务的尺度归一化。一个可执行的起点分布为
+\begin{align}
+ w_i&=\frac{1+\alpha d_i+\beta u_i'+\gamma\min(a_i',a_{\max})}{1+\lambda b_i'},\notag\\
+ p_n(i)&=(1-\epsilon)\frac{w_i}{\sum_{j\in\mathcal I_n}w_j}
+             +\epsilon\,\nu_n(i),\quad 0<\epsilon\leq 1 .
+ \label{eq:br-start}
+\end{align}
+$\nu_n$ 由普通历史的分层样本和低频关系的保留样本给出，允许触及优先队列以外的条目。第一项在活动索引以外取零。活动索引为空时完全使用探索分布，两路都无可用材料时结束本轮。用到期队列更新年龄档位，用有界队列维护活跃条目，归一化只在所维护的索引上进行。
+
+这里保留普通经历有两个理由。一个当前预测很准的结果，可能由错误的线索恰好预测正确。另一类规律只表现在若干条件的组合中，单个事件的失配并不突出。若只有失败才能启动回放，这两类规律都可能长期得不到比较的机会。
+
+\section{关联激活怎样产生临时情景群}
+\label{sec:br-group}
+
+\subsection{从每条经历都能提供的线索开始}
+
+在还没有“开门”这一任务类型时，主体可以先记录某个稳定动作标识前后出现过哪些局部变化。用 $a$ 表示一个可重复识别的动作、对象角色或短序列，$b$ 表示前序符号。令 $c_{ab}$ 为已确认的前序计数。只有出现新的独立观测时，才对命中的条目执行
+\begin{equation}
+ c_{ab}\gets \exp(-\lambda_c\Delta t)c_{ab}+\omega,\qquad
+ h_a^{\rm ctx}=\frac{(c_{ab})_b}{\|(c_{ab})_b\|_2}.
+ \label{eq:br-context}
+\end{equation}
+$\omega$ 是该条支持的权重。各坐标在读取时补齐到同一时刻的衰减，零向量保持未定。若需要比较不同时间尺度，可分别维护几个时距的摘要，限制每个标识可用的坐标数。实验只使用前一个符号，取 $\lambda_c=0,\omega=1$。这一步只要求知道两个符号先后出现过，无须知道它们以后会解释什么。
+
+对于重复率很低的标识，可以沿用上一章的对象、位置、时间、关系、目标和变化方式六类索引。先用部分可用的键提出若干近邻，再加入同一作用的前驱、后继和少量跨邻域探索结果。每条路径都有自己的访问限额。精确来源用来续接同一次经历，相似性用来比较不同经历。两次开门即使拥有完全相同的条件，也要保留各自的事实身份。
+
+\subsection{把片段放进同一次比较}
+
+设本轮起点为 $i_0$，查询线索为 $Q_0$。在访问预算内取出局部图 $V_0$，令 $W_{ij}$ 表示从粒子 $i$ 到 $j$ 的非负寻址权重。一种选择是
+\begin{equation}
+ W_{ij}=\mathbf 1_{\{(i,j)\in\mathcal L_0\}}
+ \sum_{p\in\mathcal P}\eta_p\,k_p(i,j\mid Q_0),\qquad
+ P_{ij}=\frac{W_{ij}}{\max(1,\sum_b W_{ib})}.
+ \label{eq:br-routing}
+\end{equation}
+$\mathcal L_0$ 是本次实际查到的边，$k_p\in[0,1]$ 可取上下文余弦相似度、时间邻近度、角色匹配度或共同作用的指示量。$\eta_p\ge0$ 表示各通路当前权重。即使两个事实互相矛盾，仍可用一条非负权重的边使二者同时进入工作区，矛盾的方向保存在关系类型中。
+
+把初始线索的单位质量向量记作 $\mathbf b$，从 $\mathbf a^{(0)}=\mathbf b$ 开始迭代
+\begin{equation}
+ \mathbf a^{(l+1)}=(1-\zeta)\mathbf b+\zeta P^\top\mathbf a^{(l)},
+ \qquad 0<\zeta<1.
+ \label{eq:br-replay}
+\end{equation}
+在 $L$ 轮内，按活动强度、来源去重和覆盖要求取至多 $K$ 条片段。可预留 $K_{\rm ex}$ 个位置给不同来源的反例和探索样本。称这一次得到的集合为 $G_n(Q_0)$。工作区释放时，只保存值得留存的关联、候选条件与来源引用。下次从别的线索出发，同一个粒子可以进入另一组比较。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small,
+ ep/.style={circle,draw=cyanink,fill=bookpaper,inner sep=2.7pt,minimum size=7.5mm},
+ rel/.style={line width=.75pt,draw=statementrule!80},
+ pathb/.style={line width=.8pt,draw=warmgold,densely dashed}]
+\fill[cyanink!9,rounded corners=7pt] (.15,.22) rectangle (6.64,4.05);
+\fill[warmgold!11,rounded corners=7pt] (6.94,.22) rectangle (13.43,4.05);
+\foreach \x in {0,6.79}{
+ \begin{scope}[xshift=\x cm]
+ \foreach \i/\u/\v in {1/1.13/2.75,2/3.35/2.75,3/5.62/2.75,4/1.13/1.30,5/3.35/1.30,6/5.62/1.30}{
+   \node[ep] (p\i) at (\u,\v) {$e_{\i}$};
+ }
+ \draw[rel] (p1)--(p2)--(p3);
+ \draw[rel] (p4)--(p5)--(p6);
+ \foreach \i/\j in {1/4,2/5,3/6}{\draw[pathb] (p\i)--(p\j);}
+ \end{scope}
+}
+\foreach \x in {1.13,3.35,5.62}{\draw[cyanink,line width=1.25pt] (\x,2.75) circle (.47);}
+\foreach \y in {2.75,1.30}{\draw[warmgold,line width=1.25pt] (10.14,\y) circle (.47);}
+\node[deepblue] at (3.39,3.66) {线索一\quad 同一对象的多次尝试};
+\node[deepblue] at (10.18,3.66) {线索二\quad 不同对象的相同作用};
+\node[font=\footnotesize] at (3.39,.58) {沿实线比较条件改变前后的结果};
+\node[font=\footnotesize] at (10.18,.58) {沿虚线比较同一作用在别处的结果};
+\end{tikzpicture}
+\caption{两次回放使用同一张局部历史图。圈出的片段构成本轮比较集合。$e_2$ 先后参加两次比较，原始证据的份数始终不变。}
+\label{fig:br-sets}
+\end{figure}
+
+\begin{bookproposition}
+固定一次回放所读取的图和边权，记式~\eqref{eq:br-replay} 的不动点为 $\mathbf a^\ast$。传播误差满足
+\[
+ \|\mathbf a^{(L)}-\mathbf a^\ast\|_1
+ \le \frac{\zeta^L}{1-\zeta}
+       \|\mathbf a^{(1)}-\mathbf a^{(0)}\|_1 .
+\]
+\end{bookproposition}
+\begin{proof}
+$P$ 的行和至多为一，因而 $\|P^\top x\|_1\le\|x\|_1$。相邻两次活动向量之差每轮至多缩小到原来的 $\zeta$ 倍。求从第 $L$ 步开始的几何级数尾和即得结论。有限维空间完备，压缩性同时给出极限的存在与唯一性。
+\end{proof}
+
+这个界只回答已取出的邻域中活动还能改变多少。若唯一的反例没有进入索引，即使把式~\eqref{eq:br-replay} 算到收敛，也不能恢复这条证据。检索遗漏、传播截断和最终只保留 $K$ 项造成的遗漏，应分别报告。
+
+\subsection{什么关系值得在两次回放之间保留}
+
+若每次从同一个起点回放都自动加深连接，早期偶然选中的经历会反复证明自己。可将共同激活次数用于估计读取成本和重用频率，把含有新证据的实际比较收益用于修正寻址权重。
+
+具体地，令通路 $p$ 在第 $n$ 次试用后取得归一化收益 $g_n$。先用该通路产生问题和候选，再以新反馈测量相对旧判断的改善，扣除读取成本。只更新被试用的通路，
+\begin{align}
+ N_p^+&=\rho N_p+1,\qquad U_p^+=\rho U_p+g_n,\notag\\
+ \widehat v_p^+&=\frac{U_p^+}{\kappa+N_p^+},\quad
+ \kappa>0,\quad 0<\rho\le1 .
+ \label{eq:br-routecredit}
+\end{align}
+若按物理时间遗忘，$\rho$ 取距上次更新的时间衰减因子。未试用的通路没有本轮收益记录。下一轮可以按 $\widehat v_p$ 选路并保留随机探索，或以其有界单调函数调整式~\eqref{eq:br-routing} 的 $\eta_p$。通路整体得到收益，不能据此断言每一条边都产生了同样的贡献。
+
+某组角色关系频繁重合时，可以把共享部分压缩为宏观情景，另存每次实例的差异与来源。若按某个条件分开后，在留出经历上能够减少的恢复损失超过新增存储成本，就允许碎裂。对称地，合并后若节约的成本超过新增损失且没有丢失受保护依据，就允许合并。这种情景整理与改变未来判断的结构发布分别进行。
+
+\section{从临时比较中发现值得统计的关系}
+\label{sec:br-relations}
+
+\subsection{先对齐作用角色，再比较差异}
+
+把片段中的局部 CSO 写为有类型的关系图 $H_i=(V_i,\mathcal R_i,\mathcal A_i)$。从其中截取一条作用及其前驱、后继。以某个片段为参考，令 $\phi$ 为保留角色类型与作用方向的部分单射。在预算允许的映射集合 $\Phi_{ij}$ 中求
+\begin{equation}
+ \widehat\phi_{ij}\in\arg\min_{\phi\in\Phi_{ij}}
+ \left\{\sum_{a\in{\rm dom}\,\phi}d_V(a,\phi a)
+       +\lambda_R d_R(\phi\mathcal R_i,\mathcal R_j)
+       +\lambda_U n_{\rm unmatched}(\phi)\right\}.
+ \label{eq:br-align}
+\end{equation}
+$d_V$ 比较同类型角色，$d_R$ 计算可比较范围内方向、端点或先后次序的差异，最后一项惩罚未配对角色。没有必要端点的映射直接淘汰。若两个映射代价接近，先保留歧义，等待其他线索。这里允许对象换名，禁止用不同对象的相似程度代替事实身份。
+
+设门闩约束门扇，卡扣约束抽屉，驻车机构约束车轮。以“约束者”“被约束者”“解除动作”对齐，可提出一个待检验的关系。解除约束以后，同样大小的试探力是否更容易产生位移？这个问法保留了其他约束仍可能存在的余地。若把三个实例直接压成“解除后一定移动”，已经越过了证据的适用边界。
+
+\subsection{相同结果与不同结果分别提供什么}
+
+在一个临时群内，先取相同作用、相近起始条件的实例。结果相同而外观不同的片段，有助于减少对具体身份与颜色的依赖。结果不同而大部分条件接近的片段，有助于识别边界。还要保留对象不同但关系变化相似的比较，以便产生上面的角色抽象。
+
+对于可见特征 $j$，设 $d_j(i,k)\in[0,1]$ 为归一化差异，仅在两项都可见时定义。用查询允许的特征决定距离，
+\[
+ D(i,k)=
+ \frac{\sum_j m_{ijk}\omega_j d_j(i,k)}
+      {\sum_j m_{ijk}\omega_j},\qquad
+ m_{ijk}=M_{ij}M_{kj}.
+\]
+要求重合坐标达到最低数量且分母非零。对每个片段 $i$，排除同一来源以后，在相同结果中找最近的 $h(i)$，在不同结果中找最近的 $m(i)$。对三者都有观测的有效下标集 $T_j$，计算
+\begin{equation}
+ I_j^{\rm loc}=\frac{1}{|T_j|}\sum_{i\in T_j}
+       \{ d_j(i,m(i))-d_j(i,h(i))\}.
+ \label{eq:br-relief}
+\end{equation}
+这里借用 Relief 的近邻比较思想。若 $T_j$ 为空，记录为证据不足，仍可通过探索获得提名。二元试验中所有坐标完整、等权，距离化为归一化的汉明距离。当只有一个结果类别或某一类只有一个样本时，试验把本轮各差异分数置零，按随机微扰打破平局。
+
+回到表~\ref{tab:br-door}，只在四行中找同结果近邻，两个信号会同时变化。如果把四行机械地代入式~\eqref{eq:br-relief}，每一项差异都不大于零。这正好说明，局部比较也有条件。比较要有足够多的重复样本，距离要能反映局部变化，候选还要留有独立于分数的入口。后面的试验加入十个无关量，检验这些条件在不同回放规模下何时才逐渐具备。
+
+\subsection{把候选关系写成可执行的读出}
+
+设 $\mathcal B_0$ 包含已获准读取的属性、关系类型、相对次序和掩码。以类型相容的比较、合取、先后、差分、局部路径合成等操作组成有限集合 $\mathcal O$。一轮可试探的表达式按深度生长，
+\begin{equation}
+ \mathcal B_{d+1}=\mathcal B_d\cup
+ \operatorname{Sample}_{J_d}\!
+ \left\{o(f_1,\ldots,f_l):o\in\mathcal O,\ f_i\in\mathcal B_d,\
+             \operatorname{typeOK}(o,f_{1:l})\right\}.
+ \label{eq:br-grammar}
+\end{equation}
+实际采样时先选一个操作，再在有限的角色索引中抽取合法参数。达到尝试次数上限即停止，未取得的候选位置可以空着。给表达式限定最大深度、变量数和取值空间。用角色规范化与交换律消除重复表达式。此处的集合记法无需实际列举所有组合。
+
+例如 $r=(j,k)$ 可把两个二值输入编码为 $f_r(x)=x_j+2x_k$。它有四个值，仍未指定四个值各对应什么结果。也可令 $f_r$ 表示两条关系是否共享一个相容的中间条件，或者某动作后在时限内能否观察到规定的状态变化。后一种读出作为预测目标时，必须从截点后的反馈中取得真值。
+
+在 $D$ 个坐标中，只对得分最高的三个形成三对，再从余下配对中均匀提名一对。当 $D\ge4$ 且前三对没有覆盖真实关系，这一探索位置在本轮命中它的概率为 $1/(\binom D2-3)$。一般地，若真关系一直可表示、可取证，且每次在先前均未命中的条件下仍至少有 $p>0$ 的命中概率，则
+\[
+ \Pr\{\text{前 }T\text{ 轮均未提名}\}\le(1-p)^T .
+\]
+把逐轮条件概率相乘即可得到这个界。它约束了提名机会，后续能否辨认、验证和迁移还要另算。若当初没有记录门的所在侧，或者表达式库完全不能表示次序关系，便不能假设 $p>0$。
+
+\section{候选关系如何取得增量统计资格}
+\label{sec:br-stat}
+
+\subsection{把探索、学习和检验分开}
+
+设 $G$ 中某个候选能把所有回放过的结果解释得很好。这可能是抽样偶然性，也可能是它在许多备选中恰好占优。若再拿同一组材料证明它有效，选择过程已经改变了证据的含义。下面把每条学习路径分为四段。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\foreach \x/\a/\b/\c in {0/{发现}/{旧片段 $G$}/{选问题与表达式},3.55/{拟合}/{新经历 $D_{\rm fit}$}/{逐条更新计数},7.10/{准入}/{留出组 $D_{\rm val}$}/{对比冻结版本},10.65/{检验}/{新组 $D_{\rm test}$}/{报告实际表现}}{
+ \fill[statementbg,rounded corners=3pt] (\x,0) rectangle ++(3.06,1.84);
+ \node[deepblue,font=\bfseries] at (\x+1.53,1.48) {\a};
+ \node at (\x+1.53,.93) {\b};
+ \node[font=\footnotesize] at (\x+1.53,.37) {\c};
+}
+\foreach \x in {3.06,6.61,10.16}{\draw[->,cyanink,thick] (\x,.93)--++(.46,0);}
+\draw[->,warmgold,thick] (0,-.49)--(13.78,-.49);
+\foreach \x/\a in {3.3/{丢弃试算计数},6.86/{冻结候选},10.41/{发布或保留旧版}}{
+ \draw[warmgold] (\x,-.32)--(\x,-.66);
+ \node[below,warmgold,font=\footnotesize] at (\x,-.64) {\a};}
+\end{tikzpicture}
+\caption{同一学习问题的四次取证。前三段的决定依次改变后续可执行的操作。测试结果只用于报告。若再用它调整方案，下一次报告须另取测试材料。}
+\label{fig:br-timeline}
+\end{figure}
+
+同一个来源在发现阶段可以参加多次对齐。进入拟合阶段时保留变量选择与适用条件，清空试算计数。准入阶段冻结全部参数、阈值和查询条件。测试阶段同时统计被拒绝的情况，保留旧版所做的预测也计入总成绩。若任务之间共享同一试验的不同视角，就以整次试验为分割单位。
+
+\subsection{一张表的精确增量更新}
+
+先考察有限离散读出。给定 $r,q$，令 $b=f_r(x^q)$ 取 $B_r$ 种值，$y^q\in\{0,1\}$。每个格子只需保存已确认次数 $n_b$ 与其中正例次数 $s_b$。在获得下一项结果以前，取独立均匀 Beta 先验下的预测概率
+\begin{equation}
+ \widehat p_r(1\mid b)=\frac{s_b+1}{n_b+2}.
+ \label{eq:br-beta}
+\end{equation}
+获得一条新的合格证据，先按预测给出对数得分，再登记观测，
+\begin{align}
+ L_r^+&=L_r+y\log \widehat p_r+(1-y)\log(1-\widehat p_r),\notag\\
+ (n_b^+,s_b^+)&=(n_b+1,s_b+y).
+ \label{eq:br-count}
+\end{align}
+初始 $L_r=0$，本节以下对数均取自然底。无条件模型 $r_0$ 只用一个格子，参与同一批次的预测。相同证据再次进入工作区时，既不累加 $L_r$，也不改变样本数。
+
+\begin{bookproposition}
+对固定问题、固定分格和不衰减的单位权重证据，式~\eqref{eq:br-count} 的累积得分只取决于各格最终计数，且与再次读取全部记录计算所得的边际对数似然相同。
+\end{bookproposition}
+\begin{proof}
+单独取出第 $b$ 格的历次预测概率。每次观测到一，分子依次取 $1,\ldots,s_b$，每次观测到零，分子依次取 $1,\ldots,n_b-s_b$。分母从 $2$ 递增到 $n_b+1$。各格相乘再取对数即得
+\begin{equation}
+ L_r=\sum_{b=1}^{B_r}
+ \log\frac{s_b!\,(n_b-s_b)!}{(n_b+1)!}.
+ \label{eq:br-mass}
+\end{equation}
+对每格伯努利似然在 $[0,1]$ 上积分也得到同一因子。这里计算的是有序观测序列的概率，故不再乘以二项系数。
+\end{proof}
+
+例如连续三次在同一条件下得到 $1,1,0$，依次分配给实际结果的概率为 $1/2,2/3,1/4$，乘积为 $1/12$。此后只读 $(n_b,s_b)=(3,2)$，便可得到下次成功概率 $3/5$。再回放三次原记录，概率仍应为 $3/5$。
+
+若环境变化，工程上可在更新前把计数乘以 $2^{-\Delta t/\tau_{1/2}}$，让较近经历有更大影响。此时计数成为折扣权重，式~\eqref{eq:br-mass} 的单位证据推导不再适用。改变分格、换编码器、重定角色或重写目标时也必须检查旧统计仍能否使用。在有来源索引的可修订窗口内，迟到的更正可撤销旧格贡献，再登记新格。超出可核验范围时，应重新积累受影响的部分。
+
+\subsection{在许多可预测对象之间分配额度}
+
+给定一个有限的问题集合 $\mathcal Q_n$ 和每个问题的提名集合 $\mathcal R_q$，先在回放片段上试算相对得分。对可比的二值读出，令
+\begin{align}
+ S_G(q,r)&=L_r(G_q)-L_0(G_q)-\log|\mathcal R_q|,\notag\\
+ q^\ast&\in\arg\max_{q\in\mathcal Q_n:\,|\mathcal R_q|>0}
+        \max_{r\in\mathcal R_q} S_G(q,r).
+ \label{eq:br-selectq}
+\end{align}
+$G_q$ 只含能核验该目标的记录。对每个候选，基线和候选必须在相同记录上比较。实验的各个目标都有相同的样本数、噪声尺度与评价单位。如果不同问题的可见次数不同，可在达到最低覆盖后改用每次机会的平均改善，再乘未来出现频率与单位功能价值。缺测依赖未观测结果时，可见子集的改善不能直接外推到全部机会。
+
+式~\eqref{eq:br-selectq} 用于提出问题。即使所有问题都很差，也可能有一个排在第一位。为此，在新经历 $D_{\rm fit}$ 上按式~\eqref{eq:br-count} 从零开始，选取得分最高的 $\widehat r$，并要求
+\begin{equation}
+ L_{\widehat r}(D_{\rm fit})-L_0(D_{\rm fit})
+       >\log|\mathcal R_{q^\ast}|.
+ \label{eq:br-selection}
+\end{equation}
+不满足条件时，释放本轮拟合候选。右侧是等长描述一个候选索引的代价，实际使用不同长度的表达式时可以改用相应的码长。该惩罚本身不能充当独立验证。
+
+同时维护许多候选时，令 $\xi=(q,r,\mathcal A_q,v)$ 标识一项暂存统计，$n_\xi^{\rm use}$ 为预计还会遇到的适用次数，$\widehat{\Delta\ell}_\xi$ 为在新证据上估计的单次损失改善。一种分配模型是
+\begin{align}
+ \max_{z_\xi\in\{0,1\}}\quad&
+ \sum_\xi z_\xi\bigl(n_\xi^{\rm use}\widehat{\Delta\ell}_\xi
+                  -\lambda_c c_\xi-\lambda_s s_\xi\bigr),\notag\\
+ \text{满足}\quad&
+ \sum_\xi z_\xi c_\xi\le B_c,\qquad
+ \sum_\xi z_\xi s_\xi\le B_s .
+ \label{eq:br-allocation}
+\end{align}
+$c_\xi,s_\xi$ 为同一规划期内的计算与存储开销。约束针对已提名的有限集合，探索额度事先扣除。若多个候选覆盖同一批收益，应合并预测或按加入现有集合后的边际收益重算。实际调度可在受影响的队列内按单位代价的正收益近似选择。后面的模拟用固定四项额度，未求解一般的资源分配问题。
+
+\subsection{什么时候不能依靠旧统计回答新问题}
+
+\begin{bookproposition}
+若两段历史 $E,E'$ 在已有摘要 $S$ 上相同，而后来提出的问题 $F$ 满足 $F(E)\ne F(E')$，则任何只读取 $S$ 的确定性过程都无法在两段历史上同时正确。
+\end{bookproposition}
+\begin{proof}
+同一输入 $S(E)=S(E')$ 使过程给出相同答案。这个答案不可能同时等于两个不同的目标值。
+\end{proof}
+
+把表~\ref{tab:br-door} 中的四个结果全部取反，所在侧与成功的二元频数表、动作与成功的二元频数表都保持不变，正确的组合规律却完全相反。即使两张边际表保留一生，仍无法从中推出哪一侧应该推。这也是情景相需要保留少量未经当前解释压缩的原始差异的原因。
+
+给某个动作的普通历史分配 $m$ 个位置。第 $t>m$ 项到来时，以 $m/t$ 的概率替换一个均匀选择的旧位置。前 $t-1$ 项中的任一项留存概率由 $m/(t-1)$ 乘上 $1-1/t$ 变为 $m/t$，新项也有相同概率。若 $N$ 条历史中恰有 $R$ 条属于后来才认出的稀有条件，则均匀无放回样本完全错过它的概率为
+\begin{equation}
+ \Pr(\text{未见稀有条件})=
+ \frac{\binom{N-R}{m}}{\binom Nm}\le (1-R/N)^m,\qquad 0\le m\le N.
+ \label{eq:br-miss}
+\end{equation}
+约定分子在 $m>N-R$ 时为零。若只有一条稀有记录，命中率正好为 $m/N$。固定容量下不能保证任意罕见事实都得到恢复。已辨认出的安全反例、未决责任和身份依据要另设保护额度。若连原始观测也未保留，主体只能改变以后的观测计划，明确记录此前条件未知。
+
+\section{从暂存统计到可发布的生成结构}
+\label{sec:br-release}
+
+\subsection{先说明候选将改变哪一次计算}
+
+把一项候选生成结构写为
+\begin{equation}
+ \widehat\sigma=(q,\mathcal A,\phi,f_{\widehat r},p_{\widehat r},
+                   \mathcal P,v,\mathcal C_{\rm stop}).
+ \label{eq:br-structure}
+\end{equation}
+$\mathcal A$ 说明适用范围与最低观测要求，$\phi$ 把当前对象映射到角色，$f_{\widehat r}$ 从这些角色读出条件，$p_{\widehat r}$ 给出所学的生成分布。$\mathcal P$ 记录来源分组、版本与独立检验结果，$\mathcal C_{\rm stop}$ 列出停用与回退条件。候选只在指定的调用位置参加计算。
+
+以二值读出为例，可以把计数转成一个只在指定条件下激活的参数块。令 $b=f_{\widehat r}(x)$，$e_b$ 为第 $b$ 个标准基向量。设该局部读出从零偏置开始，则取
+\begin{equation}
+ \theta_b=\log\frac{s_b+1}{n_b-s_b+1},\qquad
+ \frac{1}{1+\exp(-e_b^\top\theta)}
+      =\frac{s_b+1}{n_b+2}.
+ \label{eq:br-compile}
+\end{equation}
+等号由赔率定义直接得到。若原有读出在第 $b$ 格已有固定的对数赔率 $a_b$，只需增补 $\theta_b-a_b$。当原读出在格内随其他输入变化时，这个常量增补一般不再精确。这里给出的是表与局部生成参数之间可以逐格验证的一种对应。实验直接运行冻结表。继续学习时仍要另存样本数，因为相同的预测概率可以来自不同数量的证据。
+
+以关系合成为例，给定两条分别成立的边 $R_{12}$ 与 $R_{23}$，旧版本直接提出 $R_{13}$。若回放发现两个位置上的 $C_2$ 常常处在不同条件中，候选结构可以先比较中间条件。相容时允许继续合成，不相容时暂缓，关键条件缺测时请求补证。这个结构即使没有保留任何旧对象的名字，仍能改变对三个新对象的处理次序。
+
+分别关闭历史召回和临时调制，再用相同的新输入比较两个结构版本，可以检查改善是否仍由个体结构提供。对需要交互才能观测的动作后果，还应在可控环境中让两个版本分别执行。仅有旧策略采取某个动作以后的结果，不能把另一个没有执行的动作当作已经成功。
+
+\subsection{把旧能力保护写进准入条件}
+
+设 $\widetilde\Theta=\operatorname{Patch}(\Theta^{[v]},\widehat\sigma)$，$\ell$ 为越小越好的功能损失。用独立来源的验证组 $D_{\rm val}$ 和仍有效的旧功能检验组 $D_{\rm old}$ 计算
+\begin{align}
+ \widehat G&=\frac1{|D_{\rm val}|}\sum_{z\in D_{\rm val}}
+ \bigl[\ell(\Theta^{[v]};z)-\ell(\widetilde\Theta;z)\bigr],\notag\\
+ \widehat R_{\rm old}&=\frac1{|D_{\rm old}|}\sum_{z\in D_{\rm old}}
+ \bigl[\ell(\widetilde\Theta;z)-\ell(\Theta^{[v]};z)\bigr]_+ .
+ \label{eq:br-guard}
+\end{align}
+$\widehat R_{\rm old}$ 逐例只计退步，避免一个场景的改善抵消另一个场景的重要损失。需要独立验证的组为空时暂缓发布。若能证明某个调用域外的输出逐点不变，可用这项等价证明覆盖相应旧功能。另设必须逐项通过的硬约束。
+
+取 $A_v$ 表示版本仍匹配、证据独立、收益达到下限、旧损失不越界、硬约束满足且资源允许的联合判定。发布映射为
+\begin{equation}
+ (\Theta^+,v^+)=
+ \begin{cases}
+  (\widetilde\Theta,v+1), & A_v=1,\\
+  (\Theta^{[v]},v), & A_v=0 .
+ \end{cases}
+ \label{eq:br-publish}
+\end{equation}
+若同时有多个候选修改同一作用范围，逐个复核或以合并版本整体复核。版本发布后，才允许根据已证实的可替代程度降低重复细节的留存优先级。反例、原始身份和未决事实继续按各自的要求保存。
+
+\subsection{一个可以逐项核算的二元准入规则}
+
+在同一组 $n$ 条新经历上，同时运行冻结的新旧判断。记 $W$ 为新判断正确而旧判断错误的次数，$L$ 为相反次数，$D=W+L$。两者准确率差恰为 $(W-L)/n$。在独立同分布的配对检验中，若新判断胜出的概率不大于旧判断，则给定 $D$，新判断赢得任一分歧的概率至多为 $1/2$。由二项分布尾部的单调性，单侧精确条件检验可取
+\begin{equation}
+ p_{\rm pair}=2^{-D}\sum_{i=W}^{D}\binom Di,\qquad
+ \frac{W-L}{n}\ge\delta,\qquad p_{\rm pair}\le\alpha .
+ \label{eq:br-sign}
+\end{equation}
+$D=0$ 时取 $p_{\rm pair}=1$。例如 $n=40,W=10,L=0$ 时，改善为 $0.25$，尾概率为 $1/1024$。若 $W=7,L=3$，改善仍有 $0.10$，尾概率却为 $176/1024$。取 $\delta=0.10,\alpha=0.01$，前一项允许通过，后一项需要等待。
+
+一次检验的错误率不能直接解释为整个主体一生的错误率。若计划在许多时刻尝试发布，可预先分配 $\alpha_j$，使 $\sum_j\alpha_j\le\alpha_{\rm life}$。每次对过去条件化以后仍有有效的新检验时，对错误事件使用并集界便可控制总风险。反复查看同一验证组并在第一次有利时提交不满足这一条件。时间相关的回执须先按独立任务分组或另外构造依赖数据的检验。
+
+在后续监测期重新冻结被比较的两个版本，交换式~\eqref{eq:br-sign} 中的新旧角色，就得到一项回退检验。停用旧规律以后，仍要为变化后的条件收集证据。撤销一项失效能力与学会它的替代规律是两个时刻。
+
+\section{把各个过程接成有限资源下的动力学}
+\label{sec:br-dynamics}
+
+\subsection{三个时钟上的状态与更新}
+
+令 $I_n$ 为有界索引与抽样位置，$B_n$ 为候选统计、待核验结果和排队状态，$U_n$ 为各通路试用统计。它们都是情景组织及其学习调度的实现状态。一次离散更新以
+\[
+ \mathsf X_n=(\mathcal E_n,I_n,B_n,U_n,\Theta^{[v]})
+\]
+作为起点。令 $J_{n+1}$ 为工作侧已经交付、经核验去重的新材料。一次更新的依赖次序可以写成
+\begin{align}
+ (\mathcal E',I')&=\operatorname{Absorb}(\mathcal E_n,I_n,J_{n+1};\Theta^{[v]}),\notag\\
+ B'&=\operatorname{Settle}(B_n,J_{n+1}),\notag\\
+ \mathcal H&=\operatorname{Propose}(\operatorname{Replay}(\mathcal E',I',U_n);B'),\notag\\
+ (B'',U')&=\operatorname{Schedule}(B',\mathcal H,U_n),\notag\\
+ (\Theta^+,v^+)&=\operatorname{Commit}(\Theta^{[v]},B''),\notag\\
+ (\mathcal E_{n+1},I_{n+1},B_{n+1},U_{n+1})
+   &=\operatorname{Keep}(\mathcal E',I',B'',U';\Theta^+).
+ \label{eq:br-whole}
+\end{align}
+第一行只改动触及的历史邻域。第二行结算先前已经登记的预测，不能用同批反馈为第三行刚提出的问题补写先前预测。第三行允许空操作。第四行分配后续统计和验证额度，已到期的候选可退出。第五行只考虑证据已经齐备的冻结候选。最后一行负责释放与保留，更新后的结构最早从下一次工作判断起生效。
+
+当没有可用的离线时间，第三行可以连续多次为空，实时接收仍然继续。整理和回放若在另一个处理器上运行，要记录读取版本和证据水位。发布时发现依赖版本已改变，应当复核相关条件。历史记录按发生与到达时刻各自排序，不能把迟到回执改写成主体当时已知的事实。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small,
+ blk/.style={draw=statementrule,rounded corners=2.5pt,fill=statementbg,
+    minimum width=3.24cm,minimum height=1.02cm,align=center,inner sep=3pt},
+ arr/.style={->,draw=cyanink,thick}, back/.style={->,draw=warmgold,thick}]
+\node[blk] (a) at (1.85,4.15) {新观测与回执\\[-1pt]\footnotesize 按来源核验};
+\node[blk] (b) at (6.60,4.15) {情景粒子与索引\\[-1pt]\footnotesize 局部更新};
+\node[blk] (c) at (11.35,4.15) {有限回放\\[-1pt]\footnotesize 改变比较集合};
+\node[blk] (d) at (11.35,2.17) {问题与关系提名\\[-1pt]\footnotesize 清空试算计数};
+\node[blk] (e) at (6.60,2.17) {后续预测与计数\\[-1pt]\footnotesize 等待新证据};
+\node[blk] (f) at (1.85,2.17) {冻结后独立检验\\[-1pt]\footnotesize 校验旧能力};
+\node[blk,fill=warmgold!10,draw=warmgold] (g) at (1.85,.18) {个体生成结构\\[-1pt]\footnotesize 仅发布通过者};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\draw[arr] (d)--(e); \draw[arr] (e)--(f); \draw[arr] (f)--(g);
+\draw[arr] (b)--node[right,font=\footnotesize]{只结算旧预测}(e);
+\draw[back] (g.east)--(13.54,.18)--(13.54,5.18)--(6.60,5.18)--(b.north);
+\node[warmgold,fill=bookpaper,font=\footnotesize] at (9.15,5.18) {改变下一轮索引与读出};
+\draw[back,densely dashed] (f.south east) --++(.47,-.46) --(11.35,1.20)--(d.south);
+\node[warmgold,font=\footnotesize,fill=bookpaper] at (7.1,1.20) {反证与新条件进入后续探索};
+\end{tikzpicture}
+\caption{情景侧的探索循环与结构侧的发布循环。实线向下结算时需要新的证据。虚线返回的是探索线索，不能作为同一规律的又一次独立验证。}
+\label{fig:br-loops}
+\end{figure}
+
+\subsection{把全历史扫描从计算路径中拿掉}
+
+设 $N$ 为累计经历数，$A$ 为活动索引的容量，$M$ 为候选统计的槽位数。每个索引条目至多保存 $m$ 条样本与 $d_c$ 个上下文坐标。每次回放允许 $J$ 次索引探查、$L$ 轮传播、$K$ 条片段、$Q$ 个问题和每题 $R$ 个提名。对齐后至多读取 $d$ 个特征，候选最多有 $B$ 个分格。另给对齐与候选表达式生成的总计算限额 $C_{\rm gen}$。
+
+在已维护的有界索引上，一次回放采用朴素近邻比较的上界可以取为
+\begin{equation}
+ C_{\rm replay}=O\bigl(Jd_c+L(|V_0|+|\mathcal L_0|)+C_{\rm gen}
+                  +QK^2d+QR(K+B)\bigr).
+ \label{eq:br-cost}
+\end{equation}
+这里按每个问题重算距离作保守估计。多个问题共用一组可见坐标时，可以共用距离矩阵。每个索引条目存储的片段长度上限为 $b_z$，边数上限为 $b_e$，暂存表达式长度上限为 $b_r$。除去已有模型、原始历史库、受保护记录与延迟交接队列，新增的持久状态量级为
+\[
+ S_{\rm aux}=O\bigl(A(d_c+m b_z+b_e)+M(B+b_r)\bigr).
+\]
+逐坐标累加距离时，可另留 $O(K^2+Kd)$ 的工作区。配套程序为便于核查，直接生成全部成对差异，临时占用 $O(K^2d)$。若要保存全部分格的逐项出处，必须另外为证据窗口计费。不能把无界的来源明细塞进一个计数器的成本中。
+
+令本次有 $\Delta N$ 条新材料，每条最多触及 $d_u$ 个统计槽。每轮只处理 $b_{\rm rep}$ 次回放与 $b_{\rm val}$ 次有界验证。令 $C_I$ 包含一次增量索引操作，$C_f$ 为读出一个候选的开销，$C_V$ 为一次验证开销，则
+\begin{equation}
+ C_{\rm round}=O\!\left(
+ \Delta N(C_I+d_u C_f)+b_{\rm rep}C_{\rm replay}
+                  +b_{\rm val}C_V+C_{\rm expiry}\right).
+ \label{eq:br-round}
+\end{equation}
+$C_{\rm expiry}$ 也有到期队列和工作量上限。要使上式不含 $N$，索引探查、邻域扩展、到期处理和旧功能检验都必须受到实际预算约束。先扫描所有历史再取前 $K$ 条，仍然付出了全历史查询成本。
+
+若让活动标识数随经历无限增长，式~\eqref{eq:br-cost} 的保证不会自动延伸到索引维护。实验中只比较 $48$ 个动作摘要，未测量大规模近似检索。若回放请求长期快于设备能处理的速度，必须合并同源请求、降低候选频率或让低价值候选过期，并分别记录未处理量。有限计算允许延迟与漏检，不能同时承诺所有规律最终都会被发现。
+
+\section{实验一\texorpdfstring{\quad}{ }在未知组合中发现有效关系}
+\label{sec:br-exp1}
+
+\subsection{构造一个单变量预测必然失败的环境}
+
+令每个合成世界包含 $48$ 个匿名动作标识，每类八个，共六个隐藏类别。对标识随机置换，使编号不提供类别信息。每个类别 $g$ 从十二个二值通道的 $66$ 个无序对中取得不同的一对 $(a_g,b_g)$，并独立抽取极性 $\pi_g\in\{0,1\}$。每次经历的十二个输入相互独立，取一的概率均为 $1/2$。结果由
+\begin{equation}
+ Y=X_{a_g}\mathbin{\oplus}X_{b_g}\mathbin{\oplus}\pi_g
+             \mathbin{\oplus}\varepsilon,\qquad
+ \varepsilon\sim\operatorname{Bernoulli}(0.05)
+ \label{eq:br-xor}
+\end{equation}
+生成。这里 $\oplus$ 为二元异或。输入、极性抽样和各次噪声在规定层次上独立。实验只向学习器提供动作标识、前序符号、可见通道和已到达的结果。隐藏类别、有效配对与极性只用于生成和评分。
+
+固定任一类与任何一个通道，给定该通道以后，决定结果的输入中至少还有一个独立的公平二值量。因此任一单变量预测器在新数据上的期望准确率都是 $50\%$。若知道配对和极性，仍有独立的翻转噪声，最优期望准确率为 $95\%$。这两个数给出了本实验的参照范围。
+
+把 $24$ 个前序符号随机分为六个互不相交的四元集合 $\mathcal C_g$。每条经历开始时，按
+\begin{equation}
+ \Pr(C=c\mid g)=\frac{1-\eta}{24}
+          +\frac{\eta}{4}\mathbf 1_{\{c\in\mathcal C_g\}}
+ \label{eq:br-cue}
+\end{equation}
+抽取前序符号。$\eta$ 控制前序线索的可用程度。$\eta=0.25$ 表示有四分之一的机会走类别专属的抽样通路，公共通路也可能抽到同一集合中的符号。由式~\eqref{eq:br-cue} 可得两个不同类别的总体分布之间余弦相似度为
+\[
+ \frac{1-\eta^2}{1+5\eta^2}.
+\]
+这是把两个分布分别写成公共均匀向量与类内偏差之和，再取内积的结果。同类总体相似度为一。$\eta$ 趋近零时，两者的差以 $\eta^2$ 的量级缩小，有限样本的估计误差便可能改变近邻次序。
+
+\subsection{每个动作只借四个近邻的历史}
+
+每个动作先经历 $96$ 次，更新 $24$ 维前序计数，以蓄水池抽样保留 $16$ 条。对一个待学习动作，从其余 $47$ 个标识中，按前序计数余弦相似度取四个近邻。每个近邻提供 $16$ 条，合成 $64$ 条探索片段。这是式~\eqref{eq:br-routing} 的单通路、一步近邻实现，没有使用真实类别。结果字段仅在比较阶段读取。
+
+按式~\eqref{eq:br-relief} 在这 $64$ 条上提名三个坐标，组成三对，再加一对均匀探索。另用目标动作自己后来发生的 $48$ 次尝试更新候选计数。若式~\eqref{eq:br-selection} 未通过，退到平滑后的无条件概率。最后用互不重叠的 $64$ 次尝试检验，概率达到 $1/2$ 时判为一。此项实验只测关系发现与拟合，尚未执行结构准入检验。
+
+用 $20$ 个独立生成的世界，每个世界内对 $48$ 个动作依次作为目标求均值，再在世界之间等权平均。同一世界的比较方法共用原始数据。一个邻居可以被多个目标借用，故不把 $960$ 个目标当成彼此独立的世界。表中的标准差以 $20$ 为分母描述本批世界的离散程度，单位为百分点。
+
+\begin{table}[htbp]
+\centering\small
+\caption{已知要预测哪个结果时的消融。$\eta=0.25$。提名率指四个候选中包含真实配对的比例。}
+\label{tab:br-ablate}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+学习方法 & 真实配对提名率 & 测试准确率 & 世界间标准差\\
+\midrule
+逐一比较十二个单变量 & 不适用 & $50.41\%$ & $0.71$\\
+均匀抽取四对 & $5.94\%$ & $52.99\%$ & $2.30$\\
+随机选四个近邻，再作差异比较 & $10.10\%$ & $54.60\%$ & $2.52$\\
+上下文近邻与差异比较 & $98.23\%$ & $94.01\%$ & $0.94$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+均匀抽四对的理论命中率为 $4/66\simeq6.06\%$，与实际的 $5.94\%$ 接近。只改变比较对象，使用相同的差异提名方法，准确率就从 $54.60\%$ 提高到 $94.01\%$。这说明本例中“先找谁比较”决定了后面少量计数器的用途。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=17.4cm,y=.047cm,>=Latex,font=\footnotesize]
+\foreach \y in {0,25,50,75,100}{
+ \draw[statementrule!25] (0,\y)--(.56,\y);
+ \node[left] at (0,\y) {\y};
+}
+\draw[->,bodyink] (0,0)--(0,109) node[above] {比例（\%）};
+\draw[->,bodyink] (0,0)--(.592,0) node[right] {$\eta$};
+\foreach \x in {0,0.15,0.25,0.55}{\draw (\x,0)--++(0,-1.7) node[below]{\x};}
+\draw[cyanink,line width=1pt] plot coordinates {(0,15.68)(.15,69.79)(.25,98.59)(.55,100)};
+\draw[warmgold,line width=1pt,densely dashed] plot coordinates {(0,9.79)(.15,66.77)(.25,98.23)(.55,98.96)};
+\draw[deepblue,line width=1pt] plot coordinates {(0,54.52)(.15,79.88)(.25,94.01)(.55,94.38)};
+\foreach \x/\y/\z/\t in {0/15.68/9.79/54.52,.15/69.79/66.77/79.88,.25/98.59/98.23/94.01,.55/100/98.96/94.38}{
+ \draw[cyanink,line width=.9pt] (\x,\y) circle (2.6pt);
+ \fill[warmgold] (\x,\z) circle (1.35pt);
+ \fill[deepblue] (\x,\t) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+}
+\node[above right] at (0,58.8) {$54.52$};
+\node[above left] at (.15,79.88) {$79.88$};
+\node[below right] at (.25,94.01) {$94.01$};
+\node[below left] at (.555,94.38) {$94.38$};
+\draw[cyanink,line width=1pt] (.305,55)--(.347,55);
+\draw[cyanink,line width=.9pt] (.326,55) circle (2.6pt);
+\node[right] at (.352,55) {近邻同类率};
+\draw[warmgold,densely dashed,line width=1pt] (.305,42)--(.347,42);
+\fill[warmgold] (.326,42) circle (1.35pt);
+\node[right] at (.352,42) {真实配对提名率};
+\draw[deepblue,line width=1pt] (.305,29)--(.347,29);
+\fill[deepblue] (.326,29) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[right] at (.352,29) {测试准确率};
+\end{tikzpicture}
+\caption{改变前序线索强度，回放量固定为每个目标 $64$ 条。点为实测均值，线段只连接测点。当 $\eta=0$ 时，同类率为 $15.68\%$，接近随机选取的 $7/47$。}
+\label{fig:br-cue}
+\end{figure}
+
+图~\ref{fig:br-cue} 揭示了另一面。线索消失以后，从其他动作借来的历史混合了不同的条件关系。回放次数和候选数都没有减少，准确率却退到 $54.52\%$。这时应当更换寻址依据，或优先保留本动作的直接经历。继续扩大同一错误邻域，未必能取得有效证据。
+
+这个实验留给学习器一项很强的先验。每次尝试结束，它只会看见一个需要解释的结果。如果同一次开门还伴有灯光变化、提示音和邻近物体的运动，主体凭什么把有限的统计位置留给门的开合？
+
+\section{实验二\texorpdfstring{\quad}{ }由主体选择值得预测的变化}
+\label{sec:br-exp2}
+
+\subsection{同时给出四条反馈}
+
+实验一已经规定了 $Y$。现在为每个类别独立、均匀抽取一个隐藏位置 $q_g\in\{1,2,3,4\}$。第 $q_g$ 项沿用式~\eqref{eq:br-xor}，其余三项逐次独立地抛公平硬币。四项具有相同的边际分布。仅凭哪一项更常出现、熵更大或预测错得更多，无法在总体上区分它们。
+
+每个动作有 $96$ 条过去。给每条记录一个独立同分布的连续随机优先数，流式保留数值最小的 $K/4$ 条。由随机排列的对称性，每条记录等概率入样。四个邻居合计提供 $K$ 条。为保持不同预算可配对比较，改变 $K$ 时复用同一批优先数。对每个反馈分别生成四个关系，按式~\eqref{eq:br-selectq} 选择一个问题。最多试算十六个组合，之后只有胜出问题的四个组合进入增量统计。
+
+这里的自主选择有清楚的范围。提供给主体的四种可核验读出以及构造二元条件表的操作预先存在。主体不知道哪条读出有预测价值，哪些输入参与，极性如何，也看不到真实类别。实验还没有要求主体发明全新的传感器或任意复杂的读出语言。
+
+\subsection{一项预测如何变成一项结构}
+
+在 $48$ 条新的拟合经历上执行式~\eqref{eq:br-selection}。若有候选胜出，把该表的四个概率及适用动作、反馈位置一起冻结。第二组 $40$ 条独立经历只用于准入。为使影响范围可以逐项核查，旧版本在全部位置输出零，新版本只在目标动作的一个反馈位置用概率不低于 $1/2$ 的判别替换旧输出。按式~\eqref{eq:br-sign} 取 $\delta=0.10,\alpha=0.01$。任一条件不满足，就继续使用原版。
+
+第三组 $64$ 条新经历用来评价部署后的版本。此时关闭邻居访问与历史检索，唯一能够提高结果的持久信息是已获准的局部表。对未修改的位置，两版逐项相等。这个保证来自作用范围隔离，不能外推到所有输入共用同一权重矩阵的神经网络。
+
+\begin{table}[htbp]
+\centering\small
+\caption{四个匿名反馈中的自主发现。线索强度 $\eta=0.25$。各列均以全部目标为分母，测试包含拒绝发布的情形。}
+\label{tab:br-budget}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+回放数 $K$ & 选对问题 & 同时提名真关系 & 正确发布 & 目标准确率 & 四项平均\\
+\midrule
+$16$  & $57.81\%$ & $43.65\%$ & $43.44\%$ & $69.51\%$ & $54.92\%$\\
+$32$  & $89.27\%$ & $84.17\%$ & $82.92\%$ & $87.43\%$ & $59.40\%$\\
+$64$  & $98.33\%$ & $97.71\%$ & $96.35\%$ & $93.43\%$ & $60.90\%$\\
+$128$ & $99.27\%$ & $99.27\%$ & $97.92\%$ & $94.12\%$ & $61.07\%$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+“选对问题”要求 $\widehat q=q_g$。“同时提名真关系”还要求真实配对进入该问题的四个候选。“正确发布”进一步要求该配对胜出并通过独立准入，不保证每一格都已估准。目标准确率由评价者在真正具有结构的那一项上计算。学习器选错了问题时，该项沿用原有输出。最后一列在全部四项上计算，理论最优期望为 $(95+3\times50)/4=61.25\%$。
+
+以 $K=64$ 为例。$960$ 个目标中有 $944$ 个选对问题，$938$ 个还提名了真实配对，$925$ 个最终正确发布。另一个容易混淆的数字是 $941$。这是通过拟合门槛的候选总数，其中也包括错误假设。拟合通过和正确提名分别描述两件事，不能把这两个集合强行排成包含关系。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.12cm,y=.062cm,>=Latex,font=\footnotesize]
+\foreach \y in {40,50,60,70,80,90,100}{
+ \draw[statementrule!25] (0,\y)--(3.48,\y);
+ \node[left] at (0,\y) {\y};
+}
+\draw[->] (0,40)--(0,107) node[above]{比例（\%）};
+\draw[->] (0,40)--(3.69,40) node[right] {$K$};
+\draw[statementrule,densely dotted] (0,95)--(3.44,95);
+\node[anchor=east,statementrule,fill=bookpaper,inner sep=1pt] at (1.37,95) {目标期望上限};
+\draw[cyanink,thick] plot coordinates {(.32,69.51)(1.32,87.43)(2.32,93.43)(3.32,94.12)};
+\draw[warmgold,dashed,thick] plot coordinates {(.32,43.44)(1.32,82.92)(2.32,96.35)(3.32,97.92)};
+\foreach \x/\k/\v/\s/\c in {.32/16/69.51/5.11/43.44,1.32/32/87.43/3.79/82.92,2.32/64/93.43/1.28/96.35,3.32/128/94.12/.94/97.92}{
+ \draw (\x,40)--++(0,-1.6)node[below]{\k};
+ \draw[cyanink] (\x,\v-\s)--(\x,\v+\s) ++(-.035,0)--++(.07,0);
+ \draw[cyanink] (\x-.035,\v-\s)--++(.07,0);
+ \fill[cyanink] (\x,\v) circle (2pt);
+ \fill[warmgold] (\x,\c) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+}
+\draw[cyanink,thick] (1.81,65)--(2.12,65);
+\fill[cyanink] (1.965,65) circle (2pt);
+\node[right] at (2.15,65) {目标准确率};
+\draw[warmgold,dashed,thick] (1.81,56)--(2.12,56);
+\fill[warmgold] (1.965,56) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[right] at (2.15,56) {正确发布率};
+\end{tikzpicture}
+\caption{回放量加倍时的收益变化。横轴相邻点相差一倍，纵轴从 $40\%$ 开始。误差线是目标准确率的世界间标准差。正确发布衡量找对结构的比例，可以高于带有独立结果噪声的预测准确率。}
+\label{fig:br-budget}
+\end{figure}
+
+从 $32$ 条增加到 $64$ 条，目标准确率平均提高 $6.01$ 个百分点。再增加到 $128$ 条，只提高 $0.69$ 个百分点。前后两项按相同世界做配对差，均值标准误分别为 $0.85$ 和 $0.15$ 个百分点。这里同时增加了样本留存和回放预算，不能把两种成本的贡献拆开。若用式~\eqref{eq:br-cost} 的朴素距离比较，$K$ 加倍会使两两比较数接近四倍。适当的停止位置应随任务价值和设备成本改变。
+
+\subsection{把最容易误判的三种情况单独拿出来}
+
+\begin{table}[htbp]
+\centering\small
+\caption{每次读取 $64$ 条时的边界检验。错误发布按问题或配对不符合真值计数。纯噪声没有指定的真实目标。}
+\label{tab:br-failure}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+设置 & 拟合胜出数 & 发布数 & 错误发布数 & 目标准确率\\
+\midrule
+上下文近邻，$\eta=0.25$ & $941$ & $925$ & $0$ & $93.43\%$\\
+问题均匀随机选择 & $314$ & $223$ & $0$ & $60.22\%$\\
+去掉前序线索，$\eta=0$ & $166$ & $46$ & $2$ & $51.80\%$\\
+四项全是独立噪声 & $127$ & $0$ & $0$ & 不适用\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+随机选问题时，仍给被选问题相同的关系提名和增量拟合能力。其结果说明，“哪些问题值得持续统计”本身就有明显的资源价值。无前序线索时，系统还可能在局部样本中偶然找到正确关系，却无法稳定地转移到别的动作。在纯噪声世界中，$127$ 个表通过拟合门槛，独立准入挡住了本批次的全部错误提议。这个零是有限次观测，不能推出误发布的真实概率为零。
+
+\subsection{已经沉淀的规律会不会失效}
+
+对 $K=64,\eta=0.25$ 的同一批已部署版本，另取两条互不共享样本的监测支路。第一条继续原来的规律，第二条把真实目标的极性取反，其他分布保持不变。每条支路用 $40$ 条新回执，让原来的常量版本挑战当前表。通过同一配对门槛时撤回局部表。反转支路再用 $64$ 条新记录，同时评价撤回前后的两个冻结版本。
+
+在已发布的 $925$ 项中，环境稳定时观测到 $0$ 次撤回，极性反转时撤回 $907$ 项，还有 $18$ 项未被本次检查识别。按全部 $960$ 个目标计算，反转后的目标准确率由 $6.54\%$ 回升到 $49.23\%$。这一结果接近常量基线。要重新接近 $95\%$，还需提出新极性并重新积累证据。实验把撤销能力和重新学习能力分开计量，只验证了前者。
+
+\section{实验三\texorpdfstring{\quad}{ }何时应当借用其他情景}
+\label{sec:br-exp3}
+
+\subsection{同样的读取次数，未必有同样的历史成本}
+
+让目标动作只用自身的 $64$ 条旧记录，沿用实验二的四问题检验，目标准确率达到 $94.25\%$。它比借用近邻的 $93.43\%$ 高约 $0.82$ 个百分点。但是要让每个动作都具备这种条件，须为每个动作保留 $64$ 条历史。以近邻形成临时群时，每个动作只保留 $16$ 条便可供多个查询共同使用。两个方案读取次数相同，持久样本槽位分别是 $3072$ 和 $768$ 个。这里尚未扣除上下文索引的额外成本。
+
+以下固定每个动作的普通历史容量为 $16$ 条，回放上限为 $64$ 条。通路一借四个近邻的样本，通路二只比较自身的 $16$ 条。前者在任务稀疏时可以扩展比较范围，后者在上下文不可信时保护局部条件。两者均可在预算内完成。表~\ref{tab:br-route} 中的“自身”使用实验二的随机优先数取样。
+
+\subsection{让准入结果影响下一次回放范围}
+
+每个世界开始时两条通路的累计收益和试用次数都归零。对 $48$ 个匿名动作，前两个依次试用邻居和自身。以后以 $0.12$ 的概率在两路中均匀探索，余下时间选取式~\eqref{eq:br-routecredit} 中 $\rho=1,\kappa=1$ 时估值较高的一路，平局取第一路。收益为
+\[
+ g_n=\mathbf 1_{\{A_v=1\}}\frac{W-L}{40}.
+\]
+该量只使用准入阶段的配对改善。被拒绝的候选取得零收益。评价程序为配对比较计算两条通路的结果，实际选择发生在两条通路计算之前，只有选中通路的收益可以影响下一步。最终测试准确率始终不参与选路。表中读取数按策略实际需要的样本数计，离线计算两路对照所用的总运算量更大。
+
+\begin{table}[htbp]
+\centering\small
+\caption{每动作保留 $16$ 条时的两种固定通路与自适应选路。中间三列为真实目标的测试准确率。}
+\label{tab:br-route}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\eta$ & 固定借邻居 & 固定用自身 & 自适应选路 & 选邻居比例 & 平均读取数\\
+\midrule
+$0$ & $51.80\%$ & $70.28\%$ & $62.00\%$ & $42.92\%$ & $36.60$\\
+$0.15$ & $81.11\%$ & $70.28\%$ & $77.99\%$ & $67.60\%$ & $48.45$\\
+$0.25$ & $93.43\%$ & $70.28\%$ & $90.22\%$ & $86.56\%$ & $57.55$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+没有前序线索时，直接读取自身 $16$ 条比借入其他动作 $64$ 条好 $18.48$ 个百分点。线索强度达到 $0.25$ 时，结论反过来。自适应策略随环境改变了选路比例，但在三个设置中都落后于事后已知的最佳固定通路。尤其在无信息条件下，两个估值同时为零时偏向第一路，加上每个世界只有 $48$ 次决策，会延长错误试用。这个偏向和短时估计误差各占多少，还需另做消融。
+
+这些数字给出一个具体的设计选择。对于确有可靠动作身份的情况，应当把直接使用自身历史作为常驻对照。只有借入其他经历能够在后来的本地试验中产生足够改善，才扩大相应的读取机会。若动作身份本身没有连续性，自身通路也会失效，须先解决跨次角色绑定的问题。
+
+\section{复现、适用边界与下一步检验}
+\label{sec:br-repro}
+
+\subsection{怎样复核表中的一行}
+
+配套程序放在书稿的 \texttt{experiments/ch65a} 目录。计算采用 Python 3.12.16、NumPy 2.3.5 和 CPU。实验一的世界种子为 $82103$ 至 $82122$，实验二与三为 $191000$ 至 $191019$。每个世界重新置换动作、随机指定有效关系。改变同一实验中的预算和线索强度时保持种子配对。实验一与实验二的数据生成顺序、目标数与准入机制均不同，不能把两张表之间的差解释成某一个因素的因果效应。
+
+在该目录运行 \texttt{python3 reproduce.py} 可得到逐世界文件 \texttt{worlds.csv} 和汇总文件 \texttt{summary.csv}。两者均在 \texttt{runs} 目录。对每个设置，先求同一世界内 $48$ 个目标的平均值 $a_w$，再取
+\[
+ \bar a=\frac{1}{20}\sum_{w=1}^{20}a_w,\quad
+ s_{\rm pop}=\sqrt{\frac{1}{20}\sum_{w=1}^{20}(a_w-\bar a)^2},\quad
+ {\rm SE}=\sqrt{\frac{\sum_w(a_w-\bar a)^2}{20\times19}} .
+\]
+配对差的标准误把 $a_w$ 换为同一世界两项指标之差。核算发布数时，用尚未四舍五入的均值乘 $960$ 再取最近的整数。程序同时提供公式一致性、隔离与结果复核测试。
+
+以表~\ref{tab:br-budget} 第三行为例，按每个目标读取 $64$ 条来算，一个世界若轮流为全部 $48$ 个动作各做一次发现，需要 $3072$ 次片段读取。同一来源被不同目标读取时，计算开销逐次发生，证据并未因此增加。拟合、准入和测试阶段的新经历另计。一个真实的离线周期若只承担六项提案，就只为这六项申请至多 $384$ 次此类读取。轮流评价所有目标是为了刻画模拟环境的总体表现。
+
+\subsection{哪些结论仍然有待检验}
+
+第一，本章仿真把连续感知离散成可重复识别的动作与十二条可见通道。实际系统要另测事件凝结以前的信息损失、语义对齐错误和索引跨版本失配。发现失败时，应分别把正确邻域、正确关系和正确目标交给后续模块重试，观察哪一步恢复了性能。
+
+第二，本章在一次局部更新中隔离未修改的输出。若一项规律写入共享的个体适配器，还需要在未参加更新的旧任务上测量退化。可以把关闭召回、关闭临时调制以及换回旧结构版本组成对照，检验改善究竟来自哪一条通路。显式条件表的结果无法替代这项检验。
+
+第三，当前实验没有模拟回放改变下一次物理取证的过程。能够主动观察时，应比较两种取证策略对不确定性的影响，并计入安全、时间和能量成本。若门只允许从一侧靠近，关于另一侧的结论可以保持未知。缺少可区分两个解释的经历时，继续计算并不能补足证据。
+
+\begin{readercheck}
+一台机器人只在清晨从甲侧推门，傍晚从乙侧拉门。即使它正确预测了过去一千次尝试，凭现有记录能否区分“时间决定方向”和“所在侧决定方向”？若只允许再做一次安全观察，应选择什么条件？若没有机会改变条件，候选结构的适用范围应写到哪里？
+\end{readercheck}
+
+\clearpage
+\section{本章小结}
+
+再回到门前。第一天，机器人获得了几条能够按来源恢复的经历。一次回放使原本分散的两次尝试进入同一工作区。一次比较使所在侧和动作方向共同取得统计位置。以后每次得到真实结果，只要更新命中的格子。直到另一批经历证明这个判断能够迁移到约定的范围，系统才把它写成无需找回旧事件即可运行的局部结构。
+
+\begin{statementbox}
+情景群决定哪些经历有机会互相解释，候选关系决定未来还要观察哪些差异，独立验证决定哪些差异有资格改变下一次计算。有限回放降低的是反复读取历史的需要。它把尚未解决的问题留给后来能够取得的新证据。
+\end{statementbox}
+
+这也把问题带回相邻两章共同关心的例子。若 $R_{12}$ 与 $R_{23}$ 曾因中间条件不合而不能推出 $R_{13}$，主体以后可能先检查条件，才尝试合成。这个习惯可以通过调用规则、改变结构连接或调整个体参数来实现。它如何与公共内核共同生成当下的工作状态，又怎样在新的反证出现时保持局部可塑性，正是下一章的结构记忆动力学所要回答的问题。
+
+\subsection*{研究依据与延伸阅读}
+\begingroup\small
+\begin{enumerate}[leftmargin=2em,itemsep=2.5pt,topsep=3pt]
+\item A. C. Schapiro, N. B. Turk-Browne, K. A. Norman and M. M. Botvinick.
+Statistical learning of temporal community structure in the hippocampus.
+\emph{Hippocampus}, 26, 3--8, 2016. \href{https://doi.org/10.1002/hipo.22523}{doi:10.1002/hipo.22523}.
+\item E. Schechtman, J. Heilberg and K. A. Paller.
+Memory consolidation during sleep involves context reinstatement in humans.
+\emph{Cell Reports}, 42, 112331, 2023. \href{https://doi.org/10.1016/j.celrep.2023.112331}{doi:10.1016/j.celrep.2023.112331}.
+\item Y. Liu, R. J. Dolan, Z. Kurth-Nelson and T. E. J. Behrens.
+Human replay spontaneously reorganizes experience.
+\emph{Cell}, 178, 640--652.e14, 2019. \href{https://doi.org/10.1016/j.cell.2019.06.012}{doi:10.1016/j.cell.2019.06.012}.
+\item H. Chang, W. Tang et al.
+Sleep microstructure organizes memory replay.
+\emph{Nature}, 637, 1161--1169, 2025. \href{https://doi.org/10.1038/s41586-024-08340-w}{doi:10.1038/s41586-024-08340-w}.
+\item R. J. Urbanowicz et al.
+Relief-based feature selection: Introduction and review.
+\emph{Journal of Biomedical Informatics}, 85, 189--203, 2018.
+\href{https://doi.org/10.1016/j.jbi.2018.07.014}{doi:10.1016/j.jbi.2018.07.014}.
+\item J. S. Vitter. Random sampling with a reservoir.
+\emph{ACM Transactions on Mathematical Software}, 11, 37--57, 1985.
+\href{https://doi.org/10.1145/3147.3165}{doi:10.1145/3147.3165}.
+\item M. W. Fagerland, S. Lydersen and P. Laake.
+The McNemar test for binary matched-pairs data: mid-$p$ and asymptotic are better than exact conditional.
+\emph{BMC Medical Research Methodology}, 13, 91, 2013.
+\href{https://doi.org/10.1186/1471-2288-13-91}{doi:10.1186/1471-2288-13-91}.
+\end{enumerate}
+\endgroup

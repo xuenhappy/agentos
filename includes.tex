@@ -334,6 +334,16 @@ $$
 \addtocounter{chapter}{-1}
 \endgroup
 \input{chapters/ch_principle_048fa}
+% Bounded replay and autonomous hypothesis selection. Keep the numbering after 65.
+\begingroup
+\edef\ReplayNumber{\arabic{chapter}A}
+\renewcommand{\thechapter}{\ReplayNumber}
+\renewcommand{\xchaptertitle}{第\ReplayNumber 章}
+\renewcommand{\theHchapter}{replay.\ReplayNumber}
+\input{chapters/ch_principle_048fb}
+\clearpage
+\addtocounter{chapter}{-1}
+\endgroup
 \input{chapters/ch_principle_048g}
 \input{chapters/ch_principle_048g_landscape}
 \input{chapters/ch_principle_048ga}
